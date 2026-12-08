@@ -22,11 +22,11 @@ Jogo de estratégia em tempo real baseado nos 308 municípios de Portugal.
 - Atalhos de mapa para Continente, Açores, Madeira ou todo o país.
 
 ## Dados e créditos
-Os limites dos 308 municípios e os atributos NUTS III estão guardados localmente em `data/portugal-municipalities.geojson`. O jogo não consulta uma API para obter os territórios. Os dados derivam da Carta Administrativa Oficial de Portugal (CAOP); consulta a origem e a licença no repositório de dados.
+Os limites dos 308 municípios e os atributos NUTS III estão guardados localmente em `data/portugal-municipalities.geojson`. A rede de municípios vizinhos está pré-calculada e guardada em `data/municipality-adjacency.json`; o jogo valida e carrega essa rede, sem recalcular geometrias no arranque. O jogo não consulta APIs geográficas nem serviços externos para obter territórios ou fronteiras. Os dados derivam da Carta Administrativa Oficial de Portugal (CAOP); consulta a origem e a licença no repositório de dados.
 
 O projeto oficial da CAOP é mantido pela Direção-Geral do Território: https://github.com/dgterritorio/CAOP
 
-O mapa de jogo desenha os limites municipais diretamente a partir do GeoJSON local, sem descarregar tiles de um serviço cartográfico. Bibliotecas: Leaflet e Turf.js (atualmente carregadas por CDN).
+O mapa de jogo desenha os limites municipais diretamente a partir do GeoJSON local, sem descarregar tiles de um serviço cartográfico. Leaflet e Turf.js são bibliotecas de renderização/geometria carregadas por CDN; não são APIs de dados geográficos.
 
 ## Execução
-Aplicação estática HTML/CSS/JavaScript, sem processo de build. Pode ser publicada no GitHub Pages. Os dados territoriais estão incluídos no repositório e são colocados na cache da aplicação. A primeira visita ainda necessita de ligação para descarregar a aplicação e as bibliotecas externas.
+Aplicação estática HTML/CSS/JavaScript, sem processo de build. Pode ser publicada no GitHub Pages. Os dados territoriais e a rede de adjacência estão incluídos no repositório e na cache da aplicação. A primeira visita necessita de ligação para descarregar a aplicação e as bibliotecas externas; depois de a cache estar instalada, os recursos locais podem ser usados offline.
