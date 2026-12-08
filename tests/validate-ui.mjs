@@ -23,4 +23,7 @@ console.log(`UI validation passed: ${referencedIds.length} referenced IDs exist;
 
 assert.match(game, /async function adjacency\(\)/, "Municipal adjacency must be calculated asynchronously");
 assert.match(game, /await adjacency\(\)/, "Game loading must wait for the chunked adjacency calculation");
-assert.match(game, /checked%250===0/, "Adjacency calculation must yield periodically to keep the UI responsive");
+assert.match(game, /checked%180===0/, "Adjacency calculation must yield after a bounded number of pair checks");
+assert.match(game, /const yieldToBrowser=\(\)=>new Promise\(resolve=>setTimeout\(resolve,0\)\)/, "Adjacency calculation must yield control to the browser");
+assert.match(game, /checked\+\+/, "Progress must advance for every municipality pair, not only overlapping bounding boxes");
+assert.match(game, /lines=new Array\(count\)\.fill\(null\)/, "Municipality boundary lines must be created lazily to reduce startup work");
