@@ -30,14 +30,22 @@ assert.match(game, /Confirma o ataque no painel de operações/, "Map target sel
 assert.match(game, /if\(owner===s\.player\)\{s\.selected=k;s\.inspected=k;refresh\(\);toast\(nm\(f\)\+" selecionado como origem do ataque\."\);return\}/, "Selecting a player municipality must keep the map open so the player can tap the enemy target");
 assert.match(game, /Não é adjacente à origem do ataque/, "Non-adjacent enemy inspection must explain why it cannot be attacked without clearing the source");
 assert.match(game, /Não é adjacente à origem selecionada/, "The attack panel must explain non-adjacency");
-assert.ok(game.includes('mas precisas de "+COST+" pontos'), "The game must explain insufficient attack points");
+assert.match(game, /function attack\\(from,to\\)/, "Attacks must use a municipality's local military force");
+assert.match(game, /MILITARY_MAX=100/, "Each municipality must have a military cap of 100");
+assert.match(game, /MILITARY_BASE_REGEN=1/, "Each municipality must regenerate one military point per second");
+assert.match(game, /REGION_MILITARY_BONUS=1/, "A completed NUTS III region must add one local military regeneration point");
+assert.match(game, /function regenerateMilitary\\(\\)/, "Military regeneration must be automatic");
+assert.match(game, /function regionCompletedBy\\(region,owner\\)/, "The regional military bonus must require full regional ownership");
+assert.match(game, /attackPower<=defencePower/, "A municipality cannot attack a target with equal or greater defence");
+assert.doesNotMatch(game, /s\\.points|COST=10|awardRegionBonus|REGION_BONUS/, "The global economic points system must be removed");
+
 assert.match(game, /if\(!s\.chosenStart\|\|!s\.byId\.has\(s\.chosenStart\)\)/, "Starting a game must validate the selected municipality");
 assert.match(game, /function setRegionBoundaryVisibility\(visible\)/, "NUTS III boundary layers must be explicitly shown and hidden when switching views");
-assert.match(game, /function awardRegionBonus\(k\)/, "Completing a NUTS III region must award a regional bonus");
-assert.match(game, /const REGION_BONUS=50/, "NUTS III completion bonus must be 50 points");
-assert.match(game, /members\.every\(member=>s\.owners\.get\(member\)===s\.player\)/, "Regional bonus must require every municipality in the region to be player-owned");
-assert.match(game, /s\.regionBonusClaimed\.has\(region\)/, "A regional bonus must not be farmable repeatedly");
-assert.match(game, /s\.regionBonusClaimed\.clear\(\)/, "Regional bonus eligibility must reset for a new game");
+
+
+
+
+
 assert.match(game, /s\.map\.invalidateSize\(\{pan:false\}\)/, "Map dimensions must be refreshed after switching views");
 
 
