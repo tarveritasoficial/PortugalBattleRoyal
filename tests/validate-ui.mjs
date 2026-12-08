@@ -20,3 +20,7 @@ for (const required of ["map", "sidePanel", "startBtn", "pauseBtn", "restartBtn"
   assert.ok(uniqueIds.has(required), `Required UI element #${required} is missing`);
 }
 console.log(`UI validation passed: ${referencedIds.length} referenced IDs exist; ${uniqueIds.size} unique HTML IDs.`);
+
+assert.match(game, /async function adjacency\(\)/, "Municipal adjacency must be calculated asynchronously");
+assert.match(game, /await adjacency\(\)/, "Game loading must wait for the chunked adjacency calculation");
+assert.match(game, /checked%250===0/, "Adjacency calculation must yield periodically to keep the UI responsive");
