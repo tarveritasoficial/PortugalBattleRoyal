@@ -25,10 +25,36 @@ async function open(options = devices["iPhone 13"]) {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
+  // Expose the Leaflet map to the tests so they can tap real geographic positions.
+  await page.addInitScript(() => {
+    let leaflet;
+    Object.defineProperty(window, "L", { configurable: true, get: () => leaflet, set: value => { leaflet = value; value.Map.addInitHook(function () { window.testMap = this; }); } });
+  });
   await page.goto(url);
   await page.waitForSelector(".faction-option", { timeout: 30000 });
   await page.waitForSelector("#loading", { state: "hidden" });
   return { context, page, errors };
+}
+
+const PLACES = { lisboa: ["1106", 38.74, -9.15], beja: ["0205", 38.0, -7.9] };
+
+async function campaign(code = "1106", options) {
+  const game = await open(options);
+  await game.page.locator(`[data-faction="${code}"]`).click();
+  await game.page.locator("#factionStartBtn").click();
+  await game.page.waitForSelector("#factionScreen", { state: "hidden" });
+  return game;
+}
+
+async function tapPlace(page, [, lat, lng]) {
+  const point = await page.evaluate(([lat, lng]) => {
+    window.testMap.setView([lat, lng], 10, { animate: false });
+    const box = window.testMap.getContainer().getBoundingClientRect();
+    const spot = window.testMap.latLngToContainerPoint([lat, lng]);
+    return { x: box.x + spot.x, y: box.y + spot.y };
+  }, [lat, lng]);
+  await page.waitForTimeout(300);
+  await page.touchscreen.tap(point.x, point.y);
 }
 
 const tests = {
@@ -44,6 +70,19 @@ const tests = {
     await page.waitForSelector("#factionScreen", { state: "hidden" });
     assert.equal(await page.locator("#ownedStat").textContent(), "1");
     assert.deepEqual(errors, []);
+  },
+  async "taps select municipalities in both map views"() {
+    for (const view of ["municipality", "nuts"]) {
+      const { page, errors } = await campaign();
+      if (view === "nuts") {
+        await page.locator('[data-view="nuts"]').click();
+        await page.waitForFunction(() => document.querySelector(".leaflet-regions-pane canvas"));
+      }
+      await tapPlace(page, PLACES.beja);
+      await page.waitForFunction(() => /BEJA/.test(document.getElementById("selectedTitle").textContent + document.getElementById("selectedHint").textContent), null, { timeout: 3000 })
+        .catch(() => assert.fail(`Tapping Beja did nothing in ${view} view`));
+      assert.deepEqual(errors, []);
+    }
   }
 };
 

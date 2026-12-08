@@ -42,3 +42,6 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b2b40 0%,#0b1220 68%);color:
 .leaflet-pane.leaflet-historicalLabels-pane{z-index:580!important;pointer-events:none!important}
 .leaflet-pane.leaflet-municipalities-pane{z-index:450!important}
 .leaflet-overlay-pane{z-index:400}
+
+/* Region outlines are decoration: taps must reach the municipalities underneath. */
+.leaflet-pane.leaflet-regions-pane,.leaflet-pane.leaflet-regions-pane canvas{pointer-events:none!important}
