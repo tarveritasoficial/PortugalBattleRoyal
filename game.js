@@ -43,7 +43,25 @@ function resetGame(){clearInterval(s.tickTimer);clearInterval(s.aiTimer);s.runni
 function tick(){if(!s.running||s.paused||document.hidden)return;s.elapsed+=s.speed;counts().forEach((n,k)=>s.points.set(k,(s.points.get(k)||0)+n*s.speed));const day="DIA "+(Math.floor(s.elapsed/60)+1);if($("turnStat").textContent!==day)$("turnStat").textContent=day;refresh()}
 function counts(){const c=new Map();s.owners.forEach(o=>c.set(o,(c.get(o)||0)+1));return c}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function ai(){if(!s.running||s.paused||document.hidden)return;const members=new Map();s.features.forEach(f=>{const owner=s.owners.get(id(f));if(!members.has(owner))members.set(owner,[]);members.get(owner).push(f)});const active=[...members.keys()].filter(k=>k!==s.player&&(s.points.get(k)||0)>=COST);for(const faction of shuffle(active).slice(0,24)){const opts=[];for(const f of members.get(faction)||[]){if(s.owners.get(id(f))!==faction)continue;for(const n of s.neighbors.get(id(f))||[])if(s.owners.get(n)!==faction)opts.push(n)}if(!opts.length)continue;const target=opts[Math.floor(Math.random()*opts.length)];s.points.set(faction,s.points.get(faction)-COST);if(s.owners.get(target)===s.player)s.lastAttacker=faction;s.owners.set(target,faction)}refresh();winner()}
+function chooseAiTarget(faction,ownedFeatures,opts){
+ // Keep expanding inside the strongest unfinished NUTS III region first.
+ const progress=new Map();
+ for(const f of ownedFeatures){
+  const region=reg(f),entry=progress.get(region)||{owned:0,total:(s.regionMembers.get(region)||[]).length};
+  entry.owned++;progress.set(region,entry);
+ }
+ const unfinished=[...progress].filter(([,v])=>v.total>v.owned)
+  .sort((a,b)=>b[1].owned-a[1].owned||(b[1].owned/b[1].total)-(a[1].owned/a[1].total));
+ const activeRegion=unfinished[0]?.[0];
+ if(activeRegion){
+  const regionalTargets=opts.filter(k=>reg(s.byId.get(k))===activeRegion);
+  if(regionalTargets.length)return regionalTargets[Math.floor(Math.random()*regionalTargets.length)];
+ }
+ // The current NUTS III is complete (or has no reachable frontier): expand into
+ // the next region, then make that region the new priority.
+ return opts[Math.floor(Math.random()*opts.length)];
+}
+function ai(){if(!s.running||s.paused||document.hidden)return;const members=new Map();s.features.forEach(f=>{const owner=s.owners.get(id(f));if(!members.has(owner))members.set(owner,[]);members.get(owner).push(f)});const active=[...members.keys()].filter(k=>k!==s.player&&(s.points.get(k)||0)>=COST);for(const faction of shuffle(active).slice(0,24)){const owned=members.get(faction)||[],opts=[];for(const f of owned){if(s.owners.get(id(f))!==faction)continue;for(const n of s.neighbors.get(id(f))||[])if(s.owners.get(n)!==faction&&!opts.includes(n))opts.push(n)}if(!opts.length)continue;const target=chooseAiTarget(faction,owned,opts);s.points.set(faction,s.points.get(faction)-COST);if(s.owners.get(target)===s.player)s.lastAttacker=faction;s.owners.set(target,faction)}refresh();winner()}
 function winner(){const c=counts();if(s.running&&s.player&&!c.has(s.player)){finishGame(false,s.lastAttacker);return}if(c.size===1)finishGame([...c.keys()][0]===s.player,[...c.keys()][0])}
 function finishGame(won,w){s.running=false;s.paused=false;clearInterval(s.tickTimer);clearInterval(s.aiTimer);$("pauseBtn").textContent="Ⅱ Pausar";$("resultTitle").textContent=won?"Vitória!":"Derrota";$("resultText").textContent=won?"A tua facção controla os 308 municípios de Portugal.":(w?"A facção de "+nm(s.byId.get(w))+" eliminou a tua facção.":"A tua facção foi eliminada.");$("resultModal").classList.remove("hidden")}
 function renderAttackTargets(){
