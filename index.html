@@ -20,6 +20,14 @@
   #factionScreen .faction-filters { grid-template-columns:minmax(0,1fr) !important; }
   #factionScreen .faction-list { grid-template-columns:minmax(0,1fr) !important; }
 }
+</style><style id="mobile-start-layout-final">
+@media (max-width: 850px) {
+  #factionScreen {display:flex !important;flex-direction:column !important;justify-content:flex-start !important;align-items:stretch !important;gap:0 !important;padding-top:calc(12px + env(safe-area-inset-top)) !important;}
+  #factionScreen > .faction-screen-top {flex:0 0 auto !important;}
+  #factionScreen > .faction-screen-layout {display:flex !important;flex-direction:column !important;justify-content:flex-start !important;align-items:stretch !important;flex:0 0 auto !important;width:100% !important;margin:14px 0 0 !important;padding:0 0 12px !important;gap:14px !important;transform:none !important;}
+  #factionScreen .faction-intro,#factionScreen .faction-picker {flex:0 0 auto !important;}
+  #factionScreen .faction-selected-card {display:block !important;}
+}
 </style></head>
 <body><div id="factionScreen" class="faction-screen">
   <div class="faction-screen-top"><div class="faction-brand"><span class="faction-brand-mark">⚔</span><div><strong>PORTUGAL</strong><small>BATTLE ROYAL</small></div></div><span class="season-chip">CAMPANHA · PORTUGAL</span></div>
