@@ -114,10 +114,12 @@ const tests = {
       assert.deepEqual(errors, []);
     }
   },
-  async "each of the 308 municipalities offers exactly its neighbours as targets"() {
+  async "each of the 308 municipalities offers exactly its land and sea neighbours as targets"() {
     const { page, errors } = await open();
     const wrong = await page.evaluate(async () => {
       const { neighbors } = await (await fetch("./data/municipality-adjacency.json")).json();
+      const { routes } = await (await fetch("./data/sea-routes.json")).json();
+      for (const { from, to } of routes) { neighbors[from].push(to); neighbors[to].push(from); }
       const $ = id => document.getElementById(id);
       window.confirm = () => true;
       const bad = [];
@@ -226,6 +228,15 @@ const tests = {
     const after = await fills();
     assert.equal(after["1107"], after["1106"]);
     assert.ok(after.TESTE.includes(after["1106"]), "Conquered region border must take the faction colour");
+    assert.deepEqual(errors, []);
+  },
+  async "an island can attack by sea"() {
+    const { page, errors } = await campaign("4901"); // Corvo has no land border at all.
+    await page.evaluate(() => document.getElementById("openPanelFab").click());
+    const target = page.locator('#attackTargets [data-target="4802"]');
+    assert.match(await target.textContent(), /POR MAR/);
+    await target.click();
+    assert.equal(await page.locator("#panelOwned").textContent(), "2");
     assert.deepEqual(errors, []);
   },
   async "restarting clears pause and day counter"() {

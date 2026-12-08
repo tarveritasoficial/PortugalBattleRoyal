@@ -4,11 +4,17 @@ Jogo de estratégia em tempo real baseado nos 308 municípios de Portugal.
 
 ## Jogar
 1. Escolhe um município no mapa para ser a tua facção.
-2. Seleciona um dos teus municípios e ataca apenas os vizinhos que partilham fronteira.
+2. Seleciona um dos teus municípios e ataca os vizinhos que partilham fronteira, ou os ligados por uma rota marítima (linha tracejada).
 3. Cada município controlado produz 1 ponto por segundo.
 4. Cada ataque custa 10 pontos e conquista imediatamente um município adjacente.
 5. As facções controladas pelo computador também expandem os seus territórios.
 6. Vence a facção que controlar os 308 municípios.
+
+## Rotas marítimas
+Definidas em `data/sea-routes.json` e válidas nos dois sentidos, para o jogador e para o computador:
+- Continente: Portimão – Funchal e Lisboa – Ponta Delgada.
+- Madeira: Machico – Porto Santo.
+- Açores: Vila Franca do Campo – Vila do Porto, Ponta Delgada – Praia da Vitória, Angra do Heroísmo – Santa Cruz da Graciosa, Angra do Heroísmo – Calheta, Santa Cruz da Graciosa – Velas, Velas – São Roque do Pico, Madalena – Horta, Horta – Santa Cruz das Flores e Santa Cruz das Flores – Corvo.
 
 ## Vistas
 - **Municípios:** propriedade de cada município individual.

@@ -34,3 +34,24 @@ for (const [a, b] of [["0102", "0112"], ["0701", "0708"], ["1016", "1414"]]) {
   assert.ok(adjacency.neighbors[a].includes(b), `Real land border ${a}-${b} is missing`);
 }
 console.log(`Adjacency validation passed: ${codes.length} municipalities, ${adjacency.edgeCount} symmetric borders.`);
+
+const { routes } = await read("sea-routes.json");
+// Municipalities connected over land form one landmass; a sea route must join two of them.
+const landmass = new Map();
+for (const start of codes) {
+  if (landmass.has(start)) continue;
+  const group = new Set([start]);
+  for (const code of group) { landmass.set(code, start); adjacency.neighbors[code].forEach(next => group.add(next)); }
+}
+const graph = new Map(codes.map(code => [code, [...adjacency.neighbors[code]]]));
+for (const { from, to, path } of routes) {
+  assert.ok(graph.has(from) && graph.has(to), `Sea route ${from}-${to} names an unknown municipality`);
+  assert.notEqual(landmass.get(from), landmass.get(to), `Sea route ${from}-${to} does not cross water`);
+  assert.equal(path.length, 2);
+  graph.get(from).push(to);
+  graph.get(to).push(from);
+}
+const reached = new Set([codes[0]]);
+for (const code of reached) for (const next of graph.get(code)) reached.add(next);
+assert.equal(reached.size, 308, "Every municipality must be reachable, or the game cannot be won");
+console.log(`Sea route validation passed: ${routes.length} routes, all 308 municipalities connected.`);
