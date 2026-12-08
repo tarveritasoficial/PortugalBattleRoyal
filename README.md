@@ -29,4 +29,4 @@ O projeto oficial da CAOP é mantido pela Direção-Geral do Território: https:
 O mapa de jogo desenha os limites municipais diretamente a partir do GeoJSON local, sem descarregar tiles de um serviço cartográfico. Leaflet e Turf.js são bibliotecas de renderização/geometria carregadas por CDN; não são APIs de dados geográficos.
 
 ## Execução
-Aplicação estática HTML/CSS/JavaScript, sem processo de build. Pode ser publicada no GitHub Pages. Os dados territoriais e a rede de adjacência estão incluídos no repositório e na cache da aplicação. A primeira visita necessita de ligação para descarregar a aplicação e as bibliotecas externas; depois de a cache estar instalada, os recursos locais podem ser usados offline.
+Aplicação estática HTML/CSS/JavaScript, sem processo de build. Pode ser publicada no GitHub Pages. Os dados territoriais e a rede de adjacência estão incluídos no repositório e na cache da aplicação. A primeira visita necessita de ligação para descarregar a aplicação e as bibliotecas externas. Como Leaflet e Turf.js continuam a ser carregadas por CDN, o funcionamento totalmente offline ainda não está garantido.
