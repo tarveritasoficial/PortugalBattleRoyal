@@ -1,11 +1,16 @@
 {
   "name": "Portugal Battle Royal",
   "short_name": "Portugal BR",
-  "description": "Estratégia em tempo real pelos 308 municípios de Portugal.",
-  "start_url": "./",
+  "id": "./",
+  "start_url": "./?source=installed-app",
   "scope": "./",
+  "description": "Jogo de estratégia em tempo real pelos 308 municípios de Portugal.",
+  "display_override": [
+    "standalone",
+    "fullscreen"
+  ],
   "display": "standalone",
-  "orientation": "any",
+  "orientation": "portrait",
   "background_color": "#101827",
   "theme_color": "#101827",
   "icons": [
