@@ -35,7 +35,7 @@ assert.match(game, /Confirma o ataque no painel de operações/, "Map target sel
 
 assert.match(game, /if\(owner===s\.player\)\{s\.selected=k;s\.inspected=k;refresh\(\);if\(window\.matchMedia\("\(max-width: 850px\)"\)\.matches\)openCommandPanel\(\);toast\(nm\(f\)\+" selecionado como origem do ataque\."\);return\}/, "Selecting a player municipality must open the command panel on mobile");
 assert.match(game, /Não é adjacente à origem do ataque/, "Non-adjacent enemy inspection must explain why it cannot be attacked without clearing the source");
-assert.match(game, /Não é adjacente à tua origem selecionada/, "The attack panel must explain non-adjacency");
+assert.match(game, /Não é adjacente à origem selecionada/, "The attack panel must explain non-adjacency");
 assert.ok(game.includes('mas precisas de "+COST+" pontos'), "The game must explain insufficient attack points");
 assert.match(game, /if\(!s\.chosenStart\|\|!s\.byId\.has\(s\.chosenStart\)\)/, "Starting a game must validate the selected municipality");
 assert.match(game, /tolerance:0\.01/, "Adjacency must tolerate small geometry mismatches");
