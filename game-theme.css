@@ -45,3 +45,6 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b2b40 0%,#0b1220 68%);color:
 
 /* Region outlines are decoration: taps must reach the municipalities underneath. */
 .leaflet-pane.leaflet-regions-pane,.leaflet-pane.leaflet-regions-pane canvas{pointer-events:none!important}
+
+/* Feedback must stay readable above the command drawer and wrap on narrow screens. */
+.toast{position:fixed;z-index:990;top:calc(72px + env(safe-area-inset-top,0px));width:max-content;max-width:calc(100vw - 24px);white-space:normal;text-align:center}
