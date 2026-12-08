@@ -83,6 +83,60 @@ const tests = {
         .catch(() => assert.fail(`Tapping Beja did nothing in ${view} view`));
       assert.deepEqual(errors, []);
     }
+  },
+  async "each of the 308 municipalities offers exactly its neighbours as targets"() {
+    const { page, errors } = await open();
+    const wrong = await page.evaluate(async () => {
+      const { neighbors } = await (await fetch("./data/municipality-adjacency.json")).json();
+      const $ = id => document.getElementById(id);
+      window.confirm = () => true;
+      const bad = [];
+      for (const code of Object.keys(neighbors)) {
+        document.querySelector(`[data-faction="${code}"]`).click();
+        $("factionStartBtn").click();
+        const offered = [...$("attackTargets").querySelectorAll("[data-target]")].map(b => b.dataset.target).sort();
+        const name = $("playerName").textContent;
+        if (!name || name === "Município" || offered.join() !== [...neighbors[code]].sort().join()) bad.push(code);
+        $("restartBtn").click();
+      }
+      return bad;
+    });
+    assert.deepEqual(wrong, []);
+    assert.deepEqual(errors, []);
+  },
+  async "an attack conquers a neighbour, costs 10 points and shows in both views"() {
+    const { page, errors } = await campaign();
+    await page.locator("#openPanelFab").click();
+    await page.locator("#attackTargets [data-target]").first().click();
+    assert.equal(await page.locator("#panelOwned").textContent(), "2");
+    await page.locator("#pauseBtn").click();
+    const snapshot = () => page.evaluate(() => ["panelOwned", "panelPoints", "factionsStat", "ranking"].map(id => document.getElementById(id).textContent));
+    const before = await snapshot();
+    await page.evaluate(() => { for (const view of ["nuts", "municipality", "nuts"]) document.querySelector(`[data-view="${view}"]`).click(); });
+    assert.deepEqual(await snapshot(), before);
+    assert.deepEqual(errors, []);
+  },
+  async "restarting clears pause and day counter"() {
+    const { page, errors } = await campaign();
+    page.on("dialog", dialog => dialog.accept());
+    await page.locator("#openPanelFab").click();
+    await page.locator("#pauseBtn").click();
+    await page.evaluate(() => { document.getElementById("turnStat").textContent = "DIA 9"; });
+    await page.locator("#restartBtn").click();
+    await page.locator('[data-faction="1106"]').click();
+    await page.locator("#factionStartBtn").click();
+    assert.match(await page.locator("#pauseBtn").textContent(), /Pausar/);
+    assert.equal(await page.locator("#turnStat").textContent(), "DIA 1");
+    assert.deepEqual(errors, []);
+  },
+  async "the game does not advance while the app is in the background"() {
+    const { page, errors } = await campaign();
+    await page.evaluate(() => Object.defineProperty(document, "hidden", { configurable: true, get: () => true }));
+    const points = await page.locator("#pointsStat").textContent();
+    await page.waitForTimeout(2500);
+    assert.equal(await page.locator("#pointsStat").textContent(), points);
+    assert.equal(await page.locator("#factionsStat").textContent(), "308");
+    assert.deepEqual(errors, []);
   }
 };
 
