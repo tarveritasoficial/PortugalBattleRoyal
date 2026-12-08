@@ -54,3 +54,6 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b2b40 0%,#0b1220 68%);color:
   .faction-screen .faction-start-btn:not(:disabled){position:fixed;z-index:10;left:12px;right:12px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 8px 28px #000c}
   .faction-screen:has(.faction-start-btn:not(:disabled)){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Keep Leaflet's internal z-indexes inside the map, below menus, overlays and screens. */
+#map{position:relative;z-index:0;isolation:isolate}

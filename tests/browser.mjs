@@ -84,6 +84,15 @@ const tests = {
     }
     assert.deepEqual(errors, []);
   },
+  async "map controls do not show through the desktop start screen"() {
+    const { page, errors } = await open({ viewport: { width: 1280, height: 800 } });
+    const through = await page.evaluate(() => {
+      const box = document.querySelector(".leaflet-control-zoom").getBoundingClientRect();
+      return !document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2).closest("#factionScreen");
+    });
+    assert.equal(through, false);
+    assert.deepEqual(errors, []);
+  },
   async "starts a campaign from the picker"() {
     const { page, errors } = await open();
     await page.locator('[data-faction="1106"]').click();
