@@ -116,6 +116,13 @@ const tests = {
     assert.deepEqual(await snapshot(), before);
     assert.deepEqual(errors, []);
   },
+  async "attack buttons are not recreated by the game clock"() {
+    const { page, errors } = await campaign();
+    await page.evaluate(() => { window.firstButton = document.querySelector("#attackTargets [data-target]"); window.pointsThen = +document.getElementById("pointsStat").textContent; });
+    await page.waitForFunction(() => +document.getElementById("pointsStat").textContent !== window.pointsThen);
+    assert.equal(await page.evaluate(() => window.firstButton.isConnected), true);
+    assert.deepEqual(errors, []);
+  },
   async "restarting clears pause and day counter"() {
     const { page, errors } = await campaign();
     page.on("dialog", dialog => dialog.accept());
