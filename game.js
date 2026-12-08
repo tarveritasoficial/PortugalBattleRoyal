@@ -50,26 +50,30 @@ function updateUI(){if(!s.features.length)return;const c=counts(),own=c.get(s.pl
 function setView(v){if(v!=="municipality"&&v!=="nuts")return;if(s.view===v){refresh();return}s.view=v;document.querySelectorAll(".view-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===v));$("dockRegions").classList.toggle("active",v==="nuts");if(v==="nuts"&&!s.regionLayer)buildRegions();refresh();if(s.map)requestAnimationFrame(()=>s.map.invalidateSize({pan:false}))}
 function zoomArea(a){const options={padding:[20,20],maxZoom: a==="all"?6: a==="mainland"?7:8};if(a==="mainland")s.map.fitBounds([[36.75,-10.65],[42.25,-5.25]],options);else if(a==="azores")s.map.fitBounds([[36.7,-31.6],[39.9,-24.5]],options);else if(a==="madeira")s.map.fitBounds([[32.2,-17.4],[33.3,-16.1]],options);else s.map.fitBounds([[30,-32],[42.3,-6]],options)}
 async function adjacency(){
-const ids=s.features.map(f=>id(f)),count=ids.length,total=count*(count-1)/2,boxes=new Array(count),lines=new Array(count).fill(null);
-ids.forEach(k=>s.neighbors.set(k,new Set()));
-const yieldToBrowser=()=>new Promise(resolve=>setTimeout(resolve,0));
-for(let i=0;i<count;i++){boxes[i]=turf.bbox(s.features[i]);if(i%12===11)await yieldToBrowser()}
-let checked=0;
-for(let i=0;i<count;i++){
-if(!lines[i]){try{lines[i]=turf.polygonToLine(s.features[i])}catch(e){lines[i]=null}}
-for(let j=i+1;j<count;j++){
-checked++;
-const a=boxes[i],b=boxes[j];
-if(!(a[2]<b[0]-.0001||b[2]<a[0]-.0001||a[3]<b[1]-.0001||b[3]<a[1]-.0001)&&lines[i]){
-if(!lines[j]){try{lines[j]=turf.polygonToLine(s.features[j])}catch(e){lines[j]=null}}
-if(lines[j]){let shared=0;try{const overlap=turf.lineOverlap(lines[i],lines[j],{tolerance:0.01});shared=turf.length(overlap,{units:"kilometers"})}catch(e){}if(shared>0.005){s.neighbors.get(ids[i]).add(ids[j]);s.neighbors.get(ids[j]).add(ids[i])}}
-}
-if(checked%180===0){$("loadingText").textContent="A calcular fronteiras entre municípios · "+Math.round(checked/total*100)+"%";await yieldToBrowser()}
-}
-if(i%4===3)await yieldToBrowser()
-}
-const isolated=ids.filter(k=>s.neighbors.get(k).size===0);
-const asymmetric=[];for(const k of ids)for(const n of s.neighbors.get(k))if(!(s.neighbors.get(n)||new Set()).has(k))asymmetric.push([k,n]);if(isolated.length)console.warn("Municipalities without detected neighbours:",isolated);if(asymmetric.length)console.error("Asymmetric municipality adjacency:",asymmetric);console.info("Municipality adjacency ready:",{municipalities:ids.length,links:ids.reduce((sum,k)=>sum+s.neighbors.get(k).size,0)/2,isolated:isolated.length,asymmetric:asymmetric.length})
+  const response=await fetch("./data/municipality-adjacency.json");
+  if(!response.ok)throw Error("Não foi possível carregar a rede local de fronteiras municipais.");
+  const data=await response.json();
+  if(data.municipalityCount!==s.features.length||!data.neighbors)throw Error("A rede de fronteiras não corresponde aos 308 municípios.");
+  const ids=new Set(s.features.map(f=>id(f)));
+  const next=new Map();
+  for(const [municipality,neighbors] of Object.entries(data.neighbors)){
+    if(!ids.has(municipality)||!Array.isArray(neighbors))throw Error("Dados de adjacência inválidos para "+municipality+".");
+    const valid=new Set();
+    for(const neighbor of neighbors){
+      if(!ids.has(neighbor)||neighbor===municipality)throw Error("Vizinho municipal inválido: "+neighbor+".");
+      valid.add(neighbor);
+    }
+    next.set(municipality,valid);
+  }
+  if(next.size!==s.features.length)throw Error("A rede local não contém todos os 308 municípios.");
+  for(const [municipality,neighbors] of next){
+    for(const neighbor of neighbors){
+      if(!next.get(neighbor)?.has(municipality))throw Error("A fronteira entre "+municipality+" e "+neighbor+" não é simétrica.");
+    }
+  }
+  s.neighbors=next;
+  const links=[...next.values()].reduce((sum,set)=>sum+set.size,0)/2;
+  console.info("Local municipality adjacency loaded:",{municipalities:next.size,links});
 }
 async function load(){try{$("loadingText").textContent="A carregar os limites administrativos locais";const r=await fetch(DATA_URL);if(!r.ok)throw Error("Não foi possível ler os dados geográficos locais.");const geo=await r.json();if(!geo.features||geo.features.length!==308)throw Error("O conjunto de dados não contém os 308 municípios esperados.");s.features=geo.features;s.features.forEach((f,i)=>{const k=idOf(f,i),region=reg(f);s.idByFeature.set(f,k);s.byId.set(k,f);s.owners.set(k,k);s.points.set(k,10);s.colors.set(k,"hsl("+((i*137.508)%360).toFixed(2)+" 66% 56%)");if(!s.regionMembers.has(region))s.regionMembers.set(region,[]);s.regionMembers.get(region).push(k)});s.layer.addData(geo);zoomArea("mainland");$("loadingText").textContent="Mapa carregado · a preparar fronteiras de jogo";await new Promise(resolve=>setTimeout(resolve,0));await adjacency();renderFactionPicker();$("loading").classList.add("hidden");updateUI()}catch(e){console.error(e);const message=e.name==="AbortError"?"A ligação demorou demasiado tempo. Verifica a internet e tenta novamente.":e.message;$("loading").innerHTML='<strong>Não foi possível carregar o mapa.</strong><span>'+esc(message)+'</span><button class="secondary-btn" onclick="location.reload()">Tentar novamente</button>'}}
 if(!window.L||!window.turf){$("loading").innerHTML='<strong>Não foi possível iniciar o mapa.</strong><span>Uma biblioteca essencial não carregou. Verifica a ligação à internet e tenta novamente.</span><button class="secondary-btn" onclick="location.reload()">Tentar novamente</button>'}else{initMap();if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("Offline app cache unavailable",e)));document.querySelectorAll(".view-btn").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));$("areaSelect").addEventListener("change",e=>zoomArea(e.target.value));$("startBtn").addEventListener("click",start);$("attackTargets").addEventListener("click",e=>{const button=e.target.closest("[data-target]");if(button)attack(s.selected,button.dataset.target)});$("pauseBtn").addEventListener("click",()=>{s.paused=!s.paused;$("pauseBtn").textContent=s.paused?"▶ Continuar":"Ⅱ Pausar";toast(s.paused?"Partida pausada.":"Partida retomada.")});$("speedSelect").addEventListener("change",e=>{s.speed=Number(e.target.value)||1;if(s.running){clearInterval(s.aiTimer);s.aiTimer=setInterval(ai,Math.max(220,1700/s.speed))}});$("restartBtn").addEventListener("click",()=>{if(!confirm("Queres reiniciar a partida? Todo o progresso será perdido."))return;clearInterval(s.tickTimer);clearInterval(s.aiTimer);s.running=false;s.paused=false;s.selected=null;s.inspected=null;s.chosenStart=null;s.player=null;$("factionScreen").classList.remove("is-hidden");$("factionSearch").value="";$("factionRegion").value="";$("factionSelectedName").textContent="Nenhuma facção escolhida";$("factionSelectedRegion").textContent="Escolhe um município para continuar";$("factionSelectedSwatch").style.background="#64758a";$("factionStartBtn").disabled=true;$("factionCount").textContent="308 / 308 facções";$("factionRegion").dispatchEvent(new Event("change"));s.regionBonusClaimed.clear();s.features.forEach(f=>{const k=id(f);s.owners.set(k,k);s.points.set(k,10)});$("mapInstruction").classList.remove("hidden");$("mapInstruction").textContent="Toca num município para escolher a tua base";$("setupCard").classList.remove("hidden");$("gameControls").classList.add("hidden");$("startBtn").disabled=true;$("startChoice").textContent="Nenhum município selecionado";$("resultModal").classList.add("hidden");refresh()});$("playAgainBtn").addEventListener("click",()=>$("restartBtn").click());$("menuToggle").addEventListener("click",()=>$("sidePanel").classList.contains("open")?closeCommandPanel():openCommandPanel());$("openPanelFab").addEventListener("click",openCommandPanel);$("dockCommand").addEventListener("click",openCommandPanel);$("dockMap").addEventListener("click",closeCommandPanel);$("dockRegions").addEventListener("click",()=>setView(s.view==="nuts"?"municipality":"nuts"));$("closePanel").addEventListener("click",closeCommandPanel);load();}
