@@ -29,9 +29,11 @@ assert.match(game, /checked\+\+/, "Progress must advance for every municipality 
 assert.match(game, /lines=new Array\(count\)\.fill\(null\)/, "Municipality boundary lines must be created lazily to reduce startup work");
 
 assert.match(game, /if\(s\.selected\)\{s\.inspected=k;refresh\(\);if\(window\.matchMedia\("\(max-width: 850px\)"\)\.matches\)openCommandPanel\(\);const adjacent=/, "Tapping an enemy municipality must select it as a target and open mobile command panel without immediately attacking");
+assert.match(game, /function renderAttackTargets\(\)/, "A map-selected enemy must be rendered as an explicit attack target");
+assert.match(game, /target-confirm-btn/, "The selected enemy must have a clear attack confirmation action");
 assert.match(game, /Confirma o ataque no painel de operações/, "Map target selection must ask the player to confirm the attack in the command panel");
 
-assert.match(game, /if\(owner===s\.player\)\{s\.selected=k;s\.inspected=k;refresh\(\);toast\(nm\(f\)\+" selecionado como origem do ataque\."\);return\}/, "Selecting a player municipality must stay on the map and not open the command panel");
+assert.match(game, /if\(owner===s\.player\)\{s\.selected=k;s\.inspected=k;refresh\(\);if\(window\.matchMedia\("\(max-width: 850px\)"\)\.matches\)openCommandPanel\(\);toast\(nm\(f\)\+" selecionado como origem do ataque\."\);return\}/, "Selecting a player municipality must open the command panel on mobile");
 assert.match(game, /Não é adjacente à origem do ataque/, "Non-adjacent enemy inspection must explain why it cannot be attacked without clearing the source");
 assert.match(game, /Não é adjacente à tua origem selecionada/, "The attack panel must explain non-adjacency");
 assert.ok(game.includes('mas precisas de "+COST+" pontos'), "The game must explain insufficient attack points");
