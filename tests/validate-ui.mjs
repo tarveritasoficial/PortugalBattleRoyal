@@ -33,7 +33,7 @@ assert.match(game, /function renderAttackTargets\(\)/, "A map-selected enemy mus
 assert.match(game, /target-confirm-btn/, "The selected enemy must have a clear attack confirmation action");
 assert.match(game, /Confirma o ataque no painel de operações/, "Map target selection must ask the player to confirm the attack in the command panel");
 
-assert.match(game, /if\(owner===s\.player\)\{s\.selected=k;s\.inspected=k;refresh\(\);if\(window\.matchMedia\("\(max-width: 850px\)"\)\.matches\)openCommandPanel\(\);toast\(nm\(f\)\+" selecionado como origem do ataque\."\);return\}/, "Selecting a player municipality must open the command panel on mobile");
+assert.match(game, /if\(owner===s\.player\)\{s\.selected=k;s\.inspected=k;refresh\(\);toast\(nm\(f\)\+" selecionado como origem do ataque\."\);return\}/, "Selecting a player municipality must keep the map open so the player can tap the enemy target");
 assert.match(game, /Não é adjacente à origem do ataque/, "Non-adjacent enemy inspection must explain why it cannot be attacked without clearing the source");
 assert.match(game, /Não é adjacente à origem selecionada/, "The attack panel must explain non-adjacency");
 assert.ok(game.includes('mas precisas de "+COST+" pontos'), "The game must explain insufficient attack points");
