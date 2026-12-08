@@ -94,3 +94,6 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-
   .faction-start-btn{height:46px}
   .faction-list{height:min(34dvh,290px);min-height:150px}
 }
+
+/* Explicit map-target confirmation state */
+.target-confirmation{display:grid;gap:8px;padding:12px;margin:2px 0 8px;background:#3c3422;border:1px solid #b8944d;border-radius:10px}.target-confirmation>strong{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#e5b95c}.target-confirmation>span{font-size:13px;font-weight:750;color:#f5f0e5}.target-confirm-btn{background:#e5b95c;color:#172235;border-color:#f0ca77;min-height:48px}.target-confirm-btn small{color:#273348;font-weight:800}.target-options{display:grid;gap:7px}.target-options-label{color:#91a0b6;font-size:9px;letter-spacing:1px;padding:3px 1px}
