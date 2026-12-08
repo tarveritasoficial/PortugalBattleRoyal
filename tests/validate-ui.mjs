@@ -38,13 +38,13 @@ assert.match(game, /if\(!s\.chosenStart\|\|!s\.byId\.has\(s\.chosenStart\)\)/, "
 assert.match(game, /tolerance:0\.01/, "Adjacency must tolerate small geometry mismatches");
 assert.match(game, /shared>0\.005/, "Adjacency must not discard short legitimate shared borders");
 assert.match(game, /asymmetric municipality adjacency/i, "Adjacency diagnostics must check graph symmetry");
-assert.match(game, /function setRegionBoundaryVisibility\\(visible\\)/, "NUTS III boundary layers must be explicitly shown and hidden when switching views");
-assert.match(game, /weight:8,opacity:\\.98/, "NUTS III boundary halo must be thick and visible");
-assert.match(game, /weight:4\\.5,opacity:1/, "NUTS III boundary core must remain clearly visible");
-assert.match(game, /function awardRegionBonus\\(k\\)/, "Completing a NUTS III region must award a regional bonus");
+assert.match(game, /function setRegionBoundaryVisibility\(visible\)/, "NUTS III boundary layers must be explicitly shown and hidden when switching views");
+assert.match(game, /weight:8,opacity:\.98/, "NUTS III boundary halo must be thick and visible");
+assert.match(game, /weight:4\.5,opacity:1/, "NUTS III boundary core must remain clearly visible");
+assert.match(game, /function awardRegionBonus\(k\)/, "Completing a NUTS III region must award a regional bonus");
 assert.match(game, /const REGION_BONUS=50/, "NUTS III completion bonus must be 50 points");
-assert.match(game, /members\\.every\\(member=>s\\.owners\\.get\\(member\\)===s\\.player\\)/, "Regional bonus must require every municipality in the region to be player-owned");
-assert.match(game, /s\\.regionBonusClaimed\\.has\\(region\\)/, "A regional bonus must not be farmable repeatedly");
-assert.match(game, /s\\.regionBonusClaimed\\.clear\\(\\)/, "Regional bonus eligibility must reset for a new game");
-assert.match(game, /s\\.map\\.invalidateSize\\(\\{pan:false\\}\\)/, "Map dimensions must be refreshed after switching views");
+assert.match(game, /members\.every\(member=>s\.owners\.get\(member\)===s\.player\)/, "Regional bonus must require every municipality in the region to be player-owned");
+assert.match(game, /s\.regionBonusClaimed\.has\(region\)/, "A regional bonus must not be farmable repeatedly");
+assert.match(game, /s\.regionBonusClaimed\.clear\(\)/, "Regional bonus eligibility must reset for a new game");
+assert.match(game, /s\.map\.invalidateSize\(\{pan:false\}\)/, "Map dimensions must be refreshed after switching views");
 
