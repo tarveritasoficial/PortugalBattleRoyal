@@ -85,3 +85,12 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-
 .faction-screen.is-hidden{display:none}
 @media(max-width:850px){.faction-screen{padding:calc(14px + env(safe-area-inset-top)) 15px calc(12px + env(safe-area-inset-bottom));}.faction-screen-top{min-height:42px}.faction-brand-mark{width:36px;height:36px}.season-chip{font-size:8px;padding:7px 9px}.faction-screen-layout{grid-template-columns:1fr;gap:18px;padding:20px 0 16px;align-items:start}.faction-intro{max-width:none}.faction-intro h1{font-size:43px;margin:10px 0 9px}.faction-intro>p{font-size:11px;line-height:1.55;max-width:540px}.faction-facts{display:none}.faction-selected-card{display:none}.faction-picker{padding:15px;border-radius:14px}.picker-heading h2{font-size:20px}.faction-list{height:min(42dvh,360px);min-height:180px;grid-template-columns:repeat(2,minmax(0,1fr))}.faction-screen-footer{font-size:7px;letter-spacing:1px}}
 @media(max-width:420px){.faction-screen-layout{padding-top:16px;gap:14px}.faction-intro h1{font-size:38px}.faction-intro>p{max-width:350px}.faction-picker{padding:12px}.faction-list{grid-template-columns:1fr;height:min(43dvh,350px)}.faction-filters{grid-template-columns:1fr}.faction-filters select{height:40px}.picker-heading h2{font-size:18px}}
+
+@media(max-width:850px){
+  .faction-selected-card{display:block;padding:12px 14px;margin-top:12px}
+  .faction-selected-row{margin:9px 0 11px}
+  .faction-selected-row>i{height:30px}
+  .faction-selected-row strong{font-size:16px}
+  .faction-start-btn{height:46px}
+  .faction-list{height:min(34dvh,290px);min-height:150px}
+}
