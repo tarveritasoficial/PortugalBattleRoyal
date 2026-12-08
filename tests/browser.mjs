@@ -38,8 +38,9 @@ async function open(options = devices["iPhone 13"], existing) {
 
 const PLACES = { lisboa: ["1106", 38.74, -9.15], beja: ["0205", 38.0, -7.9] };
 
-async function campaign(code = "1106", options) {
+async function campaign(code = "1106", options, weakEnemies = false) {
   const game = await open(options);
+  if (weakEnemies) await game.page.evaluate(() => { Math.random = () => 0; });
   await game.page.locator(`[data-faction="${code}"]`).click();
   await game.page.locator("#factionStartBtn").click();
   await game.page.waitForSelector("#factionScreen", { state: "hidden" });
@@ -136,22 +137,23 @@ const tests = {
     assert.deepEqual(wrong, []);
     assert.deepEqual(errors, []);
   },
-  async "an attack conquers a neighbour, costs 10 points and shows in both views"() {
-    const { page, errors } = await campaign();
+  async "an attack conquers a weaker neighbour using local military and shows in both views"() {
+    const { page, errors } = await campaign("1106", undefined, true);
     await page.locator("#openPanelFab").click();
     await page.locator("#attackTargets [data-target]").first().click();
     assert.equal(await page.locator("#panelOwned").textContent(), "2");
     await page.locator("#pauseBtn").click();
-    const snapshot = () => page.evaluate(() => ["panelOwned", "panelPoints", "factionsStat", "ranking"].map(id => document.getElementById(id).textContent));
+    const snapshot = () => page.evaluate(() => ["panelOwned", "factionsStat", "ranking"].map(id => document.getElementById(id).textContent));
     const before = await snapshot();
     await page.evaluate(() => { for (const view of ["nuts", "municipality", "nuts"]) document.querySelector(`[data-view="${view}"]`).click(); });
     assert.deepEqual(await snapshot(), before);
+    assert.equal(await page.locator("#pointsStat").count(), 0, "Global economic points must not appear in the interface");
     assert.deepEqual(errors, []);
   },
-  async "attack buttons are not recreated by the game clock"() {
+  async "military strength regenerates without recreating attack buttons"() {
     const { page, errors } = await campaign();
-    await page.evaluate(() => { window.firstButton = document.querySelector("#attackTargets [data-target]"); window.pointsThen = +document.getElementById("pointsStat").textContent; });
-    await page.waitForFunction(() => +document.getElementById("pointsStat").textContent !== window.pointsThen);
+    await page.evaluate(() => { window.firstButton = document.querySelector("#attackTargets [data-target]"); window.militaryThen = document.getElementById("selectedHint").textContent; });
+    await page.waitForFunction(() => document.getElementById("selectedHint").textContent !== window.militaryThen);
     assert.equal(await page.evaluate(() => window.firstButton.isConnected), true);
     assert.deepEqual(errors, []);
   },
@@ -202,6 +204,7 @@ const tests = {
     await context.route("**/portugal-municipalities-render.geojson", rewrite(f => { if (["1106", "1107"].includes(f.properties.DICO)) f.properties.NUTIII_DSG = "TESTE"; }));
     await context.route("**/portugal-nuts3.geojson", rewrite(f => { if (f.properties.NUTIII_DSG === "ALGARVE") f.properties.NUTIII_DSG = "TESTE"; }));
     const { page, errors } = await open(undefined, context);
+    await page.evaluate(() => { Math.random = () => 0; });
     const fills = () => page.evaluate(() => {
       const found = {};
       window.testMap.eachLayer(l => {
@@ -231,7 +234,7 @@ const tests = {
     assert.deepEqual(errors, []);
   },
   async "an island can attack by sea"() {
-    const { page, errors } = await campaign("4901"); // Corvo has no land border at all.
+    const { page, errors } = await campaign("4901", undefined, true); // Corvo has no land border at all.
     await page.evaluate(() => document.getElementById("openPanelFab").click());
     const target = page.locator('#attackTargets [data-target="4802"]');
     assert.match(await target.textContent(), /POR MAR/);
@@ -255,9 +258,9 @@ const tests = {
   async "the game does not advance while the app is in the background"() {
     const { page, errors } = await campaign();
     await page.evaluate(() => Object.defineProperty(document, "hidden", { configurable: true, get: () => true }));
-    const points = await page.locator("#pointsStat").textContent();
+    const military = await page.locator("#selectedHint").textContent();
     await page.waitForTimeout(2500);
-    assert.equal(await page.locator("#pointsStat").textContent(), points);
+    assert.equal(await page.locator("#selectedHint").textContent(), military);
     assert.equal(await page.locator("#factionsStat").textContent(), "308");
     assert.deepEqual(errors, []);
   }
