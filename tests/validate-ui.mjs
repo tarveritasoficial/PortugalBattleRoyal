@@ -29,6 +29,8 @@ assert.match(game, /checked\+\+/, "Progress must advance for every municipality 
 assert.match(game, /lines=new Array\(count\)\.fill\(null\)/, "Municipality boundary lines must be created lazily to reduce startup work");
 
 assert.match(game, /s\.inspected=k;if\(s\.paused\)/, "Inspecting an enemy must preserve the selected player municipality");
+
+assert.match(game, /if\(owner===s\.player\)\{s\.selected=k;s\.inspected=k;refresh\(\);toast\(nm\(f\)\+" selecionado como origem do ataque\."\);return\}/, "Selecting a player municipality must stay on the map and not open the command panel");
 assert.match(game, /A tua seleção foi mantida/, "Non-adjacent enemy inspection must explain why it cannot be attacked without clearing the source");
 assert.match(game, /Não é adjacente à tua origem selecionada/, "The attack panel must explain non-adjacency");
 assert.match(game, /Pontos insuficientes: precisas de /, "The game must explain insufficient attack points");
