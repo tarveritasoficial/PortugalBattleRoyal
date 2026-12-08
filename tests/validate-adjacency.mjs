@@ -29,4 +29,8 @@ const area = code => code < "19" ? "mainland" : code < "40" ? "madeira" : `azore
 for (const [code, neighbors] of Object.entries(adjacency.neighbors)) {
   for (const other of neighbors) assert.equal(area(other), area(code), `${code}-${other} crosses the sea`);
 }
+// Short borders whose outlines cross without sharing vertices were once missed.
+for (const [a, b] of [["0102", "0112"], ["0701", "0708"], ["1016", "1414"]]) {
+  assert.ok(adjacency.neighbors[a].includes(b), `Real land border ${a}-${b} is missing`);
+}
 console.log(`Adjacency validation passed: ${codes.length} municipalities, ${adjacency.edgeCount} symmetric borders.`);
