@@ -175,6 +175,19 @@ const tests = {
     await page.waitForSelector("#factionScreen", { state: "visible" });
     assert.deepEqual(errors, []);
   },
+  async "the installed app starts and plays offline"() {
+    const { context, page, errors } = await open({ ...devices["iPhone 13"], serviceWorkers: "allow" });
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.waitForFunction(() => navigator.serviceWorker.controller);
+    await context.setOffline(true);
+    await page.reload();
+    await page.waitForSelector(".faction-option", { timeout: 30000 });
+    await page.locator('[data-faction="1106"]').click();
+    await page.locator("#factionStartBtn").click();
+    await page.locator('[data-view="nuts"]').click();
+    await page.waitForFunction(() => document.querySelector(".leaflet-regions-pane canvas"));
+    assert.deepEqual(errors, []);
+  },
   async "restarting clears pause and day counter"() {
     const { page, errors } = await campaign();
     page.on("dialog", dialog => dialog.accept());
