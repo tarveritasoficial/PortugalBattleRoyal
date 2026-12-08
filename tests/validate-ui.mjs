@@ -27,3 +27,12 @@ assert.match(game, /checked%180===0/, "Adjacency calculation must yield after a 
 assert.match(game, /const yieldToBrowser=\(\)=>new Promise\(resolve=>setTimeout\(resolve,0\)\)/, "Adjacency calculation must yield control to the browser");
 assert.match(game, /checked\+\+/, "Progress must advance for every municipality pair, not only overlapping bounding boxes");
 assert.match(game, /lines=new Array\(count\)\.fill\(null\)/, "Municipality boundary lines must be created lazily to reduce startup work");
+
+assert.match(game, /s\.inspected=k;if\(s\.paused\)/, "Inspecting an enemy must preserve the selected player municipality");
+assert.match(game, /A tua seleção foi mantida/, "Non-adjacent enemy inspection must explain why it cannot be attacked without clearing the source");
+assert.match(game, /Não é adjacente à tua origem selecionada/, "The attack panel must explain non-adjacency");
+assert.match(game, /Pontos insuficientes: precisas de /, "The game must explain insufficient attack points");
+assert.match(game, /if\(!s\.chosenStart\|\|!s\.byId\.has\(s\.chosenStart\)\)/, "Starting a game must validate the selected municipality");
+assert.match(game, /tolerance:0\.01/, "Adjacency must tolerate small geometry mismatches");
+assert.match(game, /shared>0\.005/, "Adjacency must not discard short legitimate shared borders");
+assert.match(game, /asymmetric municipality adjacency/i, "Adjacency diagnostics must check graph symmetry");
