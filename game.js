@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const DATA_URL="./data/portugal-municipalities.geojson", COST=10, $=id=>document.getElementById(id);
+const DATA_URL="./data/portugal-municipalities-render.geojson", COST=10, $=id=>document.getElementById(id);
 const s={features:[],byId:new Map(),neighbors:new Map(),owners:new Map(),points:new Map(),colors:new Map(),idByFeature:new WeakMap(),player:null,selected:null,inspected:null,chosenStart:null,view:"municipality",running:false,paused:false,speed:1,elapsed:0,tickTimer:null,aiTimer:null,layer:null,regionLayer:null,regionOwners:new Map(),regionMembers:new Map(),regionBonusClaimed:new Set(),regionHalo:null,map:null};
 const palette=["#d66b65","#4d91c6","#d9a64e","#8c72c5","#58a58b","#c36e9f","#8d9b4c","#d28b54","#5c9d9a","#a47d60","#7f8fc7","#c26c6c","#6baf75","#ba8e42","#8a72a8","#4f9bba"];
 const REGION_BONUS=50;
