@@ -21,3 +21,10 @@ for (const [index, feature] of geo.features.entries()) {
 }
 assert.ok(regions.size > 0, "At least one NUTS III region must be present");
 console.log(`Local GeoJSON validation passed: ${keys.size} municipalities, ${regions.size} NUTS III regions.`);
+
+for (const feature of geo.features) {
+  assert.ok(feature.properties.Concelho?.trim(), `Municipality ${feature.properties.DICO} has no name`);
+}
+const render = JSON.parse(await readFile(new URL("../data/portugal-municipalities-render.geojson", import.meta.url), "utf8"));
+assert.deepEqual(render.features.map(f => f.properties), geo.features.map(f => f.properties), "Render geometry properties must match the source data");
+console.log("Municipality names validation passed.");
