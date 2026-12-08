@@ -56,5 +56,5 @@ for (const required of ["factionSearch", "factionRegion", "factionList", "factio
 }
 assert.match(game, /function renderFactionPicker\(\)/, "Faction selection must render the municipality picker from loaded map data");
 assert.match(game, /function selectFaction\(k\)/, "Faction selection must store the chosen starting municipality");
-assert.match(game, /s\.features\.length!==308/, "The selection screen must use the validated 308-municipality dataset");
+assert.match(game, /geo\\.features\\.length!==308/, "The selection screen must use the validated 308-municipality dataset");
 assert.match(game, /factionScreen.*classList\.add\("is-hidden"\)/, "Starting the campaign must dismiss the faction selection screen");
