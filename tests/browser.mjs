@@ -144,6 +144,28 @@ const tests = {
     assert.equal(await page.evaluate(() => window.firstButton.isConnected), true);
     assert.deepEqual(errors, []);
   },
+  async "the defeat message names the faction that took the last municipality"() {
+    const { page, errors } = await campaign();
+    await page.evaluate(() => {
+      // Make the computer pick Lisboa's neighbours until one of them attacks Lisboa.
+      let seed = 7;
+      Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      const speed = document.getElementById("speedSelect");
+      speed.value = "8";
+      speed.dispatchEvent(new Event("change"));
+    });
+    const neighbours = await page.evaluate(async () => {
+      const names = [...document.querySelectorAll("#attackTargets [data-target] span")].map(span => span.textContent);
+      return names;
+    });
+    await page.waitForSelector("#resultModal:not(.hidden)", { timeout: 60000 });
+    const text = await page.locator("#resultText").textContent();
+    const attacker = text.match(/facção de (.+) eliminou/)?.[1];
+    assert.ok(neighbours.includes(attacker), `${attacker} does not border Lisboa (${neighbours.join(", ")})`);
+    await page.locator("#playAgainBtn").click();
+    await page.waitForSelector("#factionScreen", { state: "visible" });
+    assert.deepEqual(errors, []);
+  },
   async "restarting clears pause and day counter"() {
     const { page, errors } = await campaign();
     page.on("dialog", dialog => dialog.accept());
