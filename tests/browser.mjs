@@ -63,6 +63,27 @@ const tests = {
     assert.equal(await page.locator(".faction-option").count(), 308);
     assert.deepEqual(errors, []);
   },
+  async "search ignores accents and the start button stays on screen"() {
+    const { page, errors } = await open();
+    await page.locator("#factionSearch").fill("agueda");
+    assert.equal(await page.locator(".faction-option").count(), 1);
+    await page.locator("#factionSearch").fill("");
+    await page.locator(".faction-option").last().click();
+    const box = await page.locator("#factionStartBtn").boundingBox();
+    assert.ok(box.y >= 0 && box.y + box.height <= page.viewportSize().height, "Start button is off screen");
+    assert.deepEqual(errors, []);
+  },
+  async "every map area shortcut shows its territory on a phone"() {
+    const { page, errors } = await campaign();
+    const areas = { mainland: [[42.15, -8.2], [37.0, -8.0]], madeira: [[33.07, -16.35], [32.75, -17.2]], azores: [[39.7, -31.1], [37.0, -25.1]], all: [[39.7, -31.1], [32.7, -17.0], [42.1, -6.2]] };
+    for (const [area, points] of Object.entries(areas)) {
+      await page.locator("#areaSelect").selectOption(area);
+      await page.waitForTimeout(600);
+      const visible = await page.evaluate(points => points.every(p => window.testMap.getBounds().contains(p)), points);
+      assert.ok(visible, `"${area}" does not fit on screen`);
+    }
+    assert.deepEqual(errors, []);
+  },
   async "starts a campaign from the picker"() {
     const { page, errors } = await open();
     await page.locator('[data-faction="1106"]').click();

@@ -48,3 +48,9 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b2b40 0%,#0b1220 68%);color:
 
 /* Feedback must stay readable above the command drawer and wrap on narrow screens. */
 .toast{position:fixed;z-index:990;top:calc(72px + env(safe-area-inset-top,0px));width:max-content;max-width:calc(100vw - 24px);white-space:normal;text-align:center}
+
+/* Once a faction is picked, keep the start button within thumb reach while the long list scrolls. */
+@media(max-width:850px){
+  .faction-screen .faction-start-btn:not(:disabled){position:fixed;z-index:10;left:12px;right:12px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 8px 28px #000c}
+  .faction-screen:has(.faction-start-btn:not(:disabled)){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
