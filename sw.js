@@ -1,4 +1,4 @@
-const CACHE="portugal-battle-royal-v7-mobile-layout";
+const CACHE="portugal-battle-royal-v8-start-layout";
 const CORE=["./","./index.html","./styles.css","./game-theme.css","./game.js","./manifest.webmanifest","./icon.svg","./data/portugal-municipalities.geojson","./data/municipality-adjacency.json"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
