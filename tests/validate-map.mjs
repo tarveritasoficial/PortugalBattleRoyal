@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 
-const source = await fetch("https://raw.githubusercontent.com/nmota/caop_GeoJSON/master/Portugal_Municipalities.geojson");
-assert.equal(source.ok, true, "Municipality GeoJSON must be reachable");
-const geo = await source.json();
+const localData = await readFile(new URL("../data/portugal-municipalities.geojson", import.meta.url), "utf8");
+const geo = JSON.parse(localData);
 assert.equal(geo.type, "FeatureCollection", "GeoJSON must be a FeatureCollection");
 assert.equal(geo.features?.length, 308, "Expected exactly 308 municipalities");
 
@@ -20,4 +20,4 @@ for (const [index, feature] of geo.features.entries()) {
   regions.add(region);
 }
 assert.ok(regions.size > 0, "At least one NUTS III region must be present");
-console.log(`GeoJSON validation passed: ${keys.size} municipalities, ${regions.size} NUTS III regions.`);
+console.log(`Local GeoJSON validation passed: ${keys.size} municipalities, ${regions.size} NUTS III regions.`);
