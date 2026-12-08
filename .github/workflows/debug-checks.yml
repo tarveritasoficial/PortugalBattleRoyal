@@ -20,3 +20,9 @@ jobs:
         run: node tests/validate-adjacency.mjs
       - name: Validate UI element references
         run: node tests/validate-ui.mjs
+      - name: Install browser for gameplay tests
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Play the game on a simulated phone
+        run: node tests/browser.mjs
