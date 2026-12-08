@@ -34,7 +34,7 @@ assert.match(game, /Confirma o ataque no painel de operações/, "Map target sel
 assert.match(game, /if\(owner===s\.player\)\{s\.selected=k;s\.inspected=k;refresh\(\);toast\(nm\(f\)\+" selecionado como origem do ataque\."\);return\}/, "Selecting a player municipality must stay on the map and not open the command panel");
 assert.match(game, /Não é adjacente à origem do ataque/, "Non-adjacent enemy inspection must explain why it cannot be attacked without clearing the source");
 assert.match(game, /Não é adjacente à tua origem selecionada/, "The attack panel must explain non-adjacency");
-assert.match(game, /Pontos insuficientes: precisas de /, "The game must explain insufficient attack points");
+assert.match(game, /mas precisas de \"\+COST\+\" pontos/, "The game must explain insufficient attack points");
 assert.match(game, /if\(!s\.chosenStart\|\|!s\.byId\.has\(s\.chosenStart\)\)/, "Starting a game must validate the selected municipality");
 assert.match(game, /tolerance:0\.01/, "Adjacency must tolerate small geometry mismatches");
 assert.match(game, /shared>0\.005/, "Adjacency must not discard short legitimate shared borders");
@@ -49,3 +49,12 @@ assert.match(game, /s\.regionBonusClaimed\.has\(region\)/, "A regional bonus mus
 assert.match(game, /s\.regionBonusClaimed\.clear\(\)/, "Regional bonus eligibility must reset for a new game");
 assert.match(game, /s\.map\.invalidateSize\(\{pan:false\}\)/, "Map dimensions must be refreshed after switching views");
 
+
+assert.match(html, /id="factionScreen"/, "The game must open on a dedicated faction selection screen");
+for (const required of ["factionSearch", "factionRegion", "factionList", "factionStartBtn", "factionSelectedName"]) {
+  assert.ok(uniqueIds.has(required), `Faction selection screen is missing #${required}`);
+}
+assert.match(game, /function renderFactionPicker\(\)/, "Faction selection must render the municipality picker from loaded map data");
+assert.match(game, /function selectFaction\(k\)/, "Faction selection must store the chosen starting municipality");
+assert.match(game, /s\.features\.length!==308/, "The selection screen must use the validated 308-municipality dataset");
+assert.match(game, /factionScreen.*classList\.add\("is-hidden"\)/, "Starting the campaign must dismiss the faction selection screen");
