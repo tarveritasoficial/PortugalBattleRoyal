@@ -26,7 +26,13 @@ Os limites dos 308 municípios e os atributos NUTS III estão guardados localmen
 
 O projeto oficial da CAOP é mantido pela Direção-Geral do Território: https://github.com/dgterritorio/CAOP
 
-O mapa de jogo desenha os limites municipais diretamente a partir do GeoJSON local, sem descarregar tiles de um serviço cartográfico. Leaflet e Turf.js são bibliotecas de renderização/geometria carregadas por CDN; não são APIs de dados geográficos.
+O mapa de jogo desenha os limites diretamente a partir de GeoJSON local, sem tiles nem serviços externos. As fronteiras NUTS III estão pré-calculadas em `data/portugal-nuts3.geojson`. A única biblioteca, Leaflet, está incluída em `vendor/`. Depois de alterar o GeoJSON de origem, volta a gerar os ficheiros do mapa com `tools/build-geometry.sh`.
 
 ## Execução
-Aplicação estática HTML/CSS/JavaScript, sem processo de build. Pode ser publicada no GitHub Pages. Os dados territoriais e a rede de adjacência estão incluídos no repositório e na cache da aplicação. A primeira visita necessita de ligação para descarregar a aplicação e as bibliotecas externas. Como Leaflet e Turf.js continuam a ser carregadas por CDN, o funcionamento totalmente offline ainda não está garantido.
+Aplicação estática HTML/CSS/JavaScript, sem processo de build. Pode ser publicada no GitHub Pages. Não depende de CDN: a primeira visita descarrega a aplicação, que fica em cache para funcionar offline.
+
+## Testes
+```
+node tests/validate-map.mjs && node tests/validate-adjacency.mjs && node tests/validate-ui.mjs
+npm install --no-save playwright && node tests/browser.mjs
+```

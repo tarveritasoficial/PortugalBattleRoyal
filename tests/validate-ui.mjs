@@ -58,3 +58,10 @@ assert.match(game, /await adjacency\(\)/, "Game loading must wait for the local 
 for (const pane of [...game.matchAll(/getPane\("([^"]+)"\)/g)].map(m => m[1])) {
   assert.ok(game.includes(`createPane("${pane}")`), `Pane "${pane}" is used but never created`);
 }
+
+const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
+assert.doesNotMatch(html + game, /(src|href)="https?:\/\/[^"]+\.(js|css)"|turf\./, "The game must not depend on remote libraries");
+for (const path of sw.match(/const CORE=\[(.*?)\]/)[1].split(",").map(entry => entry.replaceAll('"', ""))) {
+  if (path !== "./") await readFile(new URL(`../${path}`, import.meta.url));
+}
+console.log("Offline asset list validation passed.");
