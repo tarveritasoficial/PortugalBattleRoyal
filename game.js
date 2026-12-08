@@ -3,7 +3,7 @@
 const DATA_URL="./data/portugal-municipalities-render.geojson", NUTS_URL="./data/portugal-nuts3.geojson", SEA_URL="./data/sea-routes.json", $=id=>document.getElementById(id);
 const s={features:[],byId:new Map(),neighbors:new Map(),owners:new Map(),colors:new Map(),idByFeature:new WeakMap(),player:null,selected:null,inspected:null,chosenStart:null,view:"municipality",running:false,paused:false,speed:1,elapsed:0,tickTimer:null,aiTimer:null,layer:null,regionLayer:null,regionPaint:"",seaLinks:new Set(),regionMembers:new Map(),military:new Map(),regionHalo:null,regionLoading:false,lastAttacker:null,map:null};
 const palette=["#d66b65","#4d91c6","#d9a64e","#8c72c5","#58a58b","#c36e9f","#8d9b4c","#d28b54","#5c9d9a","#a47d60","#7f8fc7","#c26c6c","#6baf75","#ba8e42","#8a72a8","#4f9bba"];
-const , MILITARY_MAX=100, MILITARY_BASE_REGEN=1, REGION_MILITARY_BONUS=1;
+const MILITARY_MAX=100, MILITARY_BASE_REGEN=1, REGION_MILITARY_BONUS=1;
 const p=f=>f.properties||{}, nm=f=>p(f).Concelho||p(f).MUNICIPIO||p(f).name||"Município", reg=f=>p(f).NUTIII_DSG||p(f).NUT3_DSG||"Sem região", idOf=(f,i)=>String(p(f).DICO||p(f).DTMN||f.id||i), id=f=>s.idByFeature.get(f)||idOf(f,0), col=o=>s.colors.get(o)||"#8290a2";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let toastTimer=null;
