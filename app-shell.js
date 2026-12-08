@@ -1,0 +1,14 @@
+(()=>{"use strict";
+const installButton=document.getElementById("installAppBtn");
+let installPrompt=null;
+const standalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.navigator.standalone===true;
+function syncAppMode(){document.documentElement.classList.toggle("is-installed-app",standalone());if(installButton)installButton.hidden=standalone()||!installPrompt;}
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;syncAppMode();});
+window.addEventListener("appinstalled",()=>{installPrompt=null;syncAppMode();});
+if(installButton){installButton.addEventListener("click",async()=>{if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice?.outcome==="accepted")installPrompt=null;syncAppMode();return;}const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);alert(isIOS?"Para instalar: toca em Partilhar e escolhe 'Adicionar ao ecrã principal'.":"Para instalar: abre o menu do Chrome (⋮) e escolhe 'Instalar aplicação' ou 'Adicionar ao ecrã principal'.");});}
+if("serviceWorker"in navigator){window.addEventListener("load",async()=>{try{const registration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});registration.update().catch(()=>{});}catch(error){console.warn("PWA service worker registration failed",error);}});}
+if(standalone()&&screen.orientation?.lock){screen.orientation.lock("portrait").catch(()=>{});}
+syncAppMode();
+window.addEventListener("pageshow",syncAppMode);
+window.addEventListener("resize",syncAppMode);
+})();
