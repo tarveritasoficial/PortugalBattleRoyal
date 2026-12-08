@@ -12,7 +12,7 @@ Jogo de estratégia em tempo real baseado nos 308 municípios de Portugal.
 
 ## Vistas
 - **Municípios:** propriedade de cada município individual.
-- **NUTS III:** a cor de cada região representa a facção que controla a maioria dos municípios dessa região. O estado real continua guardado município a município; mudar de vista não altera o jogo.
+- **NUTS III:** cada município mantém a cor de quem o controla, com as fronteiras das regiões por cima. Quando uma facção controla todos os municípios de uma região, a fronteira dessa região passa a ter a cor dessa facção. Mudar de vista não altera o jogo.
 
 ## Controlos
 - Toca num território teu para selecionar.

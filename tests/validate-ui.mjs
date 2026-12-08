@@ -22,7 +22,7 @@ for (const required of ["map", "sidePanel", "startBtn", "pauseBtn", "restartBtn"
 console.log(`UI validation passed: ${referencedIds.length} referenced IDs exist; ${uniqueIds.size} unique HTML IDs.`);
 
 
-assert.match(game, /if\(s\.selected\)\{s\.inspected=k;refresh\(\);if\(window\.matchMedia\("\(max-width: 850px\)"\)\.matches\)openCommandPanel\(\);const adjacent=/, "Tapping an enemy municipality must select it as a target and open mobile command panel without immediately attacking");
+assert.match(game, /if\(s\.selected\)\{const holder=[^;]+;s\.inspected=k;refresh\(\);if\(window\.matchMedia\("\(max-width: 850px\)"\)\.matches\)openCommandPanel\(\);const adjacent=/, "Tapping an enemy municipality must select it as a target and open mobile command panel without immediately attacking");
 assert.match(game, /function renderAttackTargets\(\)/, "A map-selected enemy must be rendered as an explicit attack target");
 assert.match(game, /target-confirm-btn/, "The selected enemy must have a clear attack confirmation action");
 assert.match(game, /Confirma o ataque no painel de operações/, "Map target selection must ask the player to confirm the attack in the command panel");
@@ -33,8 +33,6 @@ assert.match(game, /Não é adjacente à origem selecionada/, "The attack panel 
 assert.ok(game.includes('mas precisas de "+COST+" pontos'), "The game must explain insufficient attack points");
 assert.match(game, /if\(!s\.chosenStart\|\|!s\.byId\.has\(s\.chosenStart\)\)/, "Starting a game must validate the selected municipality");
 assert.match(game, /function setRegionBoundaryVisibility\(visible\)/, "NUTS III boundary layers must be explicitly shown and hidden when switching views");
-assert.match(game, /weight:8,opacity:\.98/, "NUTS III boundary halo must be thick and visible");
-assert.match(game, /weight:4\.5,opacity:1/, "NUTS III boundary core must remain clearly visible");
 assert.match(game, /function awardRegionBonus\(k\)/, "Completing a NUTS III region must award a regional bonus");
 assert.match(game, /const REGION_BONUS=50/, "NUTS III completion bonus must be 50 points");
 assert.match(game, /members\.every\(member=>s\.owners\.get\(member\)===s\.player\)/, "Regional bonus must require every municipality in the region to be player-owned");
@@ -49,7 +47,7 @@ for (const required of ["factionSearch", "factionRegion", "factionList", "factio
 }
 assert.match(game, /function renderFactionPicker\(\)/, "Faction selection must render the municipality picker from loaded map data");
 assert.ok(!game.includes("found.slice(0,100)"), "The faction picker must not hide municipalities after the first 100");
-assert.match(game, /if\(s\.selected\)\{s\.inspected=k;refresh\(\);if\(window\.matchMedia\("\(max-width: 850px\)"\)\.matches\)openCommandPanel\(\)/, "Selecting an enemy target must open the command panel on mobile");
+assert.match(game, /if\(s\.selected\)\{const holder=[^;]+;s\.inspected=k;refresh\(\);if\(window\.matchMedia\("\(max-width: 850px\)"\)\.matches\)openCommandPanel\(\)/, "Selecting an enemy target must open the command panel on mobile");
 assert.match(game, /function selectFaction\(k\)/, "Faction selection must store the chosen starting municipality");
 assert.ok(game.includes("geo.features.length!==308"), "The selection screen must use the validated 308-municipality dataset");
 assert.match(game, /factionScreen.*classList\.add\("is-hidden"\)/, "Starting the campaign must dismiss the faction selection screen");

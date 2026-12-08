@@ -20,8 +20,8 @@ await new Promise(resolve => server.listen(0, resolve));
 const url = `http://localhost:${server.address().port}/`;
 const browser = await chromium.launch();
 
-async function open(options = devices["iPhone 13"]) {
-  const context = await browser.newContext({ serviceWorkers: "block", ...options });
+async function open(options = devices["iPhone 13"], existing) {
+  const context = existing ?? await browser.newContext({ serviceWorkers: "block", ...options });
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
@@ -186,6 +186,46 @@ const tests = {
     await page.locator("#factionStartBtn").click();
     await page.locator('[data-view="nuts"]').click();
     await page.waitForFunction(() => document.querySelector(".leaflet-regions-pane canvas"));
+    assert.deepEqual(errors, []);
+  },
+  async "NUTS III view shows each owner and colours a fully conquered region"() {
+    const context = await browser.newContext({ ...devices["iPhone 13"], serviceWorkers: "block" });
+    // Shrink one region to Lisboa + Loures so a single attack completes it.
+    const rewrite = change => async route => {
+      const response = await route.fetch();
+      const data = await response.json();
+      data.features.forEach(change);
+      await route.fulfill({ response, json: data });
+    };
+    await context.route("**/portugal-municipalities-render.geojson", rewrite(f => { if (["1106", "1107"].includes(f.properties.DICO)) f.properties.NUTIII_DSG = "TESTE"; }));
+    await context.route("**/portugal-nuts3.geojson", rewrite(f => { if (f.properties.NUTIII_DSG === "ALGARVE") f.properties.NUTIII_DSG = "TESTE"; }));
+    const { page, errors } = await open(undefined, context);
+    const fills = () => page.evaluate(() => {
+      const found = {};
+      window.testMap.eachLayer(l => {
+        if (["1106", "1107"].includes(l.feature?.properties.DICO)) found[l.feature.properties.DICO] = l.options.fillColor;
+        if (l.options.pane === "regions" && l.feature) (found[l.feature.properties.NUTIII_DSG] ??= []).push(l.options.color);
+      });
+      return found;
+    });
+    await page.evaluate(() => {
+      document.querySelector('[data-faction="1106"]').click();
+      document.getElementById("factionStartBtn").click();
+      document.getElementById("pauseBtn").click();
+      document.querySelector('[data-view="nuts"]').click();
+    });
+    await page.waitForFunction(() => document.querySelector(".leaflet-regions-pane canvas"));
+    const before = await fills();
+    assert.notEqual(before["1106"], before["1107"], "Each municipality must show its own owner");
+    assert.ok(!before.TESTE.includes(before["1106"]), "A divided region must keep the neutral border");
+    await page.evaluate(() => {
+      document.getElementById("pauseBtn").click();
+      document.querySelector('[data-target="1107"]').click();
+      document.getElementById("pauseBtn").click();
+    });
+    const after = await fills();
+    assert.equal(after["1107"], after["1106"]);
+    assert.ok(after.TESTE.includes(after["1106"]), "Conquered region border must take the faction colour");
     assert.deepEqual(errors, []);
   },
   async "restarting clears pause and day counter"() {
