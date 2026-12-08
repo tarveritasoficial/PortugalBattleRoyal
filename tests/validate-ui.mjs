@@ -55,6 +55,8 @@ for (const required of ["factionSearch", "factionRegion", "factionList", "factio
   assert.ok(uniqueIds.has(required), `Faction selection screen is missing #${required}`);
 }
 assert.match(game, /function renderFactionPicker\(\)/, "Faction selection must render the municipality picker from loaded map data");
+assert.ok(!game.includes("found.slice(0,100)"), "The faction picker must not hide municipalities after the first 100");
+assert.match(game, /if\(s\.selected\)\{s\.inspected=k;refresh\(\);if\(window\.matchMedia\("\(max-width: 850px\)"\)\.matches\)openCommandPanel\(\)/, "Selecting an enemy target must open the command panel on mobile");
 assert.match(game, /function selectFaction\(k\)/, "Faction selection must store the chosen starting municipality");
 assert.ok(game.includes("geo.features.length!==308"), "The selection screen must use the validated 308-municipality dataset");
 assert.match(game, /factionScreen.*classList\.add\("is-hidden"\)/, "Starting the campaign must dismiss the faction selection screen");
