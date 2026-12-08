@@ -1,6 +1,6 @@
-const CACHE="portugal-battle-royal-pwa-v11-progressive-map";
+const CACHE="portugal-battle-royal-pwa-v12-optimized-geometry";
 const RUNTIME="portugal-battle-royal-runtime-v1";
-const CORE=["./","./index.html","./styles.css","./game-theme.css","./mobile-app.css","./responsive-layout.css","./game.js","./app-shell.js","./manifest.webmanifest","./icon.svg","./data/portugal-municipalities.geojson","./data/municipality-adjacency.json"];
+const CORE=["./","./index.html","./styles.css","./game-theme.css","./mobile-app.css","./responsive-layout.css","./game.js","./app-shell.js","./manifest.webmanifest","./icon.svg","./data/portugal-municipalities-render.geojson","./data/municipality-adjacency.json"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(CORE);await self.skipWaiting()})()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>![CACHE,RUNTIME].includes(key)).map(key=>caches.delete(key)));await self.clients.claim()})()));
 self.addEventListener("fetch",event=>{
