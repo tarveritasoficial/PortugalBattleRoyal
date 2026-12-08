@@ -2,7 +2,7 @@
 const installButton=document.getElementById("installAppBtn");
 let installPrompt=null;
 const standalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.navigator.standalone===true;
-function syncAppMode(){document.documentElement.classList.toggle("is-installed-app",standalone());if(installButton)installButton.hidden=standalone()||!installPrompt;}
+function syncAppMode(){document.documentElement.classList.toggle("is-installed-app",standalone());if(installButton)installButton.hidden=standalone()||!window.matchMedia("(max-width: 850px)").matches;}
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;syncAppMode();});
 window.addEventListener("appinstalled",()=>{installPrompt=null;syncAppMode();});
 if(installButton){installButton.addEventListener("click",async()=>{if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice?.outcome==="accepted")installPrompt=null;syncAppMode();return;}const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);alert(isIOS?"Para instalar: toca em Partilhar e escolhe 'Adicionar ao ecrã principal'.":"Para instalar: abre o menu do Chrome (⋮) e escolhe 'Instalar aplicação' ou 'Adicionar ao ecrã principal'.");});}
