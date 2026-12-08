@@ -113,3 +113,28 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b2b40 0%,#0b1220 68%);color:
     box-shadow:0 7px 24px #0009,inset 0 1px #ffffff18;
   }
 }
+
+/* Portugal-only campaign map: no external tiles, sea, Spain labels or provider watermarks */
+.map-wrap{background:#24372d}
+#map,.leaflet-container{
+  background-color:#263a30!important;
+  background-image:
+    radial-gradient(ellipse at 18% 18%,#52604455 0%,transparent 34%),
+    radial-gradient(ellipse at 78% 24%,#65704a44 0%,transparent 31%),
+    radial-gradient(ellipse at 54% 76%,#101f1b66 0%,transparent 38%),
+    radial-gradient(ellipse at 12% 82%,#7a694333 0%,transparent 28%),
+    repeating-radial-gradient(ellipse at 48% 52%,transparent 0 24px,#b6b18a0b 25px 27px,transparent 28px 52px),
+    repeating-linear-gradient(128deg,#ffffff05 0 1px,transparent 1px 9px),
+    linear-gradient(145deg,#344638,#1b3029 58%,#344331);
+  background-attachment:fixed;
+}
+.leaflet-tile-pane{display:none!important}
+.leaflet-control-attribution{display:none!important}
+.leaflet-overlay-pane path{filter:drop-shadow(0 1px 1px #07110dcc)}
+.leaflet-container{cursor:grab}
+.leaflet-container:active{cursor:grabbing}
+.map-wrap:after{
+  background:radial-gradient(ellipse at center,transparent 55%,#07130c38 100%),
+    linear-gradient(180deg,#07130c18,transparent 18%,transparent 82%,#07130c22);
+}
+@media(max-width:850px){#map,.leaflet-container{background-attachment:scroll}}
