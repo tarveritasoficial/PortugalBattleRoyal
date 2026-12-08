@@ -30,14 +30,14 @@ assert.match(game, /Confirma o ataque no painel de operações/, "Map target sel
 assert.match(game, /if\(owner===s\.player\)\{s\.selected=k;s\.inspected=k;refresh\(\);toast\(nm\(f\)\+" selecionado como origem do ataque\."\);return\}/, "Selecting a player municipality must keep the map open so the player can tap the enemy target");
 assert.match(game, /Não é adjacente à origem do ataque/, "Non-adjacent enemy inspection must explain why it cannot be attacked without clearing the source");
 assert.match(game, /Não é adjacente à origem selecionada/, "The attack panel must explain non-adjacency");
-assert.match(game, /function attack\\(from,to\\)/, "Attacks must use a municipality's local military force");
+assert.match(game, /function attack\(from,to\)/, "Attacks must use a municipality's local military force");
 assert.match(game, /MILITARY_MAX=100/, "Each municipality must have a military cap of 100");
 assert.match(game, /MILITARY_BASE_REGEN=1/, "Each municipality must regenerate one military point per second");
 assert.match(game, /REGION_MILITARY_BONUS=1/, "A completed NUTS III region must add one local military regeneration point");
-assert.match(game, /function regenerateMilitary\\(\\)/, "Military regeneration must be automatic");
-assert.match(game, /function regionCompletedBy\\(region,owner\\)/, "The regional military bonus must require full regional ownership");
+assert.match(game, /function regenerateMilitary\(\)/, "Military regeneration must be automatic");
+assert.match(game, /function regionCompletedBy\(region,owner\)/, "The regional military bonus must require full regional ownership");
 assert.match(game, /attackPower<=defencePower/, "A municipality cannot attack a target with equal or greater defence");
-assert.doesNotMatch(game, /s\\.points|COST=10|awardRegionBonus|REGION_BONUS/, "The global economic points system must be removed");
+assert.doesNotMatch(game, /s\.points|COST=10|awardRegionBonus|REGION_BONUS/, "The global economic points system must be removed");
 
 assert.match(game, /if\(!s\.chosenStart\|\|!s\.byId\.has\(s\.chosenStart\)\)/, "Starting a game must validate the selected municipality");
 assert.match(game, /function setRegionBoundaryVisibility\(visible\)/, "NUTS III boundary layers must be explicitly shown and hidden when switching views");
