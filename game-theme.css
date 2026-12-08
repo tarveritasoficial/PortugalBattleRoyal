@@ -138,3 +138,25 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b2b40 0%,#0b1220 68%);color:
     linear-gradient(180deg,#07130c18,transparent 18%,transparent 82%,#07130c22);
 }
 @media(max-width:850px){#map,.leaflet-container{background-attachment:scroll}}
+
+/* Iberian campaign map: real Atlantic water, Spanish land and readable frontier */
+.map-wrap{background:#16465f!important}
+#map,.leaflet-container{
+  background:#174c67!important;
+  background-image:
+    radial-gradient(ellipse at 18% 22%,#5ca0b533 0%,transparent 42%),
+    radial-gradient(ellipse at 75% 72%,#071f3444 0%,transparent 48%),
+    repeating-radial-gradient(ellipse at 22% 35%,transparent 0 34px,#b6d7e00c 35px 36px,transparent 37px 70px)!important;
+}
+.leaflet-tile-pane{display:block!important;opacity:1!important;filter:brightness(.78) saturate(.82) contrast(1.08)}
+.leaflet-control-attribution{
+  display:block!important;
+  background:#101b2ccc!important;
+  color:#d4deea!important;
+  font-size:9px!important;
+  padding:2px 5px!important;
+  border-radius:5px 0 0 0;
+}
+.leaflet-control-attribution a{color:#e8c878!important}
+.leaflet-overlay-pane{z-index:400}
+.leaflet-overlay-pane path{filter:drop-shadow(0 1px 2px #07110dcc)}
