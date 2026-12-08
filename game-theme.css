@@ -33,3 +33,12 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b2b40 0%,#0b1220 68%);color:
 .toast{background:linear-gradient(135deg,#243951,#101d2e);border-color:#8b9bb0;box-shadow:0 8px 24px #0008}
 .modal-card{background:linear-gradient(145deg,#263c54,#101b2c);border-color:#71859b;box-shadow:0 18px 60px #000a,inset 0 1px #ffffff12}
 @media(max-width:850px){.side-panel{background:linear-gradient(160deg,#14243a,#0b1422 65%);border-left:1px solid #53677d}.mobile-command-btn{background:linear-gradient(135deg,#263e58,#122238);border-color:#879bb0;box-shadow:0 7px 24px #0009,inset 0 1px #ffffff18}}
+
+/* Historical cartography: relief base, subdued internal borders, bespoke Iberian frontier */
+#map,.leaflet-container{background:#b8ad91!important}
+.leaflet-tile-pane{filter:sepia(.24) saturate(.78) contrast(1.04)}
+.leaflet-pane.leaflet-frontierTiles-pane{z-index:360!important;pointer-events:none!important}
+.leaflet-pane.leaflet-nationalFrontier-pane{z-index:560!important;pointer-events:none!important}
+.leaflet-pane.leaflet-historicalLabels-pane{z-index:580!important;pointer-events:none!important}
+.leaflet-pane.leaflet-municipalities-pane{z-index:450!important}
+.leaflet-overlay-pane{z-index:400}
