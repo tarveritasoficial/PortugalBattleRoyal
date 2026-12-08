@@ -28,7 +28,8 @@ assert.match(game, /const yieldToBrowser=\(\)=>new Promise\(resolve=>setTimeout\
 assert.match(game, /checked\+\+/, "Progress must advance for every municipality pair, not only overlapping bounding boxes");
 assert.match(game, /lines=new Array\(count\)\.fill\(null\)/, "Municipality boundary lines must be created lazily to reduce startup work");
 
-assert.match(game, /s\.inspected=k;if\(s\.paused\)/, "Inspecting an enemy must preserve the selected player municipality");
+assert.match(game, /if\(s\.selected\)\{s\.inspected=k;refresh\(\);const adjacent=/, "Tapping an enemy municipality must select it as a target without immediately attacking");
+assert.match(game, /Confirma o ataque no painel de operações/, "Map target selection must ask the player to confirm the attack in the command panel");
 
 assert.match(game, /if\(owner===s\.player\)\{s\.selected=k;s\.inspected=k;refresh\(\);toast\(nm\(f\)\+" selecionado como origem do ataque\."\);return\}/, "Selecting a player municipality must stay on the map and not open the command panel");
 assert.match(game, /Não é adjacente à origem do ataque/, "Non-adjacent enemy inspection must explain why it cannot be attacked without clearing the source");
