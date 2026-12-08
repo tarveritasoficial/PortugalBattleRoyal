@@ -5,7 +5,7 @@ const [html, game] = await Promise.all([
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../game.js", import.meta.url), "utf8")
 ]);
-const htmlIds = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+const htmlIds = [...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]);
 const uniqueIds = new Set(htmlIds);
 assert.equal(uniqueIds.size, htmlIds.length, "HTML must not contain duplicate IDs");
 const referencedIds = [...new Set([...game.matchAll(/\\$\\("([^"]+)"\\)/g)].map(match => match[1]))];
