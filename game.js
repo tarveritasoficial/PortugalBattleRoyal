@@ -34,8 +34,8 @@ function refresh(){if(s.selected&&s.owners.get(s.selected)!==s.player)s.selected
 function openCommandPanel(){$("sidePanel").classList.add("open");document.querySelector(".map-wrap").classList.add("panel-open");$("dockCommand").classList.add("active");$("dockMap").classList.remove("active")}
 function closeCommandPanel(){$("sidePanel").classList.remove("open");document.querySelector(".map-wrap").classList.remove("panel-open");$("dockMap").classList.add("active");$("dockCommand").classList.remove("active");setTimeout(()=>s.map&&s.map.invalidateSize({pan:false}),260)}
 function mapClick(k){const f=s.byId.get(k);if(!f){toast("Não foi possível identificar este município. Tenta novamente.");return}const owner=s.owners.get(k);if(!s.running){selectFaction(k);$("mapInstruction").textContent="Base escolhida: "+nm(f)+" · confirma no Centro de operações";$("startBtn").disabled=false;refresh();if(window.matchMedia("(max-width: 850px)").matches)openCommandPanel();return}if(owner===s.player){s.selected=k;s.inspected=k;refresh();toast(nm(f)+" selecionado como origem do ataque.");return}if(s.selected){const holder=owner===k?"":" (conquistado por "+nm(s.byId.get(owner))+")";s.inspected=k;refresh();if(window.matchMedia("(max-width: 850px)").matches)openCommandPanel();const adjacent=(s.neighbors.get(s.selected)||new Set()).has(k);if(!adjacent){toast(nm(f)+holder+" selecionado. Não é adjacente à origem do ataque.");return}if(s.paused){toast(nm(f)+holder+" selecionado como alvo. Retoma a partida para atacar.");return}if((s.points.get(s.player)||0)<COST){toast(nm(f)+holder+" selecionado como alvo, mas precisas de "+COST+" pontos.");return}toast(nm(f)+holder+" selecionado como alvo. Confirma o ataque no painel de operações.");return}s.inspected=k;refresh();if(window.matchMedia("(max-width: 850px)").matches)openCommandPanel()}
-function targets(k){if(s.owners.get(k)!==s.player)return[];return [...(s.neighbors.get(k)||[])].filter(n=>s.owners.get(n)!==s.player)}
-function attack(from,to){if(!s.running)return;if(s.paused){toast("Partida em pausa. Retoma para atacar.");return}if(s.owners.get(from)!==s.player){s.selected=null;refresh();toast("Já não controlas esse município. Seleciona outro território teu.");return}if(!s.byId.has(to)||s.owners.get(to)===s.player){toast("Esse município já está sob o teu controlo.");return}if(!(s.neighbors.get(from)||new Set()).has(to)){toast("Só podes atacar municípios vizinhos ou ligados por rota marítima.");return}if((s.points.get(s.player)||0)<COST){toast("Não tens pontos suficientes. Precisas de "+COST+".");return}s.points.set(s.player,s.points.get(s.player)-COST);s.owners.set(to,s.player);const bonus=awardRegionBonus(to);s.selected=to;s.inspected=to;refresh();toast(nm(s.byId.get(to))+" conquistado!"+(bonus?" Região NUTS III "+reg(s.byId.get(to))+" completa: +"+bonus+" pontos extra!":""));winner()}
+function targets(k){if(s.owners.get(k)!==s.player)return[];const available=new Set(s.neighbors.get(k)||[]);for(const link of s.seaLinks){const [port,target]=link.split(">");if(s.owners.get(target)!==s.player&&landConnected(k,port))available.add(target)}return [...available].filter(n=>s.owners.get(n)!==s.player)}
+function attack(from,to){if(!s.running)return;if(s.paused){toast("Partida em pausa. Retoma para atacar.");return}if(s.owners.get(from)!==s.player){s.selected=null;refresh();toast("Já não controlas esse município. Seleciona outro território teu.");return}if(!s.byId.has(to)||s.owners.get(to)===s.player){toast("Esse município já está sob o teu controlo.");return}if(!(s.neighbors.get(from)||new Set()).has(to)&&!bySea(from,to)){toast("Só podes atacar municípios vizinhos ou ligados por uma rota marítima acessível por território controlado.");return}if((s.points.get(s.player)||0)<COST){toast("Não tens pontos suficientes. Precisas de "+COST+".");return}s.points.set(s.player,s.points.get(s.player)-COST);s.owners.set(to,s.player);const bonus=awardRegionBonus(to);s.selected=to;s.inspected=to;refresh();toast(nm(s.byId.get(to))+" conquistado!"+(bonus?" Região NUTS III "+reg(s.byId.get(to))+" completa: +"+bonus+" pontos extra!":""));winner()}
 function awardRegionBonus(k){const f=s.byId.get(k);if(!f)return 0;const region=reg(f);if(s.regionBonusClaimed.has(region))return 0;const members=s.regionMembers.get(region)||[];if(!members.length||!members.every(member=>s.owners.get(member)===s.player))return 0;s.regionBonusClaimed.add(region);s.points.set(s.player,(s.points.get(s.player)||0)+REGION_BONUS);return REGION_BONUS}
 function start(){s.regionBonusClaimed.clear();if(!s.chosenStart||!s.byId.has(s.chosenStart)){toast("Seleciona primeiro um município válido no mapa.");return}s.player=s.chosenStart;s.features.forEach(f=>{const k=id(f);s.owners.set(k,k);s.points.set(k,10)});s.selected=s.player;s.inspected=s.player;s.running=true;$("factionScreen").classList.add("is-hidden");$("mapInstruction").classList.add("hidden");$("playerColor").style.background=col(s.player);document.querySelector(".player-dot").style.background=col(s.player);$("setupCard").classList.add("hidden");$("gameControls").classList.remove("hidden");$("playerName").textContent=nm(s.byId.get(s.player));$("playerColor").style.background=col(s.player);s.paused=false;s.elapsed=0;s.lastAttacker=null;resetClockUI();closeCommandPanel();refresh();clearInterval(s.tickTimer);clearInterval(s.aiTimer);s.tickTimer=setInterval(tick,1000);s.aiTimer=setInterval(ai,Math.max(220,1700/s.speed));toast("A batalha começou. Conquista os municípios vizinhos!")}
 function resetClockUI(){$("pauseBtn").textContent="Ⅱ Pausar";$("turnStat").textContent="DIA 1"}
@@ -97,7 +97,30 @@ async function adjacency(){
   console.info("Local municipality adjacency loaded:",{municipalities:next.size,links});
 }
 // Sea routes join the islands to each other and to the mainland; they count as neighbours.
-const bySea=(a,b)=>s.seaLinks.has(a+">"+b);
+function landConnected(from,endpoint){
+ if(from===endpoint)return true;
+ const seen=new Set([from]),queue=[from];
+ while(queue.length){
+  const current=queue.shift();
+  for(const next of s.neighbors.get(current)||[]){
+   if(byDirectSeaRoute(current,next)||s.owners.get(next)!==s.player||seen.has(next))continue;
+   if(next===endpoint)return true;
+   seen.add(next);queue.push(next);
+  }
+ }
+ return false;
+}
+const byDirectSeaRoute=(a,b)=>s.seaLinks.has(a+">"+b);
+// A selected municipality can use a sea port through a continuous chain of friendly land.
+// This lets a fully conquered Madeira launch its invasion from any owned town, not only Funchal.
+const bySea=(from,to)=>{
+ if(s.seaLinks.has(from+">"+to))return true;
+ for(const link of s.seaLinks){
+  const [port,target]=link.split(">");
+  if(target===to&&landConnected(from,port))return true;
+ }
+ return false;
+};
 async function seaRoutes(){
   const response=await fetch(SEA_URL);
   if(!response.ok)throw Error("Não foi possível carregar as rotas marítimas.");
