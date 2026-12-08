@@ -1,160 +1,35 @@
-/* Strategy-game visual layer: dark terrain, atmospheric HUD and stronger territory contrast */
-:root{
-  --bg:#0b1220;
-  --panel:#111d2e;
-  --line:#34465f;
-  --muted:#9aabc0;
-  --text:#edf3fb;
-  --gold:#f0c66b;
-  --green:#62e0a9;
-}
+/* Single source of truth for the map's visual layers. Keep Leaflet tiles visible. */
+:root{--bg:#0b1220;--panel:#111d2e;--line:#34465f;--muted:#9aabc0;--text:#edf3fb;--gold:#f0c66b;--green:#62e0a9}
 body{background:radial-gradient(ellipse at 50% 0%,#1b2b40 0%,#0b1220 68%);color:var(--text)}
-.topbar{
-  background:linear-gradient(180deg,#17263a 0%,#101b2c 100%);
-  border-bottom:1px solid #53677d;
-  box-shadow:0 5px 22px #03091488;
-}
-.brand-mark{
-  background:linear-gradient(145deg,#344b66,#17283d);
-  border:1px solid #657a91;
-  box-shadow:inset 0 1px #ffffff20,0 3px 10px #0006;
-}
+.topbar{background:linear-gradient(180deg,#17263a,#101b2c);border-bottom:1px solid #53677d;box-shadow:0 5px 22px #03091488}
+.brand-mark{background:linear-gradient(145deg,#344b66,#17283d);border:1px solid #657a91;box-shadow:inset 0 1px #ffffff20,0 3px 10px #0006}
 .game-shell{background:#0b1422}
-.map-wrap{
-  background:
-    radial-gradient(ellipse at 48% 45%,#344b58 0%,#172b39 54%,#0b1625 100%);
-  isolation:isolate;
-}
-#map,.leaflet-container{background:#142536}
-.leaflet-tile{
-  filter:saturate(.78) contrast(1.12) brightness(.82);
-}
-.leaflet-tile-pane{opacity:.96}
-.map-wrap:after{content:none!important;display:none!important}
-.map-toolbar,.map-legend,.map-instruction{
-  filter:drop-shadow(0 5px 12px #02081288);
-}
-.view-switch,.map-toolbar select,.map-legend,.map-instruction{
-  background:linear-gradient(145deg,#17283beF,#0c1727f2);
-  border-color:#60758d;
-  box-shadow:0 7px 22px #02081299,inset 0 1px #ffffff12;
-}
-.view-btn{color:#c1cedd}
-.view-btn.active{
-  background:linear-gradient(135deg,#f5d47f,#dba94d);
-  box-shadow:inset 0 1px #fff8,0 2px 8px #0005;
-}
-.leaflet-control-zoom a{
-  background:#14243a!important;
-  color:#f0c66b!important;
-  border-color:#53677d!important;
-}
-.leaflet-control-attribution{
-  background:#0b1725d9!important;
-  color:#b5c3d2!important;
-}
-.leaflet-control-attribution a{color:#e2c47d!important}
-.setup-card,.player-card,.action-card,.control-card,.ranking-card{
-  background:linear-gradient(145deg,#192a40,#101b2c);
-  border-color:#3a506a;
-  box-shadow:0 8px 24px #02081255,inset 0 1px #ffffff0a;
-}
-.setup-card{border-top:2px solid #dcb65f}
-.player-card{
-  background:linear-gradient(145deg,#344b62 0%,#1b2c42 48%,#111d2e 100%);
-  border-color:#647991;
-}
-.primary-btn{
-  background:linear-gradient(135deg,#f4d47e,#d9a64e);
-  box-shadow:inset 0 1px #fff9,0 4px 12px #0005;
-}
-.primary-btn:not(:disabled):active,.secondary-btn:active,.target-btn:active{
-  transform:translateY(1px);
-}
-.target-btn{
-  background:linear-gradient(110deg,#263d56,#1b2d42);
-  border-color:#4b6580;
-}
-.target-btn:hover{border-color:#e4bd68;background:#304962}
-.secondary-btn{background:linear-gradient(135deg,#344e6a,#233951)}
-.danger-btn{background:linear-gradient(135deg,#633846,#422633)}
-.ranking-card{border-top:2px solid #71869b}
-.loading{
-  background:radial-gradient(ellipse at center,#1c3048f5,#091321fa);
-}
-.spinner{border-color:#52657a;border-top-color:#f0c66b}
-.toast{
-  background:linear-gradient(135deg,#243951,#101d2e);
-  border-color:#8b9bb0;
-  box-shadow:0 8px 24px #0008;
-}
-.modal-card{
-  background:linear-gradient(145deg,#263c54,#101b2c);
-  border-color:#71859b;
-  box-shadow:0 18px 60px #000a,inset 0 1px #ffffff12;
-}
-@media(max-width:850px){
-  .side-panel{
-    background:linear-gradient(160deg,#14243a,#0b1422 65%);
-    border-left:1px solid #53677d;
-  }
-  .mobile-command-btn{
-    background:linear-gradient(135deg,#263e58,#122238);
-    border-color:#879bb0;
-    box-shadow:0 7px 24px #0009,inset 0 1px #ffffff18;
-  }
-}
-
-/* Portugal-only campaign map: no external tiles, sea, Spain labels or provider watermarks */
-.map-wrap{background:#24372d}
-#map,.leaflet-container{
-  background-color:#263a30!important;
-  background-image:
-    radial-gradient(ellipse at 18% 18%,#52604455 0%,transparent 34%),
-    radial-gradient(ellipse at 78% 24%,#65704a44 0%,transparent 31%),
-    radial-gradient(ellipse at 54% 76%,#101f1b66 0%,transparent 38%),
-    radial-gradient(ellipse at 12% 82%,#7a694333 0%,transparent 28%),
-    repeating-radial-gradient(ellipse at 48% 52%,transparent 0 24px,#b6b18a0b 25px 27px,transparent 28px 52px),
-    repeating-linear-gradient(128deg,#ffffff05 0 1px,transparent 1px 9px),
-    linear-gradient(145deg,#344638,#1b3029 58%,#344331);
-  background-attachment:fixed;
-}
-.leaflet-tile-pane{display:block!important}
-.leaflet-control-attribution{display:none!important}
-.leaflet-overlay-pane path{filter:drop-shadow(0 1px 1px #07110dcc)}
-.leaflet-container{cursor:grab}
-.leaflet-container:active{cursor:grabbing}
-.map-wrap:after{content:none!important;display:none!important}
-@media(max-width:850px){#map,.leaflet-container{background-attachment:scroll}}
-
-/* Iberian campaign map: real Atlantic water, Spanish land and readable frontier */
-.map-wrap{background:#16465f!important}
-#map,.leaflet-container{
-  background:#174c67!important;
-  background-image:
-    radial-gradient(ellipse at 18% 22%,#5ca0b533 0%,transparent 42%),
-    radial-gradient(ellipse at 75% 72%,#071f3444 0%,transparent 48%),
-    repeating-radial-gradient(ellipse at 22% 35%,transparent 0 34px,#b6d7e00c 35px 36px,transparent 37px 70px)!important;
-}
-.leaflet-tile-pane{display:block!important;opacity:1!important;filter:brightness(.78) saturate(.82) contrast(1.08)}
-.leaflet-control-attribution{
-  display:block!important;
-  background:#101b2ccc!important;
-  color:#d4deea!important;
-  font-size:9px!important;
-  padding:2px 5px!important;
-  border-radius:5px 0 0 0;
-}
-.leaflet-control-attribution a{color:#e8c878!important}
-.leaflet-overlay-pane{z-index:400}
-.leaflet-overlay-pane path{filter:drop-shadow(0 1px 2px #07110dcc)}
-
-/* Fix map stacking: basemap -> international boundaries -> playable municipality polygons */
-.map-wrap{isolation:auto!important;background:#174c67!important}
-.map-wrap:after{content:none!important;display:none!important}
+.map-wrap{background:#174c67}
 #map,.leaflet-container{background:#174c67!important}
 .leaflet-tile-pane{display:block!important;opacity:1!important;filter:none!important}
 .leaflet-pane.leaflet-baseTiles-pane{z-index:200!important}
 .leaflet-pane.leaflet-frontierTiles-pane{z-index:340!important;pointer-events:none!important}
 .leaflet-pane.leaflet-municipalities-pane{z-index:450!important}
-.leaflet-overlay-pane{z-index:450!important}
+.leaflet-overlay-pane{z-index:400}
+.leaflet-control-attribution{background:#101b2ccc!important;color:#d4deea!important;font-size:9px!important;padding:2px 5px!important;border-radius:5px 0 0 0}
+.leaflet-control-attribution a{color:#e8c878!important}
+.leaflet-control-zoom a{background:#14243a!important;color:#f0c66b!important;border-color:#53677d!important}
+.map-toolbar,.map-legend,.map-instruction{filter:drop-shadow(0 5px 12px #02081288)}
+.view-switch,.map-toolbar select,.map-legend,.map-instruction{background:linear-gradient(145deg,#17283bef,#0c1727f2);border-color:#60758d;box-shadow:0 7px 22px #02081299,inset 0 1px #ffffff12}
+.view-btn{color:#c1cedd}
+.view-btn.active{background:linear-gradient(135deg,#f5d47f,#dba94d);box-shadow:inset 0 1px #fff8,0 2px 8px #0005}
+.setup-card,.player-card,.action-card,.control-card,.ranking-card{background:linear-gradient(145deg,#192a40,#101b2c);border-color:#3a506a;box-shadow:0 8px 24px #02081255,inset 0 1px #ffffff0a}
+.setup-card{border-top:2px solid #dcb65f}
+.player-card{background:linear-gradient(145deg,#344b62,#1b2c42 48%,#111d2e);border-color:#647991}
+.primary-btn{background:linear-gradient(135deg,#f4d47e,#d9a64e);box-shadow:inset 0 1px #fff9,0 4px 12px #0005}
+.primary-btn:not(:disabled):active,.secondary-btn:active,.target-btn:active{transform:translateY(1px)}
+.target-btn{background:linear-gradient(110deg,#263d56,#1b2d42);border-color:#4b6580}
+.target-btn:hover{border-color:#e4bd68;background:#304962}
+.secondary-btn{background:linear-gradient(135deg,#344e6a,#233951)}
+.danger-btn{background:linear-gradient(135deg,#633846,#422633)}
+.ranking-card{border-top:2px solid #71869b}
+.loading{background:radial-gradient(ellipse at center,#1c3048f5,#091321fa)}
+.spinner{border-color:#52657a;border-top-color:#f0c66b}
+.toast{background:linear-gradient(135deg,#243951,#101d2e);border-color:#8b9bb0;box-shadow:0 8px 24px #0008}
+.modal-card{background:linear-gradient(145deg,#263c54,#101b2c);border-color:#71859b;box-shadow:0 18px 60px #000a,inset 0 1px #ffffff12}
+@media(max-width:850px){.side-panel{background:linear-gradient(160deg,#14243a,#0b1422 65%);border-left:1px solid #53677d}.mobile-command-btn{background:linear-gradient(135deg,#263e58,#122238);border-color:#879bb0;box-shadow:0 7px 24px #0009,inset 0 1px #ffffff18}}
