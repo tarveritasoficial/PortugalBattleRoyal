@@ -1,4 +1,4 @@
-const CACHE="portugal-battle-royal-pwa-v10-dual-layout";
+const CACHE="portugal-battle-royal-pwa-v11-progressive-map";
 const RUNTIME="portugal-battle-royal-runtime-v1";
 const CORE=["./","./index.html","./styles.css","./game-theme.css","./mobile-app.css","./responsive-layout.css","./game.js","./app-shell.js","./manifest.webmanifest","./icon.svg","./data/portugal-municipalities.geojson","./data/municipality-adjacency.json"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(CORE);await self.skipWaiting()})()));
