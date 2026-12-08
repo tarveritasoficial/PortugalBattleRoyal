@@ -97,3 +97,38 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-
 
 /* Explicit map-target confirmation state */
 .target-confirmation{display:grid;gap:8px;padding:12px;margin:2px 0 8px;background:#3c3422;border:1px solid #b8944d;border-radius:10px}.target-confirmation>strong{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#e5b95c}.target-confirmation>span{font-size:13px;font-weight:750;color:#f5f0e5}.target-confirm-btn{background:#e5b95c;color:#172235;border-color:#f0ca77;min-height:48px}.target-confirm-btn small{color:#273348;font-weight:800}.target-options{display:grid;gap:7px}.target-options-label{color:#91a0b6;font-size:9px;letter-spacing:1px;padding:3px 1px}
+
+
+/* Mobile-first natural scrolling and unrestricted map panning */
+@media(max-width:850px){
+  .faction-screen{
+    position:fixed;
+    inset:0;
+    height:100dvh;
+    overflow-y:auto;
+    overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-y:contain;
+    justify-content:flex-start;
+  }
+  .faction-screen-layout{
+    margin:0 auto;
+    padding:20px 0 18px;
+    align-items:start;
+  }
+  .faction-list{
+    height:auto;
+    min-height:0;
+    max-height:none;
+    overflow:visible;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    padding-bottom:2px;
+    touch-action:pan-y;
+  }
+  .faction-screen-footer{margin-top:8px;gap:12px;line-height:1.5}
+  #map{touch-action:pan-x pan-y}
+  .leaflet-container{overscroll-behavior:contain}
+}
+@media(max-width:420px){
+  .faction-list{grid-template-columns:1fr}
+}
