@@ -1,5 +1,5 @@
-const CACHE="portugal-battle-royal-v4";
-const CORE=["./","./index.html","./styles.css","./game-theme.css","./game.js","./manifest.webmanifest","./icon.svg"];
+const CACHE="portugal-battle-royal-v5-localdata";
+const CORE=["./","./index.html","./styles.css","./game-theme.css","./game.js","./manifest.webmanifest","./icon.svg","./data/portugal-municipalities.geojson"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
