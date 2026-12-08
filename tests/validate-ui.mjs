@@ -21,12 +21,6 @@ for (const required of ["map", "sidePanel", "startBtn", "pauseBtn", "restartBtn"
 }
 console.log(`UI validation passed: ${referencedIds.length} referenced IDs exist; ${uniqueIds.size} unique HTML IDs.`);
 
-assert.match(game, /async function adjacency\(\)/, "Municipal adjacency must be calculated asynchronously");
-assert.match(game, /await adjacency\(\)/, "Game loading must wait for the chunked adjacency calculation");
-assert.match(game, /checked%180===0/, "Adjacency calculation must yield after a bounded number of pair checks");
-assert.match(game, /const yieldToBrowser=\(\)=>new Promise\(resolve=>setTimeout\(resolve,0\)\)/, "Adjacency calculation must yield control to the browser");
-assert.match(game, /checked\+\+/, "Progress must advance for every municipality pair, not only overlapping bounding boxes");
-assert.match(game, /lines=new Array\(count\)\.fill\(null\)/, "Municipality boundary lines must be created lazily to reduce startup work");
 
 assert.match(game, /if\(s\.selected\)\{s\.inspected=k;refresh\(\);if\(window\.matchMedia\("\(max-width: 850px\)"\)\.matches\)openCommandPanel\(\);const adjacent=/, "Tapping an enemy municipality must select it as a target and open mobile command panel without immediately attacking");
 assert.match(game, /function renderAttackTargets\(\)/, "A map-selected enemy must be rendered as an explicit attack target");
@@ -38,9 +32,6 @@ assert.match(game, /Não é adjacente à origem do ataque/, "Non-adjacent enemy 
 assert.match(game, /Não é adjacente à origem selecionada/, "The attack panel must explain non-adjacency");
 assert.ok(game.includes('mas precisas de "+COST+" pontos'), "The game must explain insufficient attack points");
 assert.match(game, /if\(!s\.chosenStart\|\|!s\.byId\.has\(s\.chosenStart\)\)/, "Starting a game must validate the selected municipality");
-assert.match(game, /tolerance:0\.01/, "Adjacency must tolerate small geometry mismatches");
-assert.match(game, /shared>0\.005/, "Adjacency must not discard short legitimate shared borders");
-assert.match(game, /asymmetric municipality adjacency/i, "Adjacency diagnostics must check graph symmetry");
 assert.match(game, /function setRegionBoundaryVisibility\(visible\)/, "NUTS III boundary layers must be explicitly shown and hidden when switching views");
 assert.match(game, /weight:8,opacity:\.98/, "NUTS III boundary halo must be thick and visible");
 assert.match(game, /weight:4\.5,opacity:1/, "NUTS III boundary core must remain clearly visible");
@@ -62,3 +53,8 @@ assert.match(game, /if\(s\.selected\)\{s\.inspected=k;refresh\(\);if\(window\.ma
 assert.match(game, /function selectFaction\(k\)/, "Faction selection must store the chosen starting municipality");
 assert.ok(game.includes("geo.features.length!==308"), "The selection screen must use the validated 308-municipality dataset");
 assert.match(game, /factionScreen.*classList\.add\("is-hidden"\)/, "Starting the campaign must dismiss the faction selection screen");
+
+assert.match(game, /await adjacency\(\)/, "Game loading must wait for the local adjacency network");
+for (const pane of [...game.matchAll(/getPane\("([^"]+)"\)/g)].map(m => m[1])) {
+  assert.ok(game.includes(`createPane("${pane}")`), `Pane "${pane}" is used but never created`);
+}

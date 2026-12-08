@@ -13,8 +13,10 @@ jobs:
         with:
           node-version: 20
       - name: Check JavaScript syntax
-        run: node --check game.js
+        run: node --check game.js && node --check app-shell.js && node --check sw.js
       - name: Validate Portugal municipality data
         run: node tests/validate-map.mjs
+      - name: Validate neighbour network
+        run: node tests/validate-adjacency.mjs
       - name: Validate UI element references
         run: node tests/validate-ui.mjs
