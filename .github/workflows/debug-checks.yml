@@ -16,3 +16,5 @@ jobs:
         run: node --check game.js
       - name: Validate Portugal municipality data
         run: node tests/validate-map.mjs
+      - name: Validate UI element references
+        run: node tests/validate-ui.mjs
