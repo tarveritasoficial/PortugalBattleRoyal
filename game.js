@@ -228,7 +228,7 @@ function renderAttackTargets(){
  if(s.selected&&s.owners.get(s.selected)===s.player){
   const k=s.selected,targets=targetsForOwner(k,s.player),power=s.military.get(k)||0;
   let html='<div class="empty-state">Tropas locais: <strong>'+power+'/'+maxMilitary(k)+'</strong><br>Escolhe um alvo acessível.</div>';
-  if(targets.length)html+='<div class="combined-source-list">'+targets.map(to=>'<button type="button" class="target-btn source-select" data-target="'+esc(to)+'"><span><strong>'+esc(nm(s.byId.get(to)))+'</strong><small>Alvo acessível</small></span><b>PREPARAR ATAQUE →</b></button>').join("")+'</div>';
+  if(targets.length)html+='<div class="combined-source-list">'+targets.map(to=>{const sea=s.seaLinks.has(k+">"+to)||s.seaLinks.has(to+">"+k);return '<button type="button" class="target-btn source-select" data-target="'+esc(to)+'"><span><strong>'+esc(nm(s.byId.get(to)))+'</strong><small>'+(sea?"POR MAR":"POR TERRA")+'</small></span><b>PREPARAR ATAQUE →</b></button>'}).join("")+'</div>';
   return html;
  }
  const to=s.inspected;if(!to||s.owners.get(to)===s.player)return '<div class="empty-state">Seleciona um município teu no mapa.</div>';
