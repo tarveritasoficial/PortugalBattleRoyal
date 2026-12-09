@@ -84,6 +84,65 @@ const tests = {
     assert.equal(await page.locator("#diplomacyPanel.open").count(), 0);
     assert.deepEqual(errors, []);
   },
+  async "diplomacy filters and diplomatic map show the live relationship state"() {
+    const { page, errors } = await campaign("1106", undefined, true);
+    const ids = await page.evaluate(() => [...new Set(PBR.s.owners.values())].filter(id => id !== PBR.s.player).slice(0, 4));
+    const [war, nap, alliance, peace] = ids;
+    await page.evaluate(({ war, nap, alliance }) => {
+      const player = PBR.s.player;
+      const key = (a, b) => [String(a), String(b)].sort().join("::");
+      PBR.diplomacy.importState({
+        relations: [[key(player, alliance), 40]],
+        treaties: [
+          [key(player, nap), { id: "test-nap", a: player, b: nap, type: "nap", createdAt: 0, expiresAt: 180 }],
+          [key(player, alliance), { id: "test-alliance", a: player, b: alliance, type: "alliance", createdAt: 0, expiresAt: 240 }]
+        ],
+        wars: [key(player, war)], proposals: [], history: [], cooldowns: [], brokenTreaties: []
+      });
+    }, { war, nap, alliance });
+    await page.locator("#dockDiplomacy").click();
+    await page.locator("#diplomacyPanel.open").waitFor();
+    assert.equal(await page.locator("#dipCount-war").textContent(), "1");
+    assert.equal(await page.locator("#dipCount-nap").textContent(), "1");
+    assert.equal(await page.locator("#dipCount-alliance").textContent(), "1");
+    assert.equal(await page.locator("#dipCount-peace").textContent(), "304");
+    for (const [status, target] of [["war", war], ["nap", nap], ["alliance", alliance], ["peace", peace]]) {
+      await page.locator(`[data-dip-filter="${status}"]`).click();
+      assert.equal(await page.locator(".dip-faction").count(), status === "peace" ? 304 : 1);
+      assert.equal(await page.locator(".dip-faction").first().getAttribute("data-id"), target);
+    }
+    await page.locator('[data-dip-filter="all"]').click();
+    const accented = await page.evaluate(() => [...new Set(PBR.s.owners.values())].filter(id => id !== PBR.s.player).find(id => {
+      const name = PBR.nm(PBR.s.byId.get(id));
+      return name.normalize("NFD") !== name;
+    }));
+    assert.ok(accented, "Test data should include a municipality name with diacritics");
+    const plainName = await page.evaluate(id => PBR.nm(PBR.s.byId.get(id)).normalize("NFD").replace(/[\\u0300-\\u036f]/g, ""), accented);
+    await page.locator("#dipFactionSearch").fill(plainName);
+    assert.equal(await page.locator(".dip-faction").count(), 1, "Search should match names without requiring accents");
+    await page.locator("[data-dip-close]").click();
+    await page.locator('[data-map-mode="diplomatic"]').click();
+    const colors = await page.evaluate(({ war, nap, alliance, peace }) => {
+      const fill = id => {
+        let color = null;
+        PBR.s.layer.eachLayer(layer => { if (PBR.id(layer.feature) === id) color = layer.options.fillColor; });
+        return color;
+      };
+      return { player: fill(PBR.s.player), playerExpected: PBR.col(PBR.s.player), war: fill(war), nap: fill(nap), alliance: fill(alliance), peace: fill(peace) };
+    }, { war, nap, alliance, peace });
+    assert.equal(colors.player, colors.playerExpected);
+    assert.equal(colors.war, "#d94f54");
+    assert.equal(colors.nap, "#d6a64f");
+    assert.equal(colors.alliance, "#43b581");
+    assert.equal(colors.peace, "#8492a6");
+    await page.evaluate(id => PBR.mapClick(id), war);
+    await page.locator("#diplomaticTerritoryInfo:not(.hidden)").waitFor();
+    assert.match(await page.locator("#diplomaticTerritoryInfo").textContent(), /Em guerra/);
+    assert.equal(await page.evaluate(() => PBR.s.inspected), war);
+    await page.locator('[data-map-mode="standard"]').click();
+    assert.equal(await page.locator("#diplomaticTerritoryInfo:not(.hidden)").count(), 0);
+    assert.deepEqual(errors, []);
+  },
   async "search ignores accents and the start button stays on screen"() {
     const { page, errors } = await open();
     await page.locator("#factionSearch").fill("agueda");
