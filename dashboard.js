@@ -74,6 +74,29 @@ const bar = (pct, cls = "") => '<div class="md-bar ' + cls + '"><i style="width:
 const note = (t, cls = "") => '<p class="md-note ' + cls + '">' + t + '</p>';
 const chip = (t, cls = "") => '<span class="md-chip ' + cls + '">' + t + '</span>';
 
+function regenerationBreakdown(k) {
+  const {s,regenRate}=P(),rr=regenRate(k),speed=s.speed||1,b=rr.breakdown;
+  const pct=n=>rr.rawTotal?Math.round(n/rr.rawTotal*100):0;
+  return '<div class="md-regen-breakdown">'+
+    row("Base municipal","+"+fmtRate(b.base)+"/s","Regeneração base antes dos bónus")+
+    row("Conclusão NUTS III",b.region?"+"+fmtRate(b.region)+"/s (+"+pct(b.region)+"%)":"inativo",rr.regionComplete?"A região está totalmente controlada; +1/s em cada município desta região":"Só ativa quando a facção controla todos os municípios desta região")+
+    row("Saturação da facção","+"+fmtRate(b.saturation)+"/s (+"+Math.round((rr.multiplier-1)*100)+"%)","Aplicada multiplicativamente sobre a base + bónus regional")+
+    row("Outros bónus","+"+fmtRate(b.other)+"/s","Outros modificadores atualmente ativos")+
+    '<div class="md-total">'+row("Total calculado","+"+fmtRate(b.total)+"/s","(base + NUTS III) × ×"+rr.multiplier.toFixed(2))+
+    row("Ritmo real do jogo","+"+fmtRate(b.total*speed)+"/s",speed!==1?"×"+speed+" velocidade":"velocidade 1×")+'</div>'+
+    note("Os componentes são calculados pelo mesmo motor usado para adicionar tropas. A regeneração para no limite individual do município." )+
+    '</div>';
+}
+function factionRegionSummary(owner) {
+  const stats=P().factionRegionStats(owner),complete=stats.completed.map(r=>row(esc(r.name),"COMPLETA",r.mine+"/"+r.total+" municípios")).join("");
+  const partial=stats.incomplete.map(r=>row(esc(r.name),r.mine+"/"+r.total,r.remaining+" em falta · "+Math.round(r.percentage*100)+"%")).join("");
+  return sec("nuts-summary","Conquista NUTS III",
+    row("Regiões completas",stats.completedCount+"/"+stats.total,"Controlo integral pela tua facção")+
+    row("Bónus regional local","+"+stats.localBonus+"/s (+"+stats.localBonusPercent+"%)","Em cada município pertencente a uma região completa")+
+    (complete?'<div class="md-subheading">Regiões completas</div>'+complete:'')+
+    (partial?'<div class="md-subheading">Progresso nas regiões incompletas</div>'+partial:'')+
+    note("A perda de um único município remove imediatamente o estado de região completa e o respetivo bónus."));
+}
 function bonusLines(k) {
   const {s, reg, MILITARY_BASE_REGEN, REGION_MILITARY_BONUS} = P(), e = econ(k), rs = regionStats(k), owner = s.owners.get(k);
   const done = P().regionCompletedBy(reg(s.byId.get(k)), owner), have = rs.byOwner.get(owner) || 0;
@@ -122,7 +145,7 @@ function tabResumo(k, m) {
 function tabEco(k, m) {
   const {s} = P(), e = m.e, b = bonusLines(k), mine = s.owners.get(k) === s.player;
   const speedNote = s.speed !== 1 ? row("Velocidade do jogo", "×" + s.speed, "multiplica a regeneração por segundo real") : "";
-  return sec("gen", "Como gera pontos", b.lines + '<div class="md-total">' + row("Total por segundo", "+" + fmtRate(e.perSec), fmtRate(e.rr.total) + "/s de jogo" + (s.speed !== 1 ? " × " + s.speed : "")) + row("Total por minuto", "+" + fmtRate(e.perMin)) + speedNote + '</div>') +
+  return sec("gen", "MILITARY REGENERATION BREAKDOWN", regenerationBreakdown(k)) +
     sec("cap", "Capacidade", row(mine ? "Pontos atuais" : "Defesa atual", fmt(e.mil) + " / " + fmt(e.cap)) + bar(e.pct, e.full ? "full" : "") + row("Capacidade restante", fmt(e.remaining)) + row("Tempo até ao limite", e.full ? "já no limite" : e.paused ? "em pausa" : fmtTime(e.eta)) + row("Progresso", e.pct.toFixed(1) + "%") +
       note(e.full ? (e.transferTo ? "Município no limite: a sobra é enviada para um vizinho aliado." : e.transferIn !== null ? "No limite. Se não for usado, transfere a sobra para um vizinho aliado em " + e.transferIn + "s." : "No limite sem vizinho aliado que a possa receber.") : "A regeneração para automaticamente no limite.")) +
     sec("tot", "Acumulado desde o início", row("Gerado por regeneração", fmt(e.generated)) + row("Recebido por transferência", fmt(e.received)) + row("Gasto (ataques e melhorias)", fmt(e.spent)) + note("Os contadores seguem este município durante toda a partida, mesmo que mude de dono."), false);
@@ -134,7 +157,8 @@ function tabMil(k, m) {
     const targets=targetsForOwner(k,s.player);
     const list=targets.length?targets.map(t=>{const p=P().buildAttackPlan(t,s.player),d=Math.floor(s.military.get(t)||0),sea=s.seaLinks.has(k+">"+t)||s.seaLinks.has(t+">"+k);return '<button type="button" class="md-target" data-act="goto" data-id="'+esc(t)+'"><span><strong>'+esc(nm(s.byId.get(t)))+'</strong><small>Defesa '+fmt(d)+' · '+(sea?"por mar":"por terra")+'</small></span><b class="'+(p.wins?"ok":"no")+'">'+(p.wins?"VITÓRIA PREVISTA":"FORÇA INSUF.")+'</b></button>'}).join(""):'<p class="md-note">Sem territórios inimigos acessíveis a partir daqui.</p>';
     return sec("troops","Tropas",row("Tropas locais",fmt(e.mil))+row("Defesa",fmt(e.mil),"as tropas locais defendem o município")+row("Força de ataque",fmt(e.mil),"as mesmas tropas contam nos ataques") + note("A percentagem mobilizada sai deste município; o restante fica na reserva local."))+
-      sec("regen","Regeneração das tropas",row("Por segundo","+"+fmtRate(e.perSec))+row("Limite máximo",fmt(e.cap))+row("Facção no limite",rsat(e.rr))+row("Multiplicador ativo","×"+e.rr.multiplier.toFixed(2))+note("A aceleração aplica-se apenas aos municípios desta facção que ainda estejam abaixo do seu próprio limite. Ao ficar cheio durante 60s, o excedente pode ser transferido para um vizinho aliado."))+
+      sec("regen","MILITARY REGENERATION BREAKDOWN",regenerationBreakdown(k))+
+       factionRegionSummary(s.player)+
       sec("targets","Alvos a partir daqui ("+targets.length+")",'<div class="md-targets">'+list+'</div>');
   }
   const a=m.a,rows=a.plan.breakdown.length?a.plan.breakdown.map(r=>'<div class="md-src"><span>'+esc(nm(s.byId.get(r.id)))+' · '+fmt(r.available)+' disponíveis</span><b>'+fmt(r.committed)+' enviados / '+fmt(r.remaining)+' ficam</b></div>').join(""):'<p class="md-note">Sem origens elegíveis.</p>';
