@@ -466,17 +466,60 @@ Object.assign(tests, {
   async "upgrading a municipality needs confirmation and updates only that municipality"() {
     const { page, errors } = await campaign("1106", DESKTOP, true);
     await page.evaluate(() => { PBR.s.military.set("1106", 85); PBR.mapClick("1106"); });
-    await page.locator('.md-tab[data-tab="mil"]').click();
-    await page.locator('[data-act="upgrade"]').click();
+    const upgrade = page.locator('#muniDash .md-upgrade-cta [data-act="upgrade"]');
+    assert.ok(await upgrade.isVisible(), "player upgrade must be visible while the mobile dashboard is collapsed");
+    await upgrade.click();
     await modalOpen(page).waitFor();
     await page.locator('[data-act="cancel"]').click();
     assert.deepEqual(await page.evaluate(() => [PBR.maxMilitary("1106"), PBR.s.military.get("1106") >= 85]), [100, true], "cancelling must not spend anything");
-    await page.locator('[data-act="upgrade"]').click();
+    await upgrade.click();
     await page.locator('[data-act="do-upgrade"]').click();
     const result = await page.evaluate(() => ({ cap: PBR.maxMilitary("1106"), mil: PBR.s.military.get("1106"), spent: PBR.s.spent.get("1106"), other: PBR.maxMilitary("1107") }));
     assert.deepEqual([result.cap, result.spent, result.other], [101, 80, 100]);
     assert.ok(result.mil >= 5 && result.mil <= 12, `unexpected troops after sacrifice: ${result.mil}`);
     assert.deepEqual(errors, []);
+  },
+  async "manual capacity upgrade is hidden for enemies and disabled below the 80-soldier cost"() {
+    const {page,errors}=await campaign("1106",DESKTOP,true);
+    await page.evaluate(()=>{PBR.s.military.set("1106",79);PBR.mapClick("1106")});
+    const own=page.locator('#muniDash .md-upgrade-cta [data-act="upgrade"]');
+    assert.ok(await own.isVisible());assert.ok(await own.isDisabled());
+    await page.evaluate(()=>PBR.mapClick("1107"));
+    assert.equal(await page.locator("#muniDash .md-upgrade-cta").count(),0,"enemy municipalities must not show the player upgrade action");
+    assert.deepEqual(errors,[]);
+  },
+  async "faction saturation accelerates only below-cap municipalities at the expected ratios"() {
+    const {page,errors}=await campaign("1106",DESKTOP,true);
+    const result=await page.evaluate(()=>{
+      const owned=["1106","1107","1108","1109"];
+      owned.forEach(k=>{PBR.s.owners.set(k,"1106");PBR.s.militaryCaps.set(k,100)});
+      const cases=[];
+      for(const full of [0,1,2,3,4]){
+        owned.forEach((k,i)=>PBR.s.military.set(k,i<full?100:50));
+        const stats=PBR.factionCapacityStats("1106");
+        cases.push([stats.atCapacity,stats.owned,stats.percentageAtCapacity,stats.multiplier]);
+      }
+      owned.forEach((k,i)=>PBR.s.military.set(k,i===0?100:50));
+      PBR.s.speed=1;PBR.regenerateMilitary();
+      return {cases,full:PBR.s.military.get(owned[0]),below:PBR.s.military.get(owned[1]),cap:PBR.maxMilitary(owned[0])};
+    });
+    assert.deepEqual(result.cases.map(x=>Number(x[3].toFixed(2))),[1,1.25,1.5,1.75,2]);
+    assert.deepEqual(result.cases.map(x=>x[2]),[0,.25,.5,.75,1]);
+    assert.equal(result.full,result.cap,"a full municipality must never exceed its own capacity");
+    assert.ok(result.below>50&&result.below<=result.cap,"a below-cap municipality must receive accelerated regeneration");
+    assert.deepEqual(errors,[]);
+  },
+  async "AI automatic capacity upgrades remain faction-local and keep the 80-soldier cost"() {
+    const {page,errors}=await campaign("1106",DESKTOP,true);
+    const result=await page.evaluate(()=>{
+      PBR.s.military.set("1107",90);
+      const manualOnEnemy=PBR.upgradeMunicipality("1107",false);
+      const upgraded=PBR.upgradeMunicipality("1107",true);
+      return {manualOnEnemy,upgraded,cap:PBR.maxMilitary("1107"),troops:PBR.s.military.get("1107"),spent:PBR.s.spent.get("1107")};
+    });
+    assert.equal(result.manualOnEnemy,false);assert.equal(result.upgraded,true);
+    assert.deepEqual([result.cap,result.troops,result.spent],[101,10,80]);
+    assert.deepEqual(errors,[]);
   },
   async "closing the dashboard keeps the map where it was"() {
     const { page, errors } = await campaign("1106", DESKTOP, true);
