@@ -364,28 +364,23 @@ Object.assign(tests, {
     assert.deepEqual(errors, []);
   },
   async "an attack always needs explicit confirmation and spends the committed troops"() {
-    const { page, errors } = await campaign("1106", DESKTOP, true);
-    await page.evaluate(() => PBR.mapClick("1107"));
-    const attack = page.locator('[data-act="attack"]');
-    assert.ok(await attack.isEnabled());
-    await attack.click();
-    await modalOpen(page).waitFor();
-    const text = await page.locator("#muniDashModal").textContent();
-    for (const part of ["CONFIRMAR ATAQUE", "Tropas comprometidas", "Força de ataque disponível", "Defesa inimiga", "Resultado esperado", "Consequências", "Recompensa", "100%"]) assert.ok(text.includes(part), `confirmation is missing "${part}"`);
-    assert.equal(await owner(page, "1107"), "1107", "opening the confirmation must not attack");
-    await page.locator('[data-act="cancel"]').click();
-    assert.equal(await modalOpen(page).count(), 0);
-    assert.equal(await owner(page, "1107"), "1107", "cancelling must not attack");
-    await attack.click();
-    await page.waitForTimeout(450);
-    const committed = await page.evaluate(() => Math.floor(PBR.s.military.get("1106")));
+    const {page,errors}=await campaign("1106",DESKTOP,true);
+    await page.evaluate(()=>{PBR.s.military.set("1106",100);PBR.s.military.set("1107",20);PBR.mapClick("1107")});
+    const attack=page.locator('[data-act="attack"]');assert.ok(await attack.isEnabled());await attack.click();await modalOpen(page).waitFor();
+    const text=await page.locator("#muniDashModal").textContent();
+    for(const part of ["CONFIRMAR ATAQUE","Tropas comprometidas","Força de ataque disponível","Defesa inimiga","Resultado esperado","Tropas restantes nas origens","Sobreviventes estimados","70%"])assert.ok(text.includes(part),`confirmation is missing "${part}"`);
+    assert.equal(await owner(page,"1107"),"1107","opening the confirmation must not attack");
+    await page.locator('[data-act="cancel"]').click();assert.equal(await modalOpen(page).count(),0);
+    assert.equal(await owner(page,"1107"),"1107","cancelling must not attack");
+    await attack.click();await page.waitForTimeout(450);
+    const committed=await page.evaluate(()=>PBR.buildAttackPlan("1107","1106").total);
     await page.locator('[data-act="do-attack"]').click();
-    assert.equal(await owner(page, "1107"), "player");
-    assert.equal(await page.locator(".md-badge").textContent(), "TEU", "the dashboard switches to the conquered, now friendly, municipality");
-    const after = await page.evaluate(() => ({ source: PBR.s.military.get("1106"), spent: PBR.s.spent.get("1106") }));
-    assert.equal(after.source, 0);
-    assert.ok(after.spent >= committed);
-    assert.deepEqual(errors, []);
+    assert.equal(await owner(page,"1107"),"player");
+    assert.equal(await page.locator(".md-badge").textContent(),"TEU");
+    const after=await page.evaluate(()=>({source:PBR.s.military.get("1106"),spent:PBR.s.spent.get("1106")}));
+    assert.equal(after.source,30,"70% commitment leaves 30% in the source municipality");
+    assert.ok(after.spent>=committed);
+    assert.deepEqual(errors,[]);
   },
   async "under-strength attacks explain their cost and invalid routes remain blocked"() {
     const {page,errors}=await campaign("1106",DESKTOP,true);
