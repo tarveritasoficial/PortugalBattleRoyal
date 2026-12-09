@@ -290,17 +290,11 @@ function attackForecastHTML(m) {
     exposureHTML(a.exposure)+efficiencyHTML(a.efficiency)+comparisonHTML(a.comparison,p.mode);
 }
 function attackOnlyModalHTML(m) {
-  const a=m.a,plan=a.plan,{s,nm}=P(),confirming=!!cur.confirmStage;
-  const targetName=confirming?'<h3>'+esc(nm(s.byId.get(cur.id)))+'</h3><p class="md-attack-subtitle">CONFIRMAÇÃO FINAL</p>':'<h3>Pré-visualização tática</h3>';
-  const stale=cur.staleReview?'<p class="md-note warn">As tropas, a propriedade ou a elegibilidade mudaram. A previsão foi atualizada; revê-a e confirma novamente.</p>':"";
+  const a=m.a,plan=a.plan,{s,nm}=P();
+  const targetName='<h3>'+esc(nm(s.byId.get(cur.id)))+'</h3><p class="md-attack-subtitle">PREVISÃO TÁTICA · '+(plan.mode==="individual"?"INDIVIDUAL":"COMBINADO")+'</p>';
   const slider='<div class="md-commitment"><label for="attackCommitmentModal">Compromisso de tropas <strong>'+plan.commitment+'%</strong></label><input id="attackCommitmentModal" type="range" min="10" max="100" step="5" value="'+plan.commitment+'" data-act="commitment" aria-label="Percentagem de tropas a comprometer"><div class="md-range-labels"><span>10%</span><span>100%</span></div></div>';
-  if(confirming){
-    const summary='<section class="md-intel-section"><div class="md-intel-heading">RESUMO FINAL</div>'+row("Alvo",esc(nm(s.byId.get(cur.id))) )+row("Modo",plan.mode==="individual"?"Individual · "+esc(nm(s.byId.get(plan.selectedSource)))+(plan.tieBreak?" · desempate aleatório":""):"Combinado · todos os "+plan.eligibleAll.length+" elegíveis")+row("Compromisso",plan.commitment+"% por município")+row("Municípios participantes",plan.breakdown.length)+row("Tropas comprometidas",fmt(plan.total))+row("Tropas restantes",fmt(a.remainingFriendly))+row(plan.wins?"Sobreviventes previstos":"Perdas previstas",fmt(plan.wins?a.survivors:plan.total))+row("Eficiência",a.efficiency.level,a.efficiency.reason)+row("Exposição",a.exposure.summary.CRITICAL+" críticas · "+a.exposure.summary.UNDEFENDED+" sem defesa","aviso informativo")+'</section>';
-    return '<div class="md-modal-card md-attack-only md-attack-intelligence"><span class="md-kicker">CONFIRMAÇÃO FINAL</span>'+targetName+attackModeSelector(plan)+slider+stale+summary+exposureHTML(a.exposure)+
-      '<div class="md-modal-actions"><button type="button" class="md-btn ghost" data-act="back-review">Voltar ao plano</button><button type="button" class="md-btn danger" data-act="do-attack"'+(a.can?'':' disabled')+'>Confirmar ataque</button></div></div>';
-  }
-  return '<div class="md-modal-card md-attack-only md-attack-intelligence"><span class="md-kicker">PAINEL DE ATAQUE</span>'+targetName+attackModeSelector(plan)+slider+stale+attackForecastHTML(m)+
-    '<div class="md-modal-actions"><button type="button" class="md-btn ghost" data-act="cancel">Cancelar</button><button type="button" class="md-btn danger" data-act="review-attack"'+(a.can?'':' disabled')+'>Rever e confirmar ataque</button></div></div>';
+  return '<div class="md-modal-card md-attack-only md-attack-intelligence"><span class="md-kicker">PAINEL DE ATAQUE</span>'+targetName+attackModeSelector(plan)+slider+attackForecastHTML(m)+
+    '<div class="md-modal-actions"><button type="button" class="md-btn ghost" data-act="cancel">Fechar</button><button type="button" class="md-btn danger" data-act="do-attack"'+(a.can?'':' disabled')+'>ATACAR</button></div></div>';
 }
 
 function modalHTML(m) {
@@ -353,7 +347,6 @@ function render() {
   const m = {e: econ(k), rs: regionStats(k), district: DISTRICTS[(f.properties.DICO || "").slice(0, 2)] || "Portugal"};
   if (!mine) m.a = analyse(k, cur.attackMode);
   if (!mine && cur.attackOnly) {
-    if(cur.confirmStage&&cur.reviewSignature!==m.a.signature){cur.confirmStage=false;cur.staleReview=true;}
     root.classList.add("hidden");
     patch(root, "");
     document.querySelector(".map-wrap").classList.remove("dash-open");
@@ -375,7 +368,7 @@ function show(id) {
   const same = cur && cur.id === id;
   const {s} = P(), mine = s.owners.get(id) === s.player;
   const attackOnly = !mine;
-  cur = {id, tab: cur ? cur.tab : "resumo", expanded: same ? cur.expanded : (!mine || !phone()), open: same ? cur.open : new Set(), attackMode: "individual", attackOnly, confirm: attackOnly ? {type:"attack",at:Date.now()-1000} : null, confirmStage:false, staleReview:false, reviewSignature:null, planCache:new Map(), latestPlan:null, latestSignature:null, mine: undefined};
+  cur = {id, tab: cur ? cur.tab : "resumo", expanded: same ? cur.expanded : (!mine || !phone()), open: same ? cur.open : new Set(), attackMode: "individual", attackOnly, confirm: attackOnly ? {type:"attack",at:Date.now()-1000} : null, planCache:new Map(), latestPlan:null, latestSignature:null, mine: undefined};
   if (attackOnly) root.classList.add("hidden");
   else {
     root.classList.remove("hidden");
@@ -404,9 +397,7 @@ function act(el) {
   if (a === "sec") { const key = el.dataset.sec; cur.open.has(key) ? cur.open.delete(key) : cur.open.add(key); return render(); }
   if (a === "goto") return P().mapClick(el.dataset.id);
   if (a === "upgrade") { cur.confirm = {type: "upgrade", at: Date.now()}; return render(); }
-  if (a === "attack-mode") { if (cur.confirm?.type === "attack" && (el.dataset.mode === "individual" || el.dataset.mode === "combined")) { cur.attackMode = el.dataset.mode; cur.confirmStage=false; cur.staleReview=false; } return render(); }
-  if (a === "review-attack") { cur.confirmStage=true; cur.reviewSignature=cur.latestSignature; cur.staleReview=false; return render(); }
-  if (a === "back-review") { cur.confirmStage=false; cur.staleReview=false; return render(); }
+  if (a === "attack-mode") { if (cur.confirm?.type === "attack" && (el.dataset.mode === "individual" || el.dataset.mode === "combined")) { cur.attackMode = el.dataset.mode; } return render(); }
   if (a === "attack") { cur.confirm = {type: "attack", at: Date.now()}; return render(); }
   if (a === "cancel") { if (cur.attackOnly) return close(); cur.confirm = null; return render(); }
   if (a === "do-upgrade") {
@@ -415,13 +406,14 @@ function act(el) {
     return;
   }
   if (a === "do-attack") {
-    if (!cur.confirm || !cur.confirmStage) return;
+    if (!cur?.attackOnly || !cur.confirm || cur.confirm.type !== "attack") return;
     const k=cur.id,commitment=s.attackCommitment,mode=cur.attackMode;
+    // Rebuild the forecast from the authoritative engine state at click time.
+    // The combat engine performs its own final validation before spending troops.
     const fresh=calculateAttackIntelligence(k,mode);
-    if(fresh.signature!==cur.reviewSignature){cur.confirmStage=false;cur.staleReview=true;render();return;}
     s.inspected=k;
     const result=P().combinedAttack(k,commitment,mode,fresh.plan);
-    if(result===undefined){cur.confirmStage=false;cur.staleReview=true;render();return;}
+    if(result===undefined){render();return;}
     hide();return;
   }
 }
