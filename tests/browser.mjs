@@ -153,6 +153,20 @@ const tests = {
     assert.equal(await page.locator("#pointsStat").count(),0);
     assert.deepEqual(errors,[]);
   },
+  async "the percentage slider is usable on a phone and refreshes the preview live"() {
+    const {page,errors}=await campaign("1106",undefined,true);
+    await page.evaluate(()=>{PBR.s.military.set("1106",100);PBR.s.military.set("1107",70);PBR.mapClick("1107")});
+    await page.locator("#muniDash .md-toggle").click();
+    const slider=page.locator("#attackCommitment");
+    assert.equal(await slider.getAttribute("min"),"10");
+    assert.equal(await slider.getAttribute("max"),"100");
+    assert.equal(await slider.getAttribute("step"),"5");
+    assert.equal(await slider.inputValue(),"70");
+    await slider.evaluate(el=>{el.value="75";el.dispatchEvent(new Event("input",{bubbles:true}))});
+    assert.equal(await page.evaluate(()=>PBR.s.attackCommitment),75);
+    assert.match(await page.locator("#muniDash .md-body").textContent(),/75%/);
+    assert.deepEqual(errors,[]);
+  },
   async "percentage commitments are calculated per municipality and failed attacks retain defenders"() {
     const {page,errors}=await campaign("1106",DESKTOP,true);
     const result=await page.evaluate(async()=>{
