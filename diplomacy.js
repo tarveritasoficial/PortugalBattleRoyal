@@ -357,7 +357,7 @@ const renderTerritoryControls = () => {
   const select=$("dipMapFactionSelect"),selected=s.diplomaticFaction||"";
   select?.closest(".dip-map-picker")?.classList.toggle("hidden",s.mapMode!=="diplomatic");
   if(select){const options=ids.slice();if(selected&&!options.includes(selected))options.unshift(selected);
-    select.innerHTML='<option value="">Visão diplomática completa</option>'+options.map(id=>'<option value="'+esc(id)+'">'+esc(name(id))+' · '+(territoryCounts().get(id)||0)+'</option>').join("");
+    select.innerHTML='<option value="">Visão diplomática completa</option>'+options.map(id=>'<option value="'+esc(id)+'">'+esc(name(id))+'</option>').join("");
     select.value=selected;
   }
   const summary=$("dipMapTerritorySummary");
