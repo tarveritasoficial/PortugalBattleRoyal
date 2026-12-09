@@ -40,34 +40,52 @@ function mapClick(k){
  const owner=s.owners.get(k);
  if(!s.running){selectFaction(k);$("mapInstruction").textContent="Base escolhida: "+nm(f)+" · confirma no Centro de operações";$("startBtn").disabled=false;refresh();if(window.matchMedia("(max-width: 850px)").matches)openCommandPanel();return}
  s.attackSources.clear();
- if(owner===s.player){
-  s.selected=k;s.inspected=k;refresh();
-  if(window.matchMedia("(max-width: 850px)").matches)openCommandPanel();
-  toast(nm(f)+" · estatísticas do teu município.");return;
- }
- s.selected=null;s.inspected=k;refresh();
- if(window.matchMedia("(max-width: 850px)").matches)openCommandPanel();
- const candidates=attackSourcesForTarget(k);
- toast(candidates.length?nm(f)+" · escolhe os municípios que vão participar no ataque.":nm(f)+" · não tens municípios aliados com acesso para atacar.");
+ if(owner===s.player){s.selected=k;s.inspected=k}
+ else{s.selected=null;s.inspected=k;buildAttackPlan(k,s.player).sources.forEach(source=>s.attackSources.add(source))}
+ refresh();if(window.matchMedia("(max-width: 850px)").matches)openCommandPanel();
+ if(owner===s.player)toast(nm(f)+" · estatísticas do teu município.");
+ else{const plan=buildAttackPlan(k,s.player);toast(plan.sources.length?"Podes atacar "+nm(f)+". Confirma no painel.":"Força insuficiente para atacar "+nm(f)+" neste momento.")}
 }
-function targets(k){if(s.owners.get(k)!==s.player)return[];const available=new Set(s.neighbors.get(k)||[]);for(const link of s.seaLinks){const [port,target]=link.split(">");if(s.owners.get(target)!==s.player&&landConnected(k,port))available.add(target)}return [...available].filter(n=>s.owners.get(n)!==s.player)}
+function landConnectedForOwner(from,endpoint,owner){
+ if(from===endpoint)return true;const seen=new Set([from]),queue=[from];
+ while(queue.length){const current=queue.shift();for(const next of s.neighbors.get(current)||[]){if(byDirectSeaRoute(current,next)||s.owners.get(next)!==owner||seen.has(next))continue;if(next===endpoint)return true;seen.add(next);queue.push(next)}}
+ return false;
+}
+function canAttackFrom(from,to,owner){
+ if((s.neighbors.get(from)||new Set()).has(to))return true;
+ for(const link of s.seaLinks){const [port,target]=link.split(">");if(target===to&&landConnectedForOwner(from,port,owner))return true}
+ return false;
+}
+function targetsForOwner(from,owner){
+ const result=new Set(s.neighbors.get(from)||[]);
+ for(const link of s.seaLinks){const [port,target]=link.split(">");if(landConnectedForOwner(from,port,owner))result.add(target)}
+ return [...result].filter(to=>s.owners.get(to)!==owner);
+}
+function targets(k){return s.owners.get(k)===s.player?targetsForOwner(k,s.player):[]}
 function resetMilitaryTransfer(k){s.militaryCapSince.delete(k);s.militaryTransferTarget.delete(k)}
 function resolveBattle(from,to,attacker){resetMilitaryTransfer(from);resetMilitaryTransfer(to);const attackPower=s.military.get(from)||0,defencePower=s.military.get(to)||0;if(attackPower<=defencePower){s.military.set(from,0);s.military.set(to,Math.max(0,defencePower-attackPower));return{captured:false}}s.military.set(from,0);s.military.set(to,Math.min(maxMilitary(to),attackPower-defencePower));s.owners.set(to,attacker);return{captured:true}}
-function attackSourcesForTarget(to){
- const candidates=[];
- for(const f of s.features){const k=id(f);if(s.owners.get(k)!==s.player||(s.military.get(k)||0)<=0)continue;if(targets(k).includes(to))candidates.push(k)}
- return candidates.sort((a,b)=>nm(s.byId.get(a)).localeCompare(nm(s.byId.get(b)),"pt-PT"));
+function attackSourcesForTarget(to,attacker=s.player){
+ const candidates=[];for(const f of s.features){const k=id(f);if(s.owners.get(k)!==attacker||(s.military.get(k)||0)<=0)continue;if(canAttackFrom(k,to,attacker))candidates.push(k)}
+ return candidates.sort((a,b)=>(s.military.get(b)||0)-(s.military.get(a)||0)||nm(s.byId.get(a)).localeCompare(nm(s.byId.get(b)),"pt-PT"));
+}
+function buildAttackPlan(to,attacker=s.player){
+ const defence=s.military.get(to)||0,sources=attackSourcesForTarget(to,attacker),chosen=[];let total=0;
+ for(const source of sources){if(total>defence)break;chosen.push(source);total+=s.military.get(source)||0}
+ return{sources:total>defence?chosen:[],available:sources.reduce((sum,k)=>sum+(s.military.get(k)||0),0),total:total>defence?total:0,defence};
+}
+function executeCombinedAttack(to,attacker,plan){
+ if(!plan.sources.length||plan.total<=plan.defence)return{captured:false};
+ for(const source of plan.sources){resetMilitaryTransfer(source);s.military.set(source,0)}
+ resetMilitaryTransfer(to);s.military.set(to,Math.min(maxMilitary(to),plan.total-plan.defence));s.owners.set(to,attacker);
+ return{captured:true,survivors:s.military.get(to)};
 }
 function combinedAttack(to){
  if(!s.running||s.paused){toast(s.paused?"Partida em pausa. Retoma para atacar.":"A partida ainda não começou.");return}
  if(!s.byId.has(to)||s.owners.get(to)===s.player||s.inspected!==to){toast("Seleciona novamente o município inimigo.");return}
- const eligible=new Set(attackSourcesForTarget(to)),sources=[...s.attackSources].filter(k=>eligible.has(k)&&(s.military.get(k)||0)>0);
- const total=sources.reduce((sum,k)=>sum+(s.military.get(k)||0),0),defence=s.military.get(to)||0;
- if(!sources.length||total<=defence){toast("Força combinada insuficiente. Seleciona mais municípios ou espera pela regeneração.");return}
- sources.forEach(k=>{resetMilitaryTransfer(k);s.military.set(k,0)});
- resetMilitaryTransfer(to);s.military.set(to,Math.min(maxMilitary(to),total-defence));s.owners.set(to,s.player);
- s.selected=to;s.inspected=to;s.attackSources.clear();refresh();
- toast(nm(s.byId.get(to))+" conquistado! Força sobrevivente: "+s.military.get(to)+".");winner();
+ const plan=buildAttackPlan(to,s.player);
+ if(!plan.sources.length){toast("Força insuficiente. Espera pela regeneração ou conquista territórios mais próximos.");refresh();return}
+ const result=executeCombinedAttack(to,s.player,plan);if(!result.captured){toast("Não foi possível conquistar este município.");return}
+ s.selected=to;s.inspected=to;s.attackSources.clear();refresh();toast(nm(s.byId.get(to))+" conquistado! "+result.survivors+" soldados sobreviveram.");winner();
 }
 function initialMilitary(){return 40+Math.floor(Math.random()*21)}
 function start(){if(!s.chosenStart||!s.byId.has(s.chosenStart)){toast("Seleciona primeiro um município válido no mapa.");return}s.player=s.chosenStart;s.features.forEach(f=>{const k=id(f);s.owners.set(k,k);s.military.set(k,k===s.player?50:initialMilitary());s.militaryCaps.set(k,MILITARY_MAX)});s.selected=s.player;s.inspected=s.player;s.militaryCapSince.clear();s.militaryTransferTarget.clear();s.running=true;$("factionScreen").classList.add("is-hidden");$("mapInstruction").classList.add("hidden");$("playerColor").style.background=col(s.player);document.querySelector(".player-dot").style.background=col(s.player);$("setupCard").classList.add("hidden");$("gameControls").classList.remove("hidden");$("playerName").textContent=nm(s.byId.get(s.player));$("playerColor").style.background=col(s.player);s.paused=false;s.elapsed=0;s.lastAttacker=null;resetClockUI();closeCommandPanel();refresh();clearInterval(s.tickTimer);clearInterval(s.aiTimer);s.tickTimer=setInterval(tick,1000);s.aiTimer=setInterval(ai,Math.max(220,1700/s.speed));toast("A batalha começou. Conquista os municípios vizinhos!")}
@@ -99,20 +117,40 @@ function chooseAiTarget(faction,ownedFeatures,opts){
  // the next region, then make that region the new priority.
  return opts[Math.floor(Math.random()*opts.length)];
 }
-function ai(){if(!s.running||s.paused||document.hidden)return;for(const f of s.features){const k=id(f);if(s.owners.get(k)!==s.player&&((s.military.get(k)||0)>=MILITARY_UPGRADE_COST))upgradeMunicipality(k,true)}const members=new Map();s.features.forEach(f=>{const owner=s.owners.get(id(f));if(!members.has(owner))members.set(owner,[]);members.get(owner).push(f)});const active=[...members.keys()].filter(k=>k!==s.player);for(const faction of shuffle(active).slice(0,24)){const owned=members.get(faction)||[],opts=[];for(const f of owned){const from=id(f);if(s.owners.get(from)!==faction)continue;for(const n of s.neighbors.get(from)||[])if(s.owners.get(n)!==faction&&(s.military.get(from)||0)>(s.military.get(n)||0)&&!opts.some(o=>o.from===from&&o.to===n))opts.push({from,to:n})}if(!opts.length)continue;const preferred=chooseAiTarget(faction,owned,opts.map(o=>o.to));const choices=opts.filter(o=>o.to===preferred);const move=choices.length?choices[Math.floor(Math.random()*choices.length)]:opts[Math.floor(Math.random()*opts.length)];const wasPlayerTarget=s.owners.get(move.to)===s.player;const result=resolveBattle(move.from,move.to,faction);if(result.captured&&wasPlayerTarget)s.lastAttacker=faction}refresh();winner()}
+function ai(){
+ if(!s.running||s.paused||document.hidden)return;
+ for(const f of s.features){const k=id(f);if(s.owners.get(k)!==s.player&&(s.military.get(k)||0)>=MILITARY_UPGRADE_COST)upgradeMunicipality(k,true)}
+ const members=new Map();s.features.forEach(f=>{const owner=s.owners.get(id(f));if(!members.has(owner))members.set(owner,[]);members.get(owner).push(f)});
+ const active=shuffle([...members.keys()].filter(k=>k!==s.player));
+ // Process more factions per cycle; the old 24-faction limit made expansion appear frozen.
+ for(const faction of active.slice(0,Math.min(96,active.length))){
+  const owned=members.get(faction)||[],targets=new Set();
+  for(const f of owned){const from=id(f);if(s.owners.get(from)!==faction)continue;for(const to of targetsForOwner(from,faction))targets.add(to)}
+  const viable=[...targets].map(to=>({to,plan:buildAttackPlan(to,faction)})).filter(item=>item.plan.sources.length&&item.plan.total>item.plan.defence);
+  if(!viable.length)continue;
+  const preferred=chooseAiTarget(faction,owned,viable.map(item=>item.to)),options=viable.filter(item=>item.to===preferred),move=options[Math.floor(Math.random()*options.length)];
+  const wasPlayerTarget=s.owners.get(move.to)===s.player,result=executeCombinedAttack(move.to,faction,move.plan);
+  if(result.captured&&wasPlayerTarget)s.lastAttacker=faction;
+ }
+ refresh();winner();
+}
 function winner(){const c=counts();if(s.running&&s.player&&!c.has(s.player)){finishGame(false,s.lastAttacker);return}if(c.size===1)finishGame([...c.keys()][0]===s.player,[...c.keys()][0])}
 function finishGame(won,w){s.running=false;s.paused=false;clearInterval(s.tickTimer);clearInterval(s.aiTimer);$("pauseBtn").textContent="Ⅱ Pausar";$("resultTitle").textContent=won?"Vitória!":"Derrota";$("resultText").textContent=won?"A tua facção controla os 308 municípios de Portugal.":(w?"A facção de "+nm(s.byId.get(w))+" eliminou a tua facção.":"A tua facção foi eliminada.");$("resultModal").classList.remove("hidden")}
 function renderAttackTargets(){
- if(s.selected&&s.owners.get(s.selected)===s.player)return '<div class="empty-state">Força militar: <strong>'+(s.military.get(s.selected)||0)+'/'+maxMilitary(s.selected)+'</strong><br>Seleciona um município inimigo no mapa para preparar um ataque combinado.</div>';
+ if(s.selected&&s.owners.get(s.selected)===s.player){
+  const k=s.selected,targets=targetsForOwner(k,s.player),power=s.military.get(k)||0;
+  let html='<div class="empty-state">Força militar: <strong>'+power+'/'+maxMilitary(k)+'</strong><br>Escolhe um território inimigo no mapa ou toca num alvo abaixo.</div>';
+  if(targets.length)html+='<div class="combined-source-list">'+targets.map(to=>'<button type="button" class="target-btn source-select" data-target="'+esc(to)+'"><span><strong>'+esc(nm(s.byId.get(to)))+'</strong><small>Defesa: '+(s.military.get(to)||0)+' soldados · '+(canAttackFrom(k,to,s.player)&&s.seaLinks.has(k+">"+to)||s.seaLinks.has(to+">"+k)?"POR MAR":"POR TERRA")+'</small></span><b>VER ATAQUE →</b></button>').join("")+'</div>';
+  return html;
+ }
  const to=s.inspected;if(!to||s.owners.get(to)===s.player)return '<div class="empty-state">Seleciona um município teu ou inimigo no mapa.</div>';
- const defence=s.military.get(to)||0,sources=attackSourcesForTarget(to),chosen=sources.filter(k=>s.attackSources.has(k)&&(s.military.get(k)||0)>0),total=chosen.reduce((sum,k)=>sum+(s.military.get(k)||0),0),available=sources.reduce((sum,k)=>sum+(s.military.get(k)||0),0),canEverAttack=available>defence,canAttack=total>defence&&!s.paused;
- let html='<div class="attack-summary"><div><small>DEFESA INIMIGA</small><strong>'+defence+'/'+maxMilitary(to)+'</strong></div><div><small>FORÇA DISPONÍVEL</small><strong>'+available+'</strong></div><div><small>FORÇA SELECIONADA</small><strong>'+total+'</strong></div></div>';
- if(!sources.length)html+='<div class="empty-state">Não tens municípios aliados com acesso terrestre ou marítimo a este alvo.</div>';
- else html+='<p class="attack-instruction">'+(canEverAttack?'PODES ATACAR. Escolhe um ou vários municípios aliados.':'AINDA NÃO PODES ATACAR. Mesmo juntando toda a força disponível, não superas a defesa. Espera pela regeneração.')+' Toda a força dos municípios selecionados será enviada.</p><div class="combined-source-list">'+sources.map(k=>{const power=s.military.get(k)||0,active=s.attackSources.has(k);return '<button type="button" class="target-btn source-select'+(active?' active':'')+'" data-source="'+esc(k)+'" aria-pressed="'+active+'" '+(power<=0?'disabled':'')+'><span><strong>'+esc(nm(s.byId.get(k)))+'</strong><small>'+power+'/'+maxMilitary(k)+' soldados</small></span><b>'+(active?'✓ SELECIONADO':'＋ SELECIONAR')+'</b></button>'}).join("")+'</div>';
- html+='<div class="combined-total"><span>Força selecionada: <strong>'+total+'</strong></span><span>Defesa: <strong>'+defence+'</strong></span><span class="'+(total>defence?'attack-enough':'attack-short')+'">'+(total>defence?'Ataque pronto · vantagem de '+(total-defence):canEverAttack?'Podes atacar · faltam selecionar '+(defence-total+1):'Força insuficiente · faltam '+(defence-available+1))+' soldados</span></div>';
- html+='<button type="button" class="target-btn target-confirm-btn combined-confirm" data-combined-attack="'+esc(to)+'" '+(!canAttack?'disabled':'')+'><span>Confirmar ataque combinado</span><small>ENVIAR '+total+'</small></button>';
- if(s.paused)html+='<div class="empty-state">Retoma a partida para confirmar o ataque.</div>';
- return html;
+ const plan=buildAttackPlan(to,s.player),canAttack=plan.sources.length>0&&!s.paused;
+ let html='<div class="attack-summary"><div><small>DEFESA INIMIGA</small><strong>'+plan.defence+'</strong></div><div><small>FORÇA DISPONÍVEL</small><strong>'+plan.available+'</strong></div><div><small>FORÇA A ENVIAR</small><strong>'+plan.total+'</strong></div></div>';
+ if(plan.sources.length){html+='<p class="attack-instruction"><strong>PODES ATACAR.</strong> O jogo selecionou automaticamente o menor conjunto de municípios aliados necessário.</p><div class="combined-source-list">'+plan.sources.map(k=>'<div class="target-btn source-select active"><span><strong>'+esc(nm(s.byId.get(k)))+'</strong><small>'+s.military.get(k)+' soldados enviados</small></span><b>✓ MOBILIZADO</b></div>').join("")+'</div>'}
+ else html+='<p class="attack-instruction"><strong>NÃO PODES ATACAR AINDA.</strong> Tens '+plan.available+' soldados disponíveis e o inimigo tem '+plan.defence+'. Espera pela regeneração ou conquista municípios mais próximos.</p>';
+ html+='<div class="combined-total"><span>Força a enviar: <strong>'+plan.total+'</strong></span><span>Defesa: <strong>'+plan.defence+'</strong></span><span class="'+(plan.sources.length?'attack-enough':'attack-short')+'">'+(plan.sources.length?'Vantagem de '+(plan.total-plan.defence)+' soldados':'Força insuficiente')+'</span></div>';
+ html+='<button type="button" class="target-btn target-confirm-btn combined-confirm" data-combined-attack="'+esc(to)+'" '+(!canAttack?'disabled':'')+'><span>ATACAR '+esc(nm(s.byId.get(to)))+'</span><small>'+(canAttack?'ENVIAR '+plan.total+' SOLDADOS':'AGUARDAR REGENERAÇÃO')+'</small></button>';
+ if(s.paused)html+='<div class="empty-state">Retoma a partida para confirmar o ataque.</div>';return html;
 }
 function updateUpgradeButton(){
  const button=$("upgradeMunicipalityBtn"),k=s.selected,owned=!!k&&s.owners.get(k)===s.player,power=owned?(s.military.get(k)||0):0;
@@ -227,5 +265,5 @@ async function seaRoutes(){
 async function renderMunicipalitiesProgressively(features){const batchSize=24;for(let i=0;i<features.length;i+=batchSize){s.layer.addData({type:"FeatureCollection",features:features.slice(i,i+batchSize)});const done=Math.min(i+batchSize,features.length);$("loadingText").textContent="A desenhar municípios · "+done+" / "+features.length;await new Promise(resolve=>requestAnimationFrame(()=>resolve()));}}
 function showFactionError(){$("factionCount").textContent="Erro";$("factionList").innerHTML='<div class="faction-empty">Não foi possível carregar o mapa.<br><button type="button" class="secondary-btn" onclick="location.reload()">Tentar novamente</button></div>'}
 async function load(){try{$("loadingText").textContent="A carregar dados geográficos locais";const geoResponse=await fetch(DATA_URL);if(!geoResponse.ok)throw Error("Não foi possível ler os dados geográficos locais.");const geo=await geoResponse.json();if(!geo.features||geo.features.length!==308)throw Error("O conjunto de dados não contém os 308 municípios esperados.");s.features=geo.features;await adjacency();await seaRoutes();s.features.forEach((f,i)=>{const k=idOf(f,i),region=reg(f);s.idByFeature.set(f,k);s.byId.set(k,f);s.owners.set(k,k);s.colors.set(k,"hsl("+((i*137.508)%360).toFixed(2)+" 66% 56%)");if(!s.regionMembers.has(region))s.regionMembers.set(region,[]);s.regionMembers.get(region).push(k)});zoomArea("mainland");await renderMunicipalitiesProgressively(geo.features);renderFactionPicker();$("loading").classList.add("hidden");updateUI()}catch(e){console.error(e);const message=e.name==="AbortError"?"A ligação demorou demasiado tempo. Verifica a internet e tenta novamente.":e.message;$("loading").innerHTML='<strong>Não foi possível carregar o mapa.</strong><span>'+esc(message)+'</span><button class="secondary-btn" onclick="location.reload()">Tentar novamente</button>';showFactionError()}}
-if(!window.L){$("loading").innerHTML='<strong>Não foi possível iniciar o mapa.</strong><span>Uma biblioteca essencial não carregou. Verifica a ligação à internet e tenta novamente.</span><button class="secondary-btn" onclick="location.reload()">Tentar novamente</button>';showFactionError()}else{initMap();/* PWA service worker is registered by app-shell.js. */document.querySelectorAll(".view-btn").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));$("areaSelect").addEventListener("change",e=>zoomArea(e.target.value));$("startBtn").addEventListener("click",start);$("upgradeMunicipalityBtn").addEventListener("click",()=>{if(s.selected&&s.owners.get(s.selected)===s.player&&upgradeMunicipality(s.selected,false))refresh()});$("attackTargets").addEventListener("click",e=>{const source=e.target.closest("[data-source]");if(source){const k=source.dataset.source;if(s.attackSources.has(k))s.attackSources.delete(k);else s.attackSources.add(k);refresh();return}const combined=e.target.closest("[data-combined-attack]");if(combined&&!combined.disabled)combinedAttack(combined.dataset.combinedAttack)});$("pauseBtn").addEventListener("click",()=>{s.paused=!s.paused;$("pauseBtn").textContent=s.paused?"▶ Continuar":"Ⅱ Pausar";toast(s.paused?"Partida pausada.":"Partida retomada.")});$("speedSelect").addEventListener("change",e=>{s.speed=Number(e.target.value)||1;if(s.running){clearInterval(s.aiTimer);s.aiTimer=setInterval(ai,Math.max(220,1700/s.speed));updateUI()}});$("restartBtn").addEventListener("click",()=>{if(confirm("Queres reiniciar a partida? Todo o progresso será perdido."))resetGame()});$("playAgainBtn").addEventListener("click",resetGame);$("menuToggle").addEventListener("click",()=>$("sidePanel").classList.contains("open")?closeCommandPanel():openCommandPanel());$("openPanelFab").addEventListener("click",openCommandPanel);$("dockCommand").addEventListener("click",openCommandPanel);$("dockMap").addEventListener("click",closeCommandPanel);$("dockRegions").addEventListener("click",()=>setView(s.view==="nuts"?"municipality":"nuts"));$("closePanel").addEventListener("click",closeCommandPanel);load();}
+if(!window.L){$("loading").innerHTML='<strong>Não foi possível iniciar o mapa.</strong><span>Uma biblioteca essencial não carregou. Verifica a ligação à internet e tenta novamente.</span><button class="secondary-btn" onclick="location.reload()">Tentar novamente</button>';showFactionError()}else{initMap();/* PWA service worker is registered by app-shell.js. */document.querySelectorAll(".view-btn").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));$("areaSelect").addEventListener("change",e=>zoomArea(e.target.value));$("startBtn").addEventListener("click",start);$("upgradeMunicipalityBtn").addEventListener("click",()=>{if(s.selected&&s.owners.get(s.selected)===s.player&&upgradeMunicipality(s.selected,false))refresh()});$("attackTargets").addEventListener("click",e=>{const target=e.target.closest("[data-target]");if(target){mapClick(target.dataset.target);return}const combined=e.target.closest("[data-combined-attack]");if(combined&&!combined.disabled)combinedAttack(combined.dataset.combinedAttack)});$("pauseBtn").addEventListener("click",()=>{s.paused=!s.paused;$("pauseBtn").textContent=s.paused?"▶ Continuar":"Ⅱ Pausar";toast(s.paused?"Partida pausada.":"Partida retomada.")});$("speedSelect").addEventListener("change",e=>{s.speed=Number(e.target.value)||1;if(s.running){clearInterval(s.aiTimer);s.aiTimer=setInterval(ai,Math.max(220,1700/s.speed));updateUI()}});$("restartBtn").addEventListener("click",()=>{if(confirm("Queres reiniciar a partida? Todo o progresso será perdido."))resetGame()});$("playAgainBtn").addEventListener("click",resetGame);$("menuToggle").addEventListener("click",()=>$("sidePanel").classList.contains("open")?closeCommandPanel():openCommandPanel());$("openPanelFab").addEventListener("click",openCommandPanel);$("dockCommand").addEventListener("click",openCommandPanel);$("dockMap").addEventListener("click",closeCommandPanel);$("dockRegions").addEventListener("click",()=>setView(s.view==="nuts"?"municipality":"nuts"));$("closePanel").addEventListener("click",closeCommandPanel);load();}
 })();
