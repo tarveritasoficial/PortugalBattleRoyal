@@ -336,6 +336,7 @@ function render() {
   const m = {e: econ(k), rs: regionStats(k), district: DISTRICTS[(f.properties.DICO || "").slice(0, 2)] || "Portugal"};
   if (!mine) m.a = analyse(k, cur.attackMode);
   if (!mine && cur.attackOnly) {
+    if(cur.confirmStage&&cur.reviewSignature!==m.a.signature){cur.confirmStage=false;cur.staleReview=true;}
     root.classList.add("hidden");
     patch(root, "");
     document.querySelector(".map-wrap").classList.remove("dash-open");
@@ -357,7 +358,7 @@ function show(id) {
   const same = cur && cur.id === id;
   const {s} = P(), mine = s.owners.get(id) === s.player;
   const attackOnly = !mine;
-  cur = {id, tab: cur ? cur.tab : "resumo", expanded: same ? cur.expanded : (!mine || !phone()), open: same ? cur.open : new Set(), attackMode: "individual", attackOnly, confirm: attackOnly ? {type:"attack",at:Date.now()-1000} : null, mine: undefined};
+  cur = {id, tab: cur ? cur.tab : "resumo", expanded: same ? cur.expanded : (!mine || !phone()), open: same ? cur.open : new Set(), attackMode: "individual", attackOnly, confirm: attackOnly ? {type:"attack",at:Date.now()-1000} : null, confirmStage:false, staleReview:false, reviewSignature:null, planCache:new Map(), latestPlan:null, latestSignature:null, mine: undefined};
   if (attackOnly) root.classList.add("hidden");
   else {
     root.classList.remove("hidden");
@@ -386,7 +387,9 @@ function act(el) {
   if (a === "sec") { const key = el.dataset.sec; cur.open.has(key) ? cur.open.delete(key) : cur.open.add(key); return render(); }
   if (a === "goto") return P().mapClick(el.dataset.id);
   if (a === "upgrade") { cur.confirm = {type: "upgrade", at: Date.now()}; return render(); }
-  if (a === "attack-mode") { if (cur.confirm?.type === "attack" && (el.dataset.mode === "individual" || el.dataset.mode === "combined")) cur.attackMode = el.dataset.mode; return render(); }
+  if (a === "attack-mode") { if (cur.confirm?.type === "attack" && (el.dataset.mode === "individual" || el.dataset.mode === "combined")) { cur.attackMode = el.dataset.mode; cur.confirmStage=false; cur.staleReview=false; } return render(); }
+  if (a === "review-attack") { cur.confirmStage=true; cur.reviewSignature=cur.latestSignature; cur.staleReview=false; return render(); }
+  if (a === "back-review") { cur.confirmStage=false; cur.staleReview=false; return render(); }
   if (a === "attack") { cur.confirm = {type: "attack", at: Date.now()}; return render(); }
   if (a === "cancel") { if (cur.attackOnly) return close(); cur.confirm = null; return render(); }
   if (a === "do-upgrade") {
@@ -395,10 +398,14 @@ function act(el) {
     return;
   }
   if (a === "do-attack") {
-    if (!cur.confirm || Date.now() - cur.confirm.at < 350) return;
-    const k=cur.id,commitment=s.attackCommitment,mode=cur.attackMode,attackOnly=cur.attackOnly;
-    if (attackOnly) hide(); else { cur.confirm=null; render(); }
-    s.inspected=k;P().combinedAttack(k,commitment,mode);return;
+    if (!cur.confirm || !cur.confirmStage) return;
+    const k=cur.id,commitment=s.attackCommitment,mode=cur.attackMode;
+    const fresh=calculateAttackIntelligence(k,mode);
+    if(fresh.signature!==cur.reviewSignature){cur.confirmStage=false;cur.staleReview=true;render();return;}
+    s.inspected=k;
+    const result=P().combinedAttack(k,commitment,mode,fresh.plan);
+    if(result===undefined){cur.confirmStage=false;cur.staleReview=true;render();return;}
+    hide();return;
   }
 }
 
