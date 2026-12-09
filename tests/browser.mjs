@@ -167,6 +167,55 @@ const tests = {
     assert.equal(await page.locator("#diplomaticTerritoryInfo:not(.hidden)").count(), 0);
     assert.deepEqual(errors, []);
   },
+  async "faction territory selection highlights ownership and inspects without attacking"() {
+    const { page, errors } = await campaign("1106");
+    const ids = await page.evaluate(() => [...new Set(PBR.s.owners.values())]);
+    assert.equal(ids.length, 308);
+    const target = ids.find(id => id !== PBR.s.player);
+    const mainland = await page.evaluate(() => PBR.diplomacy.factionTerritoryStats(PBR.s.player));
+    assert.ok(mainland.total > 250 && mainland.total < 308, "Territory percentage should use mainland municipalities, not island municipalities");
+    await page.locator("#dockDiplomacy").click();
+    await page.locator("#diplomacyPanel.open").waitFor();
+    assert.equal(await page.locator(".dip-territory-faction").count(), 308, "Territory list should include every active faction, including the player");
+    await page.locator('.dip-territory-faction[data-id="' + target + '"]').click();
+    await page.locator("#diplomacyPanel.open").waitFor({ state: "detached" }).catch(async () => {
+      assert.equal(await page.locator("#diplomacyPanel.open").count(), 0);
+    });
+    const mapState = await page.evaluate(targetId => {
+      let selected = null, faded = null;
+      PBR.s.layer.eachLayer(layer => {
+        if (PBR.id(layer.feature) === targetId) selected = { color: layer.options.fillColor, opacity: layer.options.fillOpacity };
+        if (PBR.id(layer.feature) !== targetId && faded === null) faded = layer.options.fillOpacity;
+      });
+      return { mode: PBR.s.mapMode, faction: PBR.s.diplomaticFaction, selected, expected: PBR.col(targetId), faded };
+    }, target);
+    assert.equal(mapState.mode, "diplomatic");
+    assert.equal(mapState.faction, target);
+    assert.equal(mapState.selected.color, mapState.expected);
+    assert.ok(mapState.selected.opacity > mapState.faded, "Selected faction should be brighter than other factions");
+    const municipality = await page.evaluate(targetId => [...PBR.s.owners].find(([, owner]) => owner === targetId)[0], target);
+    const before = await page.evaluate(id => ({ owner: PBR.s.owners.get(id), attacks: PBR.s.attackSources.size }), municipality);
+    await page.evaluate(id => PBR.mapClick(id), municipality);
+    await page.locator("#diplomaticTerritoryInfo:not(.hidden)").waitFor();
+    const after = await page.evaluate(id => ({ owner: PBR.s.owners.get(id), attacks: PBR.s.attackSources.size, inspected: PBR.s.inspected }), municipality);
+    assert.equal(after.owner, before.owner, "Inspecting a municipality must not change ownership");
+    assert.equal(after.attacks, 0, "Inspecting a municipality must not prepare an attack");
+    assert.equal(after.inspected, municipality);
+    assert.match(await page.locator("#diplomaticTerritoryInfo").textContent(), /Controlo/);
+    const other = ids.find(id => id !== target && id !== PBR.s.player);
+    await page.locator("#dipMapFactionSelect").selectOption(other);
+    assert.equal(await page.evaluate(() => PBR.s.diplomaticFaction), other, "Map selector should switch factions without leaving the map");
+    await page.locator("#dipMapFactionSelect").selectOption("");
+    assert.equal(await page.evaluate(() => PBR.s.diplomaticFaction), null, "Overview option should clear faction highlighting");
+    await page.locator("#dockDiplomacy").click();
+    await page.locator("#diplomacyPanel.open").waitFor();
+    await page.locator('.dip-territory-filters [data-filter="mine"]').click();
+    assert.equal(await page.locator(".dip-territory-faction").count(), 1);
+    assert.equal(await page.locator(".dip-territory-faction").getAttribute("data-id"), "1106");
+    await page.locator('.dip-territory-filters [data-filter="all"]').click();
+    assert.equal(await page.locator(".dip-territory-faction").count(), 308);
+    assert.deepEqual(errors, []);
+  },
   async "search ignores accents and the start button stays on screen"() {
     const { page, errors } = await open();
     await page.locator("#factionSearch").fill("agueda");
