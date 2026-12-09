@@ -185,15 +185,18 @@ const tests = {
       const candidates = [...(s.neighbors.get(target) || [])].filter(k => k !== "1106").slice(0, 2);
       if (candidates.length !== 2) throw new Error("Test target needs two neighbouring source municipalities");
       for (const k of candidates) { s.owners.set(k, "1106"); s.military.set(k, 60); }
+      const eligible = PBR.buildAttackPlan(target, "1106", 100, null, "combined").eligibleAll;
+      eligible.forEach(k => { s.owners.set(k, "1106"); s.military.set(k, 60); });
       s.military.set(target, 70);
       PBR.setDifficulty("normal");
       const combined = PBR.aiPlanForTarget("1106", target);
       s.military.set(target, 20);
       const individual = PBR.aiPlanForTarget("1106", target);
-      return { combinedMode: combined?.mode, combinedSources: combined?.sources.length, individualMode: individual?.mode, individualSources: individual?.sources.length };
+      return { combinedMode: combined?.mode, combinedSources: combined?.sources.length, eligibleCount: eligible.length, individualMode: individual?.mode, individualSources: individual?.sources.length };
     });
     assert.equal(result.combinedMode, "combined");
-    assert.equal(result.combinedSources, 2, "AI combined attacks must include all eligible municipalities");
+    assert.ok(result.eligibleCount >= 2);
+    assert.equal(result.combinedSources, result.eligibleCount, "AI combined attacks must include all eligible municipalities");
     assert.equal(result.individualMode, "individual");
     assert.equal(result.individualSources, 1);
     assert.deepEqual(errors, []);
@@ -204,6 +207,9 @@ const tests = {
     const individual = page.locator('#muniDash [data-act="attack-mode"][data-mode="individual"]');
     const combined = page.locator('#muniDash [data-act="attack-mode"][data-mode="combined"]');
     await individual.waitFor();
+    assert.equal(await combined.getAttribute("aria-pressed"), "true", "Combined mode is the initial default");
+    await individual.click();
+    assert.equal(await page.evaluate(() => PBR.s.attackMode), "individual");
     assert.equal(await individual.getAttribute("aria-pressed"), "true");
     await combined.click();
     assert.equal(await page.evaluate(() => PBR.s.attackMode), "combined");
