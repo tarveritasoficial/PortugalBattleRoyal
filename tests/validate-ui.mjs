@@ -28,7 +28,7 @@ assert.match(game, /s\.selected=null;s\.inspected=k;buildAttackPlan\(k,s\.player
 assert.match(game, /function renderAttackTargets\(\)/, "An inspected enemy must render the combined attack panel");
 assert.match(game, /target-confirm-btn/, "The combined attack must have an explicit confirmation action");
 assert.match(game, /ATACAR /, "The panel must clearly identify the combined attack confirmation");
-assert.match(game, /function buildAttackPlan\(to,attacker=s\.player,percentage=s\.attackCommitment\)/, "Every eligible municipality calculates its own commitment percentage");
+assert.match(game, /function buildAttackPlan\(to,attacker=s\.player,percentage=s\.attackCommitment,sourceIds=null\)/, "Every eligible municipality calculates its own commitment percentage");
 assert.match(game, /data-combined-attack=/, "The panel must expose the combined attack action");
 assert.match(game, /function attackSourcesForTarget\(to,attacker=s\.player\)/, "All friendly municipalities with valid access to the target must be considered as attack sources");
 assert.match(game, /function executeCombinedAttack\(to,attacker,plan\)/, "Player and AI attacks must use the same combined-force resolver");
@@ -40,8 +40,8 @@ assert.match(game, /s\.selected=to;s\.inspected=to;refresh\(\)/, "A successful c
 assert.match(game, /if\(owner===s\.player\)\{s\.selected=k;s\.inspected=k\}/, "Selecting a player municipality must show its own statistics");
 assert.match(game, /function combinedAttack\(to,percentage=s\.attackCommitment\)/, "Player attacks use the selected percentage and shared resolver");
 assert.match(game, /active\.slice\(0,Math\.min\(96,active\.length\)\)/, "AI must process enough factions each cycle to create visible expansion");
-assert.match(game, /buildAttackPlan\(to,faction,percentage\)/, "AI uses the same percentage calculation as the player");
-assert.match(game, /function aiTactic\(faction\)/, "AI factions receive stable aggressive, balanced or defensive tactics");
+assert.match(game, /buildAttackPlan\(to,faction,percentage,sources\)/, "AI uses the same percentage calculation as the player");
+assert.match(game, /function aiTactic\(faction\)/, "AI tactic is derived from the selected difficulty");
 assert.match(game, /function aiCommitment\(faction,to\)/, "AI chooses tactical percentages per target");
 assert.match(game, /config\.minCommitment/, "AI commitment ranges must be difficulty-dependent");
 assert.match(game, /maxSourcesPerAttack/, "Difficulty must change the number of local municipalities coordinated in an attack");
