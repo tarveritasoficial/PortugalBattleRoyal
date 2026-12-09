@@ -126,8 +126,8 @@ function headHTML(k, m) {
 
 function attackModeSelector(plan) {
   return '<div class="md-attack-modes" role="group" aria-label="Modo de ataque">'+
-    '<button type="button" data-act="attack-mode" data-mode="individual" class="'+(plan.mode==="individual"?"active":"")+'" aria-pressed="'+(plan.mode==="individual")+'"><strong>INDIVIDUAL</strong><small>Mais forte · 1 município</small></button>'+
-    '<button type="button" data-act="attack-mode" data-mode="combined" class="'+(plan.mode==="combined"?"active":"")+'" aria-pressed="'+(plan.mode==="combined")+'"><strong>COMBINADO</strong><small>Todos os elegíveis</small></button></div>';
+    '<button type="button" data-act="attack-mode" data-mode="individual" aria-label="Ataque individual: usar apenas o município elegível mais forte" class="'+(plan.mode==="individual"?"active":"")+'" aria-pressed="'+(plan.mode==="individual")+'"><strong>INDIVIDUAL</strong><small>Mais forte · 1 município</small></button>'+
+    '<button type="button" data-act="attack-mode" data-mode="combined" aria-label="Ataque combinado: usar todos os municípios elegíveis" class="'+(plan.mode==="combined"?"active":"")+'" aria-pressed="'+(plan.mode==="combined")+'"><strong>COMBINADO</strong><small>Todos os elegíveis</small></button></div>';
 }
 
 function tabResumo(k, m) {
