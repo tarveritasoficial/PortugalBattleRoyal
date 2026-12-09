@@ -29,7 +29,7 @@ const adjust = (a,b,delta) => {
   if(!a||!b||a===b)return;
   const key=pairKey(a,b); state.relations.set(key,clamp(relation(a,b)+delta)); persist();
 };
-const treaty = (a,b) => state.treaties.get(pairKey(a,b)) || null;
+const treaty = (a,b) => { const current=state.treaties.get(pairKey(a,b)); return current&&Number(current.expiresAt)>elapsed()?current:null; };
 const atWar = (a,b) => state.wars.has(pairKey(a,b));
 const canAttack = (a,b) => !a || !b || a===b || !treaty(a,b);
 const elapsed = () => Number(game()?.elapsed)||0;
@@ -200,6 +200,8 @@ const aiCycle = () => {
 const getDiplomaticStatus = (a,b) => {
   if(!a||!b||a===b)return "peace";
   if(atWar(a,b))return "war";
+  const stored=state.treaties.get(pairKey(a,b));
+  if(stored&&Number(stored.expiresAt)<=elapsed()&&stored.type==="peace")return "war";
   const active=treaty(a,b);
   if(active&&Number(active.expiresAt)>elapsed()){
     if(active.type==="alliance")return "alliance";
@@ -268,7 +270,7 @@ const detailsHTML = id => {
 const render = () => {
   const s=game(),root=$("diplomacyPanel");if(!root||!s?.running)return;
   const counts=getDiplomaticCounts(),ids=filterFactionsByDiplomaticStatus(state.filter,state.search);
-  if(!state.selected||!ids.includes(state.selected))state.selected=ids[0]||filterFactionsByDiplomaticStatus("all")[0]||null;
+  if(!ids.length)state.selected=null;else if(!state.selected||!ids.includes(state.selected))state.selected=ids[0];
   $("dipCountAll").textContent=counts.all;
   for(const key of ["war","peace","nap","alliance"]){$("dipCount-"+key).textContent=counts[key];$("dipCount-"+key+"-tab").textContent=counts[key];}
   root.querySelectorAll("[data-dip-filter]").forEach(button=>{const active=button.dataset.dipFilter===state.filter;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
