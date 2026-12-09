@@ -344,14 +344,16 @@ const setMarkup = (id,html) => { const el=$(id); if(lastMarkup.get(el)!==html){l
 const renderTerritoryControls = () => {
   const s=game();if(!s?.running)return;
   const ids=territoryFilterFactions(),list=$("dipTerritoryFactionList");
+  document.querySelectorAll(".dip-territory-filters [data-filter]").forEach(button=>button.classList.toggle("active",button.dataset.filter===state.territoryFilter));
   if(list)list.innerHTML=ids.length?ids.map(territoryFactionRow).join(""):'<p class="dip-empty">Nenhuma facção neste filtro.</p>';
   const select=$("dipMapFactionSelect"),selected=s.diplomaticFaction||"";
+  select?.closest(".dip-map-picker")?.classList.toggle("hidden",s.mapMode!=="diplomatic");
   if(select){const options=ids.slice();if(selected&&!options.includes(selected))options.unshift(selected);
     select.innerHTML='<option value="">Visão diplomática completa</option>'+options.map(id=>'<option value="'+esc(id)+'">'+esc(name(id))+' · '+(territoryCounts().get(id)||0)+'</option>').join("");
     select.value=selected;
   }
   const summary=$("dipMapTerritorySummary");
-  if(summary){if(!selected){summary.classList.add("hidden");summary.innerHTML="";}else{
+  if(summary){if(!selected||s.mapMode!=="diplomatic"){summary.classList.add("hidden");if(!selected)summary.innerHTML="";}else{
     const stats=factionTerritoryStats(selected);
     summary.innerHTML='<div class="dip-map-summary-head"><i style="background:'+esc(window.PBR.col(selected))+'"></i><span><small>FAÇÃO EM DESTAQUE</small><strong>'+esc(name(selected))+'</strong></span><button type="button" data-dip-clear-map aria-label="Mostrar todas as facções">×</button></div><div class="dip-map-summary-stats"><span><b>'+stats.count+'</b><small>municípios</small></span><span><b>'+stats.percentage.toFixed(1)+'%</b><small>do continente</small></span><span><b>'+stats.components+'</b><small>áreas ligadas</small></span></div>';
     summary.classList.remove("hidden");
