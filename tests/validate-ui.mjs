@@ -56,7 +56,7 @@ assert.match(game, /BASE_REGEN:1\.15/, "Each municipality must use the shared 1.
 assert.match(game, /CAP_INCREASE:5/, "Capacity upgrades must add five maximum troops");
 assert.match(game, /s\.military\.set\(k,100\)/, "Every municipality must start with 100 troops");
 assert.match(game, /function territorialRegenerationBonus\(owned\)/, "Territorial regeneration must use one centralized threshold calculation");
-assert.match(game, /REGION_MILITARY_BONUS=1/, "A completed NUTS III region must add one local military regeneration point");
+assert.match(game, /NUTS3_BONUS:1/, "A completed NUTS III region must add one local military regeneration point");
 
 assert.match(game, /function regenerateMilitary\(\)/, "Military regeneration must be automatic");
 assert.match(game, /function factionCapacityStats\(owner\)/, "Faction saturation must be calculated from owned municipalities");
