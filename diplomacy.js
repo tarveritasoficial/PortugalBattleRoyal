@@ -217,11 +217,11 @@ const getDiplomaticCounts = () => {
   return counts;
 };
 const filterFactionsByDiplomaticStatus = (status="all",query="") => {
-  const q=String(query||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("pt-PT");
+  const q=String(query||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-PT");
   return factions().filter(id=>{
     if(id===game()?.player)return false;
     const matchesStatus=status==="all"||getDiplomaticStatus(game()?.player,id)===status;
-    const label=name(id).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("pt-PT");
+    const label=name(id).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-PT");
     return matchesStatus&&(!q||label.includes(q));
   }).sort((a,b)=>relation(game()?.player,b)-relation(game()?.player,a)||name(a).localeCompare(name(b),"pt-PT"));
 };
