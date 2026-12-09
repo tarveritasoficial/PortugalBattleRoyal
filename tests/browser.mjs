@@ -145,6 +145,8 @@ const tests = {
     await page.waitForSelector("#factionScreen", { state: "hidden" });
     assert.equal(await page.locator("#difficultyBadge:not(.hidden)").count(), 1);
     assert.equal(await page.locator("#difficultyName").textContent(), "FÁCIL");
+    const easyGarrisons = await page.evaluate(() => [...PBR.s.military].filter(([k]) => k !== PBR.s.player).map(([, troops]) => troops));
+    assert.ok(easyGarrisons.every(troops => troops >= 20 && troops <= 35), "Easy opponents should start weaker, without giving the AI extra troops");
     assert.deepEqual(errors, []);
   },
   async "taps select municipalities in both map views"() {
