@@ -25,11 +25,11 @@ console.log(`UI validation passed: ${referencedIds.length} referenced IDs exist;
 
 
 assert.match(game, /s\.selected=null;s\.inspected=k;buildAttackPlan\(k,s\.player\)/, "Tapping an enemy must prepare a local attack plan");
-assert.match(game, /function renderAttackTargets\(\)/, "An inspected enemy must render the combined attack panel");
-assert.match(game, /target-confirm-btn/, "The combined attack must have an explicit confirmation action");
-assert.match(game, /ATACAR /, "The panel must clearly identify the combined attack confirmation");
+assert.match(game, /function renderAttackTargets\(\)/, "The legacy command drawer renderer must remain available for friendly target selection");
+assert.match(dashboard, /data-act="attack"/, "The attack-only panel must expose an explicit attack action");
+assert.match(dashboard, /ATACAR/, "The attack-only panel must clearly identify the attack action");
 assert.match(game, /function buildAttackPlan\(to,attacker=s\.player,percentage=s\.attackCommitment,sourceIds=null,mode=s\.attackMode\)/, "Every eligible municipality calculates its own commitment percentage");
-assert.match(game, /data-combined-attack=/, "The panel must expose the combined attack action");
+assert.match(dashboard, /data-act="attack-mode"/, "The panel must expose the individual and combined attack choices");
 assert.match(game, /function attackSourcesForTarget\(to,attacker=s\.player\)/, "All friendly municipalities with valid access to the target must be considered as attack sources");
 assert.match(game, /function executeCombinedAttack\(to,attacker,plan\)/, "Player and AI attacks must use the same combined-force resolver");
 assert.match(game, /committed=Math\.floor\(available\*commitment\/100\)/, "Each source rounds its own committed troops down independently");
@@ -47,7 +47,7 @@ assert.match(game, /config\.minCommitment/, "AI commitment ranges must be diffic
 assert.match(game, /buildAttackPlan\(to,faction,percentage,null,"combined"\)/, "AI combined attacks must include every eligible local municipality");
 assert.match(game, /function setAttackMode\(mode\)/, "Player must be able to choose Individual or Combined attack mode");
 assert.match(game, /tieBreak,tiedSources/, "Individual attacks must expose exact-tie random selection for validation");
-assert.match(game, /data-combined-attack=/, "Enemy inspection must expose one clear attack action");
+assert.match(dashboard, /function enemyAttackPanelHTML\(k, m\)/, "Enemy inspection must expose one clear attack action");
 assert.match(game, /MILITARY_MAX=100/, "Each municipality must have a military cap of 100");
 assert.match(game, /MILITARY_BASE_REGEN=1/, "Each municipality must regenerate one military point per second");
 assert.match(game, /REGION_MILITARY_BONUS=1/, "A completed NUTS III region must add one local military regeneration point");
@@ -60,7 +60,7 @@ assert.match(html, /dashboard\.css\?v=20261209-attackdialog1/, "The dashboard st
 assert.match(game, /function regionCompletedBy\(region,owner\)/, "The regional military bonus must require full regional ownership");
 assert.match(game, /function factionRegionStats\(owner\)/, "Faction-wide NUTS III completion and partial progress must use live map ownership");
 const dashboard = await readFile(new URL("../dashboard.js", import.meta.url), "utf8");
-assert.match(dashboard, /attackModeSelector\(a\.plan\)/, "Individual / Combined choices must be rendered inside the attack dialog");
+assert.match(dashboard, /attackModeSelector\(plan\)/, "Individual / Combined choices must be rendered in the enemy attack panel and confirmation dialog");
 assert.match(dashboard, /function enemyAttackPanelHTML\(k, m\)/, "Enemy taps must render a dedicated attack-only panel");
 assert.match(dashboard, /patch\(root, enemyAttackPanelHTML\(k, m\)\)/, "Enemy taps must bypass municipality details and tabs");
 assert.match(dashboard, /s\.owners\.get\(cur\.id\) !== s\.player \|\| cur\.confirm\?\.type === "attack"/, "Attack mode must be selectable immediately on the enemy attack panel and in confirmation");
