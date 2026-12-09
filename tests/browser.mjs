@@ -162,7 +162,7 @@ const tests = {
     await page.locator("#diplomaticTerritoryInfo:not(.hidden)").waitFor();
     assert.match(await page.locator("#diplomaticTerritoryInfo").textContent(), /Em guerra/);
     assert.equal(await page.evaluate(() => PBR.s.inspected), war);
-    await page.locator("#muniDashModal [data-act=\"cancel\"]").click();
+    assert.equal(await page.locator("#muniDashModal:not(.hidden)").count(), 0, "Diplomatic inspection must not open the municipality dashboard");
     await page.locator('[data-map-mode="standard"]').click();
     assert.equal(await page.locator("#diplomaticTerritoryInfo:not(.hidden)").count(), 0);
     assert.deepEqual(errors, []);
