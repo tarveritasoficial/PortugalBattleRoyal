@@ -201,6 +201,7 @@ const tests = {
     const after = await page.evaluate(id => ({ owner: PBR.s.owners.get(id), attacks: PBR.s.attackSources.size, inspected: PBR.s.inspected }), municipality);
     assert.equal(after.owner, before.owner, "Inspecting a municipality must not change ownership");
     assert.equal(after.attacks, 0, "Inspecting a municipality must not prepare an attack");
+    assert.equal(await page.locator("#attackTargets [data-target]").count(), 0, "Diplomatic inspection must not render attack targets");
     assert.equal(after.inspected, municipality);
     assert.match(await page.locator("#diplomaticTerritoryInfo").textContent(), /Controlo/);
     const playerId = await page.evaluate(() => PBR.s.player);
