@@ -390,7 +390,7 @@ Object.assign(tests, {
     await page.evaluate(()=>{PBR.s.military.set("1106",3);PBR.s.military.set("1107",90);PBR.mapClick("1107")});
     assert.ok(await attack.isEnabled(),"A player may launch an under-strength attack and accept the loss");
     await page.locator('.md-tab[data-tab="mil"]').click();
-    assert.match(await page.locator(".md-body").textContent(),/faltam \d+ soldados/);
+    assert.match(await page.locator(".md-body").textContent(),/[Ff]altam \d+ soldados/);
     assert.match(await page.locator(".md-body").textContent(),/70%/);
     await page.evaluate(()=>PBR.mapClick("0205"));
     assert.ok(await attack.isDisabled());
