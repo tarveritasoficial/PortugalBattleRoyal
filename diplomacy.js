@@ -218,8 +218,8 @@ const getDiplomaticCounts = () => {
   }
   return counts;
 };
-const neighbouringFactionCounts = () => { const s=game(),counts=new Map();if(!s?.player)return counts;for(const [territory,owner] of s.owners){if(owner!==s.player)continue;for(const neighbour of s.neighbors.get(territory)||[]){const faction=s.owners.get(neighbour);if(faction&&faction!==s.player)counts.set(faction,(counts.get(faction)||0)+1)}}return counts; }; const getNeighbouringFactions = () => [...neighbouringFactionCounts()].map(([id,borders])=>({id,borders,territories:territoryCounts().get(id)||0,status:getDiplomaticStatus(game()?.player,id)})).sort((a,b)=>b.borders-a.borders||name(a.id).localeCompare(name(b.id),"pt-PT")); const filterFactionsByDiplomaticStatus = (status="all",query="") => {
-  const neighbours=state.neighboursOnly?neighbouringFactionCounts():null; const q=String(query||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-PT");
+const neighbouringFactionCounts = () => { const s=game(),counts=new Map();if(!s?.player)return counts;for(const [territory,owner] of s.owners){if(owner!==s.player)continue;for(const neighbour of s.neighbors.get(territory)||[]){const faction=s.owners.get(neighbour);if(faction&&faction!==s.player)counts.set(faction,(counts.get(faction)||0)+1)}}return counts; }; const getNeighbouringFactions = () => [...neighbouringFactionCounts()].map(([id,borders])=>({id,borders,territories:territoryCounts().get(id)||0,status:getDiplomaticStatus(game()?.player,id)})).sort((a,b)=>b.borders-a.borders||name(a.id).localeCompare(name(b.id),"pt-PT")); const filterFactionsByDiplomaticStatus = (status="all",query="",neighboursOnly=false) => {
+  const neighbours=neighboursOnly?neighbouringFactionCounts():null; const q=String(query||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-PT");
   return factions().filter(id=>{
     if(id===game()?.player)return false; if(neighbours&&!neighbours.has(id))return false;
     const matchesStatus=status==="all"||getDiplomaticStatus(game()?.player,id)===status;
@@ -269,7 +269,7 @@ const detailsHTML = id => {
 };
 const render = () => {
   const s=game(),root=$("diplomacyPanel");if(!root||!s?.running)return;
-  const counts=getDiplomaticCounts(),neighbours=neighbouringFactionCounts().size,ids=filterFactionsByDiplomaticStatus(state.filter,state.search);
+  const counts=getDiplomaticCounts(),neighbours=neighbouringFactionCounts().size,ids=filterFactionsByDiplomaticStatus(state.filter,state.search,state.neighboursOnly);
   if(!ids.length)state.selected=null;else if(!state.selected||!ids.includes(state.selected))state.selected=ids[0];
   $("dipCountAll").textContent=counts.all; const nb=$("dipNeighboursFilter");if(nb){nb.classList.toggle("active",state.neighboursOnly);nb.setAttribute("aria-pressed",String(state.neighboursOnly));nb.innerHTML='VIZINHAS <b>'+neighbours+'</b>';}const nh=$("dipNeighbourHint");if(nh)nh.textContent=state.neighboursOnly?"A mostrar apenas facções com fronteira terrestre contigo.":"A mostrar todas as facções.";
   for(const key of ["war","peace","nap","alliance"]){$("dipCount-"+key).textContent=counts[key];$("dipCount-"+key+"-tab").textContent=counts[key];}
