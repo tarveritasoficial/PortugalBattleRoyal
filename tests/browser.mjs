@@ -172,7 +172,20 @@ const tests = {
     const ids = await page.evaluate(() => [...new Set(PBR.s.owners.values())]);
     assert.equal(ids.length, 308);
     const playerId = await page.evaluate(() => PBR.s.player);
-    const target = ids.find(id => id !== playerId);
+    const enemies = ids.filter(id => id !== playerId);
+    const [warId, napId, allianceId] = enemies;
+    await page.evaluate(({ warId, napId, allianceId }) => {
+      const player = PBR.s.player, key = (x, y) => [String(x), String(y)].sort().join("::");
+      PBR.diplomacy.importState({
+        relations: [[key(player, allianceId), 40]],
+        treaties: [
+          [key(player, napId), { id: "territory-nap", a: player, b: napId, type: "nap", createdAt: 0, expiresAt: 180 }],
+          [key(player, allianceId), { id: "territory-alliance", a: player, b: allianceId, type: "alliance", createdAt: 0, expiresAt: 240 }]
+        ],
+        wars: [key(player, warId)], proposals: [], history: [], cooldowns: [], brokenTreaties: []
+      });
+    }, { warId, napId, allianceId });
+    const target = warId;
     const mainland = await page.evaluate(() => PBR.diplomacy.factionTerritoryStats(PBR.s.player));
     assert.ok(mainland.total > 250 && mainland.total < 308, "Territory percentage should use mainland municipalities, not island municipalities");
     await page.locator("#dockDiplomacy").click();
@@ -215,6 +228,17 @@ const tests = {
     await page.locator('.dip-territory-filters [data-filter="mine"]').click();
     assert.equal(await page.locator(".dip-territory-faction").count(), 1);
     assert.equal(await page.locator(".dip-territory-faction").getAttribute("data-id"), "1106");
+    await page.locator('.dip-territory-filters [data-filter="war"]').click();
+    assert.equal(await page.locator(".dip-territory-faction").count(), 1);
+    assert.equal(await page.locator(".dip-territory-faction").getAttribute("data-id"), warId);
+    await page.locator('.dip-territory-filters [data-filter="nap"]').click();
+    assert.equal(await page.locator(".dip-territory-faction").count(), 1);
+    assert.equal(await page.locator(".dip-territory-faction").getAttribute("data-id"), napId);
+    await page.locator('.dip-territory-filters [data-filter="alliance"]').click();
+    assert.equal(await page.locator(".dip-territory-faction").count(), 1);
+    assert.equal(await page.locator(".dip-territory-faction").getAttribute("data-id"), allianceId);
+    await page.locator('.dip-territory-filters [data-filter="peace"]').click();
+    assert.equal(await page.locator(".dip-territory-faction").count(), 304);
     await page.locator('.dip-territory-filters [data-filter="all"]').click();
     assert.equal(await page.locator(".dip-territory-faction").count(), 308);
     assert.deepEqual(errors, []);
