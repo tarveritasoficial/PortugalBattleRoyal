@@ -215,6 +215,9 @@ const tests = {
     await combined.click();
     assert.equal(await page.evaluate(() => PBR.s.attackMode), "combined", "the mode is local to this target");
     assert.equal(await combined.getAttribute("aria-pressed"), "true");
+    await page.locator('#muniDash [data-act="tab"][data-tab="eco"]').click();
+    assert.equal(await individual.isVisible(), true, "attack mode choices must remain visible on every enemy tab");
+    assert.equal(await combined.getAttribute("aria-pressed"), "true", "the selected mode must persist while inspecting the same target");
     assert.equal(await page.locator('#muniDash input[type="checkbox"]').count(), 0, "Municipality participation must not be manually selectable");
     assert.deepEqual(errors, []);
   },
