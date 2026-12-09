@@ -117,7 +117,7 @@ const tests = {
       return name.normalize("NFD") !== name;
     }));
     assert.ok(accented, "Test data should include a municipality name with diacritics");
-    const plainName = await page.evaluate(id => PBR.nm(PBR.s.byId.get(id)).normalize("NFD").replace(/[\\u0300-\\u036f]/g, ""), accented);
+    const plainName = await page.evaluate(id => PBR.nm(PBR.s.byId.get(id)).normalize("NFD").replace(/[\u0300-\u036f]/g, ""), accented);
     await page.locator("#dipFactionSearch").fill(plainName);
     assert.equal(await page.locator(".dip-faction").count(), 1, "Search should match names without requiring accents");
     await page.locator("[data-dip-close]").click();
