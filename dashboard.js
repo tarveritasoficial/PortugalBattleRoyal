@@ -46,7 +46,7 @@ function econ(k) {
   const since = s.militaryCapSince.get(k), target = s.militaryTransferTarget.get(k);
   return {mil, cap, rr, perSec, perMin: perSec * 60, pct: cap ? Math.min(100, mil / cap * 100) : 0, full, remaining: Math.max(0, cap - mil),
     eta: full ? 0 : live ? (cap - mil) / perSec : Infinity, paused: s.paused,
-    generated: s.generated.get(k) || 0, received: s.received.get(k) || 0, spent: s.spent.get(k) || 0,
+    generated: s.generated.get(k) || 0, received: s.received.get(k) || 0, transferred: s.transferred.get(k) || 0, spent: s.spent.get(k) || 0,
     transferTo: target, transferIn: since !== undefined && full && !target ? Math.max(0, MILITARY_CAP_WAIT - (s.elapsed - since)) : null};
 }
 function attackStateSignature(k, mode, percentage) {
@@ -216,7 +216,7 @@ function tabEco(k, m) {
   return (mine ? sec("gen", "MILITARY REGENERATION BREAKDOWN", regenerationBreakdown(k)) : sec("gen", "Regeneração", note("A força deste município regenera automaticamente até à sua capacidade individual."))) +
     sec("cap", "Capacidade", row(mine ? "Pontos atuais" : "Defesa atual", fmt(e.mil) + " / " + fmt(e.cap)) + bar(e.pct, e.full ? "full" : "") + row("Capacidade restante", fmt(e.remaining)) + row("Tempo até ao limite", e.full ? "já no limite" : e.paused ? "em pausa" : fmtTime(e.eta)) + row("Progresso", e.pct.toFixed(1) + "%") +
       note(e.full ? (e.transferTo ? "Município no limite: a sobra é enviada para um vizinho aliado." : e.transferIn !== null ? "No limite. Se não for usado, transfere a sobra para um vizinho aliado em " + e.transferIn + "s." : "No limite sem vizinho aliado que a possa receber.") : "A regeneração para automaticamente no limite.")) +
-    sec("tot", "Acumulado desde o início", row("Gerado por regeneração", fmt(e.generated)) + row("Recebido por transferência", fmt(e.received)) + row("Gasto (ataques e melhorias)", fmt(e.spent)) + note("Os contadores seguem este município durante toda a partida, mesmo que mude de dono."), false);
+    sec("tot", "Acumulado desde o início", row("Gerado por regeneração", fmt(e.generated)) + row("Enviado por transferência", fmt(e.transferred)) + row("Recebido por transferência", fmt(e.received)) + row("Gasto (ataques e melhorias)", fmt(e.spent)) + note("Os contadores seguem este município durante toda a partida, mesmo que mude de dono."), false);
 }
 
 function tabMil(k, m) {
