@@ -85,6 +85,8 @@ assert.equal(dip.canAttack("A","C"), true, "NAP does not block attacks against t
 assert.equal(dip.relation("A","B"), 10, "Accepting a NAP improves the shared relationship score");
 
 s.elapsed = 181;
+assert.equal(dip.canAttack("A","B"), true, "Expired treaty stops blocking attacks immediately at the game-clock boundary");
+assert.equal(dip.getDiplomaticStatus("A","B"), "peace", "Expired NAP is reclassified before cleanup runs");
 dip.expire();
 assert.equal(dip.treaty("A","B"), null, "NAP expires using the game clock");
 assert.equal(dip.canAttack("A","B"), true, "Attacks resume after treaty expiration");
