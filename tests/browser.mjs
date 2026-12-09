@@ -168,7 +168,7 @@ const tests = {
     assert.deepEqual(errors, []);
   },
   async "faction territory selection highlights ownership and inspects without attacking"() {
-    const { page, errors } = await campaign("1106");
+    const { page, errors } = await campaign("1106", undefined, true);
     const ids = await page.evaluate(() => [...new Set(PBR.s.owners.values())]);
     assert.equal(ids.length, 308);
     const playerId = await page.evaluate(() => PBR.s.player);
