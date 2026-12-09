@@ -471,6 +471,36 @@ const confirmAttack = async page => {
 const owner = (page, k) => page.evaluate(k => PBR.s.owners.get(k) === PBR.s.player ? "player" : PBR.s.owners.get(k), k);
 
 Object.assign(tests, {
+  async "tactical preview compares both modes, stabilises ties and invalidates stale confirmation"() {
+    const {page,errors}=await campaign("1106",DESKTOP,true);
+    const setup=await page.evaluate(()=>{
+      const s=PBR.s,target="1107",sources=[...(s.neighbors.get(target)||[])];
+      if(sources.length<2)throw new Error("Tactical preview test needs at least two eligible sources");
+      for(const k of sources){s.owners.set(k,s.player);s.military.set(k,100)}
+      s.military.set(target,20);s.attackCommitment=70;
+      clearInterval(s.tickTimer);clearInterval(s.aiTimer);
+      Math.random=()=>0.1;PBR.refresh();PBR.mapClick(target);
+      return sources;
+    });
+    const dialog=modalOpen(page);await dialog.waitFor();
+    let text=await dialog.textContent();
+    for(const label of ["EXPECTED VICTORY","EXPOSIÇÃO DEFENSIVA","EFICIÊNCIA DO ATAQUE","COMPARAÇÃO DE ATAQUES","INDIVIDUAL","COMBINADO"])assert.ok(text.includes(label),label+" must be visible");
+    const selectedBefore=await dialog.locator(".md-src").first().textContent();
+    await page.evaluate(()=>{Math.random=()=>0.99;PBR.refresh()});
+    const selectedAfter=await dialog.locator(".md-src").first().textContent();
+    assert.equal(selectedAfter,selectedBefore,"an equal-strength Individual tie must not change during a refresh");
+    await dialog.locator('[data-act="attack-mode"][data-mode="combined"]').click();
+    assert.equal(await dialog.locator(".md-exposure-row").count(),setup.length,"Combined must include every eligible municipality");
+    await dialog.locator('[data-act="review-attack"]').click();
+    await page.evaluate(source=>{PBR.s.military.set(source,101);PBR.refresh()},setup[0]);
+    assert.match(await dialog.textContent(),/As tropas, a propriedade ou a elegibilidade mudaram/);
+    assert.equal(await dialog.locator('[data-act="do-attack"]').count(),0,"stale forecast must not retain the final confirmation button");
+    await confirmAttack(page);
+    assert.equal(await owner(page,"1107"),"player");
+    const spent=await page.evaluate(sources=>sources.reduce((n,k)=>n+(PBR.s.spent.get(k)||0),0),setup);
+    assert.ok(spent>0,"the reviewed combined plan must execute after re-confirmation");
+    assert.deepEqual(errors,[]);
+  },
   async "tapping a friendly municipality on a phone opens its dashboard without moving the map"() {
     const { page, errors } = await campaign("1106", undefined, true);
     await tapPlace(page, PLACES.lisboa);
