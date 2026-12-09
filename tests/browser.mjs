@@ -697,10 +697,11 @@ Object.assign(tests, {
     const ecoText=await page.locator(".md-body").textContent();
     assert.match(ecoText,/Base municipal/);
     assert.match(ecoText,/Conclusão NUTS III/);
+    assert.match(ecoText,/Expansão territorial/);
     assert.match(ecoText,/Saturação da facção/);
     assert.match(ecoText,/Total calculado/);
     assert.equal(state.rr.total,state.rr.breakdown.total);
-    assert.ok(Math.abs(state.rr.total-(state.rr.base+state.rr.bonus)*state.rr.multiplier)<1e-9);
+    assert.ok(Math.abs(state.rr.total-(state.rr.base+state.rr.bonus+state.rr.territorialBonus)*state.rr.multiplier)<1e-9);
     await page.evaluate(()=>PBR.mapClick("1107"));
     await page.locator("#muniDashModal:not(.hidden)").waitFor();
     assert.equal(await page.locator("#muniDash:not(.hidden)").count(),0);
