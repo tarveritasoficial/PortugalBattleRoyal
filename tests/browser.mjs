@@ -223,7 +223,7 @@ const tests = {
     assert.equal(await dialog.isVisible(),true);
     assert.equal(await combined.getAttribute("aria-pressed"),"true");
     assert.equal(await page.evaluate(()=>PBR.s.attackMode),"combined","local selection must not mutate engine default");
-    await page.waitForTimeout(400);await dialog.locator('[data-act="do-attack"]').click();
+    await page.waitForTimeout(400);await confirmAttack(page);
     const result=await page.evaluate(sources=>({owner:PBR.s.owners.get("1107"),spent:sources.map(k=>PBR.s.spent.get(k)||0)}),expected.sources);
     assert.equal(result.owner,"1106");assert.ok(result.spent.every(value=>value>0));
     assert.deepEqual(errors,[]);
@@ -292,7 +292,7 @@ const tests = {
     await page.locator("#muniDashModal:not(.hidden)").waitFor();
     await page.locator('#muniDashModal [data-act="attack-mode"][data-mode="combined"]').click();
     await page.waitForTimeout(400);
-    await page.locator('#muniDashModal [data-act="do-attack"]:not([disabled])').click();
+    await confirmAttack(page);
     assert.equal(await page.locator("#panelOwned").textContent(),"2");
     await page.locator("#pauseBtn").click();
     const snapshot=()=>page.evaluate(()=>["panelOwned","factionsStat","ranking"].map(id=>document.getElementById(id).textContent));
@@ -417,7 +417,7 @@ const tests = {
       document.querySelector('#muniDashModal [data-act="attack-mode"][data-mode="combined"]').click();
     });
     await page.waitForTimeout(400);
-    await page.locator('#muniDashModal [data-act="do-attack"]:not([disabled])').click();
+    await confirmAttack(page);
     const after = await fills();
     assert.equal(after["1107"], after["1106"]);
     assert.ok(after.TESTE.includes(after["1106"]), "Conquered region border must take the faction colour");
@@ -431,10 +431,10 @@ const tests = {
     await target.click();
     const attackPanel=page.locator("#muniDashModal:not(.hidden)");
     await attackPanel.waitFor();
-    assert.ok(await attackPanel.locator('[data-act="do-attack"]').isEnabled());
+    assert.ok(await attackPanel.locator('[data-act="review-attack"]').isEnabled());
     await page.locator('#muniDashModal [data-act="attack-mode"][data-mode="combined"]').click();
     await page.waitForTimeout(400);
-    await page.locator('#muniDashModal [data-act="do-attack"]:not([disabled])').click();
+    await confirmAttack(page);
     assert.equal(await page.locator("#panelOwned").textContent(), "2");
     assert.deepEqual(errors, []);
   },
@@ -464,6 +464,10 @@ const tests = {
 
 const DESKTOP = { viewport: { width: 1280, height: 800 } };
 const modalOpen = page => page.locator("#muniDashModal:not(.hidden)");
+const confirmAttack = async page => {
+  await page.locator("#muniDashModal [data-act='review-attack']:not([disabled])").click();
+  await page.locator("#muniDashModal [data-act='do-attack']:not([disabled])").click();
+};
 const owner = (page, k) => page.evaluate(k => PBR.s.owners.get(k) === PBR.s.player ? "player" : PBR.s.owners.get(k), k);
 
 Object.assign(tests, {
@@ -612,17 +616,17 @@ Object.assign(tests, {
     const {page,errors}=await campaign("1106",DESKTOP,true);
     await page.evaluate(()=>{PBR.s.military.set("1106",3);PBR.s.military.set("1107",90);PBR.mapClick("1107")});
     let dialog=modalOpen(page);await dialog.waitFor();
-    assert.ok(await dialog.locator('[data-act="do-attack"]').isEnabled());
-    assert.doesNotMatch(await dialog.textContent(),/fronteira terrestre|Defesa inimiga|90/);
+    assert.ok(await dialog.locator('[data-act="review-attack"]').isEnabled());
+    assert.doesNotMatch(await dialog.textContent(),/fronteira terrestre|Informação sobre o inimigo|Proprietário/);
     await dialog.locator('[data-act="cancel"]').click();
     await page.evaluate(()=>PBR.mapClick("0205"));
     dialog=modalOpen(page);await dialog.waitFor();
-    assert.ok(await dialog.locator('[data-act="do-attack"]').isDisabled());
-    assert.match(await dialog.textContent(),/Ataque indisponível/);
+    assert.ok(await dialog.locator('[data-act="review-attack"]').isDisabled());
+    assert.match(await dialog.textContent(),/INSUFFICIENT TROOPS/);
     await dialog.locator('[data-act="cancel"]').click();
     await page.evaluate(()=>PBR.mapClick("1107"));
     await page.locator("#pauseBtn").evaluate(b=>b.click());
-    await page.waitForFunction(()=>document.querySelector('#muniDashModal [data-act="do-attack"]')?.disabled);
+    await page.waitForFunction(()=>document.querySelector('#muniDashModal [data-act="review-attack"]')?.disabled);
     assert.equal(await owner(page,"1107"),"1107");
     assert.deepEqual(errors,[]);
   },
