@@ -87,7 +87,7 @@ function restoreSavedGame(){
  s.militaryTransferTarget=new Map((Array.isArray(saved.militaryTransferTarget)?saved.militaryTransferTarget:[]).filter(row=>Array.isArray(row)&&row.length===2&&s.byId.has(row[0])&&s.byId.has(row[1])));
  s.generated=new Map(validEntries(saved.generated||[])?saved.generated:[]);s.spent=new Map(validEntries(saved.spent||[])?saved.spent:[]);s.received=new Map(validEntries(saved.received||[])?saved.received:[]);
  s.view=saved.view==="nuts"?"nuts":"municipality";s.selected=s.owners.get(saved.selected)===s.player?saved.selected:s.player;
- s.inspected=s.byId.has(saved.inspected)?saved.inspected:s.player;s.lastAttacker=saved.lastAttacker||null;
+ s.inspected=s.byId.has(saved.inspected)?saved.inspected:s.player;s.lastAttacker=s.byId.has(saved.lastAttacker)?saved.lastAttacker:null;
  s.running=true;s.paused=true;document.body.classList.add("diplomacy-active");
  $("difficultyBadge").classList.remove("hidden");$("difficultyName").textContent=getDifficultyConfig().label;
  $("factionScreen").classList.add("is-hidden");$("mapInstruction").classList.add("hidden");
@@ -97,8 +97,8 @@ function restoreSavedGame(){
  $("speedSelect").value=String(s.speed);$("pauseBtn").textContent="▶ Continuar";
  $("turnStat").textContent="DIA "+(Math.floor(s.elapsed/60)+1);
  document.querySelectorAll(".view-btn").forEach(button=>button.classList.toggle("active",button.dataset.view===s.view));$("dockRegions").classList.toggle("active",s.view==="nuts");if(s.view==="nuts")buildRegions();
- if(saved.diplomacy&&window.PBR?.diplomacy?.importState)window.PBR.diplomacy.importState(saved.diplomacy);
- else window.PBR?.diplomacy?.initialize?.();
+ const diplomacyRestored=!!(saved.diplomacy&&window.PBR?.diplomacy?.importState?.(saved.diplomacy));
+ if(!diplomacyRestored)window.PBR?.diplomacy?.initialize?.();
  refresh();clearInterval(s.tickTimer);clearInterval(s.aiTimer);
  s.tickTimer=setInterval(tick,1000);s.aiTimer=setInterval(ai,aiInterval());
  toast("Campanha restaurada · partida em pausa.");
