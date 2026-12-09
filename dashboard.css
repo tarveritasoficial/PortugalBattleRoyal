@@ -239,3 +239,13 @@
  .dip-stats>div{padding:6px}
  .diplomacy-notice{top:calc(65px + env(safe-area-inset-top));font-size:10px}
 }
+
+.dip-faction.hostile{border-left:3px solid #d45d5d}
+.dip-faction.unfriendly{border-left:3px solid #d99a55}
+.dip-faction.neutral{border-left:3px solid #8997a7}
+.dip-faction.friendly{border-left:3px solid #65ad83}
+.dip-faction.allied,.dip-faction.agreement{border-left:3px solid #6ca9df}
+.dip-faction.hostile .dip-faction-name small{color:#ffaaa3}
+.dip-faction.unfriendly .dip-faction-name small{color:#e8b47c}
+.dip-faction.friendly .dip-faction-name small{color:#9ed4b0}
+.dip-faction.agreement .dip-faction-name small{color:#9cccf2}
