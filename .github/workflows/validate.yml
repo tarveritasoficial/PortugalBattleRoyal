@@ -26,5 +26,6 @@ jobs:
           node tests/validate-map.mjs
           node tests/validate-adjacency.mjs
           node tests/validate-ui.mjs
+          node tests/diplomacy.mjs
       - name: Run browser regression tests
         run: node tests/browser.mjs
