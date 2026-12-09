@@ -414,8 +414,10 @@ const tests = {
       PBR.s.military.set("1106",100);PBR.s.military.set("1107",20);
       document.getElementById("pauseBtn").click(); // resume first: the attack button renders disabled while paused
       document.querySelector('[data-target="1107"]').click();
-      document.querySelector('[data-combined-attack="1107"]').click();
+      document.querySelector('#muniDashModal [data-act="attack-mode"][data-mode="combined"]').click();
     });
+    await page.waitForTimeout(400);
+    await page.locator('#muniDashModal [data-act="do-attack"]:not([disabled])').click();
     const after = await fills();
     assert.equal(after["1107"], after["1106"]);
     assert.ok(after.TESTE.includes(after["1106"]), "Conquered region border must take the faction colour");
@@ -427,8 +429,12 @@ const tests = {
     const target = page.locator('#attackTargets [data-target="4802"]');
     assert.match(await target.textContent(), /POR MAR/);
     await target.click();
-    assert.match(await page.locator("#attackTargets").textContent(), /PODES ATACAR/);
-    await page.locator('#attackTargets [data-combined-attack]:not([disabled])').click();
+    const attackPanel=page.locator("#muniDashModal:not(.hidden)");
+    await attackPanel.waitFor();
+    assert.ok(await attackPanel.locator('[data-act="do-attack"]').isEnabled());
+    await page.locator('#muniDashModal [data-act="attack-mode"][data-mode="combined"]').click();
+    await page.waitForTimeout(400);
+    await page.locator('#muniDashModal [data-act="do-attack"]:not([disabled])').click();
     assert.equal(await page.locator("#panelOwned").textContent(), "2");
     assert.deepEqual(errors, []);
   },
