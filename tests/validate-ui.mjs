@@ -24,12 +24,15 @@ for (const required of ["map", "sidePanel", "startBtn", "pauseBtn", "restartBtn"
 console.log(`UI validation passed: ${referencedIds.length} referenced IDs exist; ${uniqueIds.size} unique HTML IDs.`);
 
 
-assert.match(game, /s\.selected=null;s\.inspected=k;buildAttackPlan\(k,s\.player\)/, "Tapping an enemy must open its attack statistics and prepare a combined attack");
+assert.match(game, /s\.selected=null;s\.inspected=k;buildAttackPlan\(k,s\.player\)/, "Tapping an enemy must prepare an attack without exposing target statistics");
+assert.match(game, /Painel de ataque aberto\. Escolhe Individual ou Combinado\./, "The command panel must not display enemy statistics");
+assert.match(game, /Escolhe Individual ou Combinado no painel de ataque\./, "Enemy tap feedback must point to the attack-only panel");
+assert.match(game, /Território inimigo · Toca para abrir o painel de ataque/, "Enemy hover tooltips must not expose target statistics");
 assert.match(game, /function renderAttackTargets\(\)/, "An inspected enemy must render the combined attack panel");
-assert.match(game, /target-confirm-btn/, "The combined attack must have an explicit confirmation action");
-assert.match(game, /ATACAR /, "The panel must clearly identify the combined attack confirmation");
+assert.match(game, /PREPARAR ATAQUE/, "Friendly target buttons must open the attack panel");
+assert.match(game, /Painel de ataque aberto/, "Enemy selection must not show target statistics");
 assert.match(game, /function buildAttackPlan\(to,attacker=s\.player,percentage=s\.attackCommitment,sourceIds=null,mode=s\.attackMode\)/, "Every eligible municipality calculates its own commitment percentage");
-assert.match(game, /data-combined-attack=/, "The panel must expose the combined attack action");
+assert.match(game, /PREPARAR ATAQUE/, "Friendly target list must route into the attack-only panel");
 assert.match(game, /function attackSourcesForTarget\(to,attacker=s\.player\)/, "All friendly municipalities with valid access to the target must be considered as attack sources");
 assert.match(game, /function executeCombinedAttack\(to,attacker,plan\)/, "Player and AI attacks must use the same combined-force resolver");
 assert.match(game, /committed=Math\.floor\(available\*commitment\/100\)/, "Each source rounds its own committed troops down independently");
@@ -47,7 +50,7 @@ assert.match(game, /config\.minCommitment/, "AI commitment ranges must be diffic
 assert.match(game, /buildAttackPlan\(to,faction,percentage,null,"combined"\)/, "AI combined attacks must include every eligible local municipality");
 assert.match(game, /function setAttackMode\(mode\)/, "Player must be able to choose Individual or Combined attack mode");
 assert.match(game, /tieBreak,tiedSources/, "Individual attacks must expose exact-tie random selection for validation");
-assert.match(game, /data-combined-attack=/, "Enemy inspection must expose one clear attack action");
+assert.match(game, /Painel de ataque aberto/, "Enemy inspection must open a dedicated attack action panel");
 assert.match(game, /MILITARY_MAX=100/, "Each municipality must have a military cap of 100");
 assert.match(game, /MILITARY_BASE_REGEN=1/, "Each municipality must regenerate one military point per second");
 assert.match(game, /REGION_MILITARY_BONUS=1/, "A completed NUTS III region must add one local military regeneration point");
@@ -56,11 +59,15 @@ assert.match(game, /function regenerateMilitary\(\)/, "Military regeneration mus
 assert.match(game, /function factionCapacityStats\(owner\)/, "Faction saturation must be calculated from owned municipalities");
 assert.match(game, /multiplier:Math\.max\(1,Math\.min\(2,1\+percentageAtCapacity\)\)/, "Faction regeneration multiplier must remain between 1x and 2x");
 assert.match(game, /regenRate\(k,capacityByFaction\.get\(owner\)\)/, "Regeneration must use each faction own saturation");
-assert.match(html, /dashboard\.css\?v=20261209-attackdialog1/, "The dashboard stylesheet cache must be refreshed for the attack-dialog UI");
+assert.match(html, /dashboard\.css\?v=20261209-attackonly1/, "The dashboard stylesheet cache must be refreshed for the attack-only UI");
+assert.match(html, /dashboard\.js\?v=20261209-attackonly1/, "The dashboard script cache must be refreshed for the attack-only UI");
 assert.match(game, /function regionCompletedBy\(region,owner\)/, "The regional military bonus must require full regional ownership");
 assert.match(game, /function factionRegionStats\(owner\)/, "Faction-wide NUTS III completion and partial progress must use live map ownership");
 const dashboard = await readFile(new URL("../dashboard.js", import.meta.url), "utf8");
-assert.match(dashboard, /attackModeSelector\(a\.plan\)/, "Individual / Combined choices must be rendered inside the attack dialog");
+assert.match(dashboard, /attackModeSelector\(plan\)/, "Individual / Combined choices must be rendered in the attack-only panel");
+assert.match(dashboard, /function attackOnlyModalHTML\(m\)/, "Enemy taps must open a dedicated attack-only panel");
+assert.match(dashboard, /data-act="do-attack"/, "The attack-only panel must require explicit attack confirmation");
+assert.match(dashboard, /if \(!mine && cur\.attackOnly\)/, "Enemy inspection must bypass the enemy statistics dashboard");
 assert.doesNotMatch(dashboard, /patch\(root, headHTML\(k, m\) \+ \(mine \? '' : attackModeSelector/, "The enemy municipality dashboard must not render attack-mode choices");
 assert.match(dashboard, /cur\.confirm\?\.type === "attack"/, "Changing attack mode must keep the attack dialog open and recalculate its preview");
 assert.match(dashboard, /function regenerationBreakdown\(k\)/, "The municipality dashboard must render the engine's exact regeneration breakdown");
@@ -102,6 +109,7 @@ for (const pane of [...game.matchAll(/getPane\("([^"]+)"\)/g)].map(m => m[1])) {
 }
 
 const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
+assert.match(sw, /portugal-battle-royal-pwa-v39/, "The service worker cache must be bumped for the attack-only flow");
 assert.doesNotMatch(html + game, /(src|href)="https?:\/\/[^"]+\.(js|css)"|turf\./, "The game must not depend on remote libraries");
 for (const path of sw.match(/const CORE=\[(.*?)\]/)[1].split(",").map(entry => entry.replaceAll('"', ""))) {
   if (path !== "./") await readFile(new URL(`../${path}`, import.meta.url));

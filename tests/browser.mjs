@@ -201,45 +201,31 @@ const tests = {
     assert.equal(result.individualSources, 1);
     assert.deepEqual(errors, []);
   },
-  async "player chooses attack mode inside the attack dialog and combined commits every eligible source"() {
+  async "enemy tap opens only the attack panel and combined uses every eligible source"() {
     const { page, errors } = await campaign("1106", DESKTOP, true);
     const expected = await page.evaluate(() => {
-      const s=PBR.s,target="1107";
-      const sources=[...(s.neighbors.get(target)||[])];
+      const s=PBR.s,target="1107",sources=[...(s.neighbors.get(target)||[])];
       if(sources.length<2)throw new Error("Test target needs at least two neighbouring source municipalities");
       for(const [i,k] of sources.entries()){s.owners.set(k,s.player);s.military.set(k,100+i)}
       s.military.set(target,20);s.attackCommitment=100;PBR.refresh();PBR.mapClick(target);
-      return sources;
+      return {sources,targetName:PBR.nm(s.byId.get(target))};
     });
-    assert.equal(await page.locator('#muniDash [data-act="attack-mode"]').count(),0,
-      "the enemy municipality dashboard must not contain attack mode controls");
-    await page.locator('#muniDash [data-act="attack"]').click();
-    const dialog=page.locator('#muniDashModal:not(.hidden) .md-modal-card');
-    await dialog.waitFor();
+    const dialog=page.locator('#muniDashModal:not(.hidden) .md-modal-card');await dialog.waitFor();
+    assert.equal(await page.locator('#muniDash:not(.hidden)').count(),0);
+    const initialText=await dialog.textContent();
+    assert.ok(!initialText.includes(expected.targetName),"enemy municipality name must not be shown");
+    assert.doesNotMatch(initialText,/Defesa inimiga|Proprietário|Região|Facção|Tropas restantes|Sobreviventes estimados/);
     const individual=dialog.locator('[data-act="attack-mode"][data-mode="individual"]');
     const combined=dialog.locator('[data-act="attack-mode"][data-mode="combined"]');
-    assert.equal(await individual.getAttribute("aria-pressed"),"true","Individual is the initial mode inside the attack dialog");
+    assert.equal(await individual.getAttribute("aria-pressed"),"true");
     assert.equal(await combined.getAttribute("aria-pressed"),"false");
-    assert.match(await dialog.textContent(),/Individual/);
     await combined.click();
-    assert.equal(await page.locator('#muniDash [data-act="attack-mode"]').count(),0,
-      "mode controls must remain inside the attack dialog");
-    assert.equal(await combined.getAttribute("aria-pressed"),"true","choosing a mode must not close the dialog");
-    assert.equal(await individual.getAttribute("aria-pressed"),"false");
-    assert.match(await dialog.locator(".md-row").filter({hasText:"Modo de ataque"}).textContent(),/Combinado/);
-    assert.equal(await dialog.locator(".md-srcs .md-src").count(),expected.length,
-      "combined preview must list every eligible neighbouring municipality");
-    assert.equal(await page.evaluate(()=>PBR.s.attackMode),"combined",
-      "the dialog choice must not mutate the engine's global default");
-    await page.waitForTimeout(400);
-    await dialog.locator('[data-act="do-attack"]').click();
-    const result=await page.evaluate(sources=>({
-      owner:PBR.s.owners.get("1107"),
-      spent:sources.map(k=>PBR.s.spent.get(k)||0)
-    }),expected);
-    assert.equal(result.owner,"1106","the combined attack should conquer the weak target");
-    assert.ok(result.spent.every(value=>value>0),
-      "confirming Combined must spend troops from every eligible source");
+    assert.equal(await dialog.isVisible(),true);
+    assert.equal(await combined.getAttribute("aria-pressed"),"true");
+    assert.equal(await page.evaluate(()=>PBR.s.attackMode),"combined","local selection must not mutate engine default");
+    await page.waitForTimeout(400);await dialog.locator('[data-act="do-attack"]').click();
+    const result=await page.evaluate(sources=>({owner:PBR.s.owners.get("1107"),spent:sources.map(k=>PBR.s.spent.get(k)||0)}),expected.sources);
+    assert.equal(result.owner,"1106");assert.ok(result.spent.every(value=>value>0));
     assert.deepEqual(errors,[]);
   },
   async "attack mode choices are visible inside the attack dialog on a narrow phone"() {
@@ -249,8 +235,7 @@ const tests = {
       for(const k of s.neighbors.get(target)||[]){s.owners.set(k,s.player);s.military.set(k,100)}
       s.military.set(target,20);s.attackCommitment=100;PBR.refresh();PBR.mapClick(target);
     });
-    assert.equal(await page.locator('#muniDash [data-act="attack-mode"]').count(),0);
-    await page.locator('#muniDash [data-act="attack"]').click();
+    assert.equal(await page.locator('#muniDash:not(.hidden)').count(),0);
     const dialog=page.locator('#muniDashModal:not(.hidden) .md-modal-card');
     await dialog.waitFor();
     for(const mode of ["individual","combined"]){
@@ -263,16 +248,17 @@ const tests = {
     assert.equal(await dialog.locator('[data-act="attack-mode"][data-mode="combined"]').getAttribute("aria-pressed"),"true");
     assert.deepEqual(errors,[]);
   },
-  async "taps select municipalities in both map views"() {
+  async "tapping an enemy opens attack-only panel in both map views"() {
     for (const view of ["municipality", "nuts"]) {
-      const { page, errors } = await campaign();
+      const { page, errors } = await campaign("1106");
       if (view === "nuts") {
         await page.locator('[data-view="nuts"]').click();
         await page.waitForFunction(() => document.querySelector(".leaflet-regions-pane canvas"));
       }
       await tapPlace(page, PLACES.beja);
-      await page.waitForFunction(() => /BEJA/.test(document.getElementById("selectedTitle").textContent + document.getElementById("selectedHint").textContent), null, { timeout: 3000 })
-        .catch(() => assert.fail(`Tapping Beja did nothing in ${view} view`));
+      await page.waitForSelector("#muniDashModal:not(.hidden)", { timeout: 3000 })
+        .catch(() => assert.fail(`Tapping enemy Beja did not open the attack panel in ${view} view`));
+      assert.equal(await page.locator("#muniDash:not(.hidden)").count(),0);
       assert.deepEqual(errors, []);
     }
   },
@@ -303,8 +289,10 @@ const tests = {
     await page.evaluate(()=>{PBR.s.military.set("1106",100);for(const k of PBR.targetsForOwner("1106","1106"))PBR.s.military.set(k,20);PBR.refresh()});
     await page.locator("#openPanelFab").click();
     await page.locator("#attackTargets [data-target]").first().click();
-    assert.match(await page.locator("#attackTargets").textContent(),/VITÓRIA PREVISTA/);
-    await page.locator("#attackTargets [data-combined-attack]:not([disabled])").click();
+    await page.locator("#muniDashModal:not(.hidden)").waitFor();
+    await page.locator('#muniDashModal [data-act="attack-mode"][data-mode="combined"]').click();
+    await page.waitForTimeout(400);
+    await page.locator('#muniDashModal [data-act="do-attack"]:not([disabled])').click();
     assert.equal(await page.locator("#panelOwned").textContent(),"2");
     await page.locator("#pauseBtn").click();
     const snapshot=()=>page.evaluate(()=>["panelOwned","factionsStat","ranking"].map(id=>document.getElementById(id).textContent));
@@ -317,15 +305,14 @@ const tests = {
   async "the percentage slider is usable on a phone and refreshes the preview live"() {
     const {page,errors}=await campaign("1106",undefined,true);
     await page.evaluate(()=>{PBR.s.military.set("1106",100);PBR.s.military.set("1107",70);PBR.mapClick("1107")});
-    await page.locator("#muniDash .md-toggle").click();
-    const slider=page.locator("#attackCommitment");
+    const slider=page.locator("#attackCommitmentModal");
     assert.equal(await slider.getAttribute("min"),"10");
     assert.equal(await slider.getAttribute("max"),"100");
     assert.equal(await slider.getAttribute("step"),"5");
     assert.equal(await slider.inputValue(),"70");
     await slider.evaluate(el=>{el.value="75";el.dispatchEvent(new Event("input",{bubbles:true}))});
     assert.equal(await page.evaluate(()=>PBR.s.attackCommitment),75);
-    assert.match(await page.locator("#muniDash .md-body").textContent(),/75%/);
+    assert.match(await page.locator("#muniDashModal").textContent(),/75%/);
     assert.deepEqual(errors,[]);
   },
   async "percentage commitments are calculated per municipality and failed attacks retain defenders"() {
@@ -427,8 +414,10 @@ const tests = {
       PBR.s.military.set("1106",100);PBR.s.military.set("1107",20);
       document.getElementById("pauseBtn").click(); // resume first: the attack button renders disabled while paused
       document.querySelector('[data-target="1107"]').click();
-      document.querySelector('[data-combined-attack="1107"]').click();
+      document.querySelector('#muniDashModal [data-act="attack-mode"][data-mode="combined"]').click();
     });
+    await page.waitForTimeout(400);
+    await page.locator('#muniDashModal [data-act="do-attack"]:not([disabled])').click();
     const after = await fills();
     assert.equal(after["1107"], after["1106"]);
     assert.ok(after.TESTE.includes(after["1106"]), "Conquered region border must take the faction colour");
@@ -440,8 +429,12 @@ const tests = {
     const target = page.locator('#attackTargets [data-target="4802"]');
     assert.match(await target.textContent(), /POR MAR/);
     await target.click();
-    assert.match(await page.locator("#attackTargets").textContent(), /PODES ATACAR/);
-    await page.locator('#attackTargets [data-combined-attack]:not([disabled])').click();
+    const attackPanel=page.locator("#muniDashModal:not(.hidden)");
+    await attackPanel.waitFor();
+    assert.ok(await attackPanel.locator('[data-act="do-attack"]').isEnabled());
+    await page.locator('#muniDashModal [data-act="attack-mode"][data-mode="combined"]').click();
+    await page.waitForTimeout(400);
+    await page.locator('#muniDashModal [data-act="do-attack"]:not([disabled])').click();
     assert.equal(await page.locator("#panelOwned").textContent(), "2");
     assert.deepEqual(errors, []);
   },
@@ -508,17 +501,21 @@ Object.assign(tests, {
     assert.match(await page.locator(".md-live-top em").textContent(), /NO LIMITE/);
     assert.deepEqual(errors, []);
   },
-  async "every dashboard tab renders for a friendly and an enemy municipality"() {
+  async "friendly dashboard tabs render while enemy taps show attack-only UI"() {
     const { page, errors } = await campaign("1106", DESKTOP, true);
-    for (const k of ["1106", "1107"]) {
-      await page.evaluate(k => PBR.mapClick(k), k);
-      for (const tab of ["resumo", "eco", "mil", "def", "reg"]) {
-        await page.locator(`.md-tab[data-tab="${tab}"]`).click();
-        const text = await page.locator(".md-body").textContent();
-        assert.ok(text.trim().length > 40, `${k}/${tab} is empty`);
-        assert.ok(!/NaN|undefined|\[object/.test(await page.locator("#muniDash").textContent()), `${k}/${tab} shows a broken value`);
-      }
+    await page.evaluate(() => PBR.mapClick("1106"));
+    for (const tab of ["resumo", "eco", "mil", "def", "reg"]) {
+      await page.locator(`.md-tab[data-tab="${tab}"]`).click();
+      const text = await page.locator(".md-body").textContent();
+      assert.ok(text.trim().length > 40, `friendly/${tab} is empty`);
+      assert.ok(!/NaN|undefined|\[object/.test(await page.locator("#muniDash").textContent()));
     }
+    await page.evaluate(() => PBR.mapClick("1107"));
+    await page.locator("#muniDashModal:not(.hidden)").waitFor();
+    assert.equal(await page.locator("#muniDash:not(.hidden)").count(),0);
+    assert.equal(await page.locator("#muniDash").textContent(),"","hidden municipality dashboard must not retain stale statistics");
+    assert.equal(await page.locator("#muniDashModal .md-tab").count(),0);
+    assert.doesNotMatch(await page.locator("#muniDashModal").textContent(),/Defesa inimiga|Proprietário|Estatísticas|Regeneração/);
     assert.deepEqual(errors, []);
   },
   async "a completed NUTS III region shows its bonus and matches the engine"() {
@@ -569,8 +566,9 @@ Object.assign(tests, {
     assert.equal(state.rr.total,state.rr.breakdown.total);
     assert.ok(Math.abs(state.rr.total-(state.rr.base+state.rr.bonus)*state.rr.multiplier)<1e-9);
     await page.evaluate(()=>PBR.mapClick("1107"));
-    await page.locator('.md-tab[data-tab="eco"]').click();
-    assert.doesNotMatch(await page.locator(".md-body").textContent(),/MILITARY REGENERATION BREAKDOWN|Base municipal|Saturação da facção/);
+    await page.locator("#muniDashModal:not(.hidden)").waitFor();
+    assert.equal(await page.locator("#muniDash:not(.hidden)").count(),0);
+    assert.doesNotMatch(await page.locator("#muniDashModal").textContent(),/MILITARY REGENERATION BREAKDOWN|Base municipal|Saturação da facção/);
     assert.deepEqual(errors,[]);
   },
   async "losing one municipality immediately removes its NUTS III regeneration bonus"() {
@@ -591,40 +589,40 @@ Object.assign(tests, {
     assert.ok(result.partial && result.partial.remaining===1);
     assert.deepEqual(errors,[]);
   },
-  async "an attack always needs explicit confirmation and spends the committed troops"() {
+  async "enemy tap opens a confirmation panel but never attacks until confirmed"() {
     const {page,errors}=await campaign("1106",DESKTOP,true);
     await page.evaluate(()=>{PBR.s.military.set("1106",100);PBR.s.military.set("1107",20);PBR.mapClick("1107")});
-    const attack=page.locator('[data-act="attack"]');assert.ok(await attack.isEnabled());await attack.click();await modalOpen(page).waitFor();
-    const text=await page.locator("#muniDashModal").textContent();
-    for(const part of ["CONFIRMAR ATAQUE","Tropas comprometidas","Força de ataque disponível","Defesa inimiga","Resultado esperado","Tropas restantes nas origens","Sobreviventes estimados","70%"])assert.ok(text.includes(part),`confirmation is missing "${part}"`);
-    assert.equal(await owner(page,"1107"),"1107","opening the confirmation must not attack");
+    const dialog=modalOpen(page);await dialog.waitFor();
+    const text=await dialog.textContent();
+    for(const part of ["PAINEL DE ATAQUE","INDIVIDUAL","COMBINADO","70%"])assert.ok(text.includes(part));
+    assert.doesNotMatch(text,/Defesa inimiga|Proprietário|Sobreviventes estimados|Tropas comprometidas/);
+    assert.equal(await owner(page,"1107"),"1107");
     await page.locator('[data-act="cancel"]').click();assert.equal(await modalOpen(page).count(),0);
-    assert.equal(await owner(page,"1107"),"1107","cancelling must not attack");
-    await attack.click();await page.waitForTimeout(450);
+    assert.equal(await owner(page,"1107"),"1107");
+    await page.evaluate(()=>PBR.mapClick("1107"));await modalOpen(page).waitFor();
+    await page.waitForTimeout(450);
     const committed=await page.evaluate(()=>PBR.buildAttackPlan("1107","1106").total);
     await page.locator('[data-act="do-attack"]').click();
     assert.equal(await owner(page,"1107"),"player");
-    assert.equal(await page.locator(".md-badge").textContent(),"TEU");
     const after=await page.evaluate(()=>({source:PBR.s.military.get("1106"),spent:PBR.s.spent.get("1106")}));
-    assert.equal(after.source,30,"70% commitment leaves 30% in the source municipality");
-    assert.ok(after.spent>=committed);
+    assert.equal(after.source,30);assert.ok(after.spent>=committed);
     assert.deepEqual(errors,[]);
   },
-  async "under-strength attacks explain their cost and invalid routes remain blocked"() {
+  async "attack-only panel allows weak attempts but blocks missing sources and paused games"() {
     const {page,errors}=await campaign("1106",DESKTOP,true);
-    const attack=page.locator('[data-act="attack"]');
     await page.evaluate(()=>{PBR.s.military.set("1106",3);PBR.s.military.set("1107",90);PBR.mapClick("1107")});
-    assert.ok(await attack.isEnabled(),"A player may launch an under-strength attack and accept the loss");
-    await page.locator('.md-tab[data-tab="mil"]').click();
-    assert.match(await page.locator(".md-body").textContent(),/[Ff]altam \d+ soldados/);
-    assert.match(await page.locator(".md-body").textContent(),/70%/);
+    let dialog=modalOpen(page);await dialog.waitFor();
+    assert.ok(await dialog.locator('[data-act="do-attack"]').isEnabled());
+    assert.doesNotMatch(await dialog.textContent(),/fronteira terrestre|Defesa inimiga|90/);
+    await dialog.locator('[data-act="cancel"]').click();
     await page.evaluate(()=>PBR.mapClick("0205"));
-    assert.ok(await attack.isDisabled());
-    assert.match(await page.locator(".md-body").textContent(),/fronteira terrestre ou rota marítima/);
+    dialog=modalOpen(page);await dialog.waitFor();
+    assert.ok(await dialog.locator('[data-act="do-attack"]').isDisabled());
+    assert.match(await dialog.textContent(),/Ataque indisponível/);
+    await dialog.locator('[data-act="cancel"]').click();
     await page.evaluate(()=>PBR.mapClick("1107"));
     await page.locator("#pauseBtn").evaluate(b=>b.click());
-    await page.waitForFunction(()=>document.querySelector('[data-act="attack"]').disabled);
-    assert.match(await page.locator(".md-body").textContent(),/pausa/);
+    await page.waitForFunction(()=>document.querySelector('#muniDashModal [data-act="do-attack"]')?.disabled);
     assert.equal(await owner(page,"1107"),"1107");
     assert.deepEqual(errors,[]);
   },
@@ -689,18 +687,19 @@ Object.assign(tests, {
     assert.deepEqual([result.cap,result.troops,result.spent],[101,10,80]);
     assert.deepEqual(errors,[]);
   },
-  async "closing the dashboard keeps the map where it was"() {
+  async "closing the attack-only panel keeps the map where it was"() {
     const { page, errors } = await campaign("1106", DESKTOP, true);
+    await page.waitForTimeout(350); // let the initial command-panel resize settle before measuring the map
     await page.evaluate(() => { window.testMap.setView([38.9, -9.0], 9, { animate: false }); PBR.mapClick("1107"); });
-    const centre = () => page.evaluate(() => { const c = window.testMap.getCenter(); return [c.lat, c.lng, window.testMap.getZoom()]; });
+    const centre = () => page.evaluate(() => { const c = window.testMap.getCenter(); return [c.lat.toFixed(5), c.lng.toFixed(5), window.testMap.getZoom()]; });
     const before = await centre();
-    await page.locator('[data-act="close"]').click();
-    assert.equal(await page.locator("#muniDash:not(.hidden)").count(), 0);
+    await page.locator('[data-act="cancel"]').click();
+    assert.equal(await page.locator("#muniDashModal:not(.hidden)").count(), 0);
     const after = await centre();
-    assert.ok(Math.abs(after[0] - before[0]) < 0.01 && Math.abs(after[1] - before[1]) < 0.01 && after[2] === before[2], "closing must not move the map (sub-pixel rounding aside)");
+    assert.ok(Math.abs(Number(after[0]) - Number(before[0])) < 0.01 && Math.abs(Number(after[1]) - Number(before[1])) < 0.01 && after[2] === before[2], `map moved after closing attack panel: before=${before}, after=${after}`);
     await page.evaluate(() => PBR.mapClick("1107"));
     await page.keyboard.press("Escape");
-    assert.equal(await page.locator("#muniDash:not(.hidden)").count(), 0);
+    assert.equal(await page.locator("#muniDashModal:not(.hidden)").count(), 0);
     assert.deepEqual(errors, []);
   },
   async "the selected municipality is highlighted, friend or enemy, and the highlight clears on close"() {
@@ -710,7 +709,7 @@ Object.assign(tests, {
     assert.equal(await rings(), 2, "halo and ring around the enemy municipality");
     await page.evaluate(() => PBR.mapClick("1106"));
     assert.equal(await rings(), 2);
-    await page.locator('[data-act="close"]').click();
+    await page.keyboard.press("Escape");
     assert.equal(await rings(), 0);
     assert.deepEqual(errors, []);
   },

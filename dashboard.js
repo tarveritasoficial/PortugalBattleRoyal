@@ -206,6 +206,15 @@ function footHTML(k, m) {
   return '<div class="md-foot"><button type="button" class="md-attack" data-act="attack"' + (a.can ? "" : " disabled") + '><span>' + ico("sword") + (a.can ? "ATACAR" : "ATAQUE INDISPONÍVEL") + '</span><small>' + (a.can ? "Enviar " + fmt(a.total) + " contra " + fmt(a.defence) : esc(a.reason.split(".")[0])) + '</small></button></div>';
 }
 
+function attackOnlyModalHTML(m) {
+  const a=m.a,plan=a.plan;
+  return '<div class="md-modal-card md-attack-only"><span class="md-kicker">PAINEL DE ATAQUE</span><h3>Escolhe o tipo de ataque</h3>'+
+    attackModeSelector(plan)+
+    '<div class="md-commitment"><label for="attackCommitmentModal">Compromisso de tropas <strong>'+plan.commitment+'%</strong></label><input id="attackCommitmentModal" type="range" min="10" max="100" step="5" value="'+plan.commitment+'" data-act="commitment" aria-label="Percentagem de tropas a comprometer"><div class="md-range-labels"><span>10%</span><span>100%</span></div></div>'+
+    (a.can?'':'<p class="md-note warn">Ataque indisponível: não existem tropas elegíveis neste momento.</p>')+
+    '<div class="md-modal-actions"><button type="button" class="md-btn ghost" data-act="cancel">Cancelar</button><button type="button" class="md-btn danger" data-act="do-attack"'+(a.can?'':' disabled')+'>Confirmar ataque</button></div></div>';
+}
+
 function modalHTML(m) {
   if(!cur.confirm)return "";
   const {s,nm,MILITARY_UPGRADE_COST,MILITARY_CAP_INCREASE}=P(),k=cur.id,name=esc(nm(s.byId.get(k)));
@@ -248,10 +257,22 @@ function render() {
   const {s, nm} = P(), k = cur.id, f = s.byId.get(k);
   if (!s.running || !f) { hide(); return; }
   const owner = s.owners.get(k), mine = owner === s.player;
-  if (cur.mine !== undefined && cur.mine !== mine) { cur.confirm = null; cur.open = new Set(); }
+  if (cur.mine !== undefined && cur.mine !== mine) {
+    cur.confirm = null; cur.open = new Set(); cur.attackOnly = !mine;
+    if (!mine) { cur.attackMode = "individual"; cur.confirm = {type:"attack",at:Date.now()-1000}; }
+  }
   cur.mine = mine;
   const m = {e: econ(k), rs: regionStats(k), district: DISTRICTS[(f.properties.DICO || "").slice(0, 2)] || "Portugal"};
   if (!mine) m.a = analyse(k, cur.attackMode);
+  if (!mine && cur.attackOnly) {
+    root.classList.add("hidden");
+    patch(root, "");
+    document.querySelector(".map-wrap").classList.remove("dash-open");
+    patch(modal.firstElementChild, attackOnlyModalHTML(m));
+    modal.classList.remove("hidden");
+    return;
+  }
+  root.classList.remove("hidden");
   const tabs = TABS.map(([key, label, icon]) => '<button type="button" role="tab" class="md-tab' + (cur.tab === key ? " active" : "") + '" data-act="tab" data-tab="' + key + '" aria-selected="' + (cur.tab === key) + '">' + ico(icon) + '<span>' + label + '</span></button>').join("");
   const body = {resumo: tabResumo, eco: tabEco, mil: tabMil, def: tabDef, reg: tabReg}[cur.tab](k, m);
   root.dataset.owner = mine ? "own" : "enemy";
@@ -264,9 +285,13 @@ function render() {
 function show(id) {
   const same = cur && cur.id === id;
   const {s} = P(), mine = s.owners.get(id) === s.player;
-  cur = {id, tab: cur ? cur.tab : "resumo", expanded: same ? cur.expanded : (!mine || !phone()), open: same ? cur.open : new Set(), attackMode: same && cur.attackMode ? cur.attackMode : "individual", confirm: null, mine: undefined};
-  root.classList.remove("hidden");
-  document.querySelector(".map-wrap").classList.add("dash-open");
+  const attackOnly = !mine;
+  cur = {id, tab: cur ? cur.tab : "resumo", expanded: same ? cur.expanded : (!mine || !phone()), open: same ? cur.open : new Set(), attackMode: "individual", attackOnly, confirm: attackOnly ? {type:"attack",at:Date.now()-1000} : null, mine: undefined};
+  if (attackOnly) root.classList.add("hidden");
+  else {
+    root.classList.remove("hidden");
+    document.querySelector(".map-wrap").classList.add("dash-open");
+  }
   render();
 }
 function hide() {
@@ -292,7 +317,7 @@ function act(el) {
   if (a === "upgrade") { cur.confirm = {type: "upgrade", at: Date.now()}; return render(); }
   if (a === "attack-mode") { if (cur.confirm?.type === "attack" && (el.dataset.mode === "individual" || el.dataset.mode === "combined")) cur.attackMode = el.dataset.mode; return render(); }
   if (a === "attack") { cur.confirm = {type: "attack", at: Date.now()}; return render(); }
-  if (a === "cancel") { cur.confirm = null; return render(); }
+  if (a === "cancel") { if (cur.attackOnly) return close(); cur.confirm = null; return render(); }
   if (a === "do-upgrade") {
     const k = cur.id; cur.confirm = null;
     if (s.owners.get(k) === s.player && P().upgradeMunicipality(k, false)) P().refresh(); else render();
@@ -300,8 +325,9 @@ function act(el) {
   }
   if (a === "do-attack") {
     if (!cur.confirm || Date.now() - cur.confirm.at < 350) return;
-    const k=cur.id,commitment=s.attackCommitment,mode=cur.attackMode;cur.confirm=null;
-    s.inspected=k;P().combinedAttack(k,commitment,mode);render();return;
+    const k=cur.id,commitment=s.attackCommitment,mode=cur.attackMode,attackOnly=cur.attackOnly;
+    if (attackOnly) hide(); else { cur.confirm=null; render(); }
+    s.inspected=k;P().combinedAttack(k,commitment,mode);return;
   }
 }
 
@@ -315,14 +341,14 @@ function init() {
   const handle=e=>{const el=e.target.closest("[data-act]");if(el&&!el.disabled)act(el)};
   const handleInput=e=>{const el=e.target.closest('[data-act="commitment"]');if(!el||!cur)return;P().setAttackCommitment(Number(el.value))};
   root.addEventListener("click",handle);root.addEventListener("input",handleInput);
-  modal.addEventListener("click",e=>{if(e.target===modal){cur.confirm=null;render()}else handle(e)});
+  modal.addEventListener("click",e=>{if(e.target===modal){if(cur?.attackOnly)close();else{cur.confirm=null;render()}}else handle(e)});
   modal.addEventListener("input",handleInput);
   // Keep taps on the panel from reaching the map underneath.
   for (const el of [root, modal]) for (const t of ["pointerdown", "touchstart", "wheel", "dblclick"]) el.addEventListener(t, e => e.stopPropagation(), {passive: true});
   document.addEventListener("pbr:inspect", e => show(e.detail.id));
   document.addEventListener("pbr:update", () => { if (cur) render(); });
   document.addEventListener("pbr:reset", hide);
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && cur) { if (cur.confirm) { cur.confirm = null; render(); } else close(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && cur) { if (cur.attackOnly) close(); else if (cur.confirm) { cur.confirm = null; render(); } else close(); } });
 }
 init();
 })();
