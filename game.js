@@ -105,14 +105,29 @@ function finishGame(won,w){s.running=false;s.paused=false;clearInterval(s.tickTi
 function renderAttackTargets(){
  if(s.selected&&s.owners.get(s.selected)===s.player)return '<div class="empty-state">Força militar: <strong>'+(s.military.get(s.selected)||0)+'/'+maxMilitary(s.selected)+'</strong><br>Seleciona um município inimigo no mapa para preparar um ataque combinado.</div>';
  const to=s.inspected;if(!to||s.owners.get(to)===s.player)return '<div class="empty-state">Seleciona um município teu ou inimigo no mapa.</div>';
- const defence=s.military.get(to)||0,sources=attackSourcesForTarget(to),chosen=sources.filter(k=>s.attackSources.has(k)),total=chosen.reduce((sum,k)=>sum+(s.military.get(k)||0),0),canAttack=total>defence&&!s.paused;
- let html='<div class="attack-summary"><div><small>DEFESA INIMIGA</small><strong>'+defence+'/'+maxMilitary(to)+'</strong></div><div><small>FORÇA SELECIONADA</small><strong>'+total+'</strong></div></div><p class="attack-instruction">Seleciona um ou vários municípios aliados. Toda a força dos municípios escolhidos será enviada para este ataque.</p>';
- if(!sources.length)html+='<div class="empty-state">Não existem municípios aliados com acesso para atacar este alvo.</div>';
- else html+='<div class="combined-source-list">'+sources.map(k=>{const power=s.military.get(k)||0,active=s.attackSources.has(k);return '<button type="button" class="target-btn source-select'+(active?' active':'')+'" data-source="'+esc(k)+'" aria-pressed="'+active+'"><span><strong>'+esc(nm(s.byId.get(k)))+'</strong><small>'+power+'/'+maxMilitary(k)+' soldados</small></span><b>'+(active?'✓ SELECIONADO':'＋ SELECIONAR')+'</b></button>'}).join("")+'</div>';
- html+='<div class="combined-total"><span>Força total: <strong>'+total+'</strong></span><span>Defesa: <strong>'+defence+'</strong></span><span class="'+(total>defence?'attack-enough':'attack-short')+'">'+(total>defence?'Vantagem de '+(total-defence)+' soldados':'Faltam '+(defence-total+1)+' soldados')+'</span></div>';
+ const defence=s.military.get(to)||0,sources=attackSourcesForTarget(to),chosen=sources.filter(k=>s.attackSources.has(k)&&(s.military.get(k)||0)>0),total=chosen.reduce((sum,k)=>sum+(s.military.get(k)||0),0),available=sources.reduce((sum,k)=>sum+(s.military.get(k)||0),0),canEverAttack=available>defence,canAttack=total>defence&&!s.paused;
+ let html='<div class="attack-summary"><div><small>DEFESA INIMIGA</small><strong>'+defence+'/'+maxMilitary(to)+'</strong></div><div><small>FORÇA DISPONÍVEL</small><strong>'+available+'</strong></div><div><small>FORÇA SELECIONADA</small><strong>'+total+'</strong></div></div>';
+ if(!sources.length)html+='<div class="empty-state">Não tens municípios aliados com acesso terrestre ou marítimo a este alvo.</div>';
+ else html+='<p class="attack-instruction">'+(canEverAttack?'PODES ATACAR. Escolhe um ou vários municípios aliados.':'AINDA NÃO PODES ATACAR. Mesmo juntando toda a força disponível, não superas a defesa. Espera pela regeneração.')+' Toda a força dos municípios selecionados será enviada.</p><div class="combined-source-list">'+sources.map(k=>{const power=s.military.get(k)||0,active=s.attackSources.has(k);return '<button type="button" class="target-btn source-select'+(active?' active':'')+'" data-source="'+esc(k)+'" aria-pressed="'+active+'" '+(power<=0?'disabled':'')+'><span><strong>'+esc(nm(s.byId.get(k)))+'</strong><small>'+power+'/'+maxMilitary(k)+' soldados</small></span><b>'+(active?'✓ SELECIONADO':'＋ SELECIONAR')+'</b></button>'}).join("")+'</div>';
+ html+='<div class="combined-total"><span>Força selecionada: <strong>'+total+'</strong></span><span>Defesa: <strong>'+defence+'</strong></span><span class="'+(total>defence?'attack-enough':'attack-short')+'">'+(total>defence?'Ataque pronto · vantagem de '+(total-defence):canEverAttack?'Podes atacar · faltam selecionar '+(defence-total+1):'Força insuficiente · faltam '+(defence-available+1))+' soldados</span></div>';
  html+='<button type="button" class="target-btn target-confirm-btn combined-confirm" data-combined-attack="'+esc(to)+'" '+(!canAttack?'disabled':'')+'><span>Confirmar ataque combinado</span><small>ENVIAR '+total+'</small></button>';
  if(s.paused)html+='<div class="empty-state">Retoma a partida para confirmar o ataque.</div>';
  return html;
+}
+function updateUpgradeButton(){
+ const button=$("upgradeMunicipalityBtn"),k=s.selected,owned=!!k&&s.owners.get(k)===s.player,power=owned?(s.military.get(k)||0):0;
+ button.classList.toggle("hidden",!owned);
+ button.disabled=!owned||power<MILITARY_UPGRADE_COST;
+ button.textContent=power>=MILITARY_UPGRADE_COST?"↑ Aumentar limite · sacrificar 80 soldados":"↑ Aumentar limite · faltam "+Math.max(0,MILITARY_UPGRADE_COST-power)+" soldados";
+}
+function upgradeMunicipality(k,automatic){
+ const owner=s.owners.get(k),power=s.military.get(k)||0;
+ if(!s.byId.has(k)||(!automatic&&owner!==s.player)||(automatic&&owner===s.player)||power<MILITARY_UPGRADE_COST)return false;
+ s.military.set(k,power-MILITARY_UPGRADE_COST);
+ s.militaryCaps.set(k,maxMilitary(k)+MILITARY_CAP_INCREASE);
+ resetMilitaryTransfer(k);
+ if(!automatic)toast(nm(s.byId.get(k))+" melhorado: limite máximo aumentado para "+maxMilitary(k)+".");
+ return true;
 }
 function updateUI(){
  if(!s.features.length)return;
@@ -131,7 +146,7 @@ function updateUI(){
   $("selectedTitle").textContent=nm(f)+" · "+(owner===s.player?"O teu município":"Estatísticas de ataque");
   $("selectedHint").textContent="Região: "+reg(f)+" · Proprietário: "+ownerName+" · "+(owner===s.player?"Força militar: ":"Defesa inimiga: ")+(s.military.get(k)||0)+"/"+maxMilitary(k)+" · "+(c.get(owner)||0)+" municípios controlados.";
  }else{$("selectedTitle").textContent="Seleciona um município";$("selectedHint").textContent="Toca num território para consultar as estatísticas ou preparar um ataque."}
- setHTML("attackTargets",renderAttackTargets());updateTargetStrengths();updateUpgradeButton();
+ setHTML("attackTargets",renderAttackTargets());updateUpgradeButton();
  const top=[...c].sort((a,b)=>b[1]-a[1]).slice(0,5);
  setHTML("ranking",top.map(([k,n])=>'<div class="rank-row"><span class="swatch" style="background:'+col(k)+'"></span><span>'+(k===s.player?"★ ":"")+esc(nm(s.byId.get(k)))+'</span><b>'+n+'</b></div>').join(""));
 }
