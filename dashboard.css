@@ -115,3 +115,12 @@
 /* Attack mode is intentionally shown only inside the attack confirmation dialog. */
 .md-modal-card .md-attack-mode-choice{margin:10px 0 12px;padding:10px;background:#0d1828;border-color:#536a84}
 .md-modal-card .md-attack-mode-choice>span{color:#f0c66b}
+
+/* Enemy taps open an attack-only surface: no municipality intelligence is shown. */
+.md-enemy-attack-panel{padding:16px;display:flex;flex-direction:column;gap:12px}
+.md-attack-panel-heading{text-align:center;padding:6px 4px 2px}
+.md-attack-panel-heading h2{margin:5px 0;color:#f4d28a;font:800 19px/1.2 Georgia,serif;letter-spacing:1px}
+.md-attack-panel-heading p{margin:5px 0 0;color:#a9bbcf;font-size:12px}
+.md-enemy-attack-panel .md-attack-mode-choice{margin:0;padding:13px;border-color:#536a84}
+.md-enemy-attack-panel .md-attack-modes button{min-height:54px}
+.md-attack-panel-status{margin:0;padding:10px 12px;border-radius:9px;background:#ffffff08;color:#b9c9dc;font-size:11px;line-height:1.45}
