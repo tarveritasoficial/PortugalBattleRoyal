@@ -115,3 +115,5 @@
 /* Attack mode is intentionally shown only inside the attack confirmation dialog. */
 .md-modal-card .md-attack-mode-choice{margin:10px 0 12px;padding:10px;background:#0d1828;border-color:#536a84}
 .md-modal-card .md-attack-mode-choice>span{color:#f0c66b}
+
+.md-attack-only{display:flex;flex-direction:column;gap:12px}.md-attack-only .md-head{display:flex;align-items:center;gap:10px}.md-attack-only .md-title{flex:1;min-width:0}.md-attack-only .md-title h2{margin:0}.md-attack-only .md-title p{margin:3px 0 0}.md-attack-only .md-body{display:flex;flex-direction:column;gap:12px}.md-attack-only .md-foot{position:sticky;bottom:0;padding-top:8px;background:var(--md-panel,#fff)}
