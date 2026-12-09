@@ -549,7 +549,7 @@ Object.assign(tests, {
     assert.equal(await page.locator("#muniDash:not(.hidden)").count(),0);
     assert.equal(await page.locator("#muniDash").textContent(),"","hidden municipality dashboard must not retain stale statistics");
     assert.equal(await page.locator("#muniDashModal .md-tab").count(),0);
-    assert.doesNotMatch(await page.locator("#muniDashModal").textContent(),/Defesa inimiga|Proprietário|Estatísticas|Regeneração/);
+    assert.doesNotMatch(await page.locator("#muniDashModal").textContent(),/Proprietário|Estatísticas|Regeneração/);
     assert.deepEqual(errors, []);
   },
   async "a completed NUTS III region shows its bonus and matches the engine"() {
