@@ -203,7 +203,16 @@ function tabReg(k, m) {
 function footHTML(k, m) {
   if (P().s.owners.get(k) === P().s.player) return "";
   const a = m.a;
-  return '<div class="md-foot"><button type="button" class="md-attack" data-act="attack"' + (a.can ? "" : " disabled") + '><span>' + ico("sword") + (a.can ? "ATACAR" : "ATAQUE INDISPONÍVEL") + '</span><small>' + (a.can ? "Enviar " + fmt(a.total) + " contra " + fmt(a.defence) : esc(a.reason.split(".")[0])) + '</small></button></div>';
+  return '<div class="md-foot"><button type="button" class="md-attack" data-act="attack"' + (a.can ? "" : " disabled") + '><span>' + ico("sword") + (a.can ? "ATACAR" : "ATAQUE INDISPONÍVEL") + '</span><small>' + (a.can ? "Rever o plano e confirmar" : "Não existem tropas elegíveis para enviar") + '</small></button></div>';
+}
+function enemyAttackPanelHTML(k, m) {
+  const a=m.a,plan=a.plan;
+  return '<section class="md-enemy-attack-panel" aria-label="Painel de ataque">'+
+    '<div class="md-attack-panel-heading"><span class="md-kicker">PORTUGAL BATTLE ROYALE</span><h2>PAINEL DE ATAQUE</h2><p>Escolhe como queres atacar.</p></div>'+
+    attackModeSelector(plan)+
+    '<div class="md-commitment"><label for="attackCommitmentPanel">Compromisso de tropas <strong>'+plan.commitment+'%</strong></label><input id="attackCommitmentPanel" type="range" min="10" max="100" step="5" value="'+plan.commitment+'" data-act="commitment" aria-label="Percentagem de tropas a comprometer"><div class="md-range-labels"><span>10% · Mais reserva</span><span>100% · Máximo</span></div></div>'+
+    '<p class="md-attack-panel-status">'+(a.can?'Plano pronto. Carrega em ATACAR para rever e confirmar.':esc(a.reason))+'</p>'+
+    '</section>';
 }
 
 function modalHTML(m) {
@@ -251,11 +260,17 @@ function render() {
   if (cur.mine !== undefined && cur.mine !== mine) { cur.confirm = null; cur.open = new Set(); }
   cur.mine = mine;
   const m = {e: econ(k), rs: regionStats(k), district: DISTRICTS[(f.properties.DICO || "").slice(0, 2)] || "Portugal"};
-  if (!mine) m.a = analyse(k, cur.attackMode);
-  const tabs = TABS.map(([key, label, icon]) => '<button type="button" role="tab" class="md-tab' + (cur.tab === key ? " active" : "") + '" data-act="tab" data-tab="' + key + '" aria-selected="' + (cur.tab === key) + '">' + ico(icon) + '<span>' + label + '</span></button>').join("");
-  const body = {resumo: tabResumo, eco: tabEco, mil: tabMil, def: tabDef, reg: tabReg}[cur.tab](k, m);
   root.dataset.owner = mine ? "own" : "enemy";
   root.dataset.expanded = String(cur.expanded);
+  if (!mine) {
+    m.a = analyse(k, cur.attackMode);
+    patch(root, enemyAttackPanelHTML(k, m));
+    patch(modal.firstElementChild, modalHTML(m));
+    modal.classList.toggle("hidden", !cur.confirm);
+    return;
+  }
+  const tabs = TABS.map(([key, label, icon]) => '<button type="button" role="tab" class="md-tab' + (cur.tab === key ? " active" : "") + '" data-act="tab" data-tab="' + key + '" aria-selected="' + (cur.tab === key) + '">' + ico(icon) + '<span>' + label + '</span></button>').join("");
+  const body = {resumo: tabResumo, eco: tabEco, mil: tabMil, def: tabDef, reg: tabReg}[cur.tab](k, m);
   patch(root, headHTML(k, m) + '<div class="md-tabs" role="tablist">' + tabs + '</div><div class="md-body" role="tabpanel">' + body + '</div>' + footHTML(k, m));
   patch(modal.firstElementChild, modalHTML(m));
   modal.classList.toggle("hidden", !cur.confirm);
@@ -290,7 +305,7 @@ function act(el) {
   if (a === "sec") { const key = el.dataset.sec; cur.open.has(key) ? cur.open.delete(key) : cur.open.add(key); return render(); }
   if (a === "goto") return P().mapClick(el.dataset.id);
   if (a === "upgrade") { cur.confirm = {type: "upgrade", at: Date.now()}; return render(); }
-  if (a === "attack-mode") { if (cur.confirm?.type === "attack" && (el.dataset.mode === "individual" || el.dataset.mode === "combined")) cur.attackMode = el.dataset.mode; return render(); }
+  if (a === "attack-mode") { if ((s.owners.get(cur.id) !== s.player || cur.confirm?.type === "attack") && (el.dataset.mode === "individual" || el.dataset.mode === "combined")) cur.attackMode = el.dataset.mode; return render(); }
   if (a === "attack") { cur.confirm = {type: "attack", at: Date.now()}; return render(); }
   if (a === "cancel") { cur.confirm = null; return render(); }
   if (a === "do-upgrade") {
