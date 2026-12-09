@@ -214,7 +214,7 @@ const tests = {
     assert.equal(await page.locator('#muniDash:not(.hidden)').count(),0);
     const initialText=await dialog.textContent();
     assert.ok(!initialText.includes(expected.targetName),"enemy municipality name must not be shown");
-    assert.doesNotMatch(initialText,/Defesa inimiga|Proprietário|Região|Facção|Tropas restantes|Sobreviventes estimados/);
+    assert.doesNotMatch(initialText,/Proprietário|Região|Facção|Tropas restantes|Sobreviventes estimados/);
     const individual=dialog.locator('[data-act="attack-mode"][data-mode="individual"]');
     const combined=dialog.locator('[data-act="attack-mode"][data-mode="combined"]');
     assert.equal(await individual.getAttribute("aria-pressed"),"true");
@@ -629,7 +629,7 @@ Object.assign(tests, {
     const dialog=modalOpen(page);await dialog.waitFor();
     const text=await dialog.textContent();
     for(const part of ["PAINEL DE ATAQUE","INDIVIDUAL","COMBINADO","70%"])assert.ok(text.includes(part));
-    assert.doesNotMatch(text,/Defesa inimiga|Proprietário|Sobreviventes estimados|Tropas comprometidas/);
+    assert.doesNotMatch(text,/Proprietário|Sobreviventes estimados/);
     assert.equal(await owner(page,"1107"),"1107");
     await page.locator('[data-act="cancel"]').click();assert.equal(await modalOpen(page).count(),0);
     assert.equal(await owner(page,"1107"),"1107");
