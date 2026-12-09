@@ -273,7 +273,7 @@ const render = () => {
   if(!ids.length)state.selected=null;else if(!state.selected||!ids.includes(state.selected))state.selected=ids[0];
   $("dipCountAll").textContent=counts.all; const nb=$("dipNeighboursFilter");if(nb){nb.classList.toggle("active",state.neighboursOnly);nb.setAttribute("aria-pressed",String(state.neighboursOnly));nb.innerHTML='VIZINHAS <b>'+neighbours+'</b>';}const nh=$("dipNeighbourHint");if(nh)nh.textContent=state.neighboursOnly?"A mostrar apenas facções com fronteira terrestre contigo.":"A mostrar todas as facções.";
   for(const key of ["war","peace","nap","alliance"]){$("dipCount-"+key).textContent=counts[key];$("dipCount-"+key+"-tab").textContent=counts[key];}
-  root.querySelectorAll("[data-dip-filter]").forEach(button=>{const active=button.dataset.dipFilter===state.filter;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
+  root.querySelectorAll("[data-dip-filter]").forEach(button=>{const active=!state.neighboursOnly&&button.dataset.dipFilter===state.filter;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
   const search=$("dipFactionSearch");if(search&&search.value!==state.search)search.value=state.search;
   $("dipFactionList").innerHTML=ids.length?ids.map(factionRow).join(""):'<p class="dip-empty">Nenhuma facção corresponde a este filtro.</p>';
   $("dipFactionDetails").innerHTML=state.selected?detailsHTML(state.selected):'<p class="dip-muted">Não existem outras facções.</p>';
