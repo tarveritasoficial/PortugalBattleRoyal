@@ -4,11 +4,11 @@ Jogo de estratégia em tempo real baseado nos 308 municípios de Portugal.
 
 ## Jogar
 1. Escolhe um município no mapa para ser a tua facção.
-2. Seleciona um dos teus municípios e ataca os vizinhos que partilham fronteira, ou os ligados por uma rota marítima (linha tracejada).
-3. Cada município controlado produz 1 ponto por segundo.
-4. Cada ataque custa 10 pontos e conquista imediatamente um município adjacente.
-5. As facções controladas pelo computador também expandem os seus territórios.
-6. Vence a facção que controlar os 308 municípios.
+2. Toca num município teu para consultar força militar, limite e regeneração.
+3. Toca num município inimigo para ver a defesa e a força aliada disponível.
+4. Se houver força suficiente, o jogo seleciona automaticamente o menor conjunto de municípios aliados necessário. Confirma com um único botão; esses soldados são enviados em conjunto.
+5. Se a força não chegar, espera pela regeneração ou conquista territórios mais próximos.
+6. A IA também junta forças de municípios vizinhos, escolhe alvos e expande automaticamente. Vence a facção que controlar os 308 municípios.
 
 ## Rotas marítimas
 Definidas em `data/sea-routes.json` e válidas nos dois sentidos, para o jogador e para o computador:
@@ -21,8 +21,8 @@ Definidas em `data/sea-routes.json` e válidas nos dois sentidos, para o jogador
 - **NUTS III:** cada município mantém a cor de quem o controla, com as fronteiras das regiões por cima. Quando uma facção controla todos os municípios de uma região, a fronteira dessa região passa a ter a cor dessa facção. Mudar de vista não altera o jogo.
 
 ## Controlos
-- Toca num território teu para selecionar.
-- Ataca um alvo adjacente na lista.
+- Toca num território teu para consultar estatísticas.
+- Toca num território inimigo para consultar a defesa e confirmar um ataque combinado automático.
 - Pausa/retoma, velocidade 1×/2×/4×/8× e reinício.
 - Zoom e deslocação do mapa.
 - Atalhos de mapa para Continente, Açores, Madeira ou todo o país.
