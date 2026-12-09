@@ -37,7 +37,7 @@ assert.match(game, /if\(plan\.total<=plan\.defence\)/, "Failed attacks spend com
 assert.match(game, /attackCooldownUntil/, "Repeated player confirmations are rate-limited");
 assert.match(game, /plan\.targetOwner/, "Combat revalidates target ownership before troop deductions");
 assert.match(game, /s\.selected=to;s\.inspected=to;refresh\(\)/, "A successful combined attack selects the newly captured municipality");
-assert.match(game, /if\(owner===s\.player\)\{s\.selected=k;s\.inspected=k\}/, "Selecting a player municipality must show its own statistics");
+assert.match(game, /if\(owner===s\.player\)\{\s*s\.selected=k;s\.inspected=k;refresh\(\)/, "Selecting a player municipality must show its own statistics");
 assert.match(game, /function combinedAttack\(to,percentage=s\.attackCommitment,mode=s\.attackMode\)/, "Player attacks use the selected percentage and shared resolver");
 assert.match(game, /active\.slice\(0,Math\.min\(config\.maxFactionsPerCycle,active\.length\)\)/, "AI processing capacity must scale with the selected difficulty");
 assert.match(game, /buildAttackPlan\(to,faction,percentage,null,"individual"\)/, "AI uses the same percentage calculation as the player");
