@@ -106,10 +106,18 @@ const tests = {
     assert.equal(await page.locator("#dipCount-nap").textContent(), "1");
     assert.equal(await page.locator("#dipCount-alliance").textContent(), "1");
     assert.equal(await page.locator("#dipCount-peace").textContent(), "304");
+    const observed = await page.evaluate(({ war, nap, alliance, peace }) => ({
+      player: PBR.s.player,
+      statuses: { war: PBR.diplomacy.getDiplomaticStatus(PBR.s.player, war), nap: PBR.diplomacy.getDiplomaticStatus(PBR.s.player, nap), alliance: PBR.diplomacy.getDiplomaticStatus(PBR.s.player, alliance), peace: PBR.diplomacy.getDiplomaticStatus(PBR.s.player, peace) }
+    }), { war, nap, alliance, peace });
+    console.log("Diplomacy filter fixture:", { ids, observed });
     for (const [status, target] of [["war", war], ["nap", nap], ["alliance", alliance], ["peace", peace]]) {
       await page.locator(`[data-dip-filter="${status}"]`).click();
       assert.equal(await page.locator(".dip-faction").count(), status === "peace" ? 304 : 1);
-      assert.equal(await page.locator(".dip-faction").first().getAttribute("data-id"), target);
+      const activeFilter = await page.locator(".dip-filter-tabs button.active").getAttribute("data-dip-filter");
+      const actual = await page.locator(".dip-faction").first().getAttribute("data-id");
+      assert.equal(activeFilter, status, `Filter tab should activate ${status}`);
+      assert.equal(actual, target, `Filter ${status} should show ${target}; got ${actual}; fixture ${JSON.stringify(observed)}`);
     }
     await page.locator('[data-dip-filter="all"]').click();
     const accented = await page.evaluate(() => [...new Set(PBR.s.owners.values())].filter(id => id !== PBR.s.player).find(id => {
