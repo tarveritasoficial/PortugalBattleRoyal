@@ -117,7 +117,7 @@ function headHTML(k, m) {
     '<span class="md-badge ' + (mine ? "own" : "enemy") + '">' + (mine ? "TEU" : "INIMIGO") + '</span>' +
     '<button type="button" class="md-ico md-toggle" data-act="toggle" aria-label="Expandir ou reduzir">' + ico("up") + '</button>' +
     '<button type="button" class="md-ico" data-act="close" aria-label="Fechar painel">' + ico("close") + '</button></div>' +
-    '<div class="md-live"><div class="md-live-top"><span class="md-live-l">' + label + '</span><b>' + fmt(e.mil) + '</b><span>/ ' + fmt(e.cap) + '</span><em class="' + (e.full ? "full" : "") + '">' + (e.full ? "NO LIMITE" : "+" + fmtRate(e.perSec) + "/s") + '</em></div>' +
+    '<div class="md-live"><div class="md-live-top"><span class="md-live-l">' + label + '</span><b>' + fmt(e.mil) + '</b><span>/ ' + fmt(e.cap) + '</span><em class="' + (e.full ? "full" : "") + '">' + (e.full ? "NO LIMITE" : mine ? "+" + fmtRate(e.perSec) + "/s" : "AUTOMÁTICA") + '</em></div>' +
     bar(e.pct, e.full ? "full" : "") +
     '<div class="md-live-sub"><span>' + e.pct.toFixed(0) + '% da capacidade</span><span>' + (e.full ? "Capacidade máxima" : e.paused ? "Em pausa" : "Cheio em " + fmtTime(e.eta)) + '</span></div></div>' +
     (mine ? '<div class="md-faction-regen">Faction at capacity: ' + rsat(e.rr) + ' · regeneration ×' + e.rr.multiplier.toFixed(2) + '</div>' : '') +
@@ -190,7 +190,7 @@ function tabReg(k, m) {
   else if (mineN < rs.total) contrib = note("Faltam " + (rs.total - mineN) + " municípios para completar a região e ativar +" + REGION_MILITARY_BONUS + "/s em todos os teus municípios nela.");
   return '<div class="md-tiles">' + tile("Teus", mineN, Math.round(pctMine) + "% da região") + tile("De outras facções", enemyN, rs.factions - (mineN ? 1 : 0) + " facções") + '</div>' +
     sec("prog", esc(rs.name), row("Progresso para completar", mineN + "/" + rs.total) + '<div class="md-bar gold"><i style="width:' + pctMine.toFixed(1) + '%"></i></div>' + row("Tropas totais na região", fmt(rs.troops)) + row("Regeneração regional", "+" + REGION_MILITARY_BONUS + "/s", "só para o dono de todos os municípios da região") + contrib) +
-    sec("bon", "Bónus ativos", row("Município", "+1/s base") + row("Regional", holderDone ? (holderDone === s.player ? "ATIVO · tu" : "ATIVO · " + esc(nm(s.byId.get(holderDone)))) : "inativo", holderDone ? "+" + REGION_MILITARY_BONUS + "/s em todos os municípios da região" : "região dividida") + row("Global", "—", "não existem")) +
+    (mine ? sec("bon", "Bónus ativos", row("Município", "+1/s base") + row("Regional", holderDone ? (holderDone === s.player ? "ATIVO · tu" : "ATIVO · " + esc(nm(s.byId.get(holderDone)))) : "inativo", holderDone ? "+" + REGION_MILITARY_BONUS + "/s em todos os municípios da região" : "região dividida") + row("Global", "—", "não existem")) : "") +
     sec("map", "Municípios da região", '<div class="md-cells">' + chips + '</div>' + note("Cada quadrado é um município, na cor do dono. Toca para o ver.") + factions, false);
 }
 
