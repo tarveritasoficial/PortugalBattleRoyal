@@ -298,3 +298,48 @@
  .diplomatic-map-legend{left:8px;right:8px;bottom:calc(82px + env(safe-area-inset-bottom,0px));max-width:none;gap:6px 9px;padding:8px;font-size:8px}
 }
 @media(max-width:380px){.dip-overview small{font-size:6.5px}.dip-filter-tabs button{padding:7px 7px;font-size:8px}}
+
+
+/* Faction territory intelligence */
+.dip-territory-section{grid-column:1/-1;padding-top:12px;border-top:1px solid #40536a}
+.dip-territory-filters{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
+.dip-territory-filters button{padding:7px 9px;border:1px solid #40536a;border-radius:7px;background:#17283d;color:#c5d0df;font-size:8px;font-weight:850;cursor:pointer}
+.dip-territory-filters button.active{background:#e5b95c;border-color:#e5b95c;color:#182131}
+.dip-territory-faction-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:230px;overflow:auto;padding-right:3px}
+.dip-territory-faction{display:flex;align-items:center;gap:8px;min-width:0;min-height:42px;padding:6px 8px;border:1px solid #344a62;border-radius:8px;background:#15263a;color:#eaf0f6;text-align:left;cursor:pointer}
+.dip-territory-faction.selected{border-color:#e5b95c;background:#3a3427}
+.dip-territory-faction>i,.dip-owner-heading>i,.dip-map-summary-head>i{display:block;flex:none;width:9px;height:27px;border:1px solid #ffffff66;border-radius:3px}
+.dip-territory-faction>span{display:grid;gap:3px;min-width:0;flex:1}
+.dip-territory-faction strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+.dip-territory-faction small{font-size:8px;color:#aebdcb}
+.dip-territory-faction>b{font-size:12px;color:#f1d18a;font-variant-numeric:tabular-nums}
+.dip-owner-heading{display:flex!important;align-items:center;gap:8px}
+.dip-owner-heading>i{height:30px;width:11px}
+.dip-owner-heading>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dip-map-picker{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:4px 7px;border:1px solid #40516a;border-radius:9px;background:#111c2cef;box-shadow:0 5px 18px #09111e35}
+.dip-map-picker>span{font-size:8px;font-weight:900;letter-spacing:.8px;color:#e5b95c}
+.map-toolbar .dip-map-picker select{max-width:210px;min-width:150px;padding:7px 8px;font-size:10px}
+.dip-map-territory-summary{position:absolute;z-index:610;left:14px;top:66px;width:min(290px,calc(100% - 28px));padding:10px 11px;border:1px solid #6b7e96;border-top:2px solid #e5b95c;border-radius:10px;background:#101c2cf2;color:#edf3fb;box-shadow:0 12px 32px #0009;pointer-events:auto}
+.dip-map-territory-summary.hidden{display:none}
+.dip-map-summary-head{display:flex;align-items:center;gap:8px}
+.dip-map-summary-head>i{height:30px;width:11px}
+.dip-map-summary-head>span{display:grid;gap:3px;min-width:0;flex:1}
+.dip-map-summary-head small{font-size:8px;letter-spacing:1px;color:#e5b95c;font-weight:850}
+.dip-map-summary-head strong{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dip-map-summary-head button{width:27px;height:27px;border:1px solid #40536a;border-radius:7px;background:#17283d;color:#fff;font-size:17px}
+.dip-map-summary-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
+.dip-map-summary-stats>span{display:grid;gap:3px;padding:7px 5px;border:1px solid #344961;border-radius:7px;text-align:center}
+.dip-map-summary-stats b{font-size:15px;color:#f1d18a;font-variant-numeric:tabular-nums}
+.dip-map-summary-stats small{font-size:8px;color:#aebdcb}
+@media(max-width:850px){
+ .dip-territory-section{padding-top:10px}
+ .dip-territory-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}
+ .dip-territory-filters button{flex:none}
+ .dip-territory-faction-list{grid-template-columns:1fr;max-height:190px}
+ .dip-map-picker{position:absolute;top:92px;left:8px;right:8px;justify-content:space-between}
+ .map-toolbar .dip-map-picker select{max-width:none;flex:1}
+ .dip-map-territory-summary{top:145px;left:8px;width:min(210px,calc(100% - 16px));padding:8px}
+ .dip-map-summary-stats{gap:4px}
+ .dip-map-summary-stats>span{padding:5px 3px}
+ .dip-map-summary-stats b{font-size:13px}
+}
