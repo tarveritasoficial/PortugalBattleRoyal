@@ -78,7 +78,7 @@ function restoreSavedGame(){
  try{saved=JSON.parse(localStorage.getItem("pbr:save:v1")||"null")}catch{return false}
  if(!saved||saved.version!==1||!s.byId.has(saved.player)||!Array.isArray(saved.owners)||saved.owners.length!==s.features.length||!Array.isArray(saved.military)||saved.military.length!==s.features.length)return false;
  const validEntries=(entries,allowNegative=false)=>Array.isArray(entries)&&entries.every(row=>Array.isArray(row)&&row.length===2&&s.byId.has(row[0])&&Number.isFinite(Number(row[1]))&&(allowNegative||Number(row[1])>=0));
- if(saved.owners.some(row=>!Array.isArray(row)||row.length!==2||!s.byId.has(row[0])||!s.byId.has(row[1]))||!validEntries(saved.military)||!validEntries(saved.militaryCaps))return false;
+ if(saved.owners.some(row=>!Array.isArray(row)||row.length!==2||!s.byId.has(row[0])||!s.byId.has(row[1]))||new Map(saved.owners).size!==s.features.length||!validEntries(saved.military)||new Map(saved.military).size!==s.features.length||!validEntries(saved.militaryCaps)||new Map(saved.militaryCaps).size!==s.features.length)return false;
  s.player=saved.player;s.difficulty=Object.prototype.hasOwnProperty.call(DIFFICULTIES,saved.difficulty)?saved.difficulty:"normal";
  s.elapsed=Math.max(0,Number(saved.elapsed)||0);s.speed=[1,2,4,8].includes(Number(saved.speed))?Number(saved.speed):1;
  s.attackCommitment=normaliseCommitment(saved.attackCommitment);s.attackMode=saved.attackMode==="individual"?"individual":"combined";
