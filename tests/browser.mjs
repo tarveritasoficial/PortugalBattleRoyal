@@ -644,7 +644,7 @@ Object.assign(tests, {
   },
   async "attack-only panel allows weak attempts but blocks missing sources and paused games"() {
     const {page,errors}=await campaign("1106",DESKTOP,true);
-    await page.evaluate(()=>{PBR.s.military.set("1106",3);PBR.s.military.set("1107",130);PBR.mapClick("1107")});
+    await page.evaluate(()=>{PBR.s.military.set("1106",3);PBR.s.military.set("1107",90);PBR.mapClick("1107")});
     let dialog=modalOpen(page);await dialog.waitFor();
     assert.ok(await dialog.locator('[data-act="do-attack"]').isEnabled(),"weak but valid attempts remain possible");
     assert.doesNotMatch(await dialog.textContent(),/fronteira terrestre|Informação sobre o inimigo|Proprietário/);
@@ -660,23 +660,34 @@ Object.assign(tests, {
     assert.equal(await owner(page,"1107"),"1107");
     assert.deepEqual(errors,[]);
   },
+  async "all municipalities start with 100 troops and a capacity of 100"() {
+    const {page,errors}=await campaign("1106",DESKTOP,true);
+    const result=await page.evaluate(()=>{
+      const all=[...PBR.s.byId.keys()];
+      return {count:all.length,allAt100:all.every(k=>PBR.s.military.get(k)===100),allCapacity100:all.every(k=>PBR.maxMilitary(k)===100)};
+    });
+    assert.ok(result.count>0);
+    assert.equal(result.allAt100,true,"player and every AI municipality must start at 100 troops");
+    assert.equal(result.allCapacity100,true,"all municipalities must start with capacity 100");
+    assert.deepEqual(errors,[]);
+  },
   async "upgrading a municipality needs confirmation and updates only that municipality"() {
     const { page, errors } = await campaign("1106", DESKTOP, true);
-    await page.evaluate(() => { PBR.s.military.set("1106", 125); PBR.mapClick("1106"); });
+    await page.evaluate(() => { PBR.s.military.set("1106", 85); PBR.mapClick("1106"); });
     const upgrade = page.locator('#muniDash .md-upgrade-cta [data-act="upgrade"]');
     assert.ok(await upgrade.isVisible(), "player upgrade must be visible while the mobile dashboard is collapsed");
     await upgrade.click();
     await modalOpen(page).waitFor();
     await page.locator('[data-act="cancel"]').click();
-    assert.deepEqual(await page.evaluate(() => [PBR.maxMilitary("1106"), PBR.s.military.get("1106") >= 120]), [100, true], "cancelling must not spend anything");
+    assert.deepEqual(await page.evaluate(() => [PBR.maxMilitary("1106"), PBR.s.military.get("1106") >= 80]), [100, true], "cancelling must not spend anything");
     await upgrade.click();
     await page.locator('[data-act="do-upgrade"]').click();
     const result = await page.evaluate(() => ({ cap: PBR.maxMilitary("1106"), mil: PBR.s.military.get("1106"), spent: PBR.s.spent.get("1106"), other: PBR.maxMilitary("1107") }));
-    assert.deepEqual([result.cap, result.spent, result.other], [105, 120, 100]);
+    assert.deepEqual([result.cap, result.spent, result.other], [105, 80, 100]);
     assert.ok(result.mil >= 5 && result.mil <= 12, `unexpected troops after sacrifice: ${result.mil}`);
     assert.deepEqual(errors, []);
   },
-  async "manual capacity upgrade is hidden for enemies and disabled below the 120-soldier cost"() {
+  async "manual capacity upgrade is hidden for enemies and disabled below the 80-soldier cost"() {
     const {page,errors}=await campaign("1106",DESKTOP,true);
     await page.evaluate(()=>{PBR.s.military.set("1106",79);PBR.mapClick("1106")});
     const own=page.locator('#muniDash .md-upgrade-cta [data-act="upgrade"]');
@@ -709,7 +720,7 @@ Object.assign(tests, {
     assert.equal(result.displayed,"+1.44/s");assert.match(result.meta,/25%.*×1.25/);
     assert.deepEqual(errors,[]);
   },
-  async "AI automatic capacity upgrades remain faction-local and keep the 120-soldier cost"() {
+  async "AI automatic capacity upgrades remain faction-local and keep the 80-soldier cost"() {
     const {page,errors}=await campaign("1106",DESKTOP,true);
     const result=await page.evaluate(()=>{
       PBR.s.military.set("1107",130);
@@ -718,7 +729,7 @@ Object.assign(tests, {
       return {manualOnEnemy,upgraded,cap:PBR.maxMilitary("1107"),troops:PBR.s.military.get("1107"),spent:PBR.s.spent.get("1107")};
     });
     assert.equal(result.manualOnEnemy,false);assert.equal(result.upgraded,true);
-    assert.deepEqual([result.cap,result.troops,result.spent],[105,10,120]);
+    assert.deepEqual([result.cap,result.troops,result.spent],[105,10,80]);
     assert.deepEqual(errors,[]);
   },
   async "progressive territorial regeneration follows live ownership thresholds and applies equally to AI"() {
