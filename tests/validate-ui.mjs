@@ -10,7 +10,7 @@ const uniqueIds = new Set(htmlIds);
 assert.equal(uniqueIds.size, htmlIds.length, "HTML must not contain duplicate IDs");
 const referencedIds = [...new Set(game.split('$("').slice(1).map(part => part.split('"')[0]))];
 assert.ok(referencedIds.length > 0, "Game code must contain UI element references to validate");
-assert.match(game, /s\.owners\.get\(from\)!==s\.player/, "Attacks must require player ownership of the source municipality");
+assert.match(game, /s\.owners\.get\(k\)!==s\.player/, "Combined attacks must only use player-owned source municipalities");
 assert.match(game, /s\.owners\.get\(to\)===s\.player/, "Attacks must reject municipalities already owned by the player");
 assert.match(game, /s\.selected&&s\.owners\.get\(s\.selected\)!==s\.player/, "Lost selections must be cleared after ownership changes");
 assert.match(game, /1700\/s\.speed/, "AI action frequency must scale consistently with game speed");
