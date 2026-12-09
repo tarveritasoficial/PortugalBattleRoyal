@@ -169,3 +169,9 @@
  .md-modal-actions{gap:6px}
  .md-modal-actions .md-btn{padding:9px 7px;font-size:10px}
 }
+
+
+/* Keep the tactical comparison readable without a horizontal scroll on narrow phones. */
+.md-intel-section .md-comparison-wrap{overflow-x:hidden}
+.md-intel-section .md-comparison{min-width:0;table-layout:fixed}
+.md-intel-section .md-comparison th,.md-intel-section .md-comparison td{overflow-wrap:anywhere;word-break:normal}
