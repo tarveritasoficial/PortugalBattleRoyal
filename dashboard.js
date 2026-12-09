@@ -262,7 +262,8 @@ function render() {
 
 function show(id) {
   const same = cur && cur.id === id;
-  cur = {id, tab: cur ? cur.tab : "resumo", expanded: cur ? cur.expanded : !phone(), open: same ? cur.open : new Set(), attackMode: same && cur.attackMode ? cur.attackMode : "individual", confirm: null, mine: undefined};
+  const {s} = P(), mine = s.owners.get(id) === s.player;
+  cur = {id, tab: cur ? cur.tab : "resumo", expanded: same ? cur.expanded : (!mine || !phone()), open: same ? cur.open : new Set(), attackMode: same && cur.attackMode ? cur.attackMode : "individual", confirm: null, mine: undefined};
   root.classList.remove("hidden");
   document.querySelector(".map-wrap").classList.add("dash-open");
   render();
