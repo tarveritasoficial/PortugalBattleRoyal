@@ -348,12 +348,12 @@ const setMarkup = (id,html) => { const el=$(id); if(lastMarkup.get(el)!==html){l
 const renderTerritoryControls = () => {
   const s=game();if(!s?.running)return;
   const ownershipKey=[...s.owners].map(([id,owner])=>id+"="+owner).join(",");
-  const renderKey=[s.mapMode,s.diplomaticFaction||"",state.territoryFilter,ownershipKey].join("::");
+  const renderKey=[s.mapMode,s.diplomaticFaction||"",state.territoryFilter,state.search,ownershipKey].join("::");
   if(renderKey===territoryRenderKey)return;
   territoryRenderKey=renderKey;
-  const ids=territoryFilterFactions(),list=$("dipTerritoryFactionList");
+  const ids=territoryFilterFactions(),query=state.search.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),visibleIds=query?ids.filter(id=>name(id).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().includes(query)):ids,list=$("dipTerritoryFactionList");
   document.querySelectorAll?.(".dip-territory-filters [data-filter]")?.forEach(button=>button.classList.toggle("active",button.dataset.filter===state.territoryFilter));
-  if(list)list.innerHTML=ids.length?ids.map(territoryFactionRow).join(""):'<p class="dip-empty">Nenhuma facção neste filtro.</p>';
+  if(list)list.innerHTML=visibleIds.length?visibleIds.map(territoryFactionRow).join(""):'<p class="dip-empty">Nenhuma facção neste filtro ou pesquisa.</p>';
   const select=$("dipMapFactionSelect"),selected=s.diplomaticFaction||"";
   select?.closest(".dip-map-picker")?.classList.toggle("hidden",s.mapMode!=="diplomatic");
   if(select){const options=ids.slice();if(selected&&!options.includes(selected))options.unshift(selected);
