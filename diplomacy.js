@@ -352,7 +352,7 @@ const renderTerritoryControls = () => {
   if(renderKey===territoryRenderKey)return;
   territoryRenderKey=renderKey;
   const ids=territoryFilterFactions(),list=$("dipTerritoryFactionList");
-  document.querySelectorAll(".dip-territory-filters [data-filter]").forEach(button=>button.classList.toggle("active",button.dataset.filter===state.territoryFilter));
+  document.querySelectorAll?.(".dip-territory-filters [data-filter]")?.forEach(button=>button.classList.toggle("active",button.dataset.filter===state.territoryFilter));
   if(list)list.innerHTML=ids.length?ids.map(territoryFactionRow).join(""):'<p class="dip-empty">Nenhuma facção neste filtro.</p>';
   const select=$("dipMapFactionSelect"),selected=s.diplomaticFaction||"";
   select?.closest(".dip-map-picker")?.classList.toggle("hidden",s.mapMode!=="diplomatic");
