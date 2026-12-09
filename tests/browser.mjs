@@ -207,7 +207,8 @@ const tests = {
     const individual = page.locator('#muniDash [data-act="attack-mode"][data-mode="individual"]');
     const combined = page.locator('#muniDash [data-act="attack-mode"][data-mode="combined"]');
     await individual.waitFor();
-    assert.equal(await combined.getAttribute("aria-pressed"), "true", "Combined mode is the initial default");
+    assert.equal(await individual.getAttribute("aria-pressed"), "true", "Individual mode is the initial default");
+    assert.equal(await combined.getAttribute("aria-pressed"), "false");
     await individual.click();
     assert.equal(await page.evaluate(() => PBR.s.attackMode), "individual");
     assert.equal(await individual.getAttribute("aria-pressed"), "true");
