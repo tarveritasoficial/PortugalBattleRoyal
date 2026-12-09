@@ -27,6 +27,7 @@ console.log(`UI validation passed: ${referencedIds.length} referenced IDs exist;
 assert.match(game, /s\.selected=null;s\.inspected=k;buildAttackPlan\(k,s\.player\)/, "Tapping an enemy must prepare an attack without exposing target statistics");
 assert.match(game, /Painel de ataque aberto\. Escolhe Individual ou Combinado\./, "The command panel must not display enemy statistics");
 assert.match(game, /Escolhe Individual ou Combinado no painel de ataque\./, "Enemy tap feedback must point to the attack-only panel");
+assert.match(game, /Território inimigo · Toca para abrir o painel de ataque/, "Enemy hover tooltips must not expose target statistics");
 assert.match(game, /function renderAttackTargets\(\)/, "An inspected enemy must render the combined attack panel");
 assert.match(game, /PREPARAR ATAQUE/, "Friendly target buttons must open the attack panel");
 assert.match(game, /Painel de ataque aberto/, "Enemy selection must not show target statistics");
