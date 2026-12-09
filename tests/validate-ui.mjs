@@ -92,7 +92,7 @@ assert.match(html, /data-difficulty="easy"/, "Easy difficulty must be selectable
 assert.match(html, /data-difficulty="normal"/, "Normal difficulty must be selectable");
 assert.match(html, /data-difficulty="hard"/, "Hard difficulty must be selectable");
 assert.ok(!game.includes("found.slice(0,100)"), "The faction picker must not hide municipalities after the first 100");
-assert.match(game, /s\.selected=null;s\.inspected=k;buildAttackPlan\(k,s\.player\)/, "Selecting an enemy target must automatically prepare the required force");
+assert.match(game, /document\.dispatchEvent\(new CustomEvent\("pbr:attack-target"/, "Selecting an enemy target must open the dedicated attack-only panel");
 assert.match(game, /function selectFaction\(k\)/, "Faction selection must store the chosen starting municipality");
 assert.ok(game.includes("geo.features.length!==308"), "The selection screen must use the validated 308-municipality dataset");
 assert.match(game, /factionScreen.*classList\.add\("is-hidden"\)/, "Starting the campaign must dismiss the faction selection screen");
