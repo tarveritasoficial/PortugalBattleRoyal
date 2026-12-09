@@ -290,8 +290,8 @@ const tests = {
         await page.waitForFunction(() => document.querySelector(".leaflet-regions-pane canvas"));
       }
       await tapPlace(page, PLACES.beja);
-      await page.waitForFunction(() => /BEJA/.test(document.getElementById("selectedTitle").textContent + document.getElementById("selectedHint").textContent), null, { timeout: 3000 })
-        .catch(() => assert.fail(`Tapping Beja did nothing in ${view} view`));
+      await page.waitForSelector("#muniDash .md-attack-only", { timeout: 3000 })
+        .catch(() => assert.fail(`Tapping enemy Beja did not open the attack panel in ${view} view`));
       assert.deepEqual(errors, []);
     }
   },
@@ -336,8 +336,7 @@ const tests = {
   async "the percentage slider is usable on a phone and refreshes the preview live"() {
     const {page,errors}=await campaign("1106",undefined,true);
     await page.evaluate(()=>{PBR.s.military.set("1106",100);PBR.s.military.set("1107",70);PBR.mapClick("1107")});
-    await page.locator("#muniDash .md-toggle").click();
-    const slider=page.locator("#attackCommitment");
+    const slider=page.locator("#muniDash #attackCommitment");
     assert.equal(await slider.getAttribute("min"),"10");
     assert.equal(await slider.getAttribute("max"),"100");
     assert.equal(await slider.getAttribute("step"),"5");
@@ -527,17 +526,19 @@ Object.assign(tests, {
     assert.match(await page.locator(".md-live-top em").textContent(), /NO LIMITE/);
     assert.deepEqual(errors, []);
   },
-  async "every dashboard tab renders for a friendly and an enemy municipality"() {
+  async "friendly dashboard tabs remain available while enemy taps show attack-only controls"() {
     const { page, errors } = await campaign("1106", DESKTOP, true);
-    for (const k of ["1106", "1107"]) {
-      await page.evaluate(k => PBR.mapClick(k), k);
-      for (const tab of ["resumo", "eco", "mil", "def", "reg"]) {
-        await page.locator(`.md-tab[data-tab="${tab}"]`).click();
-        const text = await page.locator(".md-body").textContent();
-        assert.ok(text.trim().length > 40, `${k}/${tab} is empty`);
-        assert.ok(!/NaN|undefined|\[object/.test(await page.locator("#muniDash").textContent()), `${k}/${tab} shows a broken value`);
-      }
+    await page.evaluate(() => PBR.mapClick("1106"));
+    for (const tab of ["resumo", "eco", "mil", "def", "reg"]) {
+      await page.locator(`.md-tab[data-tab="${tab}"]`).click();
+      const text = await page.locator(".md-body").textContent();
+      assert.ok(text.trim().length > 40, `friendly/${tab} is empty`);
+      assert.ok(!/NaN|undefined|\[object/.test(await page.locator("#muniDash").textContent()), `friendly/${tab} shows a broken value`);
     }
+    await page.evaluate(() => PBR.mapClick("1107"));
+    await page.locator("#muniDash .md-attack-only").waitFor();
+    assert.equal(await page.locator("#muniDash .md-tabs").count(),0);
+    assert.doesNotMatch(await page.locator("#muniDash").textContent(),/Defesa inimiga|Proprietário|Regeneração|municípios controlados/i);
     assert.deepEqual(errors, []);
   },
   async "a completed NUTS III region shows its bonus and matches the engine"() {
@@ -588,8 +589,9 @@ Object.assign(tests, {
     assert.equal(state.rr.total,state.rr.breakdown.total);
     assert.ok(Math.abs(state.rr.total-(state.rr.base+state.rr.bonus)*state.rr.multiplier)<1e-9);
     await page.evaluate(()=>PBR.mapClick("1107"));
-    await page.locator('.md-tab[data-tab="eco"]').click();
-    assert.doesNotMatch(await page.locator(".md-body").textContent(),/MILITARY REGENERATION BREAKDOWN|Base municipal|Saturação da facção/);
+    await page.locator("#muniDash .md-attack-only").waitFor();
+    assert.equal(await page.locator("#muniDash .md-tabs").count(),0);
+    assert.doesNotMatch(await page.locator("#muniDash").textContent(),/MILITARY REGENERATION BREAKDOWN|Base municipal|Saturação da facção|Defesa inimiga/);
     assert.deepEqual(errors,[]);
   },
   async "losing one municipality immediately removes its NUTS III regeneration bonus"() {
@@ -634,16 +636,14 @@ Object.assign(tests, {
     const attack=page.locator('[data-act="attack"]');
     await page.evaluate(()=>{PBR.s.military.set("1106",3);PBR.s.military.set("1107",90);PBR.mapClick("1107")});
     assert.ok(await attack.isEnabled(),"A player may launch an under-strength attack and accept the loss");
-    await page.locator('.md-tab[data-tab="mil"]').click();
-    assert.match(await page.locator(".md-body").textContent(),/[Ff]altam \d+ soldados/);
-    assert.match(await page.locator(".md-body").textContent(),/70%/);
+    assert.match(await page.locator("#muniDash .md-attack-only").textContent(),/insuficiente/i);
     await page.evaluate(()=>PBR.mapClick("0205"));
     assert.ok(await attack.isDisabled());
-    assert.match(await page.locator(".md-body").textContent(),/fronteira terrestre ou rota marítima/);
+    assert.match(await page.locator("#muniDash .md-attack-only").textContent(),/fronteira terrestre ou rota marítima/);
     await page.evaluate(()=>PBR.mapClick("1107"));
     await page.locator("#pauseBtn").evaluate(b=>b.click());
     await page.waitForFunction(()=>document.querySelector('[data-act="attack"]').disabled);
-    assert.match(await page.locator(".md-body").textContent(),/pausa/);
+    assert.match(await page.locator("#muniDash .md-attack-only").textContent(),/pausa/);
     assert.equal(await owner(page,"1107"),"1107");
     assert.deepEqual(errors,[]);
   },
