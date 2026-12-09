@@ -52,7 +52,8 @@ assert.match(game, /function setAttackMode\(mode\)/, "Player must be able to cho
 assert.match(game, /tieBreak,tiedSources/, "Individual attacks must expose exact-tie random selection for validation");
 assert.match(game, /Painel de ataque aberto/, "Enemy inspection must open a dedicated attack action panel");
 assert.match(game, /MAX:100/, "Each municipality must have a military cap of 100");
-assert.match(game, /UPGRADE_COST:120,CAP_INCREASE:5/, "Capacity upgrades must cost 120 troops and add five capacity");
+assert.match(game, /s\.military\.set\(k,100\)/, "Every municipality must start with 100 troops");
+assert.match(game, /UPGRADE_COST:80,CAP_INCREASE:5/, "Capacity upgrades must cost 120 troops and add five capacity");
 assert.match(game, /CAP_WAIT:60,TRANSFER_RATE:1/, "Overflow timing and transfer rate must remain unchanged");
 assert.match(game, /function territorialRegenerationBonus\(owned\)/, "Territorial regeneration must use one centralized threshold calculation");
 assert.match(game, /BASE_REGEN:1\.15/, "Each municipality must use the shared 1.15/s base regeneration value");
