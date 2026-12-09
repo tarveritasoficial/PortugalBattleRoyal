@@ -606,7 +606,7 @@ Object.assign(tests, {
     await page.evaluate(()=>PBR.mapClick("1107"));await modalOpen(page).waitFor();
     await page.waitForTimeout(450);
     const committed=await page.evaluate(()=>PBR.buildAttackPlan("1107","1106").total);
-    await page.locator('[data-act="do-attack"]').click();
+    await confirmAttack(page);
     assert.equal(await owner(page,"1107"),"player");
     const after=await page.evaluate(()=>({source:PBR.s.military.get("1106"),spent:PBR.s.spent.get("1106")}));
     assert.equal(after.source,30);assert.ok(after.spent>=committed);
