@@ -22,15 +22,18 @@ for (const required of ["map", "sidePanel", "startBtn", "pauseBtn", "restartBtn"
 console.log(`UI validation passed: ${referencedIds.length} referenced IDs exist; ${uniqueIds.size} unique HTML IDs.`);
 
 
-assert.match(game, /if\(s\.selected\)\{const holder=[^;]+;s\.inspected=k;refresh\(\);if\(window\.matchMedia\("\(max-width: 850px\)"\)\.matches\)openCommandPanel\(\);const adjacent=/, "Tapping an enemy municipality must select it as a target and open mobile command panel without immediately attacking");
-assert.match(game, /function renderAttackTargets\(\)/, "A map-selected enemy must be rendered as an explicit attack target");
-assert.match(game, /target-confirm-btn/, "The selected enemy must have a clear attack confirmation action");
-assert.match(game, /Confirma o ataque no painel de operações/, "Map target selection must ask the player to confirm the attack in the command panel");
-
-assert.match(game, /if\(owner===s\.player\)\{s\.selected=k;s\.inspected=k;refresh\(\);toast\(nm\(f\)\+" selecionado como origem do ataque\."\);return\}/, "Selecting a player municipality must keep the map open so the player can tap the enemy target");
-assert.match(game, /Não é adjacente à origem do ataque/, "Non-adjacent enemy inspection must explain why it cannot be attacked without clearing the source");
-assert.match(game, /Não é adjacente à origem selecionada/, "The attack panel must explain non-adjacency");
-assert.match(game, /function attack\(from,to\)/, "Attacks must use a municipality's local military force");
+assert.match(game, /s\.selected=null;s\.inspected=k;refresh\(\);if\(window\.matchMedia\("\(max-width: 850px\)"\)\.matches\)openCommandPanel\(\)/, "Tapping an enemy must open its attack statistics and command panel without attacking immediately");
+assert.match(game, /function renderAttackTargets\(\)/, "An inspected enemy must render the combined attack panel");
+assert.match(game, /target-confirm-btn/, "The combined attack must have an explicit confirmation action");
+assert.match(game, /Confirmar ataque combinado/, "The panel must clearly identify the combined attack confirmation");
+assert.match(game, /data-source=/, "The panel must allow selecting multiple friendly municipalities");
+assert.match(game, /data-combined-attack=/, "The panel must expose the combined attack action");
+assert.match(game, /function attackSourcesForTarget\(to\)/, "All friendly municipalities with valid access to the target must be considered as attack sources");
+assert.match(game, /const total=sources\.reduce\(\(sum,k\)=>sum\+\(s\.military\.get\(k\)\|\|0\),0\)/, "Combined strength must sum all selected municipality forces");
+assert.match(game, /if\(!sources\.length\|\|total<=defence\)/, "Insufficient combined force must not consume troops");
+assert.match(game, /s\.selected=to;s\.inspected=to;s\.attackSources\.clear\(\)/, "A successful combined attack must select the newly captured municipality");
+assert.match(game, /if\(owner===s\.player\)\{\s*s\.selected=k;s\.inspected=k;refresh\(\)/, "Selecting a player municipality must show its own statistics");
+assert.match(game, /function combinedAttack\(to\)/, "Combined attacks must be resolved as a single confirmed action");
 assert.match(game, /MILITARY_MAX=100/, "Each municipality must have a military cap of 100");
 assert.match(game, /MILITARY_BASE_REGEN=1/, "Each municipality must regenerate one military point per second");
 assert.match(game, /REGION_MILITARY_BONUS=1/, "A completed NUTS III region must add one local military regeneration point");
