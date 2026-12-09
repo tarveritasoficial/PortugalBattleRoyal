@@ -147,12 +147,12 @@ const expire = () => {
 const aiCycle = () => {
   const s=game();if(!s?.running||s.paused||elapsed()-state.lastAiAt<CONFIG.aiInterval)return;
   state.lastAiAt=elapsed();expire();
-  const ids=factions().filter(id=>id!==s.player);let proposalsThisCycle=0;
+  const allIds=factions(),ids=allIds.filter(id=>id!==s.player);let proposalsThisCycle=0;
   for(const faction of ids){
     if(proposalsThisCycle>=4)break;
     const pending=state.proposals.filter(p=>p.status==="pending"&&(p.sender===faction||p.recipient===faction)).length;
     if(pending>=CONFIG.maxPendingPerFaction)continue;
-    const candidates=ids.filter(other=>other!==faction&&!treaty(faction,other)&&!hasPending(faction,other)&&!hasPending(other,faction));
+    const candidates=allIds.filter(other=>other!==faction&&!treaty(faction,other)&&!hasPending(faction,other)&&!hasPending(other,faction));
     if(!candidates.length)continue;
     candidates.sort((a,b)=>relation(faction,b)-relation(faction,a));
     const selected=candidates.slice(0,Math.min(3,candidates.length));
