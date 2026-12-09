@@ -16,7 +16,7 @@ const clamp = n => Math.max(-100, Math.min(100, n));
 const esc = value => window.PBR?.esc ? window.PBR.esc(String(value ?? "")) : String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TYPES = { nap:"Pacto de não-agressão", alliance:"Aliança militar", peace:"Tratado de paz" };
 const LABELS = { hostile:"Hostil", unfriendly:"Desfavorável", neutral:"Neutro", friendly:"Amigável", allied:"Aliado" };
-const state = { relations:new Map(), treaties:new Map(), proposals:[], wars:new Set(), history:[], cooldowns:new Map(), brokenTreaties:new Map(), lastAiAt:0, aiCursor:0, serial:0, selected:null, filter:"all", search:"", notice:null, noticeTimer:null, initialized:false };
+const state = { relations:new Map(), treaties:new Map(), proposals:[], wars:new Set(), history:[], cooldowns:new Map(), brokenTreaties:new Map(), lastAiAt:0, aiCursor:0, serial:0, selected:null, filter:"all", search:"", territoryFilter:"all", notice:null, noticeTimer:null, initialized:false };
 const game = () => window.PBR?.s;
 const factions = () => {
   const s=game(); if(!s) return [];
@@ -60,6 +60,39 @@ const initialize = () => {
   state.relations.clear();state.treaties.clear();state.proposals=[];state.wars.clear();state.history=[];state.cooldowns.clear();state.brokenTreaties.clear();state.lastAiAt=elapsed();state.serial=0;state.selected=null;state.filter="all";state.search="";state.initialized=true;
   // Neutral/default relationships are implicit; only changed pairs are stored.
   persist(); render();
+};
+const mainlandFeatures = () => {
+  const s=game();if(!s?.features)return [];
+  return s.features.filter(feature=>{
+    const coordinates=feature?.geometry?.coordinates;if(!coordinates)return false;
+    let minLng=Infinity,maxLng=-Infinity,minLat=Infinity,maxLat=-Infinity;
+    const stack=[coordinates];
+    while(stack.length){const node=stack.pop();if(!Array.isArray(node))continue;
+      if(typeof node[0]==="number"&&typeof node[1]==="number"){const [lng,lat]=node;minLng=Math.min(minLng,lng);maxLng=Math.max(maxLng,lng);minLat=Math.min(minLat,lat);maxLat=Math.max(maxLat,lat);}
+      else for(const child of node)stack.push(child);
+    }
+    return minLng>=-9.8&&maxLng<=-5.7&&minLat>=36.6&&maxLat<=42.4;
+  });
+};
+const factionTerritoryStats = faction => {
+  const s=game(),mainland=mainlandFeatures(),ids=new Set(mainland.map(feature=>window.PBR.id(feature)));
+  const owned=mainland.filter(feature=>s.owners.get(window.PBR.id(feature))===faction);
+  const remaining=new Set(owned.map(feature=>window.PBR.id(feature)));let components=0;
+  while(remaining.size){components++;const first=remaining.values().next().value,queue=[first];remaining.delete(first);
+    while(queue.length){const current=queue.shift();for(const next of s.neighbors?.get(current)||[]){if(remaining.has(next)&&ids.has(next)){remaining.delete(next);queue.push(next);}}}
+  }
+  return {count:owned.length,total:mainland.length,percentage:mainland.length?owned.length/mainland.length*100:0,components};
+};
+const territoryFilterFactions = (filter=state.territoryFilter) => factions().filter(id=>{
+  if(filter==="mine")return id===game()?.player;
+  if(id===game()?.player)return filter==="all";
+  const status=getDiplomaticStatus(game()?.player,id);
+  return filter==="all"||(filter==="alliance"&&status==="alliance")||(filter==="peace"&&status==="peace")||(filter==="nap"&&status==="nap")||(filter==="war"&&status==="war");
+}).sort((a,b)=>(territoryCounts().get(b)||0)-(territoryCounts().get(a)||0)||name(a).localeCompare(name(b),"pt-PT"));
+const territoryFactionRow = id => {
+  const player=game()?.player,stats=factionTerritoryStats(id),selected=game()?.diplomaticFaction===id;
+  const status=id===player?"A TUA FACÇÃO":getDiplomaticStatus(player,id)==="war"?"EM GUERRA":getDiplomaticStatus(player,id)==="alliance"?"ALIADA":getDiplomaticStatus(player,id)==="nap"?"NÃO-AGRESSÃO":"EM PAZ";
+  return '<button type="button" class="dip-territory-faction'+(selected?' selected':'')+'" data-dip="territory-select" data-id="'+esc(id)+'"><i style="background:'+esc(window.PBR.col(id))+'"></i><span><strong>'+esc(name(id))+'</strong><small>'+status+'</small></span><b>'+stats.count+'</b></button>';
 };
 const territoryCounts = () => {
   const result=new Map();const s=game();
