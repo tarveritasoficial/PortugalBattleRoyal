@@ -138,45 +138,47 @@ function updateMilitaryTransfers(){for(const f of s.features){const from=id(f),o
 function tick(){if(!s.running||s.paused||document.hidden)return;s.elapsed+=s.speed;regenerateMilitary();updateMilitaryTransfers();const day="DIA "+(Math.floor(s.elapsed/60)+1);if($("turnStat").textContent!==day)$("turnStat").textContent=day;refresh()}
 function counts(){const c=new Map();s.owners.forEach(o=>c.set(o,(c.get(o)||0)+1));return c}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function chooseAiTarget(faction,ownedFeatures,opts){
- // Keep expanding inside the strongest unfinished NUTS III region first.
- const progress=new Map();
- for(const f of ownedFeatures){
-  const region=reg(f),entry=progress.get(region)||{owned:0,total:(s.regionMembers.get(region)||[]).length};
-  entry.owned++;progress.set(region,entry);
- }
- const unfinished=[...progress].filter(([,v])=>v.total>v.owned)
-  .sort((a,b)=>b[1].owned-a[1].owned||(b[1].owned/b[1].total)-(a[1].owned/a[1].total));
- const activeRegion=unfinished[0]?.[0];
- if(activeRegion){
-  const regionalTargets=opts.filter(k=>reg(s.byId.get(k))===activeRegion);
-  if(regionalTargets.length)return regionalTargets[Math.floor(Math.random()*regionalTargets.length)];
- }
- // The current NUTS III is complete (or has no reachable frontier): expand into
- // the next region, then make that region the new priority.
- return opts[Math.floor(Math.random()*opts.length)];
-}
-function aiTactic(faction){const hash=[...String(faction)].reduce((sum,ch)=>sum+ch.charCodeAt(0),0)%3;return hash===0?"aggressive":hash===1?"balanced":"defensive"}
-function aiCommitment(faction,to){
- const tactic=aiTactic(faction);
- if(tactic==="aggressive")return 90+Math.floor(Math.random()*3)*5;
- for(let percentage=ATTACK_COMMITMENT_MIN;percentage<=ATTACK_COMMITMENT_MAX;percentage+=ATTACK_COMMITMENT_STEP){
-  const plan=buildAttackPlan(to,faction,percentage);
-  if(plan.wins)return (tactic==="defensive"&&percentage>40)||(tactic==="balanced"&&percentage>80)?null:percentage;
+function aiPlanForTarget(faction,to){
+ const config=getDifficultyConfig(),sources=attackSourcesForTarget(to,faction).slice(0,config.maxSourcesPerAttack);
+ if(!sources.length)return null;
+ for(let percentage=config.minCommitment;percentage<=config.maxCommitment;percentage+=ATTACK_COMMITMENT_STEP){
+  const plan=buildAttackPlan(to,faction,percentage,sources);
+  if(plan.wins&&plan.sources.length)return plan;
  }
  return null;
 }
+function aiTactic(faction){return getDifficultyConfig().tactic}
+function aiCommitment(faction,to){return aiPlanForTarget(faction,to)?.commitment??null}
+function aiTargetScore(faction,to,plan){
+ const config=getDifficultyConfig(),region=reg(s.byId.get(to)),members=s.regionMembers.get(region)||[];
+ const ownedInRegion=members.reduce((n,k)=>n+(s.owners.get(k)===faction?1:0),0);
+ const completesRegion=members.length>0&&ownedInRegion+1>=members.length;
+ const adjacent=[...(s.neighbors.get(to)||[])],friendly=adjacent.filter(k=>s.owners.get(k)===faction).length;
+ const hostile=adjacent.filter(k=>s.owners.get(k)!==faction).length;
+ if(config.targetMode==="simple")return 100-plan.defence+Math.random()*4;
+ const vulnerability=Math.max(0,18-plan.defence*.18)+Math.min(12,(plan.total/Math.max(1,plan.defence+1))*4);
+ return vulnerability+(completesRegion?config.completionBonus:0)+(members.length?ownedInRegion/members.length*config.regionBonus:0)+(s.owners.get(to)===s.player?config.playerTargetBonus:0)+Math.min(3,friendly)*config.supportBonus+Math.min(5,hostile)*config.frontierBonus;
+}
+function chooseAiTarget(faction,ownedFeatures,opts,plans=new Map()){
+ const config=getDifficultyConfig(),ranked=opts.map(to=>({to,score:aiTargetScore(faction,to,plans.get(to)||buildAttackPlan(to,faction,config.maxCommitment))}));
+ ranked.sort((a,b)=>b.score-a.score);
+ const shortlist=config.targetMode==="simple"?Math.max(1,Math.ceil(ranked.length*.35)):config.targetMode==="balanced"?Math.min(3,ranked.length):Math.min(2,ranked.length);
+ return ranked[Math.floor(Math.random()*shortlist)]?.to;
+}
 function ai(){
  if(!s.running||s.paused||document.hidden)return;
+ const config=getDifficultyConfig();
  for(const f of s.features){const k=id(f);if(s.owners.get(k)!==s.player&&(s.military.get(k)||0)>=MILITARY_UPGRADE_COST)upgradeMunicipality(k,true)}
  const members=new Map();s.features.forEach(f=>{const owner=s.owners.get(id(f));if(!members.has(owner))members.set(owner,[]);members.get(owner).push(f)});
  const active=shuffle([...members.keys()].filter(k=>k!==s.player));
- for(const faction of active.slice(0,Math.min(96,active.length))){
+ for(const faction of active.slice(0,Math.min(config.maxFactionsPerCycle,active.length))){
   const owned=members.get(faction)||[],targets=new Set();
   for(const f of owned){const from=id(f);if(s.owners.get(from)!==faction)continue;for(const to of targetsForOwner(from,faction))targets.add(to)}
-  const viable=[...targets].map(to=>{const percentage=aiCommitment(faction,to);return percentage===null?null:{to,plan:buildAttackPlan(to,faction,percentage)}}).filter(item=>item&&item.plan.sources.length&&item.plan.wins);
+  const viable=[...targets].map(to=>{const plan=aiPlanForTarget(faction,to);return plan?{to,plan}:null}).filter(Boolean);
   if(!viable.length)continue;
-  const preferred=chooseAiTarget(faction,owned,viable.map(item=>item.to)),options=viable.filter(item=>item.to===preferred),move=options[Math.floor(Math.random()*options.length)];
+  const plans=new Map(viable.map(item=>[item.to,item.plan]));
+  const preferred=chooseAiTarget(faction,owned,viable.map(item=>item.to),plans),move=viable.find(item=>item.to===preferred);
+  if(!move)continue;
   const wasPlayerTarget=s.owners.get(move.to)===s.player,result=executeCombinedAttack(move.to,faction,move.plan);
   if(result.captured&&wasPlayerTarget)s.lastAttacker=faction;
  }
