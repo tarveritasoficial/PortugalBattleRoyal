@@ -211,9 +211,19 @@ const tests = {
       s.military.set(target,20);s.attackCommitment=100;PBR.refresh();PBR.mapClick(target);
       return sources;
     });
-    assert.equal(await page.locator('#muniDash [data-act="attack-mode"]').count(),0,
-      "the enemy municipality dashboard must not contain attack mode controls");
-    await page.locator('#muniDash [data-act="attack"]').click();
+    const attackPanel=page.locator('#muniDash .md-attack-only');
+    await attackPanel.waitFor();
+    assert.equal(await page.locator('#muniDash .md-tabs').count(),0,"enemy tap must not show municipality statistics tabs");
+    assert.equal(await page.locator('#muniDash .md-live').count(),0,"enemy tap must not show enemy troop or capacity data");
+    assert.equal(await page.locator('#muniDash .md-tiles').count(),1,"enemy tap may show only the player's attack mobilisation preview");
+    const panelText=await attackPanel.textContent();
+    assert.doesNotMatch(panelText,/Defesa inimiga|Proprietário|Região:|Regeneração|municípios controlados/i);
+    const individual=attackPanel.locator('[data-act="attack-mode"][data-mode="individual"]');
+    const combined=attackPanel.locator('[data-act="attack-mode"][data-mode="combined"]');
+    assert.equal(await individual.getAttribute("aria-pressed"),"true");
+    await combined.click();
+    assert.equal(await combined.getAttribute("aria-pressed"),"true","mode selection must work immediately on enemy tap");
+    await attackPanel.locator('[data-act="attack"]').click();
     const dialog=page.locator('#muniDashModal:not(.hidden) .md-modal-card');
     await dialog.waitFor();
     const individual=dialog.locator('[data-act="attack-mode"][data-mode="individual"]');
@@ -249,8 +259,15 @@ const tests = {
       for(const k of s.neighbors.get(target)||[]){s.owners.set(k,s.player);s.military.set(k,100)}
       s.military.set(target,20);s.attackCommitment=100;PBR.refresh();PBR.mapClick(target);
     });
-    assert.equal(await page.locator('#muniDash [data-act="attack-mode"]').count(),0);
-    await page.locator('#muniDash [data-act="attack"]').click();
+    const attackPanel=page.locator('#muniDash .md-attack-only');
+    await attackPanel.waitFor();
+    for(const mode of ["individual","combined"]){
+      const control=attackPanel.locator('[data-act="attack-mode"][data-mode="'+mode+'"]');
+      assert.ok(await control.isVisible(),mode+" choice must be visible immediately after tapping an enemy");
+      const box=await control.boundingBox();
+      assert.ok(box&&box.width>=100&&box.height>=44,"mobile attack mode control is too small or clipped");
+    }
+    await attackPanel.locator('[data-act="attack"]').click();
     const dialog=page.locator('#muniDashModal:not(.hidden) .md-modal-card');
     await dialog.waitFor();
     for(const mode of ["individual","combined"]){
