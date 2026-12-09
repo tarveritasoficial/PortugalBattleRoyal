@@ -80,6 +80,10 @@ assert.equal(dip.canAttack("A","B"), false, "Alliance blocks attacks");
 dip.breakTreaty("A","B",true);
 assert.equal(dip.treaty("A","B"), null, "Player can break an agreement");
 assert.equal(dip.canAttack("A","B"), true, "Breaking an agreement restores attack eligibility");
+const reputationBeforeViolation = dip.relation("A","B");
+dip.noteAttack("A","B");
+assert.ok(dip.relation("A","B") <= reputationBeforeViolation - 50, "Attacking a recently broken ally causes the major reputation penalty");
+assert.ok(dip.relation("A","C") < 0, "Other factions react negatively to a treaty violation");
 
 dip.noteAttack("A","C");
 assert.equal(dip.atWar("A","C"), true, "An attack establishes a war state");
@@ -88,6 +92,10 @@ assert.equal(dip.treaty("A","C")?.type, "peace", "Peace proposal can establish a
 assert.equal(dip.atWar("A","C"), false, "Peace ends the active war");
 dip.breakTreaty("A","C",true);
 assert.equal(dip.atWar("A","C"), true, "Breaking a peace treaty resumes the war");
+
+dip.importState({relations:[],treaties:[],proposals:[{id:"cancel-me",sender:"A",recipient:"B",type:"nap",status:"pending",createdAt:190,expiresAt:220}],wars:[],history:[],cooldowns:[]});
+assert.equal(dip.cancelProposal("cancel-me","A"), true, "A faction can cancel its own pending proposal");
+assert.equal(JSON.parse(dip.exportState()).proposals.find(p=>p.id==="cancel-me").status,"cancelled","Cancelled proposals are recorded");
 
 dip.initialize();
 s.elapsed = 190;
@@ -103,6 +111,8 @@ assert.match(gameSource, /diplomacyCanAttack/, "The combat engine must enforce a
 assert.match(gameSource, /diplomacyNoteAttack/, "Combat must update diplomatic war state");
 assert.match(gameSource, /diplomacy\?\.aiCycle/, "AI diplomacy must be called by the existing AI loop");
 assert.match(gameSource, /diplomacy\?\.expire/, "Treaty expiration must use the game clock");
+assert.match(gameSource, /function saveGame\(/, "Campaign autosave must include diplomatic state");
+assert.match(gameSource, /function restoreSavedGame\(/, "Campaign restore must support diplomacy data and older saves");
 assert.match(html, /diplomacy\.js/, "Diplomacy module must be loaded by the game");
 assert.match(css, /\.diplomacy-panel/, "Diplomacy interface must have responsive styling");
 console.log("Diplomacy validation passed: relationships, NAP, alliance, peace, AI proposals, combat guards and serialization.");
