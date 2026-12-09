@@ -210,10 +210,10 @@ const tests = {
     assert.equal(await individual.getAttribute("aria-pressed"), "true", "Individual mode is the initial default");
     assert.equal(await combined.getAttribute("aria-pressed"), "false");
     await individual.click();
-    assert.equal(await page.evaluate(() => PBR.s.attackMode), "individual");
+    assert.equal(await page.evaluate(() => PBR.s.attackMode), "combined", "target choice must not change a global game preference");
     assert.equal(await individual.getAttribute("aria-pressed"), "true");
     await combined.click();
-    assert.equal(await page.evaluate(() => PBR.s.attackMode), "combined");
+    assert.equal(await page.evaluate(() => PBR.s.attackMode), "combined", "the mode is local to this target");
     assert.equal(await combined.getAttribute("aria-pressed"), "true");
     assert.equal(await page.locator('#muniDash input[type="checkbox"]').count(), 0, "Municipality participation must not be manually selectable");
     assert.deepEqual(errors, []);
@@ -230,9 +230,9 @@ const tests = {
       assert.ok(box && box.width >= 100 && box.height >= 44, "Attack mode control is clipped or too small");
     }
     await individual.click();
-    assert.equal(await page.evaluate(() => PBR.s.attackMode), "individual");
+    assert.equal(await individual.getAttribute("aria-pressed"), "true");
     await combined.click();
-    assert.equal(await page.evaluate(() => PBR.s.attackMode), "combined");
+    assert.equal(await page.evaluate(() => PBR.s.attackMode), "combined", "mobile selection must not write a global mode");
     assert.deepEqual(errors, []);
   },
   async "taps select municipalities in both map views"() {
