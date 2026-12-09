@@ -218,6 +218,23 @@ const tests = {
     assert.equal(await page.locator('#muniDash input[type="checkbox"]').count(), 0, "Municipality participation must not be manually selectable");
     assert.deepEqual(errors, []);
   },
+  async "both attack modes are visible and selectable on a narrow phone screen"() {
+    const { page, errors } = await campaign("1106", { viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true }, true);
+    await page.evaluate(() => PBR.mapClick("1107"));
+    const individual = page.locator('#muniDash [data-act="attack-mode"][data-mode="individual"]');
+    const combined = page.locator('#muniDash [data-act="attack-mode"][data-mode="combined"]');
+    await individual.waitFor();
+    for (const control of [individual, combined]) {
+      assert.equal(await control.isVisible(), true);
+      const box = await control.boundingBox();
+      assert.ok(box && box.width >= 100 && box.height >= 44, "Attack mode control is clipped or too small");
+    }
+    await individual.click();
+    assert.equal(await page.evaluate(() => PBR.s.attackMode), "individual");
+    await combined.click();
+    assert.equal(await page.evaluate(() => PBR.s.attackMode), "combined");
+    assert.deepEqual(errors, []);
+  },
   async "taps select municipalities in both map views"() {
     for (const view of ["municipality", "nuts"]) {
       const { page, errors } = await campaign();
