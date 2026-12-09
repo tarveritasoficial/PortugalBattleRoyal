@@ -51,8 +51,11 @@ assert.match(game, /buildAttackPlan\(to,faction,percentage,null,"combined"\)/, "
 assert.match(game, /function setAttackMode\(mode\)/, "Player must be able to choose Individual or Combined attack mode");
 assert.match(game, /tieBreak,tiedSources/, "Individual attacks must expose exact-tie random selection for validation");
 assert.match(game, /Painel de ataque aberto/, "Enemy inspection must open a dedicated attack action panel");
-assert.match(game, /MILITARY_MAX=100/, "Each municipality must have a military cap of 100");
-assert.match(game, /MILITARY_BASE_REGEN=1/, "Each municipality must regenerate one military point per second");
+assert.match(game, /MAX:100/, "Each municipality must have a military cap of 100");
+assert.match(game, /UPGRADE_COST:120,CAP_INCREASE:5/, "Capacity upgrades must cost 120 troops and add five capacity");
+assert.match(game, /CAP_WAIT:60,TRANSFER_RATE:1/, "Overflow timing and transfer rate must remain unchanged");
+assert.match(game, /function territorialRegenerationBonus\(owned\)/, "Territorial regeneration must use one centralized threshold calculation");
+assert.match(game, /BASE_REGEN:1\.15/, "Each municipality must use the shared 1.15/s base regeneration value");
 assert.match(game, /REGION_MILITARY_BONUS=1/, "A completed NUTS III region must add one local military regeneration point");
 
 assert.match(game, /function regenerateMilitary\(\)/, "Military regeneration must be automatic");
@@ -73,6 +76,10 @@ assert.match(dashboard, /cur\.confirm\?\.type === "attack"/, "Changing attack mo
 assert.match(dashboard, /function regenerationBreakdown\(k\)/, "The municipality dashboard must render the engine's exact regeneration breakdown");
 assert.match(dashboard, /function factionRegionSummary\(owner\)/, "The military tab must display faction-wide NUTS III completion and progress");
 assert.match(dashboard, /MILITARY REGENERATION BREAKDOWN/, "The breakdown must be visible to the player");
+assert.match(dashboard, /Expansão territorial/, "The dashboard must display the progressive territorial regeneration component");
+assert.match(dashboard, /Bónus territorial atual/, "The faction summary must display its live territorial bonus");
+assert.match(game, /s\\.military\\.set\\(from,Math\\.max\\(0,power-amount\\)\\)/, "Overflow transfers must debit the source municipality");
+assert.match(game, /addStat\\(s\\.transferred,from,amount\\)/, "Outgoing transfer statistics must be recorded");
 
 assert.match(game, /saturationBonus,otherBonus:0,total,breakdown:\{base:MILITARY_BASE_REGEN,region:regionBonus,saturation:saturationBonus,other:0,total\}/, "The engine must expose one structured, auditable regeneration breakdown");
 assert.match(game, /factionRegionStats,regenerateMilitary/, "The dashboard must receive the engine's regional statistics helper");
