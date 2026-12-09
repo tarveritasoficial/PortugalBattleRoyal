@@ -290,7 +290,10 @@ function ai(){
 function winner(){const c=counts();if(s.running&&s.player&&!c.has(s.player)){finishGame(false,s.lastAttacker);return}if(c.size===1)finishGame([...c.keys()][0]===s.player,[...c.keys()][0])}
 function finishGame(won,w){s.running=false;s.paused=false;clearInterval(s.tickTimer);clearInterval(s.aiTimer);try{localStorage.removeItem("pbr:save:v1")}catch{}$("pauseBtn").textContent="Ⅱ Pausar";$("resultTitle").textContent=won?"Vitória!":"Derrota";$("resultText").textContent=won?"A tua facção controla os 308 municípios de Portugal.":(w?"A facção de "+nm(s.byId.get(w))+" eliminou a tua facção.":"A tua facção foi eliminada.");$("resultModal").classList.remove("hidden")}
 function renderAttackTargets(){
- if(s.selected&&s.owners.get(s.selected)===s.player){
+ if(s.mapMode==="diplomatic"){
+  $("selectedTitle").textContent="Mapa diplomático";
+  $("selectedHint").textContent=s.diplomaticFaction?"Territórios de "+nm(s.byId.get(s.diplomaticFaction))+" em destaque.":"Seleciona um município para consultar o seu controlo e estado diplomático.";
+ }else if(s.selected&&s.owners.get(s.selected)===s.player){
   const k=s.selected,targets=targetsForOwner(k,s.player),power=s.military.get(k)||0;
   let html='<div class="empty-state">Tropas locais: <strong>'+power+'/'+maxMilitary(k)+'</strong><br>Escolhe um alvo acessível.</div>';
   if(targets.length)html+='<div class="combined-source-list">'+targets.map(to=>{const sea=s.seaLinks.has(k+">"+to)||s.seaLinks.has(to+">"+k);return '<button type="button" class="target-btn source-select" data-target="'+esc(to)+'"><span><strong>'+esc(nm(s.byId.get(to)))+'</strong><small>'+(sea?"POR MAR":"POR TERRA")+'</small></span><b>PREPARAR ATAQUE →</b></button>'}).join("")+'</div>';
@@ -325,7 +328,7 @@ function updateUI(){
   $("selectedTitle").textContent="Painel de ataque";
   $("selectedHint").textContent="Escolhe Individual ou Combinado para preparar o ataque.";
  }else{$("selectedTitle").textContent="Seleciona um município";$("selectedHint").textContent="Toca num território teu para consultar as tuas estatísticas."}
- setHTML("attackTargets",renderAttackTargets());
+ setHTML("attackTargets",s.mapMode==="diplomatic"?'<div class="empty-state">Modo de inspeção diplomática · sem ações de ataque</div>':renderAttackTargets());
  const top=[...c].sort((a,b)=>b[1]-a[1]).slice(0,5);
 document.dispatchEvent(new CustomEvent("pbr:update"));
  setHTML("ranking",top.map(([k,n])=>'<div class="rank-row"><span class="swatch" style="background:'+col(k)+'"></span><span>'+(k===s.player?"★ ":"")+esc(nm(s.byId.get(k)))+'</span><b>'+n+'</b></div>').join(""));
