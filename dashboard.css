@@ -115,3 +115,57 @@
 /* Attack mode is intentionally shown only inside the attack confirmation dialog. */
 .md-modal-card .md-attack-mode-choice{margin:10px 0 12px;padding:10px;background:#0d1828;border-color:#536a84}
 .md-modal-card .md-attack-mode-choice>span{color:#f0c66b}
+
+
+/* Tactical attack intelligence: compact cards, stable comparison and defensive exposure. */
+.md-modal-card.md-attack-intelligence{width:min(560px,100%);max-height:94dvh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;text-align:left}
+.md-attack-intelligence .md-attack-mode-choice{margin-top:8px}
+.md-intel-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+.md-intel-metrics .md-tile{padding:8px 9px}
+.md-intel-metrics .md-tile strong{font-size:18px}
+.md-intel-section{min-width:0;margin:9px 0;padding:10px;border:1px solid #354b65;border-radius:10px;background:#0d1828a8}
+.md-intel-heading{margin-bottom:8px;color:#f0c66b;font-size:9px;font-weight:900;letter-spacing:1.2px}
+.md-exposure-counts{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.md-exposure-count{display:inline-flex;align-items:center;gap:4px;padding:5px 7px;border-radius:7px;border:1px solid;font-size:9px;font-weight:850}
+.md-exposure-count.safe,.md-exposure-row.safe{color:#7ce6b6;border-color:#62e0a966;background:#62e0a910}
+.md-exposure-count.exposed,.md-exposure-row.exposed{color:#f1d18a;border-color:#d9a64e88;background:#d9a64e12}
+.md-exposure-count.critical,.md-exposure-row.critical{color:#ffb0a1;border-color:#ef896d99;background:#ef896d12}
+.md-exposure-count.undefended,.md-exposure-row.undefended{color:#ff9ba2;border-color:#ff8a8f99;background:#ff8a8f16}
+.md-exposure-list{display:grid;gap:5px}
+.md-exposure-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 8px;border:1px solid #354b65;border-radius:8px;background:#15243a}
+.md-exposure-row>span{min-width:0;display:grid;gap:2px}
+.md-exposure-row strong{font-size:10px;overflow-wrap:anywhere}
+.md-exposure-row small{display:block;color:#aab8c9;font-size:9px;font-weight:500;line-height:1.35}
+.md-exposure-row>b{text-align:right;white-space:nowrap;font-size:9px}
+.md-efficiency{display:grid;gap:4px;padding:9px 10px;border:1px solid;border-radius:8px}
+.md-efficiency strong{font-size:11px;letter-spacing:1px}
+.md-efficiency span{font-size:10px;line-height:1.45;color:#d4deea}
+.md-efficiency.efficient{border-color:#62e0a977;background:#62e0a914;color:#7ce6b6}
+.md-efficiency.risky{border-color:#d9a64e99;background:#d9a64e14;color:#f1d18a}
+.md-efficiency.inefficient{border-color:#ff8a8f88;background:#ff8a8f14;color:#ff9ba2}
+.md-comparison-wrap{width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.md-comparison{width:100%;min-width:300px;border-collapse:collapse;font-size:9px;font-variant-numeric:tabular-nums}
+.md-comparison th,.md-comparison td{padding:6px 5px;border-bottom:1px solid #354b6577;text-align:center}
+.md-comparison thead th{color:#f0c66b;font-size:8px;letter-spacing:.5px}
+.md-comparison tbody th{text-align:left;color:#b9c7d7;font-weight:650}
+.md-comparison td.selected{background:#f0c66b18;color:#ffe1a0;font-weight:850}
+.md-modal-card.md-attack-intelligence .md-modal-actions{position:sticky;bottom:-16px;padding:10px 0 2px;background:linear-gradient(180deg,#0e192900,#0e1929 30%);z-index:2}
+.md-attack-intelligence .md-modal-actions .md-btn{min-height:48px}
+@media(max-width:850px){
+ .md-modal{padding:8px;align-items:end}
+ .md-modal-card.md-attack-intelligence{width:100%;max-height:90dvh;padding:13px;border-radius:16px 16px 12px 12px}
+ .md-attack-intelligence .md-commitment{margin:8px 0;padding:9px 10px}
+ .md-intel-section{padding:8px;margin:7px 0}
+ .md-exposure-row{padding:6px;gap:5px}
+ .md-exposure-row strong{font-size:9.5px}
+ .md-exposure-row>b{font-size:8px}
+ .md-exposure-row small{font-size:8px}
+}
+@media(max-width:380px){
+ .md-modal-card.md-attack-intelligence{padding:10px}
+ .md-intel-metrics{gap:5px}
+ .md-intel-metrics .md-tile strong{font-size:16px}
+ .md-exposure-count{font-size:8px;padding:4px 5px}
+ .md-modal-actions{gap:6px}
+ .md-modal-actions .md-btn{padding:9px 7px;font-size:10px}
+}
