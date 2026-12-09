@@ -208,7 +208,7 @@ const tests = {
     assert.equal(mapState.faction, target);
     assert.equal(mapState.selected.color, mapState.expected);
     assert.ok(mapState.selected.opacity > mapState.faded, "Selected faction should be brighter than other factions");
-    const transferId = await page.evaluate(targetId => {
+    const transferId = await page.evaluate(({ targetId, excluded }) => {
       const isMainland = feature => {
         let minLng = Infinity, maxLng = -Infinity, minLat = Infinity, maxLat = -Infinity;
         const stack = [feature?.geometry?.coordinates || []];
@@ -222,8 +222,8 @@ const tests = {
         }
         return minLng >= -9.8 && maxLng <= -5.7 && minLat >= 36.6 && maxLat <= 42.4;
       };
-      return [...PBR.s.owners].find(([id, owner]) => owner !== targetId && id !== PBR.s.inspected && isMainland(PBR.s.byId.get(id)))?.[0];
-    }, target);
+      return [...PBR.s.owners].find(([id, owner]) => owner !== targetId && !excluded.includes(owner) && id !== PBR.s.inspected && isMainland(PBR.s.byId.get(id)))?.[0];
+    }, { targetId: target, excluded: [playerId, warId, napId, allianceId] });
     assert.ok(transferId, "A mainland municipality should be available for an ownership transfer");
     const previousOwner = await page.evaluate(id => PBR.s.owners.get(id), transferId);
     const beforeCount = await page.evaluate(id => PBR.diplomacy.factionTerritoryStats(id).count, target);
