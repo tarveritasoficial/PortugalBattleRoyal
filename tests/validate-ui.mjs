@@ -22,7 +22,7 @@ for (const required of ["map", "sidePanel", "startBtn", "pauseBtn", "restartBtn"
 console.log(`UI validation passed: ${referencedIds.length} referenced IDs exist; ${uniqueIds.size} unique HTML IDs.`);
 
 
-assert.match(game, /s\.selected=null;s\.inspected=k;refresh\(\);if\(window\.matchMedia\("\(max-width: 850px\)"\)\.matches\)openCommandPanel\(\)/, "Tapping an enemy must open its attack statistics and command panel without attacking immediately");
+assert.match(game, /s\.selected=null;s\.inspected=k;refresh\(\);\s*if\(window\.matchMedia\("\(max-width: 850px\)"\)\.matches\)openCommandPanel\(\)/, "Tapping an enemy must open its attack statistics and command panel without attacking immediately");
 assert.match(game, /function renderAttackTargets\(\)/, "An inspected enemy must render the combined attack panel");
 assert.match(game, /target-confirm-btn/, "The combined attack must have an explicit confirmation action");
 assert.match(game, /Confirmar ataque combinado/, "The panel must clearly identify the combined attack confirmation");
