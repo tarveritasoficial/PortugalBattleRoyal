@@ -75,11 +75,16 @@ function mapClick(k){
  const owner=s.owners.get(k);
  if(!s.running){selectFaction(k);$("mapInstruction").textContent="Base escolhida: "+nm(f)+" · confirma no Centro de operações";$("startBtn").disabled=false;refresh();if(window.matchMedia("(max-width: 850px)").matches)openCommandPanel();return}
  s.attackSources.clear();
- if(owner===s.player){s.selected=k;s.inspected=k}
- else{s.selected=null;s.inspected=k;buildAttackPlan(k,s.player).sources.forEach(source=>s.attackSources.add(source))}
- refresh();document.dispatchEvent(new CustomEvent("pbr:inspect",{detail:{id:k}}));
- if(owner===s.player)toast(nm(f)+" · estatísticas do teu município.");
- else{const plan=buildAttackPlan(k,s.player);toast(plan.sources.length?"Podes atacar "+nm(f)+". Confirma no painel.":"Força insuficiente para atacar "+nm(f)+" neste momento.")}
+ if(owner===s.player){
+  s.selected=k;s.inspected=k;refresh();
+  document.dispatchEvent(new CustomEvent("pbr:inspect",{detail:{id:k}}));
+  toast(nm(f)+" · estatísticas do teu município.");
+ }else{
+  s.selected=null;s.inspected=k;
+  buildAttackPlan(k,s.player).sources.forEach(source=>s.attackSources.add(source));
+  refresh();
+  document.dispatchEvent(new CustomEvent("pbr:attack-target",{detail:{id:k}}));
+ }
 }
 function landConnectedForOwner(from,endpoint,owner){
  if(from===endpoint)return true;const seen=new Set([from]),queue=[from];
@@ -232,6 +237,7 @@ function renderAttackTargets(){
   return html;
  }
  const to=s.inspected;if(!to||s.owners.get(to)===s.player)return '<div class="empty-state">Seleciona um município teu ou inimigo no mapa.</div>';
+ return '<div class="empty-state">O painel de ataque é apresentado diretamente ao tocar num território inimigo.</div>';
  const plan=buildAttackPlan(to,s.player,s.attackCommitment,null,s.attackMode),canAttack=plan.sources.length>0&&!s.paused;
  let html='<div class="attack-mode-switch" role="group" aria-label="Modo de ataque"><button type="button" data-attack-mode="individual" class="'+(plan.mode==="individual"?"active":"")+'" aria-pressed="'+(plan.mode==="individual")+'">INDIVIDUAL</button><button type="button" data-attack-mode="combined" class="'+(plan.mode==="combined"?"active":"")+'" aria-pressed="'+(plan.mode==="combined")+'">COMBINADO · TODOS</button></div><div class="attack-summary"><div><small>DEFESA</small><strong>'+plan.defence+'</strong></div><div><small>DISPONÍVEIS</small><strong>'+plan.available+'</strong></div><div><small>A ENVIAR</small><strong>'+plan.total+'</strong></div></div>';
  html+='<label class="md-commitment"><span>Compromisso por município <b>'+plan.commitment+'%</b></span><input type="range" min="10" max="100" step="5" value="'+plan.commitment+'" data-legacy-commitment aria-label="Percentagem de compromisso"></label>';
@@ -264,11 +270,14 @@ function updateUI(){
   if(transfer)hint+=" Transferência automática para "+nm(s.byId.get(transfer))+".";
   else if(since!==undefined&&(s.military.get(k)||0)>=maxMilitary(k))hint+=" No limite: transferência automática em "+Math.max(0,MILITARY_CAP_WAIT-(s.elapsed-since))+"s.";
   $("selectedHint").textContent=hint;
+ }else if(s.inspected&&s.owners.get(s.inspected)!==s.player){
+  $("selectedTitle").textContent="Preparar ataque";
+  $("selectedHint").textContent="Escolhe Individual ou Combinado no painel de ataque.";
  }else if(s.inspected){
-  const k=s.inspected,f=s.byId.get(k),owner=s.owners.get(k),ownerName=nm(s.byId.get(owner))||"Facção independente";
-  $("selectedTitle").textContent=nm(f)+" · "+(owner===s.player?"O teu município":"Estatísticas de ataque");
-  $("selectedHint").textContent="Região: "+reg(f)+" · Proprietário: "+ownerName+" · "+(owner===s.player?"Força militar: ":"Defesa inimiga: ")+(s.military.get(k)||0)+"/"+maxMilitary(k)+" · "+(c.get(owner)||0)+" municípios controlados.";
- }else{$("selectedTitle").textContent="Seleciona um município";$("selectedHint").textContent="Toca num território para consultar as estatísticas ou preparar um ataque."}
+  const k=s.inspected,f=s.byId.get(k);
+  $("selectedTitle").textContent=nm(f)+" · O teu município";
+  $("selectedHint").textContent="Seleciona um território inimigo no mapa para preparar um ataque.";
+ }else{$("selectedTitle").textContent="Seleciona um município";$("selectedHint").textContent="Toca num município teu para consultar as tuas estatísticas ou num inimigo para preparar um ataque."}
  setHTML("attackTargets",renderAttackTargets());
  const top=[...c].sort((a,b)=>b[1]-a[1]).slice(0,5);
 document.dispatchEvent(new CustomEvent("pbr:update"));
