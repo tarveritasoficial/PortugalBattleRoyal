@@ -290,7 +290,7 @@ function attackForecastHTML(m) {
 }
 function attackOnlyModalHTML(m) {
   const a=m.a,plan=a.plan,{s,nm}=P(),confirming=!!cur.confirmStage;
-  const targetName='<h3>'+esc(nm(s.byId.get(cur.id)))+'</h3><p class="md-attack-subtitle">'+(confirming?"CONFIRMAÇÃO FINAL":"PRÉ-VISUALIZAÇÃO TÁTICA")+'</p>';
+  const targetName=confirming?'<h3>'+esc(nm(s.byId.get(cur.id)))+'</h3><p class="md-attack-subtitle">CONFIRMAÇÃO FINAL</p>':'<h3>Pré-visualização tática</h3>';
   const stale=cur.staleReview?'<p class="md-note warn">As tropas, a propriedade ou a elegibilidade mudaram. A previsão foi atualizada; revê-a e confirma novamente.</p>':"";
   const slider='<div class="md-commitment"><label for="attackCommitmentModal">Compromisso de tropas <strong>'+plan.commitment+'%</strong></label><input id="attackCommitmentModal" type="range" min="10" max="100" step="5" value="'+plan.commitment+'" data-act="commitment" aria-label="Percentagem de tropas a comprometer"><div class="md-range-labels"><span>10%</span><span>100%</span></div></div>';
   if(confirming){
