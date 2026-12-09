@@ -249,6 +249,7 @@ const tests = {
     assert.notEqual(before["1106"], before["1107"], "Each municipality must show its own owner");
     assert.ok(!before.TESTE.includes(before["1106"]), "A divided region must keep the neutral border");
     await page.evaluate(() => {
+      PBR.s.military.set("1106",100);PBR.s.military.set("1107",20);
       document.getElementById("pauseBtn").click(); // resume first: the attack button renders disabled while paused
       document.querySelector('[data-target="1107"]').click();
       document.querySelector('[data-combined-attack="1107"]').click();
@@ -260,7 +261,7 @@ const tests = {
   },
   async "an island can attack by sea"() {
     const { page, errors } = await campaign("4901", undefined, true); // Corvo has no land border at all.
-    await page.evaluate(() => document.getElementById("openPanelFab").click());
+    await page.evaluate(() => {PBR.s.military.set("4901",100);PBR.s.military.set("4802",20);PBR.refresh();document.getElementById("openPanelFab").click()});
     const target = page.locator('#attackTargets [data-target="4802"]');
     assert.match(await target.textContent(), /POR MAR/);
     await target.click();

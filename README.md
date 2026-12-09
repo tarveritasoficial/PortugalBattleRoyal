@@ -9,7 +9,7 @@ Jogo de estratégia em tempo real baseado nos 308 municípios de Portugal.
 4. Ao selecionar um alvo, ajusta a percentagem de compromisso (10–100%, passos de 5%; começa em 70%). O cálculo é feito separadamente em cada município: `Math.floor(tropasLocais * percentagem / 100)`.
 5. O painel mostra, por origem, tropas disponíveis, enviadas e a reserva que fica a defender o município. Confirma apenas depois de rever o resultado.
 6. Se a força enviada superar a defesa, conquistas o município e os sobreviventes passam para a nova guarnição. Se for igual ou inferior, o ataque é repelido: perdes as tropas enviadas e os defensores mantêm o município.
-7. A IA usa o mesmo cálculo: agressiva (90–100%), equilibrada (percentagem mínima para vencer) ou defensiva (não compromete mais de 40%, preservando pelo menos 60% em cada origem). A prioridade de completar regiões NUTS III mantém-se.
+7. A IA usa o mesmo cálculo: agressiva (90–100%), equilibrada (percentagem mínima para vencer, preservando pelo menos 20% quando possível) ou defensiva (não compromete mais de 40%, preservando pelo menos 60% em cada origem). A prioridade de completar regiões NUTS III mantém-se.
 
 ## Painel do município
 Tocar (ou clicar) em qualquer município, teu ou inimigo, abre um painel com cinco separadores: **Resumo**, **Economia**, **Militar**, **Defesa** e **Região**. Todos os números vêm diretamente do motor do jogo (`window.PBR`, definido em `game.js`); `dashboard.js` só apresenta e pede ações ao motor.

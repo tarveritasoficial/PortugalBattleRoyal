@@ -58,7 +58,7 @@ function analyse(k) {
   let reason="";
   if(s.paused)reason="O jogo está em pausa. Retoma para atacar.";
   else if(!access.length)reason="Nenhum município teu tem fronteira terrestre ou rota marítima com este alvo. Conquista um território vizinho primeiro.";
-  else if(!plan.sources.length)reason="Com "+percentage+"%, nenhuma origem envia soldados (as tropas de municípios pequenos arredondam para zero). Aumenta a percentagem.";
+  else if(!plan.sources.length)reason="Com "+percentage+"%, nenhuma origem envia soldados (as tropas de municípios pequenos arredondam para zero). Aumenta a percentagem; faltam "+plan.needed+" soldados para superar a defesa.";
   else if(!plan.wins)reason="Ataque possível, mas insuficiente: faltam "+plan.needed+" soldados para superar a defesa. Se confirmares, as tropas comprometidas serão perdidas e os defensores permanecem no município.";
   const exposed=new Map();
   for(const row of plan.breakdown){const foes=[...(s.neighbors.get(row.id)||[])].filter(n=>s.owners.get(n)!==s.player&&n!==k);exposed.set(row.id,foes.length)}

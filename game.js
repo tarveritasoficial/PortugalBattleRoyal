@@ -154,7 +154,7 @@ function aiCommitment(faction,to){
  if(tactic==="aggressive")return 90+Math.floor(Math.random()*3)*5;
  for(let percentage=ATTACK_COMMITMENT_MIN;percentage<=ATTACK_COMMITMENT_MAX;percentage+=ATTACK_COMMITMENT_STEP){
   const plan=buildAttackPlan(to,faction,percentage);
-  if(plan.wins)return tactic==="defensive"&&percentage>40?null:percentage;
+  if(plan.wins)return (tactic==="defensive"&&percentage>40)||(tactic==="balanced"&&percentage>80)?null:percentage;
  }
  return null;
 }
@@ -188,7 +188,7 @@ function renderAttackTargets(){
  let html='<div class="attack-summary"><div><small>DEFESA</small><strong>'+plan.defence+'</strong></div><div><small>DISPONÍVEIS</small><strong>'+plan.available+'</strong></div><div><small>A ENVIAR</small><strong>'+plan.total+'</strong></div></div>';
  html+='<label class="md-commitment"><span>Compromisso por município <b>'+plan.commitment+'%</b></span><input type="range" min="10" max="100" step="5" value="'+plan.commitment+'" data-legacy-commitment aria-label="Percentagem de compromisso"></label>';
  html+='<div class="combined-source-list">'+plan.breakdown.map(r=>'<div class="target-btn source-select"><span><strong>'+esc(nm(s.byId.get(r.id)))+'</strong><small>'+r.available+' disponíveis · '+r.committed+' enviados · '+r.remaining+' ficam</small></span><b>'+(r.remaining===0?'SEM RESERVA':'RESERVA')+'</b></div>').join("")+'</div>';
- html+='<p class="attack-instruction"><strong>'+(plan.wins?'VITÓRIA PREVISTA':canAttack?'ATAQUE INSUFICIENTE':'ATAQUE INDISPONÍVEL')+'</strong> '+(plan.wins?'Força superior à defesa.':canAttack?'Faltam '+plan.needed+' soldados; ao confirmar, as tropas enviadas perdem-se e a defesa fica intacta.':'Nenhuma tropa seria mobilizada ou a partida está em pausa.')+'</p>';
+ html+='<p class="attack-instruction"><strong>'+(plan.wins?'PODES ATACAR · VITÓRIA PREVISTA':canAttack?'PODES ATACAR · ATAQUE INSUFICIENTE':'ATAQUE INDISPONÍVEL')+'</strong> '+(plan.wins?'Força superior à defesa.':canAttack?'Faltam '+plan.needed+' soldados; ao confirmar, as tropas enviadas perdem-se e a defesa fica intacta.':'Nenhuma tropa seria mobilizada ou a partida está em pausa.')+'</p>';
  html+='<div class="combined-total"><span>Enviados: <strong>'+plan.total+'</strong></span><span>Defesa: <strong>'+plan.defence+'</strong></span><span class="'+(plan.wins?'attack-enough':'attack-short')+'">'+(plan.wins?'Vantagem '+(plan.total-plan.defence):'Faltam '+plan.needed)+'</span></div>';
  html+='<button type="button" class="target-btn target-confirm-btn combined-confirm" data-combined-attack="'+esc(to)+'" '+(!canAttack?'disabled':'')+'><span>ATACAR '+esc(nm(s.byId.get(to)))+'</span><small>'+(canAttack?'ENVIAR '+plan.total+' SOLDADOS':'SEM TROPAS PARA ENVIAR')+'</small></button>';
  if(s.paused)html+='<div class="empty-state">Retoma a partida para confirmar o ataque.</div>';return html;

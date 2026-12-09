@@ -41,6 +41,7 @@ assert.match(game, /active\.slice\(0,Math\.min\(96,active\.length\)\)/, "AI must
 assert.match(game, /buildAttackPlan\(to,faction,percentage\)/, "AI uses the same percentage calculation as the player");
 assert.match(game, /function aiTactic\(faction\)/, "AI factions receive stable aggressive, balanced or defensive tactics");
 assert.match(game, /function aiCommitment\(faction,to\)/, "AI chooses tactical percentages per target");
+assert.match(game, /tactic==="balanced"&&percentage>80/, "Balanced AI preserves a 20% local reserve when possible");
 assert.match(game, /data-combined-attack=/, "Enemy inspection must expose one clear attack action");
 assert.match(game, /MILITARY_MAX=100/, "Each municipality must have a military cap of 100");
 assert.match(game, /MILITARY_BASE_REGEN=1/, "Each municipality must regenerate one military point per second");
