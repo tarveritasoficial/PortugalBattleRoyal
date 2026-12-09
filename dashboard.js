@@ -211,7 +211,7 @@ function enemyAttackPanelHTML(k, m) {
     '<div class="md-attack-panel-heading"><span class="md-kicker">PORTUGAL BATTLE ROYALE</span><h2>PAINEL DE ATAQUE</h2><p>Escolhe como queres atacar.</p></div>'+
     attackModeSelector(plan)+
     '<div class="md-commitment"><label for="attackCommitmentPanel">Compromisso de tropas <strong>'+plan.commitment+'%</strong></label><input id="attackCommitmentPanel" type="range" min="10" max="100" step="5" value="'+plan.commitment+'" data-act="commitment" aria-label="Percentagem de tropas a comprometer"><div class="md-range-labels"><span>10% · Mais reserva</span><span>100% · Máximo</span></div></div>'+
-    '<p class="md-attack-panel-status">'+(a.can?'Plano pronto. Carrega em ATACAR para rever e confirmar.':esc(a.reason))+'</p>'+
+    '<p class="md-attack-panel-status">'+(a.can?'Plano pronto. Carrega em ATACAR para rever e confirmar.':P().s.paused?'A partida está em pausa.':'Não há tropas elegíveis para lançar este ataque.')+'</p>'+
     '</section>';
 }
 
