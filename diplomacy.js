@@ -54,6 +54,7 @@ const record = (event,details={}) => {
 };
 const initialize = () => {
   const s=game(); if(!s?.running)return;
+  document.body.classList.add("diplomacy-active");
   state.relations.clear();state.treaties.clear();state.proposals=[];state.wars.clear();state.history=[];state.cooldowns.clear();state.lastAiAt=elapsed();state.serial=0;state.initialized=true;
   const ids=factions();
   for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)state.relations.set(pairKey(ids[i],ids[j]),0);
@@ -165,7 +166,7 @@ const aiCycle = () => {
       const p=createProposal(faction,other,type);if(!p)continue;
       proposalsThisCycle++;
       state.cooldowns.set(pairKey(faction,other),elapsed()+CONFIG.proposalCooldown);
-      if(other===s.player){notify(name(faction)+" propõe "+TYPES[type].toLowerCase()+".");render();break;}
+      if(other===s.player){state.selected=faction;notify(name(faction)+" propõe "+TYPES[type].toLowerCase()+".");render();break;}
       respond(p.id,proposalDecision(p),false);break;
     }
   }
@@ -232,7 +233,7 @@ const mount = () => {
   }
 };
 document.addEventListener("pbr:update",()=>{if(game()?.running){expire();if($("diplomacyPanel")?.classList.contains("open"))render();}});
-document.addEventListener("pbr:reset",()=>{close();state.initialized=false;state.relations.clear();state.treaties.clear();state.proposals=[];state.wars.clear();state.history=[];state.cooldowns.clear();try{localStorage.removeItem("pbr:diplomacy:v1")}catch{};});
+document.addEventListener("pbr:reset",()=>{close();document.body.classList.remove("diplomacy-active");state.initialized=false;state.relations.clear();state.treaties.clear();state.proposals=[];state.wars.clear();state.history=[];state.cooldowns.clear();try{localStorage.removeItem("pbr:diplomacy:v1")}catch{};});
 const api={config:CONFIG,initialize,relation,category,treaty,atWar,canAttack,propose,respond,breakTreaty,noteAttack,expire,aiCycle,exportState:()=>JSON.stringify({relations:[...state.relations],treaties:[...state.treaties],proposals:state.proposals,wars:[...state.wars],history:state.history,cooldowns:[...state.cooldowns]}),importState:data=>{try{const x=typeof data==="string"?JSON.parse(data):data;if(!x||!Array.isArray(x.relations)||!Array.isArray(x.treaties))return false;state.relations=new Map(x.relations);state.treaties=new Map(x.treaties);state.proposals=Array.isArray(x.proposals)?x.proposals:[];state.wars=new Set(x.wars||[]);state.history=Array.isArray(x.history)?x.history:[];state.cooldowns=new Map(x.cooldowns||[]);render();return true}catch{return false}},render,open,close};
 mount();
 window.PBR.diplomacy=api;
