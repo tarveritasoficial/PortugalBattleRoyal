@@ -86,7 +86,7 @@ const applyTreaty = (a,b,type) => {
   const modifier=type==="nap"?CONFIG.modifiers.acceptNap:type==="alliance"?CONFIG.modifiers.acceptAlliance:CONFIG.modifiers.acceptPeace;
   adjust(a,b,modifier);
   record("treaty-created",{a,b,type,expiresAt:elapsed()+duration});
-  notify(TYPES[type]+" estabelecido entre "+name(a)+" e "+name(b)+".");
+  if(a===game()?.player||b===game()?.player)notify(TYPES[type]+" estabelecido entre "+name(a)+" e "+name(b)+".");
   render();return true;
 };
 const proposalDecision = p => {
@@ -95,7 +95,7 @@ const proposalDecision = p => {
   const wars=[...state.wars].filter(key=>key.split("::").includes(receiver)).length;
   const ratio=own.military/Math.max(1,other.military);
   const countRatio=own.territories/Math.max(1,other.territories);
-  if(p.type==="peace")return atWar(sender,receiver)&&(score>=CONFIG.thresholds.peace||wars>=2||ratio<0.7);
+  if(p.type==="peace")return atWar(sender,receiver)&&(score>=-12||wars>=2||ratio<0.7);
   if(p.type==="nap")return score>=CONFIG.thresholds.nap||wars>=2||ratio<1.15;
   return score>=CONFIG.thresholds.alliance&&ratio<2.8&&countRatio<3.5 || score>=55;
 };
@@ -106,7 +106,7 @@ const respond = (proposalId,accept,byPlayer=false) => {
   if(accept)applyTreaty(p.sender,p.recipient,p.type);
   else {adjust(p.sender,p.recipient,CONFIG.modifiers.reject);record("proposal-rejected",{proposalId:p.id,sender:p.sender,recipient:p.recipient,type:p.type});}
   if(byPlayer)notify(accept?"Proposta aceite.":"Proposta recusada.");
-  else notify(name(p.recipient)+(accept?" aceitou: ":" recusou: ")+TYPES[p.type]+".");
+  else if(p.sender===game()?.player||p.recipient===game()?.player)notify(name(p.recipient)+(accept?" aceitou: ":" recusou: ")+TYPES[p.type]+".");
   render();return true;
 };
 const propose = (recipient,type) => {
@@ -126,8 +126,9 @@ const breakTreaty = (a,b,byPlayer=false) => {
   const key=pairKey(a,b),active=state.treaties.get(key);if(!active)return false;
   state.treaties.delete(key);
   adjust(a,b,active.type==="alliance"?CONFIG.modifiers.breakAlliance:CONFIG.modifiers.breakNap);
+  if(active.type==="peace")state.wars.add(key);
   record("treaty-broken",{a,b,type:active.type,breaker:byPlayer?game()?.player:a});
-  notify(TYPES[active.type]+" quebrado entre "+name(a)+" e "+name(b)+".");
+  if(a===game()?.player||b===game()?.player)notify(TYPES[active.type]+" quebrado entre "+name(a)+" e "+name(b)+".");
   render();return true;
 };
 const noteAttack = (attacker,defender) => {
@@ -139,7 +140,7 @@ const noteAttack = (attacker,defender) => {
 };
 const expire = () => {
   let changed=false,now=elapsed();
-  for(const [key,t] of state.treaties)if(now>=t.expiresAt){state.treaties.delete(key);if(t.type==="peace")state.wars.add(key);record("treaty-expired",{a:t.a,b:t.b,type:t.type});notify(TYPES[t.type]+" expirou entre "+name(t.a)+" e "+name(t.b)+".");changed=true;}
+  for(const [key,t] of state.treaties)if(now>=t.expiresAt){state.treaties.delete(key);if(t.type==="peace")state.wars.add(key);record("treaty-expired",{a:t.a,b:t.b,type:t.type});if(t.a===game()?.player||t.b===game()?.player)notify(TYPES[t.type]+" expirou entre "+name(t.a)+" e "+name(t.b)+".");changed=true;}
   for(const p of state.proposals)if(p.status==="pending"&&now>=p.expiresAt){p.status="expired";record("proposal-expired",{proposalId:p.id});changed=true;}
   if(changed)render();
 };
