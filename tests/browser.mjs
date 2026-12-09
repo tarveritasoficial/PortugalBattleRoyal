@@ -162,9 +162,117 @@ const tests = {
     await page.locator("#diplomaticTerritoryInfo:not(.hidden)").waitFor();
     assert.match(await page.locator("#diplomaticTerritoryInfo").textContent(), /Em guerra/);
     assert.equal(await page.evaluate(() => PBR.s.inspected), war);
-    await page.locator("#muniDashModal [data-act=\"cancel\"]").click();
+    assert.equal(await page.locator("#muniDashModal:not(.hidden)").count(), 0, "Diplomatic inspection must not open the municipality dashboard");
     await page.locator('[data-map-mode="standard"]').click();
     assert.equal(await page.locator("#diplomaticTerritoryInfo:not(.hidden)").count(), 0);
+    assert.deepEqual(errors, []);
+  },
+  async "faction territory selection highlights ownership and inspects without attacking"() {
+    const { page, errors } = await campaign("1106", undefined, true);
+    const ids = await page.evaluate(() => [...new Set(PBR.s.owners.values())]);
+    assert.equal(ids.length, 308);
+    const playerId = await page.evaluate(() => PBR.s.player);
+    const enemies = ids.filter(id => id !== playerId);
+    const [warId, napId, allianceId] = enemies;
+    await page.evaluate(({ warId, napId, allianceId }) => {
+      const player = PBR.s.player, key = (x, y) => [String(x), String(y)].sort().join("::");
+      PBR.diplomacy.importState({
+        relations: [[key(player, allianceId), 40]],
+        treaties: [
+          [key(player, napId), { id: "territory-nap", a: player, b: napId, type: "nap", createdAt: 0, expiresAt: 180 }],
+          [key(player, allianceId), { id: "territory-alliance", a: player, b: allianceId, type: "alliance", createdAt: 0, expiresAt: 240 }]
+        ],
+        wars: [key(player, warId)], proposals: [], history: [], cooldowns: [], brokenTreaties: []
+      });
+    }, { warId, napId, allianceId });
+    const target = warId;
+    const mainland = await page.evaluate(() => PBR.diplomacy.factionTerritoryStats(PBR.s.player));
+    assert.ok(mainland.total > 250 && mainland.total < 308, "Territory percentage should use mainland municipalities, not island municipalities");
+    await page.locator("#dockDiplomacy").click();
+    await page.locator("#diplomacyPanel.open").waitFor();
+    assert.equal(await page.locator(".dip-territory-faction").count(), 308, "Territory list should include every active faction, including the player");
+    await page.locator('.dip-territory-faction[data-id="' + target + '"]').click();
+    await page.locator("#diplomacyPanel.open").waitFor({ state: "detached" }).catch(async () => {
+      assert.equal(await page.locator("#diplomacyPanel.open").count(), 0);
+    });
+    const fadedId = await page.evaluate(targetId => [...PBR.s.owners].find(([id, owner]) => owner !== targetId && id !== PBR.s.inspected)?.[0], target);
+    const mapState = await page.evaluate(({ targetId, fadedId }) => {
+      let selected = null, faded = null;
+      PBR.s.layer.eachLayer(layer => {
+        if (PBR.id(layer.feature) === targetId) selected = { color: layer.options.fillColor, opacity: layer.options.fillOpacity };
+        if (PBR.id(layer.feature) === fadedId) faded = layer.options.fillOpacity;
+      });
+      return { mode: PBR.s.mapMode, faction: PBR.s.diplomaticFaction, selected, expected: PBR.col(targetId), faded };
+    }, { targetId: target, fadedId });
+    assert.equal(mapState.mode, "diplomatic");
+    assert.equal(mapState.faction, target);
+    assert.match(await page.locator("#selectedTitle").textContent(), /Mapa diplomático/);
+    assert.equal(mapState.selected.color, mapState.expected);
+    assert.ok(mapState.selected.opacity > mapState.faded, "Selected faction should be brighter than other factions");
+    const transferId = await page.evaluate(({ targetId, excluded }) => {
+      const isMainland = feature => {
+        let minLng = Infinity, maxLng = -Infinity, minLat = Infinity, maxLat = -Infinity;
+        const stack = [feature?.geometry?.coordinates || []];
+        while (stack.length) {
+          const node = stack.pop();
+          if (!Array.isArray(node)) continue;
+          if (typeof node[0] === "number" && typeof node[1] === "number") {
+            minLng = Math.min(minLng, node[0]); maxLng = Math.max(maxLng, node[0]);
+            minLat = Math.min(minLat, node[1]); maxLat = Math.max(maxLat, node[1]);
+          } else for (const child of node) stack.push(child);
+        }
+        return minLng >= -9.8 && maxLng <= -5.7 && minLat >= 36.6 && maxLat <= 42.4;
+      };
+      return [...PBR.s.owners].find(([id, owner]) => owner !== targetId && !excluded.includes(owner) && id !== PBR.s.inspected && isMainland(PBR.s.byId.get(id)))?.[0];
+    }, { targetId: target, excluded: [playerId, warId, napId, allianceId] });
+    assert.ok(transferId, "A mainland municipality should be available for an ownership transfer");
+    const previousOwner = await page.evaluate(id => PBR.s.owners.get(id), transferId);
+    const beforeCount = await page.evaluate(id => PBR.diplomacy.factionTerritoryStats(id).count, target);
+    await page.evaluate(({ id, targetId }) => { PBR.s.owners.set(id, targetId); PBR.refresh(); }, { id: transferId, targetId: target });
+    const afterCount = await page.evaluate(id => PBR.diplomacy.factionTerritoryStats(id).count, target);
+    assert.equal(afterCount, beforeCount + 1, "Mainland territory statistics should update immediately after ownership changes");
+    const transferredStyle = await page.evaluate(id => {
+      let style = null;
+      PBR.s.layer.eachLayer(layer => { if (PBR.id(layer.feature) === id) style = { color: layer.options.fillColor, opacity: layer.options.fillOpacity }; });
+      return style;
+    }, transferId);
+    assert.equal(transferredStyle.color, await page.evaluate(id => PBR.col(id), target));
+    assert.ok(transferredStyle.opacity > 0.9, "Newly captured territory should immediately receive the selected faction highlight");
+    await page.evaluate(({ id, owner }) => { PBR.s.owners.set(id, owner); PBR.refresh(); }, { id: transferId, owner: previousOwner });
+    const municipality = transferId;
+    const before = await page.evaluate(id => ({ owner: PBR.s.owners.get(id), attacks: PBR.s.attackSources.size }), municipality);
+    await page.evaluate(id => PBR.mapClick(id), municipality);
+    await page.locator("#diplomaticTerritoryInfo:not(.hidden)").waitFor();
+    const after = await page.evaluate(id => ({ owner: PBR.s.owners.get(id), attacks: PBR.s.attackSources.size, inspected: PBR.s.inspected }), municipality);
+    assert.equal(after.owner, before.owner, "Inspecting a municipality must not change ownership");
+    assert.equal(after.attacks, 0, "Inspecting a municipality must not prepare an attack");
+    assert.equal(await page.locator("#attackTargets [data-target]").count(), 0, "Diplomatic inspection must not render attack targets");
+    assert.equal(await page.locator("#muniDashModal:not(.hidden)").count(), 0, "Diplomatic inspection must not open the municipality attack dashboard");
+    assert.equal(after.inspected, municipality);
+    assert.match(await page.locator("#diplomaticTerritoryInfo").textContent(), /Controlo/);
+    const other = ids.find(id => id !== target && id !== playerId);
+    await page.locator("#dipMapFactionSelect").selectOption(other);
+    assert.equal(await page.evaluate(() => PBR.s.diplomaticFaction), other, "Map selector should switch factions without leaving the map");
+    await page.locator("#dipMapFactionSelect").selectOption("");
+    assert.equal(await page.evaluate(() => PBR.s.diplomaticFaction), null, "Overview option should clear faction highlighting");
+    await page.locator("#dockDiplomacy").click();
+    await page.locator("#diplomacyPanel.open").waitFor();
+    await page.locator('.dip-territory-filters [data-filter="mine"]').click();
+    assert.equal(await page.locator(".dip-territory-faction").count(), 1);
+    assert.equal(await page.locator(".dip-territory-faction").getAttribute("data-id"), "1106");
+    await page.locator('.dip-territory-filters [data-filter="war"]').click();
+    assert.equal(await page.locator(".dip-territory-faction").count(), 1);
+    assert.equal(await page.locator(".dip-territory-faction").getAttribute("data-id"), warId);
+    await page.locator('.dip-territory-filters [data-filter="nap"]').click();
+    assert.equal(await page.locator(".dip-territory-faction").count(), 1);
+    assert.equal(await page.locator(".dip-territory-faction").getAttribute("data-id"), napId);
+    await page.locator('.dip-territory-filters [data-filter="alliance"]').click();
+    assert.equal(await page.locator(".dip-territory-faction").count(), 1);
+    assert.equal(await page.locator(".dip-territory-faction").getAttribute("data-id"), allianceId);
+    await page.locator('.dip-territory-filters [data-filter="peace"]').click();
+    assert.equal(await page.locator(".dip-territory-faction").count(), 304);
+    await page.locator('.dip-territory-filters [data-filter="all"]').click();
+    assert.equal(await page.locator(".dip-territory-faction").count(), 308);
     assert.deepEqual(errors, []);
   },
   async "search ignores accents and the start button stays on screen"() {
