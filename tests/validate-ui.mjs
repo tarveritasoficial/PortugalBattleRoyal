@@ -51,7 +51,7 @@ assert.match(game, /buildAttackPlan\(to,faction,percentage,null,"combined"\)/, "
 assert.match(game, /function setAttackMode\(mode\)/, "Player must be able to choose Individual or Combined attack mode");
 assert.match(game, /tieBreak,tiedSources/, "Individual attacks must expose exact-tie random selection for validation");
 assert.match(game, /Painel de ataque aberto/, "Enemy inspection must open a dedicated attack action panel");
-assert.match(game, /MILITARY_MAX=100/, "Each municipality must have a military cap of 100");
+assert.match(game, /MAX:100/, "Each municipality must have a military cap of 100");
 assert.match(game, /BASE_REGEN:1\.15/, "Each municipality must use the shared 1.15/s base regeneration value");
 assert.match(game, /CAP_INCREASE:5/, "Capacity upgrades must add five maximum troops");
 assert.match(game, /s\.military\.set\(k,100\)/, "Every municipality must start with 100 troops");
