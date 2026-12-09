@@ -24,7 +24,7 @@ for (const required of ["map", "sidePanel", "startBtn", "pauseBtn", "restartBtn"
 console.log(`UI validation passed: ${referencedIds.length} referenced IDs exist; ${uniqueIds.size} unique HTML IDs.`);
 
 
-assert.match(game, /s\.selected=null;s\.inspected=k;buildAttackPlan\(k,s\.player\)/, "Tapping an enemy must open its attack statistics and prepare a combined attack");
+assert.match(game, /s\.selected=null;s\.inspected=k;buildAttackPlan\(k,s\.player\)/, "Tapping an enemy must prepare a local attack plan");
 assert.match(game, /function renderAttackTargets\(\)/, "An inspected enemy must render the combined attack panel");
 assert.match(game, /target-confirm-btn/, "The combined attack must have an explicit confirmation action");
 assert.match(game, /ATACAR /, "The panel must clearly identify the combined attack confirmation");
@@ -61,7 +61,10 @@ assert.match(game, /function regionCompletedBy\(region,owner\)/, "The regional m
 assert.match(game, /function factionRegionStats\(owner\)/, "Faction-wide NUTS III completion and partial progress must use live map ownership");
 const dashboard = await readFile(new URL("../dashboard.js", import.meta.url), "utf8");
 assert.match(dashboard, /attackModeSelector\(a\.plan\)/, "Individual / Combined choices must be rendered inside the attack dialog");
-assert.doesNotMatch(dashboard, /patch\(root, headHTML\(k, m\) \+ \(mine \? '' : attackModeSelector/, "The enemy municipality dashboard must not render attack-mode choices");
+assert.match(dashboard, /function enemyAttackPanelHTML\(k, m\)/, "Enemy taps must render a dedicated attack-only panel");
+assert.match(dashboard, /patch\(root, enemyAttackPanelHTML\(k, m\)\)/, "Enemy taps must bypass municipality details and tabs");
+assert.match(dashboard, /s\.owners\.get\(cur\.id\) !== s\.player \|\| cur\.confirm\?\.type === "attack"/, "Attack mode must be selectable immediately on the enemy attack panel and in confirmation");
+assert.doesNotMatch(dashboard, /patch\(root, headHTML\(k, m\)/, "Enemy panels must not render the municipality data header");
 assert.match(dashboard, /cur\.confirm\?\.type === "attack"/, "Changing attack mode must keep the attack dialog open and recalculate its preview");
 assert.match(dashboard, /function regenerationBreakdown\(k\)/, "The municipality dashboard must render the engine's exact regeneration breakdown");
 assert.match(dashboard, /function factionRegionSummary\(owner\)/, "The military tab must display faction-wide NUTS III completion and progress");
@@ -91,7 +94,8 @@ assert.match(html, /data-difficulty="easy"/, "Easy difficulty must be selectable
 assert.match(html, /data-difficulty="normal"/, "Normal difficulty must be selectable");
 assert.match(html, /data-difficulty="hard"/, "Hard difficulty must be selectable");
 assert.ok(!game.includes("found.slice(0,100)"), "The faction picker must not hide municipalities after the first 100");
-assert.match(game, /s\.selected=null;s\.inspected=k;buildAttackPlan\(k,s\.player\)/, "Selecting an enemy target must automatically prepare the required force");
+assert.match(game, /s\.selected=null;s\.inspected=k;buildAttackPlan\(k,s\.player\)/, "Selecting an enemy target must prepare the required force");
+assert.match(game, /PAINEL DE ATAQUE/, "The command drawer must show a generic attack label instead of enemy statistics");
 assert.match(game, /function selectFaction\(k\)/, "Faction selection must store the chosen starting municipality");
 assert.ok(game.includes("geo.features.length!==308"), "The selection screen must use the validated 308-municipality dataset");
 assert.match(game, /factionScreen.*classList\.add\("is-hidden"\)/, "Starting the campaign must dismiss the faction selection screen");
