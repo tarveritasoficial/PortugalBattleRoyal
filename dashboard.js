@@ -130,6 +130,15 @@ function attackModeSelector(plan) {
     '<button type="button" data-act="attack-mode" data-mode="combined" aria-label="Ataque combinado: usar todos os municípios elegíveis" class="'+(plan.mode==="combined"?"active":"")+'" aria-pressed="'+(plan.mode==="combined")+'"><strong>COMBINADO</strong><small>Todos os elegíveis</small></button></div></div>';
 }
 
+function attackOnlyHTML(k, m) {
+  const {s,nm}=P(),a=m.a,plan=a.plan;
+  const rows=plan.breakdown.length?'<div class="md-srcs">'+plan.breakdown.map(r=>'<div class="md-src"><span>'+esc(nm(s.byId.get(r.id)))+' <small>'+fmt(r.available)+' disponíveis</small></span><b>'+fmt(r.committed)+' enviados · '+fmt(r.remaining)+' ficam</b></div>').join('')+'</div>':'<p class="md-note">Nenhum município teu tem tropas e acesso para este ataque.</p>';
+  const commitment='<div class="md-commitment"><label for="attackCommitment">Compromisso de tropas <strong>'+plan.commitment+'%</strong></label><input id="attackCommitment" type="range" min="10" max="100" step="5" value="'+plan.commitment+'" data-act="commitment" aria-label="Percentagem de tropas a comprometer"><div class="md-range-labels"><span>10%</span><span>100%</span></div></div>';
+  const summary='<div class="md-tiles">'+tile("Tropas disponíveis",fmt(a.available),"nas origens elegíveis")+tile("A mobilizar",fmt(a.total),plan.mode==="individual"?"uma origem":"todas as origens elegíveis")+'</div>';
+  const status=s.paused?note("A partida está em pausa. Retoma para poderes atacar.","warn"):!plan.sources.length?note("Não existem origens elegíveis com tropas disponíveis.","warn"):note(plan.mode==="individual"?"Será usado apenas o município elegível mais forte. Em caso de empate exato, a escolha é aleatória.":"Todos os municípios elegíveis serão mobilizados automaticamente.");
+  return '<div class="md-attack-only"><div class="md-head"><div class="md-title"><h2>Preparar ataque</h2><p>Alvo selecionado: '+esc(nm(s.byId.get(k)))+'</p></div><button type="button" class="md-ico" data-act="close" aria-label="Fechar painel">'+ico("close")+'</button></div><div class="md-body">'+attackModeSelector(plan)+commitment+summary+rows+status+'</div><div class="md-foot"><button type="button" class="md-attack" data-act="attack"'+(a.can?"":" disabled")+'><span>'+ico("sword")+(a.can?"CONTINUAR PARA ATACAR":"ATAQUE INDISPONÍVEL")+'</span><small>'+(a.can?"Rever e confirmar a mobilização":"Sem tropas elegíveis neste momento")+'</small></button></div></div>';
+}
+
 function tabResumo(k, m) {
   const {s, nm, reg, counts} = P(), e = m.e, rs = m.rs, owner = s.owners.get(k), mine = owner === s.player, b = bonusLines(k);
   if (mine) {
@@ -248,23 +257,27 @@ function render() {
   const {s, nm} = P(), k = cur.id, f = s.byId.get(k);
   if (!s.running || !f) { hide(); return; }
   const owner = s.owners.get(k), mine = owner === s.player;
-  if (cur.mine !== undefined && cur.mine !== mine) { cur.confirm = null; cur.open = new Set(); }
+  if (cur.mine !== undefined && cur.mine !== mine) { cur.confirm = null; cur.open = new Set(); if(mine)cur.attackOnly=false; }
   cur.mine = mine;
   const m = {e: econ(k), rs: regionStats(k), district: DISTRICTS[(f.properties.DICO || "").slice(0, 2)] || "Portugal"};
   if (!mine) m.a = analyse(k, cur.attackMode);
-  const tabs = TABS.map(([key, label, icon]) => '<button type="button" role="tab" class="md-tab' + (cur.tab === key ? " active" : "") + '" data-act="tab" data-tab="' + key + '" aria-selected="' + (cur.tab === key) + '">' + ico(icon) + '<span>' + label + '</span></button>').join("");
-  const body = {resumo: tabResumo, eco: tabEco, mil: tabMil, def: tabDef, reg: tabReg}[cur.tab](k, m);
   root.dataset.owner = mine ? "own" : "enemy";
   root.dataset.expanded = String(cur.expanded);
-  patch(root, headHTML(k, m) + '<div class="md-tabs" role="tablist">' + tabs + '</div><div class="md-body" role="tabpanel">' + body + '</div>' + footHTML(k, m));
+  if(cur.attackOnly&&!mine){
+    patch(root,attackOnlyHTML(k,m));
+  }else{
+    const tabs = TABS.map(([key, label, icon]) => '<button type="button" role="tab" class="md-tab' + (cur.tab === key ? " active" : "") + '" data-act="tab" data-tab="' + key + '" aria-selected="' + (cur.tab === key) + '">' + ico(icon) + '<span>' + label + '</span></button>').join("");
+    const body = {resumo: tabResumo, eco: tabEco, mil: tabMil, def: tabDef, reg: tabReg}[cur.tab](k, m);
+    patch(root, headHTML(k, m) + '<div class="md-tabs" role="tablist">' + tabs + '</div><div class="md-body" role="tabpanel">' + body + '</div>' + footHTML(k, m));
+  }
   patch(modal.firstElementChild, modalHTML(m));
   modal.classList.toggle("hidden", !cur.confirm);
 }
 
-function show(id) {
+function show(id, attackOnly = false) {
   const same = cur && cur.id === id;
   const {s} = P(), mine = s.owners.get(id) === s.player;
-  cur = {id, tab: cur ? cur.tab : "resumo", expanded: same ? cur.expanded : (!mine || !phone()), open: same ? cur.open : new Set(), attackMode: same && cur.attackMode ? cur.attackMode : "individual", confirm: null, mine: undefined};
+  cur = {id, attackOnly: attackOnly && !mine, tab: cur ? cur.tab : "resumo", expanded: same ? cur.expanded : (!mine || !phone()), open: same ? cur.open : new Set(), attackMode: same && cur.attackMode ? cur.attackMode : "individual", confirm: null, mine: undefined};
   root.classList.remove("hidden");
   document.querySelector(".map-wrap").classList.add("dash-open");
   render();
@@ -319,7 +332,8 @@ function init() {
   modal.addEventListener("input",handleInput);
   // Keep taps on the panel from reaching the map underneath.
   for (const el of [root, modal]) for (const t of ["pointerdown", "touchstart", "wheel", "dblclick"]) el.addEventListener(t, e => e.stopPropagation(), {passive: true});
-  document.addEventListener("pbr:inspect", e => show(e.detail.id));
+  document.addEventListener("pbr:inspect", e => show(e.detail.id, false));
+  document.addEventListener("pbr:attack-target", e => show(e.detail.id, true));
   document.addEventListener("pbr:update", () => { if (cur) render(); });
   document.addEventListener("pbr:reset", hide);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && cur) { if (cur.confirm) { cur.confirm = null; render(); } else close(); } });
