@@ -338,7 +338,8 @@
  .dip-territory-faction-list{grid-template-columns:1fr;max-height:190px}
  .dip-map-picker{position:absolute;top:92px;left:8px;right:8px;justify-content:space-between}
  .map-toolbar .dip-map-picker select{max-width:none;flex:1}
- .dip-map-territory-summary{top:145px;left:8px;width:min(210px,calc(100% - 16px));padding:8px}
+ .dip-map-territory-summary{top:auto;bottom:calc(145px + env(safe-area-inset-bottom,0px));left:8px;right:8px;width:auto;padding:8px}
+ .dip-territory-info{top:140px;right:8px;width:min(270px,calc(100% - 16px))}
  .dip-map-summary-stats{gap:4px}
  .dip-map-summary-stats>span{padding:5px 3px}
  .dip-map-summary-stats b{font-size:13px}
