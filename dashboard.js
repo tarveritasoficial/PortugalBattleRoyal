@@ -303,7 +303,7 @@ function act(el) {
   if (a === "sec") { const key = el.dataset.sec; cur.open.has(key) ? cur.open.delete(key) : cur.open.add(key); return render(); }
   if (a === "goto") return P().mapClick(el.dataset.id);
   if (a === "upgrade") { cur.confirm = {type: "upgrade", at: Date.now()}; return render(); }
-  if (a === "attack-mode") { if (cur.confirm?.type === "attack" && (el.dataset.mode === "individual" || el.dataset.mode === "combined")) cur.attackMode = el.dataset.mode; return render(); }
+  if (a === "attack-mode") { if ((cur.attackOnly || cur.confirm?.type === "attack") && (el.dataset.mode === "individual" || el.dataset.mode === "combined")) cur.attackMode = el.dataset.mode; return render(); }
   if (a === "attack") { cur.confirm = {type: "attack", at: Date.now()}; return render(); }
   if (a === "cancel") { cur.confirm = null; return render(); }
   if (a === "do-upgrade") {
