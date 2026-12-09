@@ -16,7 +16,7 @@ const clamp = n => Math.max(-100, Math.min(100, n));
 const esc = value => window.PBR?.esc ? window.PBR.esc(String(value ?? "")) : String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TYPES = { nap:"Pacto de não-agressão", alliance:"Aliança militar", peace:"Tratado de paz" };
 const LABELS = { hostile:"Hostil", unfriendly:"Desfavorável", neutral:"Neutro", friendly:"Amigável", allied:"Aliado" };
-const state = { relations:new Map(), treaties:new Map(), proposals:[], wars:new Set(), history:[], cooldowns:new Map(), brokenTreaties:new Map(), lastAiAt:0, serial:0, selected:null, filter:"all", search:"", notice:null, noticeTimer:null, initialized:false };
+const state = { relations:new Map(), treaties:new Map(), proposals:[], wars:new Set(), history:[], cooldowns:new Map(), brokenTreaties:new Map(), lastAiAt:0, aiCursor:0, serial:0, selected:null, filter:"all", search:"", notice:null, noticeTimer:null, initialized:false };
 const game = () => window.PBR?.s;
 const factions = () => {
   const s=game(); if(!s) return [];
@@ -64,6 +64,20 @@ const initialize = () => {
 const territoryCounts = () => {
   const result=new Map();const s=game();
   for(const owner of s.owners.values())result.set(owner,(result.get(owner)||0)+1);
+  return result;
+};
+// Faction -> neighbouring faction -> ids of that neighbour's municipalities touching it (land borders and sea routes).
+const factionBorders = faction => {
+  const s=game(),result=new Map();
+  for(const [id,owner] of s.owners){
+    if(owner!==faction)continue;
+    for(const next of s.neighbors?.get(id)||[]){
+      const other=s.owners.get(next);
+      if(!other||other===faction)continue;
+      if(!result.has(other))result.set(other,new Set());
+      result.get(other).add(next);
+    }
+  }
   return result;
 };
 const militaryStrength = faction => {
@@ -185,8 +199,11 @@ const aiCycle = () => {
   const s=game();if(!s?.running||s.paused||elapsed()-state.lastAiAt<CONFIG.aiInterval)return;
   state.lastAiAt=elapsed();expire();
   const allIds=factions(),ids=allIds.filter(id=>id!==s.player);let proposalsThisCycle=0;
-  for(const faction of ids){
+  // Start where the last cycle stopped, so every faction gets to negotiate, not only the first ones.
+  const start=ids.length?(state.aiCursor||0)%ids.length:0;
+  for(const faction of [...ids.slice(start),...ids.slice(0,start)]){
     if(proposalsThisCycle>=4)break;
+    state.aiCursor=ids.indexOf(faction)+1;
     const pending=state.proposals.filter(p=>p.status==="pending"&&(p.sender===faction||p.recipient===faction)).length;
     if(pending>=CONFIG.maxPendingPerFaction)continue;
     let brokeTreaty=false;
@@ -196,7 +213,8 @@ const aiCycle = () => {
       if(fronts>=2&&militaryStrength(faction)<militaryStrength(other)*0.45&&t.expiresAt-elapsed()>15){breakTreaty(faction,other,false);proposalsThisCycle++;brokeTreaty=true;break;}
     }
     if(brokeTreaty||proposalsThisCycle>=4)continue;
-    const candidates=allIds.filter(other=>other!==faction&&!treaty(faction,other)&&!hasPending(faction,other)&&!hasPending(other,faction));
+    const near=factionBorders(faction);
+    const candidates=allIds.filter(other=>other!==faction&&(near.has(other)||atWar(faction,other))&&!treaty(faction,other)&&!hasPending(faction,other)&&!hasPending(other,faction));
     if(!candidates.length)continue;
     candidates.sort((a,b)=>relation(faction,b)-relation(faction,a));
     const selected=candidates.slice(0,Math.min(3,candidates.length));
@@ -343,7 +361,7 @@ document.addEventListener("pbr:inspect",event=>{if(game()?.running&&game()?.mapM
 document.addEventListener("pbr:diplomacy-change",()=>{if(game()?.running&&$("diplomacyPanel")?.classList.contains("open"))render();if(game()?.mapMode==="diplomatic"&&game()?.inspected)inspectTerritory(game().inspected);});
 document.addEventListener("pbr:map-mode",event=>{if(event.detail?.mode==="diplomatic"&&game()?.inspected)inspectTerritory(game().inspected);else closeTerritoryInfo();});
 document.addEventListener("pbr:reset",()=>{close();document.body.classList.remove("diplomacy-active");state.initialized=false;state.relations.clear();state.treaties.clear();state.proposals=[];state.wars.clear();state.history=[];state.cooldowns.clear();state.brokenTreaties.clear();try{localStorage.removeItem("pbr:diplomacy:v1")}catch{};});
-const api={config:CONFIG,initialize,relation,category,treaty,atWar,canAttack,propose,respond,cancelProposal,breakTreaty,noteAttack,expire,aiCycle,getDiplomaticStatus,getDiplomaticCounts,filterFactionsByDiplomaticStatus,getDiplomaticMapColor,inspectTerritory,closeTerritoryInfo,exportState:()=>JSON.stringify({relations:[...state.relations],treaties:[...state.treaties],proposals:state.proposals,wars:[...state.wars],history:state.history,cooldowns:[...state.cooldowns],brokenTreaties:[...state.brokenTreaties],lastAiAt:state.lastAiAt,serial:state.serial}),importState:data=>{try{const x=typeof data==="string"?JSON.parse(data):data;if(!x||!Array.isArray(x.relations)||!Array.isArray(x.treaties))return false;state.relations=new Map(x.relations);state.treaties=new Map(x.treaties);state.proposals=Array.isArray(x.proposals)?x.proposals:[];state.wars=new Set(x.wars||[]);state.history=Array.isArray(x.history)?x.history:[];state.cooldowns=new Map(x.cooldowns||[]);state.brokenTreaties=new Map(x.brokenTreaties||[]);state.lastAiAt=Number(x.lastAiAt)||elapsed();state.serial=Number(x.serial)||state.proposals.length;prune();render();return true}catch{return false}},render,open,close};
+const api={config:CONFIG,factionBorders,initialize,relation,category,treaty,atWar,canAttack,propose,respond,cancelProposal,breakTreaty,noteAttack,expire,aiCycle,getDiplomaticStatus,getDiplomaticCounts,filterFactionsByDiplomaticStatus,getDiplomaticMapColor,inspectTerritory,closeTerritoryInfo,exportState:()=>JSON.stringify({relations:[...state.relations],treaties:[...state.treaties],proposals:state.proposals,wars:[...state.wars],history:state.history,cooldowns:[...state.cooldowns],brokenTreaties:[...state.brokenTreaties],lastAiAt:state.lastAiAt,serial:state.serial}),importState:data=>{try{const x=typeof data==="string"?JSON.parse(data):data;if(!x||!Array.isArray(x.relations)||!Array.isArray(x.treaties))return false;state.relations=new Map(x.relations);state.treaties=new Map(x.treaties);state.proposals=Array.isArray(x.proposals)?x.proposals:[];state.wars=new Set(x.wars||[]);state.history=Array.isArray(x.history)?x.history:[];state.cooldowns=new Map(x.cooldowns||[]);state.brokenTreaties=new Map(x.brokenTreaties||[]);state.lastAiAt=Number(x.lastAiAt)||elapsed();state.serial=Number(x.serial)||state.proposals.length;prune();render();return true}catch{return false}},render,open,close};
 mount();
 window.PBR.diplomacy=api;
 window.PBR.diplomacyCanAttack=canAttack;

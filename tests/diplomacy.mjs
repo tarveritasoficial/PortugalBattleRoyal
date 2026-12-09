@@ -59,6 +59,7 @@ const s = {
   running:true, paused:false, elapsed:0, player:"A",
   owners:new Map([["a","A"],["b","B"],["c","C"]]),
   military:new Map([["a",100],["b",20],["c",10]]),
+  neighbors:new Map([["a",new Set(["b"])],["b",new Set(["a","c"])],["c",new Set(["b"])]]),
   byId:new Map([["A",{name:"Alpha"}],["B",{name:"Bravo"}],["C",{name:"Charlie"}]])
 };
 const window = { PBR:{s,nm:f=>f.name,esc:String,col:id=>({A:"#a00",B:"#0a0",C:"#00a"}[id]||"#888")} };
@@ -144,6 +145,9 @@ dip.importState({relations:[["A::C",5]],treaties:[],proposals:[{id:"x",sender:"C
 const pruned=JSON.parse(dip.exportState());
 assert.deepEqual([pruned.relations.length,pruned.wars.length,pruned.proposals.length],[0,0,0], "Eliminated factions leave no diplomatic state behind");
 s.owners.set("c","C");
+
+assert.deepEqual([...dip.factionBorders("A").keys()], ["B"], "Only factions sharing a border are neighbours");
+for (let i = 1; i <= 12; i++) { dip.importState({relations:[["A::C",90]],treaties:[],proposals:[],wars:[],history:[],cooldowns:[],lastAiAt:0}); s.elapsed=200+i*10; dip.aiCycle(); assert.ok(!JSON.parse(dip.exportState()).proposals.some(p=>[p.sender,p.recipient].sort().join()==="A,C"), "AI never negotiates with a distant faction"); }
 
 assert.match(gameSource, /diplomacyCanAttack/, "The combat engine must enforce active treaties");
 assert.match(gameSource, /diplomacyNoteAttack/, "Combat must update diplomatic war state");
