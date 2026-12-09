@@ -24,7 +24,7 @@ for (const required of ["map", "sidePanel", "startBtn", "pauseBtn", "restartBtn"
 console.log(`UI validation passed: ${referencedIds.length} referenced IDs exist; ${uniqueIds.size} unique HTML IDs.`);
 
 
-assert.match(game, /$("selectedTitle")\.textContent="Preparar ataque"/, "Enemy selection must not expose enemy municipality statistics");
+assert.match(game, /\$("selectedTitle")\.textContent="Preparar ataque"/, "Enemy selection must not expose enemy municipality statistics");
 assert.match(game, /function renderAttackTargets\(\)/, "Legacy command panel target renderer must remain available");
 assert.match(game, /target-confirm-btn/, "The combined attack must have an explicit confirmation action");
 assert.match(game, /ATACAR /, "The panel must clearly identify the combined attack confirmation");
