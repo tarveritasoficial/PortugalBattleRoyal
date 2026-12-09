@@ -130,7 +130,7 @@ function tabEco(k, m) {
 function tabMil(k, m) {
   const {s,nm,targetsForOwner}=P(),e=m.e,owner=s.owners.get(k);
   if(owner===s.player){
-    const targets=targetsForOwner(k,s.player),canUp=e.mil>=MILITARY_UPGRADE_COST;
+    const targets=targetsForOwner(k,s.player);
     const list=targets.length?targets.map(t=>{const p=P().buildAttackPlan(t,s.player),d=Math.floor(s.military.get(t)||0),sea=s.seaLinks.has(k+">"+t)||s.seaLinks.has(t+">"+k);return '<button type="button" class="md-target" data-act="goto" data-id="'+esc(t)+'"><span><strong>'+esc(nm(s.byId.get(t)))+'</strong><small>Defesa '+fmt(d)+' · '+(sea?"por mar":"por terra")+'</small></span><b class="'+(p.wins?"ok":"no")+'">'+(p.wins?"VITÓRIA PREVISTA":"FORÇA INSUF.")+'</b></button>'}).join(""):'<p class="md-note">Sem territórios inimigos acessíveis a partir daqui.</p>';
     return sec("troops","Tropas",row("Tropas locais",fmt(e.mil))+row("Defesa",fmt(e.mil),"as tropas locais defendem o município")+row("Força de ataque",fmt(e.mil),"as mesmas tropas contam nos ataques") + note("A percentagem mobilizada sai deste município; o restante fica na reserva local."))+
       sec("regen","Regeneração das tropas",row("Por segundo","+"+fmt(e.perSec))+row("Limite máximo",fmt(e.cap))+row("Facção no limite",rsat(e.rr))+row("Multiplicador ativo","×"+e.rr.multiplier.toFixed(2))+note("A aceleração aplica-se apenas aos municípios desta facção que ainda estejam abaixo do seu próprio limite. Ao ficar cheio durante 60s, o excedente pode ser transferido para um vizinho aliado."))+
