@@ -121,7 +121,7 @@ for (const pane of [...game.matchAll(/getPane\("([^"]+)"\)/g)].map(m => m[1])) {
 }
 
 const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
-assert.match(sw, /portugal-battle-royal-pwa-v39/, "The service worker cache must be bumped for the attack-only flow");
+assert.match(sw, /portugal-battle-royal-pwa-v40/, "The service worker cache must be bumped for the attack-only flow");
 assert.doesNotMatch(html + game, /(src|href)="https?:\/\/[^"]+\.(js|css)"|turf\./, "The game must not depend on remote libraries");
 for (const path of sw.match(/const CORE=\[(.*?)\]/)[1].split(",").map(entry => entry.replaceAll('"', ""))) {
   if (path !== "./") await readFile(new URL(`../${path}`, import.meta.url));
