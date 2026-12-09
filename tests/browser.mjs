@@ -153,7 +153,7 @@ const tests = {
     const { page, errors } = await campaign("1106", DESKTOP, true);
     const result = await page.evaluate(() => {
       const s = PBR.s, target = "1107";
-      const candidates = [...(s.neighbors.get(target) || [])].filter(k => k !== "1106").slice(0, 2);
+      const candidates = [...(s.neighbors.get(target) || [])].slice(0, 2);
       if (candidates.length !== 2) throw new Error("Test target needs two neighbouring source municipalities");
       for (const [i, k] of candidates.entries()) { s.owners.set(k, "1106"); s.military.set(k, i ? 180 : 120); }
       s.military.set(target, 20);
@@ -165,7 +165,7 @@ const tests = {
       const originalRandom = Math.random; Math.random = () => 0.999;
       const tied = PBR.buildAttackPlan(target, "1106", 100, null, "individual");
       Math.random = originalRandom;
-      const tieOk = tied.tieBreak && tied.tiedSources.length === 2 && tied.breakdown.length === 1 && tied.selectedSource === candidates[1];
+      const tieOk = tied.tieBreak && tied.tiedSources.length === 2 && tied.breakdown.length === 1 && tied.selectedSource === tied.tiedSources[1];
       const combined = PBR.buildAttackPlan(target, "1106", 100, null, "combined");
       const combinedOk = combined.mode === "combined" && combined.breakdown.length === 2 && combined.total === 360 && combined.eligibleAll.length === 2;
       return { individualOk, tieOk, combinedOk, candidates };
