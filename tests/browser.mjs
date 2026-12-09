@@ -246,6 +246,7 @@ const tests = {
     assert.equal(after.owner, before.owner, "Inspecting a municipality must not change ownership");
     assert.equal(after.attacks, 0, "Inspecting a municipality must not prepare an attack");
     assert.equal(await page.locator("#attackTargets [data-target]").count(), 0, "Diplomatic inspection must not render attack targets");
+    assert.equal(await page.locator("#muniDashModal:not(.hidden)").count(), 0, "Diplomatic inspection must not open the municipality attack dashboard");
     assert.equal(after.inspected, municipality);
     assert.match(await page.locator("#diplomaticTerritoryInfo").textContent(), /Controlo/);
     const other = ids.find(id => id !== target && id !== playerId);
