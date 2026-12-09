@@ -219,6 +219,7 @@ function modalHTML(m) {
   const result=a.plan.wins?"Vitória determinística · "+fmt(a.total-a.defence)+" sobreviventes antes do limite.":"Ataque repelido · faltam "+fmt(a.plan.needed)+" soldados; os defensores mantêm o município.";
   const modeSummary=a.plan.mode==="individual"?"Individual · "+esc(nm(s.byId.get(a.plan.selectedSource)))+(a.plan.tieBreak?" · desempate aleatório":""):"Combinado · todos os "+a.plan.eligibleAll.length+" municípios elegíveis";
   return '<div class="md-modal-card"><span class="md-kicker">CONFIRMAR ATAQUE</span><h3>'+name+'</h3>'+
+    attackModeSelector(a.plan)+
     '<div class="md-commitment"><label for="attackCommitmentModal">Compromisso por município <strong>'+a.plan.commitment+'%</strong></label><input id="attackCommitmentModal" type="range" min="10" max="100" step="5" value="'+a.plan.commitment+'" data-act="commitment" aria-label="Percentagem de tropas a comprometer"><div class="md-range-labels"><span>10%</span><span>100%</span></div></div>'+
     row("Modo de ataque",modeSummary)+row("Força de ataque disponível",fmt(a.available),plural(a.plan.breakdown.length,"município participante","municípios participantes"))+row("Tropas comprometidas",fmt(a.total),a.plan.commitment+"% calculados separadamente em cada município")+row("Tropas restantes nas origens",fmt(a.plan.breakdown.reduce((n,r)=>n+r.remaining,0)))+row("Sobreviventes estimados",fmt(a.survivors))+
     '<div class="md-srcs">'+rows+'</div>'+row("Defesa inimiga",fmt(a.defence),"proprietário: "+esc(nm(s.byId.get(s.owners.get(k)))))+row("Resultado esperado",a.plan.wins?"Conquista":"Ataque repelido",result)+warning+
@@ -255,7 +256,7 @@ function render() {
   const body = {resumo: tabResumo, eco: tabEco, mil: tabMil, def: tabDef, reg: tabReg}[cur.tab](k, m);
   root.dataset.owner = mine ? "own" : "enemy";
   root.dataset.expanded = String(cur.expanded);
-  patch(root, headHTML(k, m) + (mine ? '' : attackModeSelector(m.a.plan)) + '<div class="md-tabs" role="tablist">' + tabs + '</div><div class="md-body" role="tabpanel">' + body + '</div>' + footHTML(k, m));
+  patch(root, headHTML(k, m) + '<div class="md-tabs" role="tablist">' + tabs + '</div><div class="md-body" role="tabpanel">' + body + '</div>' + footHTML(k, m));
   patch(modal.firstElementChild, modalHTML(m));
   modal.classList.toggle("hidden", !cur.confirm);
 }
@@ -289,7 +290,7 @@ function act(el) {
   if (a === "sec") { const key = el.dataset.sec; cur.open.has(key) ? cur.open.delete(key) : cur.open.add(key); return render(); }
   if (a === "goto") return P().mapClick(el.dataset.id);
   if (a === "upgrade") { cur.confirm = {type: "upgrade", at: Date.now()}; return render(); }
-  if (a === "attack-mode") { if (el.dataset.mode === "individual" || el.dataset.mode === "combined") cur.attackMode = el.dataset.mode; cur.confirm = null; return render(); }
+  if (a === "attack-mode") { if (cur.confirm?.type === "attack" && (el.dataset.mode === "individual" || el.dataset.mode === "combined")) cur.attackMode = el.dataset.mode; return render(); }
   if (a === "attack") { cur.confirm = {type: "attack", at: Date.now()}; return render(); }
   if (a === "cancel") { cur.confirm = null; return render(); }
   if (a === "do-upgrade") {
