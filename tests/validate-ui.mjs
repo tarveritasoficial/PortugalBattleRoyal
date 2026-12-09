@@ -41,7 +41,7 @@ assert.match(game, /attackCooldownUntil/, "Repeated player confirmations are rat
 assert.match(game, /plan\.targetOwner/, "Combat revalidates target ownership before troop deductions");
 assert.match(game, /s\.selected=to;s\.inspected=to;refresh\(\)/, "A successful combined attack selects the newly captured municipality");
 assert.match(game, /if\(owner===s\.player\)\{s\.selected=k;s\.inspected=k\}/, "Selecting a player municipality must show its own statistics");
-assert.match(game, /function combinedAttack\(to,percentage=s\.attackCommitment,mode=s\.attackMode\)/, "Player attacks use the selected percentage and shared resolver");
+assert.match(game, /function combinedAttack\(to,percentage=s\.attackCommitment,mode=s\.attackMode,expectedPlan=null\)/, "Player attacks must execute the exact reviewed plan through the shared resolver");
 assert.match(game, /active\.slice\(0,Math\.min\(config\.maxFactionsPerCycle,active\.length\)\)/, "AI processing capacity must scale with the selected difficulty");
 assert.match(game, /buildAttackPlan\(to,faction,percentage,null,"individual"\)/, "AI uses the same percentage calculation as the player");
 assert.match(game, /function aiTactic\(faction\)/, "AI tactic is derived from the selected difficulty");
@@ -78,6 +78,18 @@ assert.match(game, /saturationBonus,otherBonus:0,total,breakdown:\{base:MILITARY
 assert.match(game, /factionRegionStats,regenerateMilitary/, "The dashboard must receive the engine's regional statistics helper");
 assert.match(game, /wins:total>defence/, "A municipality is conquered only when attacking troops strictly exceed defence");
 assert.doesNotMatch(game, /s\.points|COST=10|awardRegionBonus|REGION_BONUS/, "The global economic points system must be removed");
+
+assert.match(game, /expectedPlan\|\|buildAttackPlan\(to,s\.player,percentage,null,mode\)/, "The confirmed attack must use the exact preview plan rather than selecting a new random source");
+assert.match(game, /attackSourcesForTarget,targetsForOwner/, "The dashboard must read the engine's exact eligible-source list");
+assert.match(dashboard, /function calculateAttackIntelligence\(/, "The attack popup must calculate a reusable tactical forecast");
+assert.match(dashboard, /function calculateDefensiveExposure\(/, "The attack popup must classify defensive exposure for every participating municipality");
+assert.match(dashboard, /function calculateAttackEfficiency\(/, "The attack popup must explain attack efficiency");
+assert.match(dashboard, /function calculateAttackComparison\(/, "The attack popup must compare Individual and Combined plans");
+assert.match(dashboard, /cur\.reviewSignature!==m\.a\.signature/, "Any state change after review must invalidate final confirmation");
+assert.match(dashboard, /combinedAttack\(k,commitment,mode,fresh\.plan\)/, "The final attack must pass the reviewed forecast to the combat engine");
+assert.match(dashboard, /data-act="review-attack"/, "The preview must require a separate final-review step");
+assert.match(dashboard, /data-act="back-review"/, "The final confirmation stage must allow returning to the forecast");
+
 
 assert.match(game, /if\(!s\.chosenStart\|\|!s\.byId\.has\(s\.chosenStart\)\)/, "Starting a game must validate the selected municipality");
 assert.match(game, /function setRegionBoundaryVisibility\(visible\)/, "NUTS III boundary layers must be explicitly shown and hidden when switching views");
