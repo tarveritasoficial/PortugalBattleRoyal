@@ -181,14 +181,15 @@ const tests = {
     await page.locator("#diplomacyPanel.open").waitFor({ state: "detached" }).catch(async () => {
       assert.equal(await page.locator("#diplomacyPanel.open").count(), 0);
     });
-    const mapState = await page.evaluate(targetId => {
+    const fadedId = await page.evaluate(targetId => [...PBR.s.owners].find(([id, owner]) => owner !== targetId && id !== PBR.s.inspected)?.[0], target);
+    const mapState = await page.evaluate(({ targetId, fadedId }) => {
       let selected = null, faded = null;
       PBR.s.layer.eachLayer(layer => {
         if (PBR.id(layer.feature) === targetId) selected = { color: layer.options.fillColor, opacity: layer.options.fillOpacity };
-        if (PBR.id(layer.feature) !== targetId && faded === null) faded = layer.options.fillOpacity;
+        if (PBR.id(layer.feature) === fadedId) faded = layer.options.fillOpacity;
       });
       return { mode: PBR.s.mapMode, faction: PBR.s.diplomaticFaction, selected, expected: PBR.col(targetId), faded };
-    }, target);
+    }, { targetId: target, fadedId });
     assert.equal(mapState.mode, "diplomatic");
     assert.equal(mapState.faction, target);
     assert.equal(mapState.selected.color, mapState.expected);
