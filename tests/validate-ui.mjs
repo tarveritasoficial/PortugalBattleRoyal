@@ -12,7 +12,7 @@ const referencedIds = [...new Set(game.split('$("').slice(1).map(part => part.sp
 assert.ok(referencedIds.length > 0, "Game code must contain UI element references to validate");
 assert.match(game, /s\.owners\.get\(k\)!==s\.player/, "Combined attacks must only use player-owned source municipalities");
 assert.match(game, /s\.owners\.get\(to\)===s\.player/, "Attacks must reject municipalities already owned by the player");
-assert.match(game, /s\.selected&&s\.owners\.get\(s\.selected\)!==s\.player/, "Lost selections must be cleared after ownership changes");
+assert.match(game, /pbr:attack-target/, "Tapping an enemy must open the dedicated attack panel");
 assert.match(game, /function aiInterval\(\)/, "AI action frequency must use the selected difficulty and game speed");
 assert.match(game, /DIFFICULTIES=Object\.freeze/, "All three difficulty configurations must be defined centrally");
 assert.match(game, /function aiPlanForTarget\(faction,to\)/, "AI attack planning must use the shared individual/combined attack rules");
@@ -24,12 +24,12 @@ for (const required of ["map", "sidePanel", "startBtn", "pauseBtn", "restartBtn"
 console.log(`UI validation passed: ${referencedIds.length} referenced IDs exist; ${uniqueIds.size} unique HTML IDs.`);
 
 
-assert.match(game, /s\.selected=null;s\.inspected=k;buildAttackPlan\(k,s\.player\)/, "Tapping an enemy must open its attack statistics and prepare a combined attack");
-assert.match(game, /function renderAttackTargets\(\)/, "An inspected enemy must render the combined attack panel");
+assert.match(game, /$("selectedTitle")\.textContent="Preparar ataque"/, "Enemy selection must not expose enemy municipality statistics");
+assert.match(game, /function renderAttackTargets\(\)/, "Legacy command panel target renderer must remain available");
 assert.match(game, /target-confirm-btn/, "The combined attack must have an explicit confirmation action");
 assert.match(game, /ATACAR /, "The panel must clearly identify the combined attack confirmation");
 assert.match(game, /function buildAttackPlan\(to,attacker=s\.player,percentage=s\.attackCommitment,sourceIds=null,mode=s\.attackMode\)/, "Every eligible municipality calculates its own commitment percentage");
-assert.match(game, /data-combined-attack=/, "The panel must expose the combined attack action");
+assert.match(game, /O painel de ataque é apresentado diretamente/, "Legacy enemy target area must not expose enemy data");
 assert.match(game, /function attackSourcesForTarget\(to,attacker=s\.player\)/, "All friendly municipalities with valid access to the target must be considered as attack sources");
 assert.match(game, /function executeCombinedAttack\(to,attacker,plan\)/, "Player and AI attacks must use the same combined-force resolver");
 assert.match(game, /committed=Math\.floor\(available\*commitment\/100\)/, "Each source rounds its own committed troops down independently");
@@ -60,9 +60,10 @@ assert.match(html, /dashboard\.css\?v=20261209-attackdialog1/, "The dashboard st
 assert.match(game, /function regionCompletedBy\(region,owner\)/, "The regional military bonus must require full regional ownership");
 assert.match(game, /function factionRegionStats\(owner\)/, "Faction-wide NUTS III completion and partial progress must use live map ownership");
 const dashboard = await readFile(new URL("../dashboard.js", import.meta.url), "utf8");
-assert.match(dashboard, /attackModeSelector\(a\.plan\)/, "Individual / Combined choices must be rendered inside the attack dialog");
-assert.doesNotMatch(dashboard, /patch\(root, headHTML\(k, m\) \+ \(mine \? '' : attackModeSelector/, "The enemy municipality dashboard must not render attack-mode choices");
-assert.match(dashboard, /cur\.confirm\?\.type === "attack"/, "Changing attack mode must keep the attack dialog open and recalculate its preview");
+assert.match(dashboard, /function attackOnlyHTML\(k, m\)/, "Tapping an enemy must render a dedicated attack-only panel");
+assert.match(dashboard, /attackModeSelector\(plan\)/, "Individual / Combined choices must be available immediately in the attack panel");
+assert.match(dashboard, /pbr:attack-target/, "The dashboard must listen for direct enemy-target selection");
+assert.match(dashboard, /cur\.confirm\?\.type === "attack"/, "Changing attack mode inside confirmation must keep the dialog open and recalculate its preview");
 assert.match(dashboard, /function regenerationBreakdown\(k\)/, "The municipality dashboard must render the engine's exact regeneration breakdown");
 assert.match(dashboard, /function factionRegionSummary\(owner\)/, "The military tab must display faction-wide NUTS III completion and progress");
 assert.match(dashboard, /MILITARY REGENERATION BREAKDOWN/, "The breakdown must be visible to the player");
