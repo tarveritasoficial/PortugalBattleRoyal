@@ -431,7 +431,7 @@ const tests = {
     await target.click();
     const attackPanel=page.locator("#muniDashModal:not(.hidden)");
     await attackPanel.waitFor();
-    assert.ok(await attackPanel.locator('[data-act="review-attack"]').isEnabled());
+    assert.ok(await attackPanel.locator('[data-act="do-attack"]').isEnabled());
     await page.locator('#muniDashModal [data-act="attack-mode"][data-mode="combined"]').click();
     await page.waitForTimeout(400);
     await confirmAttack(page);
@@ -470,7 +470,7 @@ const confirmAttack = async page => {
 const owner = (page, k) => page.evaluate(k => PBR.s.owners.get(k) === PBR.s.player ? "player" : PBR.s.owners.get(k), k);
 
 Object.assign(tests, {
-  async "tactical preview compares both modes, stabilises ties and invalidates stale confirmation"() {
+  async "tactical preview compares both modes, stabilises ties and refreshes before direct execution"() {
     const {page,errors}=await campaign("1106",DESKTOP,true);
     const setup=await page.evaluate(()=>{
       const s=PBR.s,target="1107",sources=[...(s.neighbors.get(target)||[])];
@@ -622,7 +622,7 @@ Object.assign(tests, {
     assert.ok(result.partial && result.partial.remaining===1);
     assert.deepEqual(errors,[]);
   },
-  async "enemy tap opens a confirmation panel but never attacks until confirmed"() {
+  async "enemy tap opens the attack panel and attacks only when ATACAR is pressed"() {
     const {page,errors}=await campaign("1106",DESKTOP,true);
     await page.evaluate(()=>{PBR.s.military.set("1106",100);PBR.s.military.set("1107",20);PBR.mapClick("1107")});
     const dialog=modalOpen(page);await dialog.waitFor();
