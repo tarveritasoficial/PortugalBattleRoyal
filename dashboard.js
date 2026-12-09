@@ -80,8 +80,10 @@ function bonusLines(k) {
     row("Município · base", "+" + MILITARY_BASE_REGEN + "/s", "Todo o município regenera tropas") +
     row("Região · NUTS III", done ? "+" + REGION_MILITARY_BONUS + "/s (+" + Math.round(REGION_MILITARY_BONUS / MILITARY_BASE_REGEN * 100) + "%)" : "inativo",
       done ? "Região completa: bónus ativo em todos os seus municípios" : "Faltam " + (rs.total - have) + " municípios de " + esc(rs.name) + " (" + have + "/" + rs.total + ")") +
-    row("Global", "—", "Não existem bónus globais nas regras atuais")};
+    row("Saturação da facção", rsat(e.rr), "Municípios desta facção que já atingiram o próprio limite") +
+    row("Multiplicador ativo", "×" + e.rr.multiplier.toFixed(2), "Acelera apenas municípios da facção ainda abaixo do limite")};
 }
+const rsat = rr => rr.atCapacity + "/" + rr.owned + " (" + Math.round(rr.percentageAtCapacity * 100) + "%)";
 const esc = v => P().esc(v);
 
 function headHTML(k, m) {
@@ -93,7 +95,9 @@ function headHTML(k, m) {
     '<button type="button" class="md-ico" data-act="close" aria-label="Fechar painel">' + ico("close") + '</button></div>' +
     '<div class="md-live"><div class="md-live-top"><span class="md-live-l">' + label + '</span><b>' + fmt(e.mil) + '</b><span>/ ' + fmt(e.cap) + '</span><em class="' + (e.full ? "full" : "") + '">' + (e.full ? "NO LIMITE" : "+" + fmt(e.perSec) + "/s") + '</em></div>' +
     bar(e.pct, e.full ? "full" : "") +
-    '<div class="md-live-sub"><span>' + e.pct.toFixed(0) + '% da capacidade</span><span>' + (e.full ? "Capacidade máxima" : e.paused ? "Em pausa" : "Cheio em " + fmtTime(e.eta)) + '</span></div></div>';
+    '<div class="md-live-sub"><span>' + e.pct.toFixed(0) + '% da capacidade</span><span>' + (e.full ? "Capacidade máxima" : e.paused ? "Em pausa" : "Cheio em " + fmtTime(e.eta)) + '</span></div></div>' +
+    '<div class="md-faction-regen">Faction at capacity: ' + rsat(e.rr) + ' · regeneration ×' + e.rr.multiplier.toFixed(2) + '</div>' +
+    (mine ? '<div class="md-upgrade-cta"><div><strong>Increase Military Capacity</strong><small>Cost: 80 local soldiers · Effect: +1 maximum capacity · ' + fmt(e.cap) + ' → ' + fmt(e.cap + 1) + '</small></div><button type="button" class="md-btn" data-act="upgrade"' + (e.mil >= P().MILITARY_UPGRADE_COST ? "" : " disabled") + '>Upgrade · 80 soldiers</button></div>' : "");
 }
 
 function tabResumo(k, m) {
@@ -124,13 +128,12 @@ function tabEco(k, m) {
 }
 
 function tabMil(k, m) {
-  const {s,nm,targetsForOwner,MILITARY_UPGRADE_COST,MILITARY_CAP_INCREASE,MILITARY_BASE_REGEN}=P(),e=m.e,owner=s.owners.get(k);
+  const {s,nm,targetsForOwner}=P(),e=m.e,owner=s.owners.get(k);
   if(owner===s.player){
     const targets=targetsForOwner(k,s.player),canUp=e.mil>=MILITARY_UPGRADE_COST;
     const list=targets.length?targets.map(t=>{const p=P().buildAttackPlan(t,s.player),d=Math.floor(s.military.get(t)||0),sea=s.seaLinks.has(k+">"+t)||s.seaLinks.has(t+">"+k);return '<button type="button" class="md-target" data-act="goto" data-id="'+esc(t)+'"><span><strong>'+esc(nm(s.byId.get(t)))+'</strong><small>Defesa '+fmt(d)+' · '+(sea?"por mar":"por terra")+'</small></span><b class="'+(p.wins?"ok":"no")+'">'+(p.wins?"VITÓRIA PREVISTA":"FORÇA INSUF.")+'</b></button>'}).join(""):'<p class="md-note">Sem territórios inimigos acessíveis a partir daqui.</p>';
     return sec("troops","Tropas",row("Tropas locais",fmt(e.mil))+row("Defesa",fmt(e.mil),"as tropas locais defendem o município")+row("Força de ataque",fmt(e.mil),"as mesmas tropas contam nos ataques") + note("A percentagem mobilizada sai deste município; o restante fica na reserva local."))+
-      sec("regen","Regeneração das tropas",row("Por segundo","+"+fmt(e.perSec))+row("Limite máximo",fmt(e.cap))+note("Regenera até ao limite; ao ficar cheio durante 60s transfere excedente para um vizinho aliado."))+
-      sec("up","Melhoria do limite",row("Custo",MILITARY_UPGRADE_COST+" soldados")+row("Efeito","+"+MILITARY_CAP_INCREASE+" no limite")+'<button type="button" class="md-btn" data-act="upgrade"'+(canUp?"":" disabled")+'>'+(canUp?"Aumentar limite · sacrificar "+MILITARY_UPGRADE_COST:"Faltam "+(MILITARY_UPGRADE_COST-e.mil)+" soldados")+'</button>')+
+      sec("regen","Regeneração das tropas",row("Por segundo","+"+fmt(e.perSec))+row("Limite máximo",fmt(e.cap))+row("Facção no limite",rsat(e.rr))+row("Multiplicador ativo","×"+e.rr.multiplier.toFixed(2))+note("A aceleração aplica-se apenas aos municípios desta facção que ainda estejam abaixo do seu próprio limite. Ao ficar cheio durante 60s, o excedente pode ser transferido para um vizinho aliado."))+
       sec("targets","Alvos a partir daqui ("+targets.length+")",'<div class="md-targets">'+list+'</div>');
   }
   const a=m.a,rows=a.plan.breakdown.length?a.plan.breakdown.map(r=>'<div class="md-src"><span>'+esc(nm(s.byId.get(r.id)))+' · '+fmt(r.available)+' disponíveis</span><b>'+fmt(r.committed)+' enviados / '+fmt(r.remaining)+' ficam</b></div>').join(""):'<p class="md-note">Sem origens elegíveis.</p>';
