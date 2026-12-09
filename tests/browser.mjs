@@ -224,6 +224,7 @@ const tests = {
   async "both attack modes are visible and selectable on a narrow phone screen"() {
     const { page, errors } = await campaign("1106", { viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true }, true);
     await page.evaluate(() => PBR.mapClick("1107"));
+    assert.equal(await page.locator('#muniDash').getAttribute('data-expanded'), 'true', 'enemy dashboard must open expanded on a phone');
     const individual = page.locator('#muniDash [data-act="attack-mode"][data-mode="individual"]');
     const combined = page.locator('#muniDash [data-act="attack-mode"][data-mode="combined"]');
     await individual.waitFor();
