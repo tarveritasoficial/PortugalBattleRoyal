@@ -265,8 +265,191 @@ const tests = {
   }
 };
 
+const DESKTOP = { viewport: { width: 1280, height: 800 } };
+const modalOpen = page => page.locator("#muniDashModal:not(.hidden)");
+const owner = (page, k) => page.evaluate(k => PBR.s.owners.get(k) === PBR.s.player ? "player" : PBR.s.owners.get(k), k);
+
+Object.assign(tests, {
+  async "tapping a friendly municipality on a phone opens its dashboard without moving the map"() {
+    const { page, errors } = await campaign("1106", undefined, true);
+    await tapPlace(page, PLACES.lisboa);
+    await page.waitForSelector("#muniDash:not(.hidden)");
+    assert.match(await page.locator(".md-title h2").textContent(), /LISBOA/);
+    assert.equal(await page.locator(".md-badge").textContent(), "TEU");
+    assert.equal(await page.evaluate(() => document.getElementById("sidePanel").classList.contains("open")), false, "the command drawer must not cover the map");
+    const centre = () => page.evaluate(() => { const c = window.testMap.getCenter(); return [c.lat, c.lng, window.testMap.getZoom()].map(n => n.toFixed(5)).join(); });
+    const before = await centre();
+    await page.waitForTimeout(700);
+    assert.equal(await centre(), before, "opening the dashboard must not pan or zoom the map");
+    assert.deepEqual(errors, []);
+  },
+  async "dashboard figures and the live bar come straight from the engine"() {
+    const { page, errors } = await campaign("1106", DESKTOP, true);
+    await page.evaluate(() => PBR.mapClick("1106"));
+    const read = () => page.evaluate(() => ({ shown: document.querySelector(".md-live-top b").textContent, mil: Math.floor(PBR.s.military.get("1106")), cap: PBR.maxMilitary("1106"), width: parseFloat(document.querySelector(".md-bar i").style.width), rate: document.querySelector(".md-live-top em").textContent, expect: PBR.regenRate("1106").total * PBR.s.speed }));
+    const first = await read();
+    assert.equal(first.shown, String(first.mil));
+    assert.ok(Math.abs(first.width - first.mil / first.cap * 100) < 0.2);
+    assert.equal(first.rate, `+${first.expect}/s`);
+    await page.waitForFunction(m => Math.floor(PBR.s.military.get("1106")) > m && Number(document.querySelector(".md-live-top b").textContent) > m, first.mil, { timeout: 5000 });
+    const second = await read();
+    assert.equal(second.shown, String(second.mil));
+    assert.ok(second.width > first.width, "the bar must grow as points regenerate");
+    // Regeneration stops exactly at the cap and the panel says so.
+    await page.evaluate(() => PBR.s.military.set("1106", PBR.maxMilitary("1106") - 1));
+    await page.waitForTimeout(2500);
+    const full = await read();
+    assert.equal(full.mil, full.cap);
+    assert.equal(full.width, 100);
+    assert.match(await page.locator(".md-live-top em").textContent(), /NO LIMITE/);
+    assert.deepEqual(errors, []);
+  },
+  async "every dashboard tab renders for a friendly and an enemy municipality"() {
+    const { page, errors } = await campaign("1106", DESKTOP, true);
+    for (const k of ["1106", "1107"]) {
+      await page.evaluate(k => PBR.mapClick(k), k);
+      for (const tab of ["resumo", "eco", "mil", "def", "reg"]) {
+        await page.locator(`.md-tab[data-tab="${tab}"]`).click();
+        const text = await page.locator(".md-body").textContent();
+        assert.ok(text.trim().length > 40, `${k}/${tab} is empty`);
+        assert.ok(!/NaN|undefined|\[object/.test(await page.locator("#muniDash").textContent()), `${k}/${tab} shows a broken value`);
+      }
+    }
+    assert.deepEqual(errors, []);
+  },
+  async "a completed NUTS III region shows its bonus and matches the engine"() {
+    const { page, errors } = await campaign("1106", DESKTOP, true);
+    const picked = await page.evaluate(() => {
+      const mine = PBR.reg(PBR.s.byId.get(PBR.s.player));
+      const [region, members] = [...PBR.s.regionMembers].filter(([r]) => r !== mine).sort((a, b) => a[1].length - b[1].length)[0];
+      const before = PBR.regenRate(members[0]).total;
+      members.forEach(m => PBR.s.owners.set(m, PBR.s.player));
+      PBR.refresh(); PBR.mapClick(members[0]);
+      return { region, n: members.length, first: members[0], before, after: PBR.regenRate(members[0]).total };
+    });
+    assert.equal(picked.after, picked.before + 1, "a completed region adds exactly one regeneration point");
+    await page.locator('.md-tab[data-tab="reg"]').click();
+    assert.match(await page.locator(".md-body").textContent(), new RegExp(`${picked.n}/${picked.n}`));
+    assert.match(await page.locator(".md-body").textContent(), /ATIVO/);
+    await page.locator('.md-tab[data-tab="eco"]').click();
+    assert.match(await page.locator(".md-body").textContent(), /\+1\/s \(\+100%\)/);
+    assert.equal(await page.locator(".md-live-top em").textContent(), `+${picked.after}/s`);
+    assert.deepEqual(errors, []);
+  },
+  async "an attack always needs explicit confirmation and spends the committed troops"() {
+    const { page, errors } = await campaign("1106", DESKTOP, true);
+    await page.evaluate(() => PBR.mapClick("1107"));
+    const attack = page.locator('[data-act="attack"]');
+    assert.ok(await attack.isEnabled());
+    await attack.click();
+    await modalOpen(page).waitFor();
+    const text = await page.locator("#muniDashModal").textContent();
+    for (const part of ["CONFIRMAR ATAQUE", "Tropas comprometidas", "Força de ataque disponível", "Defesa inimiga", "Resultado esperado", "Consequências", "Recompensa", "100%"]) assert.ok(text.includes(part), `confirmation is missing "${part}"`);
+    assert.equal(await owner(page, "1107"), "1107", "opening the confirmation must not attack");
+    await page.locator('[data-act="cancel"]').click();
+    assert.equal(await modalOpen(page).count(), 0);
+    assert.equal(await owner(page, "1107"), "1107", "cancelling must not attack");
+    await attack.click();
+    await page.waitForTimeout(450);
+    const committed = await page.evaluate(() => Math.floor(PBR.s.military.get("1106")));
+    await page.locator('[data-act="do-attack"]').click();
+    assert.equal(await owner(page, "1107"), "player");
+    assert.equal(await page.locator(".md-badge").textContent(), "TEU", "the dashboard switches to the conquered, now friendly, municipality");
+    const after = await page.evaluate(() => ({ source: PBR.s.military.get("1106"), spent: PBR.s.spent.get("1106") }));
+    assert.equal(after.source, 0);
+    assert.ok(after.spent >= committed);
+    assert.deepEqual(errors, []);
+  },
+  async "unavailable attacks explain why and cannot be launched"() {
+    const { page, errors } = await campaign("1106", DESKTOP, true);
+    const attack = page.locator('[data-act="attack"]');
+    await page.evaluate(() => { PBR.s.military.set("1106", 3); PBR.s.military.set("1107", 90); PBR.mapClick("1107"); });
+    assert.ok(await attack.isDisabled());
+    await page.locator('.md-tab[data-tab="mil"]').click();
+    assert.match(await page.locator(".md-body").textContent(), /faltam \d+ soldados/);
+    assert.match(await page.locator(".md-body").textContent(), /0%/);
+    await page.evaluate(() => PBR.mapClick("0205")); // Beja has no border with Lisboa
+    assert.ok(await attack.isDisabled());
+    assert.match(await page.locator(".md-body").textContent(), /fronteira terrestre ou rota marítima/);
+    await page.evaluate(() => { PBR.s.military.set("1106", 99); PBR.mapClick("1107"); });
+    assert.ok(await attack.isEnabled());
+    await page.locator("#pauseBtn").evaluate(b => b.click());
+    await page.waitForFunction(() => document.querySelector('[data-act="attack"]').disabled);
+    assert.match(await page.locator(".md-body").textContent(), /pausa/);
+    assert.equal(await owner(page, "1107"), "1107");
+    assert.deepEqual(errors, []);
+  },
+  async "upgrading a municipality needs confirmation and updates only that municipality"() {
+    const { page, errors } = await campaign("1106", DESKTOP, true);
+    await page.evaluate(() => { PBR.s.military.set("1106", 85); PBR.mapClick("1106"); });
+    await page.locator('.md-tab[data-tab="mil"]').click();
+    await page.locator('[data-act="upgrade"]').click();
+    await modalOpen(page).waitFor();
+    await page.locator('[data-act="cancel"]').click();
+    assert.deepEqual(await page.evaluate(() => [PBR.maxMilitary("1106"), PBR.s.military.get("1106") >= 85]), [100, true], "cancelling must not spend anything");
+    await page.locator('[data-act="upgrade"]').click();
+    await page.locator('[data-act="do-upgrade"]').click();
+    const result = await page.evaluate(() => ({ cap: PBR.maxMilitary("1106"), mil: PBR.s.military.get("1106"), spent: PBR.s.spent.get("1106"), other: PBR.maxMilitary("1107") }));
+    assert.deepEqual([result.cap, result.spent, result.other], [101, 80, 100]);
+    assert.ok(result.mil >= 5 && result.mil <= 12, `unexpected troops after sacrifice: ${result.mil}`);
+    assert.deepEqual(errors, []);
+  },
+  async "closing the dashboard keeps the map where it was"() {
+    const { page, errors } = await campaign("1106", DESKTOP, true);
+    await page.evaluate(() => { window.testMap.setView([38.9, -9.0], 9, { animate: false }); PBR.mapClick("1107"); });
+    const centre = () => page.evaluate(() => { const c = window.testMap.getCenter(); return [c.lat, c.lng, window.testMap.getZoom()]; });
+    const before = await centre();
+    await page.locator('[data-act="close"]').click();
+    assert.equal(await page.locator("#muniDash:not(.hidden)").count(), 0);
+    const after = await centre();
+    assert.ok(Math.abs(after[0] - before[0]) < 0.01 && Math.abs(after[1] - before[1]) < 0.01 && after[2] === before[2], "closing must not move the map (sub-pixel rounding aside)");
+    await page.evaluate(() => PBR.mapClick("1107"));
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("#muniDash:not(.hidden)").count(), 0);
+    assert.deepEqual(errors, []);
+  },
+  async "the selected municipality is highlighted, friend or enemy, and the highlight clears on close"() {
+    const { page, errors } = await campaign("1106", DESKTOP, true);
+    const rings = () => page.evaluate(() => { let n = 0; window.testMap.eachLayer(l => { if (l.options?.pane === "selection" && l.feature) n++; }); return n; });
+    await page.evaluate(() => PBR.mapClick("1107"));
+    assert.equal(await rings(), 2, "halo and ring around the enemy municipality");
+    await page.evaluate(() => PBR.mapClick("1106"));
+    assert.equal(await rings(), 2);
+    await page.locator('[data-act="close"]').click();
+    assert.equal(await rings(), 0);
+    assert.deepEqual(errors, []);
+  },
+  async "AI factions keep playing by the same rules: caps hold, nothing turns into NaN, expansion continues"() {
+    const { page, errors } = await campaign("1106", DESKTOP);
+    await page.evaluate(() => { const speed = document.getElementById("speedSelect"); speed.value = "8"; speed.dispatchEvent(new Event("change")); });
+    const problems = [];
+    let factions = 308;
+    for (let i = 0; i < 18; i++) {
+      await page.waitForTimeout(1000);
+      const r = await page.evaluate(() => {
+        const bad = []; let total = 0, caps = 0;
+        for (const [k, f] of PBR.s.byId) {
+          const mil = PBR.s.military.get(k), cap = PBR.maxMilitary(k);
+          total += mil; caps += cap;
+          if (!Number.isFinite(mil) || mil < 0 || mil > cap) bad.push(`${k}:${mil}/${cap}`);
+          if (!PBR.s.byId.has(PBR.s.owners.get(k))) bad.push(`${k}: unknown owner`);
+          if (!(PBR.s.generated.get(k) >= 0 || PBR.s.generated.get(k) === undefined)) bad.push(`${k}: stats`);
+        }
+        return { bad, total, caps, factions: PBR.counts().size, running: PBR.s.running };
+      });
+      problems.push(...r.bad); factions = r.factions;
+      assert.ok(r.total <= r.caps);
+      if (!r.running) break;
+    }
+    assert.deepEqual(problems.slice(0, 5), []);
+    assert.ok(factions < 300, `the AI never expanded (${factions} factions left)`);
+    assert.deepEqual(errors, []);
+  }
+});
+
 let failed = 0;
 for (const [name, run] of Object.entries(tests)) {
+  if (process.env.ONLY && !new RegExp(process.env.ONLY, "i").test(name)) continue; // e.g. ONLY=dashboard node tests/browser.mjs
   try { await run(); console.log(`ok   ${name}`); }
   catch (error) { failed++; console.error(`FAIL ${name}\n${error.stack}`); }
   for (const context of browser.contexts()) await context.close();
