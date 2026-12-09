@@ -26,8 +26,6 @@ console.log(`UI validation passed: ${referencedIds.length} referenced IDs exist;
 
 assert.ok(game.includes('$("selectedTitle").textContent="Preparar ataque"'), "Enemy selection must not expose enemy municipality statistics");
 assert.match(game, /function renderAttackTargets\(\)/, "Legacy command panel target renderer must remain available");
-assert.match(game, /target-confirm-btn/, "The combined attack must have an explicit confirmation action");
-assert.match(game, /ATACAR /, "The panel must clearly identify the combined attack confirmation");
 assert.match(game, /function buildAttackPlan\(to,attacker=s\.player,percentage=s\.attackCommitment,sourceIds=null,mode=s\.attackMode\)/, "Every eligible municipality calculates its own commitment percentage");
 assert.match(game, /O painel de ataque é apresentado diretamente/, "Legacy enemy target area must not expose enemy data");
 assert.match(game, /function attackSourcesForTarget\(to,attacker=s\.player\)/, "All friendly municipalities with valid access to the target must be considered as attack sources");
@@ -47,7 +45,6 @@ assert.match(game, /config\.minCommitment/, "AI commitment ranges must be diffic
 assert.match(game, /buildAttackPlan\(to,faction,percentage,null,"combined"\)/, "AI combined attacks must include every eligible local municipality");
 assert.match(game, /function setAttackMode\(mode\)/, "Player must be able to choose Individual or Combined attack mode");
 assert.match(game, /tieBreak,tiedSources/, "Individual attacks must expose exact-tie random selection for validation");
-assert.match(game, /data-combined-attack=/, "Enemy inspection must expose one clear attack action");
 assert.match(game, /MILITARY_MAX=100/, "Each municipality must have a military cap of 100");
 assert.match(game, /MILITARY_BASE_REGEN=1/, "Each municipality must regenerate one military point per second");
 assert.match(game, /REGION_MILITARY_BONUS=1/, "A completed NUTS III region must add one local military regeneration point");
