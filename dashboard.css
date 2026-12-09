@@ -292,7 +292,7 @@
  .dip-overview{grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 12px!important}
  .dip-overview>div{padding:6px 5px}.dip-overview small{font-size:7px;letter-spacing:.3px}.dip-overview b{font-size:16px}
  .dip-filter-bar{padding:8px 12px}.dip-filter-tabs{margin-right:-12px;padding-right:12px}
- .dip-territory-info{top:58px;right:8px;width:min(270px,calc(100% - 16px))}
+ .dip-territory-info{top:104px;right:8px;width:min(270px,calc(100% - 16px))}
  .map-mode-switch{position:absolute;top:48px;left:8px;right:8px;justify-content:center;max-width:calc(100% - 16px);margin:auto}
  .map-mode-btn{flex:1;padding:8px 5px;font-size:8px}
  .diplomatic-map-legend{left:8px;right:8px;bottom:calc(82px + env(safe-area-inset-bottom,0px));max-width:none;gap:6px 9px;padding:8px;font-size:8px}
