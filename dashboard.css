@@ -249,3 +249,52 @@
 .dip-faction.unfriendly .dip-faction-name small{color:#e8b47c}
 .dip-faction.friendly .dip-faction-name small{color:#9ed4b0}
 .dip-faction.agreement .dip-faction-name small{color:#9cccf2}
+
+/* Diplomacy dashboard: relationship filters and live strategic overview. */
+.dip-overview{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:10px 15px!important}
+.dip-overview>div{display:flex;flex-direction:column;gap:3px;padding:7px 8px;background:#0d1828;border:1px solid #34465f;border-radius:8px;min-width:0}
+.dip-overview small{font-size:8px;letter-spacing:.7px;color:#aab8ca;font-weight:800}
+.dip-overview b{font-size:19px;font-variant-numeric:tabular-nums;color:#f2f5fa}
+.dip-overview>div:nth-child(1) b{color:#ff858a}.dip-overview>div:nth-child(2) b{color:#c4ceda}.dip-overview>div:nth-child(3) b{color:#e6b95e}.dip-overview>div:nth-child(4) b{color:#62dfa7}
+.dip-overview .dip-pending{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;padding:5px 8px}
+.dip-filter-bar{padding:10px 15px;border-bottom:1px solid #34465f;background:#101c2c;display:flex;flex-direction:column;gap:9px}
+.dip-filter-tabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.dip-filter-tabs button{flex:none;display:flex;align-items:center;gap:5px;padding:8px 9px;border:1px solid #40536a;border-radius:8px;background:#17283d;color:#c5d0df;font-size:9px;font-weight:850;white-space:nowrap;cursor:pointer}
+.dip-filter-tabs button b{font-size:10px;color:#f5d47f}
+.dip-filter-tabs button.active{background:#e5b95c;color:#182131;border-color:#e5b95c}
+.dip-filter-tabs button.active b{color:#182131}
+#dipFactionSearch{width:100%;min-height:38px;border:1px solid #40536a;border-radius:8px;padding:8px 11px;background:#0b1422;color:#edf3fb;font:inherit;font-size:12px}
+#dipFactionSearch:focus{outline:2px solid #e5b95c;outline-offset:1px}
+.dip-faction{display:flex;align-items:center;gap:9px}
+.dip-faction.war{border-left:3px solid #d94f54}.dip-faction.peace{border-left:3px solid #8492a6}.dip-faction.nap{border-left:3px solid #d6a64f}.dip-faction.alliance{border-left:3px solid #43b581}
+.dip-faction-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-left:auto}
+.dip-faction-meta small{font-size:9px;color:#e5b95c;font-variant-numeric:tabular-nums}
+.dip-empty{margin:0;padding:20px 12px;text-align:center;color:#aab8ca;font-size:12px;border:1px dashed #40536a;border-radius:9px}
+.dip-territory-info{position:absolute;z-index:610;right:14px;top:66px;width:min(290px,calc(100% - 28px));padding:11px 12px;border:1px solid #6b7e96;border-top:2px solid #e5b95c;border-radius:11px;background:#101c2cf2;color:#edf3fb;box-shadow:0 12px 32px #0009;pointer-events:auto}
+.dip-territory-info.hidden{display:none}
+.dip-territory-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dip-territory-heading span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dip-territory-heading small{font-size:8px;letter-spacing:1px;color:#e5b95c;font-weight:850}
+.dip-territory-heading strong{font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.dip-territory-heading button{width:28px;height:28px;border:1px solid #40536a;border-radius:7px;background:#17283d;color:#fff;font-size:18px}
+.dip-territory-grid{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-top:10px;font-size:10px}
+.dip-territory-grid span{color:#aab8ca}.dip-territory-grid b{text-align:right;font-size:10px}
+.dip-territory-grid .status-war{color:#ff858a}.dip-territory-grid .status-alliance{color:#62dfa7}.dip-territory-grid .status-nap{color:#e6b95e}.dip-territory-grid .status-peace{color:#c4ceda}.dip-territory-grid .status-player{color:#82b8ed}
+.map-mode-switch{pointer-events:auto;display:flex;gap:4px;padding:4px;border:1px solid #40516a;border-radius:9px;background:#111c2cef;box-shadow:0 5px 18px #09111e35}
+.map-mode-btn{border:0;border-radius:6px;padding:8px 10px;background:transparent;color:#aab8ca;font-size:9px;font-weight:850;letter-spacing:.45px;white-space:nowrap}
+.map-mode-btn.active{background:#e5b95c;color:#1b2431}.map-mode-btn:disabled{opacity:.5;cursor:not-allowed}
+.diplomatic-map-legend{position:absolute;z-index:455;left:14px;bottom:15px;display:flex;flex-wrap:wrap;gap:8px 12px;max-width:min(620px,calc(100% - 28px));padding:9px 11px;border:1px solid #53677e;border-radius:9px;background:#101c2cf2;color:#eaf0f8;font-size:9px;font-weight:850;box-shadow:0 6px 20px #0006}
+.diplomatic-map-legend.hidden{display:none}
+.diplomatic-map-legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.diplomatic-map-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.diplomatic-map-legend .player{background:#4d91c6}.diplomatic-map-legend .war{background:#d94f54}.diplomatic-map-legend .alliance{background:#43b581}.diplomatic-map-legend .nap{background:#d6a64f}.diplomatic-map-legend .peace{background:#8492a6}
+@media(max-width:850px){
+ .dip-overview{grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 12px!important}
+ .dip-overview>div{padding:6px 5px}.dip-overview small{font-size:7px;letter-spacing:.3px}.dip-overview b{font-size:16px}
+ .dip-filter-bar{padding:8px 12px}.dip-filter-tabs{margin-right:-12px;padding-right:12px}
+ .dip-territory-info{top:58px;right:8px;width:min(270px,calc(100% - 16px))}
+ .map-mode-switch{position:absolute;top:48px;left:8px;right:8px;justify-content:center;max-width:calc(100% - 16px);margin:auto}
+ .map-mode-btn{flex:1;padding:8px 5px;font-size:8px}
+ .diplomatic-map-legend{left:8px;right:8px;bottom:calc(82px + env(safe-area-inset-bottom,0px));max-width:none;gap:6px 9px;padding:8px;font-size:8px}
+}
+@media(max-width:380px){.dip-overview small{font-size:6.5px}.dip-filter-tabs button{padding:7px 7px;font-size:8px}}
