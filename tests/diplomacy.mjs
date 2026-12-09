@@ -16,6 +16,9 @@ class FakeElement {
     this.textContent = "";
     this.innerHTML = "";
     this.children = [];
+    this.value = "";
+    this.dataset = {};
+    this.attributes = new Map();
     this.listeners = new Map();
     const classes = new Set();
     this.classList = {
@@ -30,11 +33,16 @@ class FakeElement {
     };
   }
   addEventListener(type, handler) { this.listeners.set(type, handler); }
+  querySelectorAll() { return []; }
+  querySelector() { return null; }
+  setAttribute(name,value) { this.attributes.set(name,String(value)); }
+  focus() {}
+  setSelectionRange() {}
   appendChild(child) { this.children.push(child); if (child.id) elements.set(child.id, child); return child; }
 }
 
 const elements = new Map();
-for (const id of ["dipFactionList", "dipFactionDetails", "dipPendingCount", "dipHistory"]) elements.set(id, new FakeElement(id));
+for (const id of ["dipFactionList", "dipFactionDetails", "dipPendingCount", "dipHistory", "dipCountAll", "dipCount-war", "dipCount-peace", "dipCount-nap", "dipCount-alliance", "dipCount-war-tab", "dipCount-peace-tab", "dipCount-nap-tab", "dipCount-alliance-tab", "dipFactionSearch"]) elements.set(id, new FakeElement(id));
 const topbar = new FakeElement("topbar");
 const dock = new FakeElement("dock");
 const body = new FakeElement("body");
@@ -65,6 +73,11 @@ assert.equal(dip.canAttack("A","C"), true, "Third-party conflicts remain availab
 assert.equal(dip.propose("B","nap"), true, "Player can propose a non-aggression pact");
 assert.equal(dip.treaty("A","B")?.type, "nap", "A weaker AI should accept a reasonable early-game NAP");
 assert.equal(dip.canAttack("A","B"), false, "NAP blocks attacks in both directions");
+assert.equal(dip.getDiplomaticStatus("A","B"), "nap", "Active NAP is classified as non-aggression");
+assert.equal(dip.getDiplomaticCounts().nap, 1, "Dashboard counts active non-aggression pacts");
+assert.deepEqual(Array.from(dip.filterFactionsByDiplomaticStatus("nap")), ["B"], "NAP filter returns only the protected faction");
+assert.equal(dip.getDiplomaticMapColor("B"), "#d6a64f", "Diplomatic map uses amber for non-aggression partners");
+
 assert.equal(dip.canAttack("A","C"), true, "NAP does not block attacks against third parties");
 assert.equal(dip.relation("A","B"), 10, "Accepting a NAP improves the shared relationship score");
 
@@ -72,11 +85,17 @@ s.elapsed = 181;
 dip.expire();
 assert.equal(dip.treaty("A","B"), null, "NAP expires using the game clock");
 assert.equal(dip.canAttack("A","B"), true, "Attacks resume after treaty expiration");
+assert.equal(dip.getDiplomaticStatus("A","B"), "peace", "Expired NAP immediately returns to peace classification");
+assert.equal(dip.getDiplomaticCounts().peace, 2, "Expired treaty is counted as peace");
+
 
 dip.importState({relations:[["A::B",40]],treaties:[],proposals:[],wars:[],history:[],cooldowns:[]});
 assert.equal(dip.propose("B","alliance"), true, "Player can propose an alliance");
 assert.equal(dip.treaty("A","B")?.type, "alliance", "Friendly factions can establish an alliance");
 assert.equal(dip.canAttack("A","B"), false, "Alliance blocks attacks");
+assert.equal(dip.getDiplomaticStatus("A","B"), "alliance", "Active alliance is classified separately from peace");
+assert.equal(dip.getDiplomaticMapColor("B"), "#43b581", "Diplomatic map uses green for allies");
+
 dip.breakTreaty("A","B",true);
 assert.equal(dip.treaty("A","B"), null, "Player can break an agreement");
 assert.equal(dip.canAttack("A","B"), true, "Breaking an agreement restores attack eligibility");
@@ -87,9 +106,14 @@ assert.ok(dip.relation("A","C") < 0, "Other factions react negatively to a treat
 
 dip.noteAttack("A","C");
 assert.equal(dip.atWar("A","C"), true, "An attack establishes a war state");
+assert.equal(dip.getDiplomaticStatus("A","C"), "war", "Attack classifies the target as at war");
+assert.equal(dip.getDiplomaticMapColor("C"), "#d94f54", "Diplomatic map uses red for enemies");
+
 assert.equal(dip.propose("C","peace"), true, "Player can propose peace during an active war");
 assert.equal(dip.treaty("A","C")?.type, "peace", "Peace proposal can establish a peace treaty");
 assert.equal(dip.atWar("A","C"), false, "Peace ends the active war");
+assert.equal(dip.getDiplomaticStatus("A","C"), "peace", "Peace treaty moves the faction into the peace category");
+
 dip.breakTreaty("A","C",true);
 assert.equal(dip.atWar("A","C"), true, "Breaking a peace treaty resumes the war");
 
@@ -115,4 +139,11 @@ assert.match(gameSource, /function saveGame\(/, "Campaign autosave must include 
 assert.match(gameSource, /function restoreSavedGame\(/, "Campaign restore must support diplomacy data and older saves");
 assert.match(html, /diplomacy\.js/, "Diplomacy module must be loaded by the game");
 assert.match(css, /\.diplomacy-panel/, "Diplomacy interface must have responsive styling");
+assert.match(source, /getDiplomaticCounts/, "Diplomacy exposes dynamic relationship counts");
+assert.match(source, /filterFactionsByDiplomaticStatus/, "Diplomacy exposes relationship filtering");
+assert.match(source, /diplomaticTerritoryInfo/, "Diplomatic map provides a territory information panel");
+assert.match(gameSource, /data-map-mode/, "The map UI exposes standard and diplomatic map modes");
+assert.match(gameSource, /getDiplomaticMapColor/, "Map styling uses the authoritative diplomatic status API");
+assert.match(html, /MAPA DIPLOMÁTICO/, "Diplomatic map mode is available in the interface");
+
 console.log("Diplomacy validation passed: relationships, NAP, alliance, peace, AI proposals, combat guards and serialization.");
