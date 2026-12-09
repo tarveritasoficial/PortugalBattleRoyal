@@ -102,6 +102,51 @@ const tests = {
     assert.equal(await page.locator("#ownedStat").textContent(), "1");
     assert.deepEqual(errors, []);
   },
+  async "difficulty selection changes AI planning, pace and the visible campaign badge"() {
+    const { page, errors } = await open();
+    assert.equal(await page.evaluate(() => PBR.s.difficulty), "normal");
+    assert.equal(await page.locator('[data-difficulty="normal"]').getAttribute("aria-pressed"), "true");
+    const plans = await page.evaluate(() => {
+      const second = [...PBR.s.neighbors.get("1107")].find(k => k !== "1106");
+      if (!second) throw new Error("The test target needs a second neighbouring source");
+      PBR.s.owners.set(second, "1106");
+      PBR.s.military.set("1106", 100);
+      PBR.s.military.set(second, 100);
+      PBR.s.military.set("1107", 10);
+      PBR.setDifficulty("easy");
+      const easy = PBR.aiPlanForTarget("1106", "1107");
+      const easyInterval = PBR.aiInterval();
+      PBR.setDifficulty("normal");
+      const normal = PBR.aiPlanForTarget("1106", "1107");
+      const normalInterval = PBR.aiInterval();
+      PBR.setDifficulty("hard");
+      const hard = PBR.aiPlanForTarget("1106", "1107");
+      const hardInterval = PBR.aiInterval();
+      return {
+        easy: [easy?.commitment, easy?.sources.length, easyInterval],
+        normal: [normal?.commitment, normal?.sources.length, normalInterval],
+        hard: [hard?.commitment, hard?.sources.length, hardInterval]
+      };
+    });
+    assert.ok(plans.easy[0] >= 40 && plans.easy[0] <= 60);
+    assert.equal(plans.easy[1], 1, "Easy coordinates only one local source");
+    assert.equal(plans.easy[2], 2800);
+    assert.ok(plans.normal[0] >= 65 && plans.normal[0] <= 85);
+    assert.ok(plans.normal[1] >= 2, "Normal can combine nearby friendly municipalities");
+    assert.equal(plans.normal[2], 1700);
+    assert.ok(plans.hard[0] >= 85 && plans.hard[0] <= 100);
+    assert.ok(plans.hard[1] >= 2, "Hard can coordinate all available sources");
+    assert.equal(plans.hard[2], 1050);
+    await page.locator('[data-difficulty="easy"]').click();
+    assert.equal(await page.evaluate(() => PBR.s.difficulty), "easy");
+    assert.equal(await page.locator('[data-difficulty="easy"]').getAttribute("aria-pressed"), "true");
+    await page.locator('[data-faction="1106"]').click();
+    await page.locator("#factionStartBtn").click();
+    await page.waitForSelector("#factionScreen", { state: "hidden" });
+    assert.equal(await page.locator("#difficultyBadge:not(.hidden)").count(), 1);
+    assert.equal(await page.locator("#difficultyName").textContent(), "FÁCIL");
+    assert.deepEqual(errors, []);
+  },
   async "taps select municipalities in both map views"() {
     for (const view of ["municipality", "nuts"]) {
       const { page, errors } = await campaign();

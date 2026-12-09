@@ -77,3 +77,23 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-
 .combined-confirm{width:100%;min-height:50px}
 .combined-confirm:disabled{opacity:.42;filter:saturate(.4);cursor:not-allowed}
 @media(max-width:850px){.combined-source-list{max-height:34dvh}.attack-summary strong{font-size:18px}}
+
+
+/* Campaign difficulty selection */
+.difficulty-picker{margin:19px 0 17px;padding:13px 14px;border:1px solid #52677e;border-radius:13px;background:linear-gradient(145deg,#20364eaa,#0d1929cc);box-shadow:inset 0 1px #ffffff10}
+.difficulty-heading{display:grid;gap:5px;margin-bottom:10px}
+.difficulty-heading small{font-size:10px;line-height:1.5;color:#b9c5d2;min-height:30px}
+.difficulty-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.difficulty-option{min-width:0;min-height:76px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:9px;border:1px solid #42566c;border-radius:9px;background:#101c2c;color:#e9eff7;text-align:left;cursor:pointer}
+.difficulty-option strong{font-size:11px;letter-spacing:1px}
+.difficulty-option small{font-size:9px;color:#aab8c7}
+.difficulty-option span{font-size:8px;color:#8295aa}
+.difficulty-option[data-difficulty="easy"].active{border-color:#65c99b;background:#18382f;box-shadow:inset 0 0 0 1px #65c99b44}
+.difficulty-option[data-difficulty="normal"].active{border-color:#e5bf76;background:#3a3427;box-shadow:inset 0 0 0 1px #e5bf7644}
+.difficulty-option[data-difficulty="hard"].active{border-color:#e27b80;background:#3b252c;box-shadow:inset 0 0 0 1px #e27b8044}
+.difficulty-option:focus-visible{outline:2px solid #f4d38d;outline-offset:2px}
+.difficulty-chip{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 9px;border:1px solid #8a754f;border-radius:9px;background:#d9a64e18;color:#f0d49a;white-space:nowrap}
+.difficulty-chip span{font-size:7px;letter-spacing:1px;font-weight:800;color:#b8c5d3}
+.difficulty-chip b{font-size:10px;letter-spacing:.8px}
+@media(max-width:850px){.difficulty-picker{margin:13px 0 12px;padding:11px}.difficulty-heading small{font-size:9px;min-height:0}.difficulty-option{min-height:66px;padding:7px}.difficulty-option strong{font-size:10px}.difficulty-option small{font-size:8px}.difficulty-option span{font-size:7px}.difficulty-chip{padding:4px 6px}.difficulty-chip span{font-size:6px}.difficulty-chip b{font-size:8px}}
+@media(max-width:360px){.difficulty-chip span{display:none}.difficulty-chip{padding:4px 5px}}
