@@ -51,7 +51,8 @@ const document = {
   getElementById: id => elements.get(id) || null,
   querySelector: selector => selector === ".topbar" ? topbar : selector === ".mobile-bottom-dock" ? dock : null,
   createElement: () => new FakeElement(),
-  addEventListener() {}
+  addEventListener() {},
+  dispatchEvent() {}
 };
 const localStorage = { data:new Map(), setItem(k,v){this.data.set(k,v)}, removeItem(k){this.data.delete(k)}, getItem(k){return this.data.get(k)||null} };
 const s = {
@@ -61,7 +62,8 @@ const s = {
   byId:new Map([["A",{name:"Alpha"}],["B",{name:"Bravo"}],["C",{name:"Charlie"}]])
 };
 const window = { PBR:{s,nm:f=>f.name,esc:String,col:id=>({A:"#a00",B:"#0a0",C:"#00a"}[id]||"#888")} };
-const context = {window,document,localStorage,console,setTimeout:()=>1,clearTimeout:()=>{},Map,Set,Math,JSON,String,Number,Object,Array};
+class FakeCustomEvent { constructor(type,options={}) { this.type=type; this.detail=options.detail; } }
+const context = {window,document,localStorage,console,CustomEvent:FakeCustomEvent,setTimeout:()=>1,clearTimeout:()=>{},Map,Set,Math,JSON,String,Number,Object,Array};
 vm.runInNewContext(source, context, {filename:"diplomacy.js"});
 const dip = window.PBR.diplomacy;
 assert.ok(dip, "Diplomacy API must be installed on the game engine");
@@ -76,6 +78,7 @@ assert.equal(dip.canAttack("A","B"), false, "NAP blocks attacks in both directio
 assert.equal(dip.getDiplomaticStatus("A","B"), "nap", "Active NAP is classified as non-aggression");
 assert.equal(dip.getDiplomaticCounts().nap, 1, "Dashboard counts active non-aggression pacts");
 assert.deepEqual(Array.from(dip.filterFactionsByDiplomaticStatus("nap")), ["B"], "NAP filter returns only the protected faction");
+assert.deepEqual(Array.from(dip.filterFactionsByDiplomaticStatus("all","brávo")), ["B"], "Faction search ignores accents and composes with the selected filter");
 assert.equal(dip.getDiplomaticMapColor("B"), "#d6a64f", "Diplomatic map uses amber for non-aggression partners");
 
 assert.equal(dip.canAttack("A","C"), true, "NAP does not block attacks against third parties");
