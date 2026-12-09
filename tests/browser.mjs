@@ -206,6 +206,7 @@ const tests = {
     }, { targetId: target, fadedId });
     assert.equal(mapState.mode, "diplomatic");
     assert.equal(mapState.faction, target);
+    assert.match(await page.locator("#selectedTitle").textContent(), /Mapa diplomático/);
     assert.equal(mapState.selected.color, mapState.expected);
     assert.ok(mapState.selected.opacity > mapState.faded, "Selected faction should be brighter than other factions");
     const transferId = await page.evaluate(({ targetId, excluded }) => {
