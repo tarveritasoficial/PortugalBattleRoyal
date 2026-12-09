@@ -90,7 +90,7 @@ dip.breakTreaty("A","C",true);
 assert.equal(dip.atWar("A","C"), true, "Breaking a peace treaty resumes the war");
 
 dip.initialize();
-s.elapsed = 8;
+s.elapsed = 190;
 dip.aiCycle();
 const snapshot = JSON.parse(dip.exportState());
 const incoming = snapshot.proposals.find(p => p.sender === "B" && p.recipient === "A" && p.status === "pending");
