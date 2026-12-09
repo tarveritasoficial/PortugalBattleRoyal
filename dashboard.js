@@ -82,7 +82,7 @@ function regenerationBreakdown(k) {
     row("Conclusão NUTS III",b.region?"+"+fmtRate(b.region)+"/s (+"+pct(b.region)+"%)":"inativo",rr.regionComplete?"A região está totalmente controlada; +1/s em cada município desta região":"Só ativa quando a facção controla todos os municípios desta região")+
     row("Saturação da facção","+"+fmtRate(b.saturation)+"/s (+"+Math.round((rr.multiplier-1)*100)+"%)","Aplicada multiplicativamente sobre a base + bónus regional")+
     row("Outros bónus","+"+fmtRate(b.other)+"/s","Outros modificadores atualmente ativos")+
-    '<div class="md-total">'+row("Total calculado","+"+fmtRate(b.total)+"/s","(base + NUTS III) × ×"+rr.multiplier.toFixed(2))+
+    '<div class="md-total">'+row("Total calculado","+"+fmtRate(b.total)+"/s","(base + NUTS III) × "+rr.multiplier.toFixed(2))+
     row("Ritmo real do jogo","+"+fmtRate(b.total*speed)+"/s",speed!==1?"×"+speed+" velocidade":"velocidade 1×")+'</div>'+
     note("Os componentes são calculados pelo mesmo motor usado para adicionar tropas. A regeneração para no limite individual do município." )+
     '</div>';
