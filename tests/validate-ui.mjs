@@ -13,10 +13,10 @@ assert.ok(referencedIds.length > 0, "Game code must contain UI element reference
 assert.match(game, /s\.owners\.get\(k\)!==s\.player/, "Combined attacks must only use player-owned source municipalities");
 assert.match(game, /s\.owners\.get\(to\)===s\.player/, "Attacks must reject municipalities already owned by the player");
 assert.match(game, /s\.selected&&s\.owners\.get\(s\.selected\)!==s\.player/, "Lost selections must be cleared after ownership changes");
-assert.match(game, /1700\/s\.speed/, "AI action frequency must scale consistently with game speed");
+assert.match(game, /function aiInterval\(\)/, "AI action frequency must use the selected difficulty and game speed");\nassert.match(game, /DIFFICULTIES=Object\.freeze/, "All three difficulty configurations must be defined centrally");\nassert.match(game, /function aiPlanForTarget\(faction,to\)/, "AI attack planning must respect difficulty commitment and coordination limits");
 const missing = referencedIds.filter(id => !uniqueIds.has(id));
 assert.deepEqual(missing, [], `Game code references missing HTML IDs: ${missing.join(", ")}`);
-for (const required of ["map", "sidePanel", "startBtn", "pauseBtn", "restartBtn", "dockMap", "dockCommand", "dockRegions"]) {
+for (const required of ["map", "sidePanel", "startBtn", "pauseBtn", "restartBtn", "dockMap", "dockCommand", "dockRegions", "difficultyPicker", "difficultyDescription", "difficultyBadge", "difficultyName"]) {
   assert.ok(uniqueIds.has(required), `Required UI element #${required} is missing`);
 }
 console.log(`UI validation passed: ${referencedIds.length} referenced IDs exist; ${uniqueIds.size} unique HTML IDs.`);
@@ -41,7 +41,7 @@ assert.match(game, /active\.slice\(0,Math\.min\(96,active\.length\)\)/, "AI must
 assert.match(game, /buildAttackPlan\(to,faction,percentage\)/, "AI uses the same percentage calculation as the player");
 assert.match(game, /function aiTactic\(faction\)/, "AI factions receive stable aggressive, balanced or defensive tactics");
 assert.match(game, /function aiCommitment\(faction,to\)/, "AI chooses tactical percentages per target");
-assert.match(game, /tactic==="balanced"&&percentage>80/, "Balanced AI preserves a 20% local reserve when possible");
+assert.match(game, /config\.minCommitment/, "AI commitment ranges must be difficulty-dependent");\nassert.match(game, /maxSourcesPerAttack/, "Difficulty must change the number of local municipalities coordinated in an attack");
 assert.match(game, /data-combined-attack=/, "Enemy inspection must expose one clear attack action");
 assert.match(game, /MILITARY_MAX=100/, "Each municipality must have a military cap of 100");
 assert.match(game, /MILITARY_BASE_REGEN=1/, "Each municipality must regenerate one military point per second");
@@ -65,7 +65,7 @@ assert.match(html, /id="factionScreen"/, "The game must open on a dedicated fact
 for (const required of ["factionSearch", "factionRegion", "factionList", "factionStartBtn", "factionSelectedName"]) {
   assert.ok(uniqueIds.has(required), `Faction selection screen is missing #${required}`);
 }
-assert.match(game, /function renderFactionPicker\(\)/, "Faction selection must render the municipality picker from loaded map data");
+assert.match(game, /function renderFactionPicker\(\)/, "Faction selection must render the municipality picker from loaded map data");\nassert.match(html, /data-difficulty="easy"/, "Easy difficulty must be selectable");\nassert.match(html, /data-difficulty="normal"/, "Normal difficulty must be selectable");\nassert.match(html, /data-difficulty="hard"/, "Hard difficulty must be selectable");
 assert.ok(!game.includes("found.slice(0,100)"), "The faction picker must not hide municipalities after the first 100");
 assert.match(game, /s\.selected=null;s\.inspected=k;buildAttackPlan\(k,s\.player\)/, "Selecting an enemy target must automatically prepare the required force");
 assert.match(game, /function selectFaction\(k\)/, "Faction selection must store the chosen starting municipality");
