@@ -13,13 +13,13 @@ jobs:
         with:
           node-version: 20
       - name: Check JavaScript syntax
-        run: node --check game.js && node --check dashboard.js && node --check app-shell.js && node --check sw.js
+        run: node --check game.js && node --check diplomacy.js && node --check dashboard.js && node --check app-shell.js && node --check sw.js
       - name: Validate Portugal municipality data
         run: node tests/validate-map.mjs
       - name: Validate neighbour network
         run: node tests/validate-adjacency.mjs
       - name: Validate UI element references
-        run: node tests/validate-ui.mjs
+        run: node tests/validate-ui.mjs && node tests/diplomacy.mjs
       - name: Install browser for gameplay tests
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0
