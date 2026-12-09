@@ -39,7 +39,7 @@ assert.match(game, /plan\.targetOwner/, "Combat revalidates target ownership bef
 assert.match(game, /s\.selected=to;s\.inspected=to;refresh\(\)/, "A successful combined attack selects the newly captured municipality");
 assert.match(game, /if\(owner===s\.player\)\{s\.selected=k;s\.inspected=k\}/, "Selecting a player municipality must show its own statistics");
 assert.match(game, /function combinedAttack\(to,percentage=s\.attackCommitment\)/, "Player attacks use the selected percentage and shared resolver");
-assert.match(game, /active\.slice\(0,Math\.min\(96,active\.length\)\)/, "AI must process enough factions each cycle to create visible expansion");
+assert.match(game, /active\.slice\(0,Math\.min\(config\.maxFactionsPerCycle,active\.length\)\)/, "AI processing capacity must scale with the selected difficulty");
 assert.match(game, /buildAttackPlan\(to,faction,percentage,sources\)/, "AI uses the same percentage calculation as the player");
 assert.match(game, /function aiTactic\(faction\)/, "AI tactic is derived from the selected difficulty");
 assert.match(game, /function aiCommitment\(faction,to\)/, "AI chooses tactical percentages per target");
