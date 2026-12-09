@@ -135,6 +135,27 @@ const tests = {
     assert.equal(colors.nap, "#d6a64f");
     assert.equal(colors.alliance, "#43b581");
     assert.equal(colors.peace, "#8492a6");
+    await page.evaluate(id => PBR.diplomacy.noteAttack(PBR.s.player, id), peace);
+    const warColorAfterDeclaration = await page.evaluate(id => {
+      let color = null;
+      PBR.s.layer.eachLayer(layer => { if (PBR.id(layer.feature) === id) color = layer.options.fillColor; });
+      return color;
+    }, peace);
+    assert.equal(warColorAfterDeclaration, "#d94f54", "Map colors should update immediately when war is declared");
+    await page.evaluate(() => { PBR.s.elapsed = 180; PBR.diplomacy.expire(); });
+    const napColorAfterExpiry = await page.evaluate(id => {
+      let color = null;
+      PBR.s.layer.eachLayer(layer => { if (PBR.id(layer.feature) === id) color = layer.options.fillColor; });
+      return color;
+    }, nap);
+    assert.equal(napColorAfterExpiry, "#8492a6", "Expired non-aggression pact should return to peace grey");
+    await page.evaluate(() => { PBR.s.elapsed = 240; PBR.diplomacy.expire(); });
+    const allianceColorAfterExpiry = await page.evaluate(id => {
+      let color = null;
+      PBR.s.layer.eachLayer(layer => { if (PBR.id(layer.feature) === id) color = layer.options.fillColor; });
+      return color;
+    }, alliance);
+    assert.equal(allianceColorAfterExpiry, "#8492a6", "Expired alliance should return to peace grey");
     await page.evaluate(id => PBR.mapClick(id), war);
     await page.locator("#diplomaticTerritoryInfo:not(.hidden)").waitFor();
     assert.match(await page.locator("#diplomaticTerritoryInfo").textContent(), /Em guerra/);
