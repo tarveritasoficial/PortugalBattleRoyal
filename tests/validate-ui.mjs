@@ -42,7 +42,7 @@ assert.match(game, /MILITARY_BASE_REGEN=1/, "Each municipality must regenerate o
 assert.match(game, /REGION_MILITARY_BONUS=1/, "A completed NUTS III region must add one local military regeneration point");
 assert.match(game, /function regenerateMilitary\(\)/, "Military regeneration must be automatic");
 assert.match(game, /function regionCompletedBy\(region,owner\)/, "The regional military bonus must require full regional ownership");
-assert.match(game, /attackPower<=defencePower/, "A municipality cannot attack a target with equal or greater defence");
+assert.match(game, /total>defence\?chosen/, "A municipality cannot attack a target with equal or greater defence");
 assert.doesNotMatch(game, /s\.points|COST=10|awardRegionBonus|REGION_BONUS/, "The global economic points system must be removed");
 
 assert.match(game, /if\(!s\.chosenStart\|\|!s\.byId\.has\(s\.chosenStart\)\)/, "Starting a game must validate the selected municipality");
