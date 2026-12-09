@@ -513,6 +513,7 @@ Object.assign(tests, {
     await page.evaluate(() => PBR.mapClick("1107"));
     await page.locator("#muniDashModal:not(.hidden)").waitFor();
     assert.equal(await page.locator("#muniDash:not(.hidden)").count(),0);
+    assert.equal(await page.locator("#muniDash").textContent(),"","hidden municipality dashboard must not retain stale statistics");
     assert.equal(await page.locator("#muniDashModal .md-tab").count(),0);
     assert.doesNotMatch(await page.locator("#muniDashModal").textContent(),/Defesa inimiga|Proprietário|Estatísticas|Regeneração/);
     assert.deepEqual(errors, []);
@@ -689,7 +690,7 @@ Object.assign(tests, {
   async "closing the attack-only panel keeps the map where it was"() {
     const { page, errors } = await campaign("1106", DESKTOP, true);
     await page.evaluate(() => { window.testMap.setView([38.9, -9.0], 9, { animate: false }); PBR.mapClick("1107"); });
-    const centre = () => page.evaluate(() => { const c = window.testMap.getCenter(); return [c.lat, c.lng, c.lat].map(n => n.toFixed(5)); });
+    const centre = () => page.evaluate(() => { const c = window.testMap.getCenter(); return [c.lat.toFixed(5), c.lng.toFixed(5), window.testMap.getZoom()]; });
     const before = await centre();
     await page.locator('[data-act="cancel"]').click();
     assert.equal(await page.locator("#muniDashModal:not(.hidden)").count(), 0);
