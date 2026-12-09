@@ -249,13 +249,41 @@ function footHTML(k, m) {
   return '<div class="md-foot"><button type="button" class="md-attack" data-act="attack"' + (a.can ? "" : " disabled") + '><span>' + ico("sword") + (a.can ? "ATACAR" : "ATAQUE INDISPONÍVEL") + '</span><small>' + (a.can ? "Enviar " + fmt(a.total) + " contra " + fmt(a.defence) : esc(a.reason.split(".")[0])) + '</small></button></div>';
 }
 
+function exposureHTML(exposure) {
+  const labels={SAFE:"SEGURA",EXPOSED:"EXPOSTA",CRITICAL:"CRÍTICA",UNDEFENDED:"SEM DEFESA"};
+  const icons={SAFE:"✓",EXPOSED:"!",CRITICAL:"⚠",UNDEFENDED:"×"};
+  const counts=Object.entries(exposure.summary).map(([key,count])=>'<span class="md-exposure-count '+key.toLowerCase()+'">'+icons[key]+' '+count+' '+labels[key]+'</span>').join("");
+  const rows=exposure.rows.map(r=>'<div class="md-exposure-row '+r.status.toLowerCase()+'"><span><strong>'+esc(r.name)+'</strong><small>'+fmt(r.available)+' atuais · '+fmt(r.committed)+' enviados · '+fmt(r.remaining)+' restantes</small></span><b>'+labels[r.status]+' · '+Math.round(r.remainingPct)+'%<small>Limite '+fmt(r.capacity)+' · '+Math.round(r.capacityPct)+'% da capacidade</small></b></div>').join("");
+  return '<section class="md-intel-section"><div class="md-intel-heading">EXPOSIÇÃO DEFENSIVA</div><div class="md-exposure-counts">'+counts+'</div><div class="md-exposure-list">'+(rows||'<p class="md-note">Sem municípios participantes.</p>')+'</div><p class="md-note">Percentagem restante calculada sobre as tropas atuais de cada origem. Esta análise informa, mas nunca bloqueia, o ataque.</p></section>';
+}
+function efficiencyHTML(efficiency) {
+  const cls=efficiency.level.toLowerCase();
+  return '<section class="md-intel-section"><div class="md-intel-heading">EFICIÊNCIA DO ATAQUE</div><div class="md-efficiency '+cls+'"><strong>'+efficiency.level+'</strong><span>'+esc(efficiency.reason)+'</span></div></section>';
+}
+function comparisonHTML(comparison, selectedMode) {
+  const headers='<thead><tr><th>Métrica</th><th>Individual</th><th>Combinado</th></tr></thead>';
+  const metric=(label,key,format=value=>String(value))=>'<tr><th>'+label+'</th>'+comparison.map(x=>'<td class="'+(x.mode===selectedMode?"selected":"")+'">'+format(x[key])+'</td>').join("")+'</tr>';
+  return '<section class="md-intel-section"><div class="md-intel-heading">COMPARAÇÃO DE ATAQUES</div><div class="md-comparison-wrap"><table class="md-comparison">'+headers+'<tbody>'+metric("Municípios","municipalities")+metric("Disponíveis","available",fmt)+metric("Comprometidos","committed",fmt)+metric("Restantes","remaining",fmt)+metric("Resultado","result",v=>v.replace("EXPECTED ",""))+'</tbody></table></div></section>';
+}
+function attackForecastHTML(m) {
+  const a=m.a,p=a.plan,rows=p.breakdown.map(r=>'<div class="md-src"><span>'+esc(P().nm(P().s.byId.get(r.id)))+' <small>'+fmt(r.available)+' disponíveis</small></span><b>'+fmt(r.committed)+' enviados · '+fmt(r.remaining)+' ficam</b></div>').join("");
+  const result=!p.sources.length?'<div class="md-verdict no"><strong>INSUFFICIENT TROOPS</strong><span>'+esc(a.reason||"Não existem tropas elegíveis para este ataque.")+'</span></div>':p.wins?'<div class="md-verdict ok"><strong>EXPECTED VICTORY</strong><span>'+fmt(a.total)+' tropas contra '+fmt(a.defence)+' de defesa. '+fmt(a.survivors)+' sobreviventes previstos no município conquistado.</span></div>':'<div class="md-verdict no"><strong>EXPECTED DEFEAT</strong><span>'+fmt(a.total)+' contra '+fmt(a.defence)+'. Perderás as '+fmt(a.total)+' tropas comprometidas; a defesa inimiga mantém-se.</span></div>';
+  return '<div class="md-intel-metrics">'+tile("Disponíveis",fmt(a.available),p.breakdown.length+" município(s) participantes")+tile("Comprometidas",fmt(a.total),p.commitment+"% por origem")+tile("Restantes",fmt(p.breakdown.reduce((n,r)=>n+r.remaining,0)),"nas origens")+tile("Defesa necessária",fmt(a.defence+1),"defesa atual: "+fmt(a.defence))+'</div>'+result+
+    '<section class="md-intel-section"><div class="md-intel-heading">FORÇA DE ATAQUE POR MUNICÍPIO</div><div class="md-srcs">'+(rows||'<p class="md-note">Nenhum município elegível.</p>')+'</div></section>'+
+    exposureHTML(a.exposure)+efficiencyHTML(a.efficiency)+comparisonHTML(a.comparison,p.mode);
+}
 function attackOnlyModalHTML(m) {
-  const a=m.a,plan=a.plan;
-  return '<div class="md-modal-card md-attack-only"><span class="md-kicker">PAINEL DE ATAQUE</span><h3>Escolhe o tipo de ataque</h3>'+
-    attackModeSelector(plan)+
-    '<div class="md-commitment"><label for="attackCommitmentModal">Compromisso de tropas <strong>'+plan.commitment+'%</strong></label><input id="attackCommitmentModal" type="range" min="10" max="100" step="5" value="'+plan.commitment+'" data-act="commitment" aria-label="Percentagem de tropas a comprometer"><div class="md-range-labels"><span>10%</span><span>100%</span></div></div>'+
-    (a.can?'':'<p class="md-note warn">Ataque indisponível: não existem tropas elegíveis neste momento.</p>')+
-    '<div class="md-modal-actions"><button type="button" class="md-btn ghost" data-act="cancel">Cancelar</button><button type="button" class="md-btn danger" data-act="do-attack"'+(a.can?'':' disabled')+'>Confirmar ataque</button></div></div>';
+  const a=m.a,plan=a.plan,{s,nm}=P(),confirming=!!cur.confirmStage;
+  const targetName=confirming?'<h3>'+esc(nm(s.byId.get(cur.id)))+'</h3>':'<h3>Pré-visualização tática</h3>';
+  const stale=cur.staleReview?'<p class="md-note warn">As tropas, a propriedade ou a elegibilidade mudaram. A previsão foi atualizada; revê-a e confirma novamente.</p>':"";
+  const slider='<div class="md-commitment"><label for="attackCommitmentModal">Compromisso de tropas <strong>'+plan.commitment+'%</strong></label><input id="attackCommitmentModal" type="range" min="10" max="100" step="5" value="'+plan.commitment+'" data-act="commitment" aria-label="Percentagem de tropas a comprometer"><div class="md-range-labels"><span>10%</span><span>100%</span></div></div>';
+  if(confirming){
+    const summary='<section class="md-intel-section"><div class="md-intel-heading">RESUMO FINAL</div>'+row("Alvo",esc(nm(s.byId.get(cur.id))) )+row("Modo",plan.mode==="individual"?"Individual · "+esc(nm(s.byId.get(plan.selectedSource)))+(plan.tieBreak?" · desempate aleatório":""):"Combinado · todos os "+plan.eligibleAll.length+" elegíveis")+row("Compromisso",plan.commitment+"% por município")+row("Municípios participantes",plan.breakdown.length)+row("Tropas comprometidas",fmt(plan.total))+row("Tropas restantes",fmt(plan.breakdown.reduce((n,r)=>n+r.remaining,0)))+row(plan.wins?"Sobreviventes previstos":"Perdas previstas",fmt(plan.wins?a.survivors:plan.total))+row("Eficiência",a.efficiency.level,a.efficiency.reason)+row("Exposição",a.exposure.summary.CRITICAL+" críticas · "+a.exposure.summary.UNDEFENDED+" sem defesa","aviso informativo")+'</section>';
+    return '<div class="md-modal-card md-attack-only md-attack-intelligence"><span class="md-kicker">CONFIRMAÇÃO FINAL</span>'+targetName+attackModeSelector(plan)+slider+stale+summary+exposureHTML(a.exposure)+
+      '<div class="md-modal-actions"><button type="button" class="md-btn ghost" data-act="back-review">Voltar ao plano</button><button type="button" class="md-btn danger" data-act="do-attack"'+(a.can?'':' disabled')+'>Confirmar ataque</button></div></div>';
+  }
+  return '<div class="md-modal-card md-attack-only md-attack-intelligence"><span class="md-kicker">PAINEL DE ATAQUE</span>'+targetName+attackModeSelector(plan)+slider+stale+attackForecastHTML(m)+
+    '<div class="md-modal-actions"><button type="button" class="md-btn ghost" data-act="cancel">Cancelar</button><button type="button" class="md-btn danger" data-act="review-attack"'+(a.can?'':' disabled')+'>Rever e confirmar ataque</button></div></div>';
 }
 
 function modalHTML(m) {
