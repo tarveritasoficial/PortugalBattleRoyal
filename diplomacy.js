@@ -139,7 +139,7 @@ const breakTreaty = (a,b,byPlayer=false) => {
   adjust(a,b,active.type==="alliance"?CONFIG.modifiers.breakAlliance:CONFIG.modifiers.breakNap);
   if(active.type==="peace")state.wars.add(key);
   record("treaty-broken",{a,b,type:active.type,breaker:byPlayer?game()?.player:a});
-  if(a===game()?.player||b===game()?.player)notify(TYPES[active.type]+" quebrado entre "+name(a)+" e "+name(b)+".");
+  if(a===game()?.player||b===game()?.player)notify(active.type==="peace"?"Tratado de paz quebrado. A guerra recomeçou entre "+name(a)+" e "+name(b)+".":TYPES[active.type]+" quebrado entre "+name(a)+" e "+name(b)+".");
   render();return true;
 };
 const noteAttack = (attacker,defender) => {
@@ -157,7 +157,7 @@ const expire = () => {
   let changed=false,now=elapsed();
   for(const [key,t] of state.treaties){
     if(t.type==="alliance"&&now-(t.lastBonusAt??t.createdAt)>=60){t.lastBonusAt=now;adjust(t.a,t.b,CONFIG.modifiers.successfulAlliance);record("alliance-maintained",{a:t.a,b:t.b});}
-    if(now>=t.expiresAt){state.treaties.delete(key);if(t.type==="peace")state.wars.add(key);record("treaty-expired",{a:t.a,b:t.b,type:t.type});if(t.a===game()?.player||t.b===game()?.player)notify(TYPES[t.type]+" expirou entre "+name(t.a)+" e "+name(t.b)+".");changed=true;}
+    if(now>=t.expiresAt){state.treaties.delete(key);if(t.type==="peace")state.wars.add(key);record("treaty-expired",{a:t.a,b:t.b,type:t.type});if(t.a===game()?.player||t.b===game()?.player)notify(t.type==="peace"?"Tratado de paz expirou. A guerra recomeçou entre "+name(t.a)+" e "+name(t.b)+".":TYPES[t.type]+" expirou entre "+name(t.a)+" e "+name(t.b)+".");changed=true;}
   }
   for(const [key,item] of state.brokenTreaties)if(now>=item.expiresAt)state.brokenTreaties.delete(key);
   for(const p of state.proposals)if(p.status==="pending"&&now>=p.expiresAt){p.status="expired";record("proposal-expired",{proposalId:p.id});changed=true;}
