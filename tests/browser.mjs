@@ -459,6 +459,24 @@ Object.assign(tests, {
     assert.doesNotMatch(await page.locator(".md-body").textContent(),/MILITARY REGENERATION BREAKDOWN|Base municipal|Saturação da facção/);
     assert.deepEqual(errors,[]);
   },
+  async "losing one municipality immediately removes its NUTS III regeneration bonus"() {
+    const {page,errors}=await campaign("1106",DESKTOP,true);
+    const result=await page.evaluate(()=>{
+      const player=PBR.s.player,region=PBR.reg(PBR.s.byId.get(player));
+      const [name,members]=[...PBR.s.regionMembers].filter(([r,m])=>r!==region&&m.length>1).sort((a,b)=>a[1].length-b[1].length)[0];
+      members.forEach(k=>PBR.s.owners.set(k,player));
+      const before=PBR.regenRate(members[0]),statsBefore=PBR.factionRegionStats(player);
+      PBR.s.owners.set(members[members.length-1],player==="1106"?"1107":"1106");
+      const after=PBR.regenRate(members[0]),statsAfter=PBR.factionRegionStats(player);
+      return {name,before:before.bonus,after:after.bonus,completeBefore:statsBefore.completed.some(r=>r.name===name),completeAfter:statsAfter.completed.some(r=>r.name===name),partial:statsAfter.incomplete.find(r=>r.name===name)};
+    });
+    assert.equal(result.before,1);
+    assert.equal(result.after,0);
+    assert.equal(result.completeBefore,true);
+    assert.equal(result.completeAfter,false);
+    assert.ok(result.partial && result.partial.remaining===1);
+    assert.deepEqual(errors,[]);
+  },
   async "an attack always needs explicit confirmation and spends the committed troops"() {
     const {page,errors}=await campaign("1106",DESKTOP,true);
     await page.evaluate(()=>{PBR.s.military.set("1106",100);PBR.s.military.set("1107",20);PBR.mapClick("1107")});
