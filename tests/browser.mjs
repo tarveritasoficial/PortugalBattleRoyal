@@ -689,13 +689,14 @@ Object.assign(tests, {
   },
   async "closing the attack-only panel keeps the map where it was"() {
     const { page, errors } = await campaign("1106", DESKTOP, true);
+    await page.waitForTimeout(350); // let the initial command-panel resize settle before measuring the map
     await page.evaluate(() => { window.testMap.setView([38.9, -9.0], 9, { animate: false }); PBR.mapClick("1107"); });
     const centre = () => page.evaluate(() => { const c = window.testMap.getCenter(); return [c.lat.toFixed(5), c.lng.toFixed(5), window.testMap.getZoom()]; });
     const before = await centre();
     await page.locator('[data-act="cancel"]').click();
     assert.equal(await page.locator("#muniDashModal:not(.hidden)").count(), 0);
     const after = await centre();
-    assert.ok(Math.abs(Number(after[0]) - Number(before[0])) < 0.01 && Math.abs(Number(after[1]) - Number(before[1])) < 0.01 && after[2] === before[2]);
+    assert.ok(Math.abs(Number(after[0]) - Number(before[0])) < 0.01 && Math.abs(Number(after[1]) - Number(before[1])) < 0.01 && after[2] === before[2], `map moved after closing attack panel: before=${before}, after=${after}`);
     await page.evaluate(() => PBR.mapClick("1107"));
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("#muniDashModal:not(.hidden)").count(), 0);
