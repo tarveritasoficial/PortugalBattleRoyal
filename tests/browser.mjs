@@ -251,8 +251,8 @@ const tests = {
     await page.waitForSelector("#factionScreen", { state: "hidden" });
     assert.equal(await page.locator("#difficultyBadge:not(.hidden)").count(), 1);
     assert.equal(await page.locator("#difficultyName").textContent(), "FÁCIL");
-    const easyGarrisons = await page.evaluate(() => [...PBR.s.military].filter(([k]) => k !== PBR.s.player).map(([, troops]) => troops));
-    assert.ok(easyGarrisons.every(troops => troops >= 20 && troops <= 35), "Easy opponents should start weaker, without giving the AI extra troops");
+    const garrisons = await page.evaluate(() => [...PBR.s.military.values()]);
+    assert.ok(garrisons.every(troops => troops === 100), "Every municipality, including the player and AI, starts with 100 troops regardless of difficulty");
     assert.deepEqual(errors, []);
   },
   async "individual and combined attack modes select the exact required municipalities"() {
@@ -775,7 +775,7 @@ Object.assign(tests, {
     await upgrade.click();
     await page.locator('[data-act="do-upgrade"]').click();
     const result = await page.evaluate(() => ({ cap: PBR.maxMilitary("1106"), mil: PBR.s.military.get("1106"), spent: PBR.s.spent.get("1106"), other: PBR.maxMilitary("1107") }));
-    assert.deepEqual([result.cap, result.spent, result.other], [101, 80, 100]);
+    assert.deepEqual([result.cap, result.spent, result.other], [105, 80, 100]);
     assert.ok(result.mil >= 5 && result.mil <= 12, `unexpected troops after sacrifice: ${result.mil}`);
     assert.deepEqual(errors, []);
   },
@@ -809,7 +809,7 @@ Object.assign(tests, {
     assert.deepEqual(result.cases.map(x=>x[2]),[0,.25,.5,.75,1]);
     assert.equal(result.full,result.cap,"a full municipality must never exceed its own capacity");
     assert.ok(result.below>50&&result.below<=result.cap,"a below-cap municipality must receive accelerated regeneration");
-    assert.equal(result.displayed,"+1.25/s");assert.match(result.meta,/25%.*×1.25/);
+    assert.equal(result.displayed,"+1.44/s");assert.match(result.meta,/25%.*×1.25/);
     assert.deepEqual(errors,[]);
   },
   async "AI automatic capacity upgrades remain faction-local and keep the 80-soldier cost"() {
@@ -821,7 +821,80 @@ Object.assign(tests, {
       return {manualOnEnemy,upgraded,cap:PBR.maxMilitary("1107"),troops:PBR.s.military.get("1107"),spent:PBR.s.spent.get("1107")};
     });
     assert.equal(result.manualOnEnemy,false);assert.equal(result.upgraded,true);
-    assert.deepEqual([result.cap,result.troops,result.spent],[101,10,80]);
+    assert.deepEqual([result.cap,result.troops,result.spent],[105,10,80]);
+    assert.deepEqual(errors,[]);
+  },
+  async "all municipalities start with 100 troops and a capacity of 100"() {
+    const {page,errors}=await campaign("1106",DESKTOP,true);
+    const result=await page.evaluate(()=>{
+      const all=[...PBR.s.byId.keys()];
+      return {count:all.length,allAt100:all.every(k=>PBR.s.military.get(k)===100),allCapacity100:all.every(k=>PBR.maxMilitary(k)===100)};
+    });
+    assert.ok(result.count>0);
+    assert.equal(result.allAt100,true,"player and every AI municipality must start at 100 troops");
+    assert.equal(result.allCapacity100,true,"all municipalities must start with capacity 100");
+    assert.deepEqual(errors,[]);
+  },
+  async "progressive territorial regeneration follows live ownership thresholds and applies equally to AI"() {
+    const {page,errors}=await campaign("1106",DESKTOP,true);
+    const result=await page.evaluate(()=>{
+      const all=[...PBR.s.byId.keys()],player=PBR.s.player,ai=all.find(k=>k!==player);
+      const levels=[1,9,10,19,20,29,30,39,40,49,50];
+      const values=levels.map(n=>{
+        const selected=[player,...all.filter(k=>k!==player).slice(0,n-1)];
+        const set=new Set(selected);
+        all.forEach(k=>PBR.s.owners.set(k,set.has(k)?player:k));
+        return PBR.factionCapacityStats(player).territorialBonus;
+      });
+      const selectedAI=[ai,...all.filter(k=>k!==ai).slice(0,24)],aiSet=new Set(selectedAI);
+      all.forEach(k=>PBR.s.owners.set(k,aiSet.has(k)?ai:k));
+      const aiBonus=PBR.factionCapacityStats(ai).territorialBonus;
+      const playerSet=new Set([player,...all.filter(k=>k!==player).slice(0,19)]);
+      all.forEach(k=>PBR.s.owners.set(k,playerSet.has(k)?player:k));
+      const before=PBR.factionCapacityStats(player).territorialBonus;
+      PBR.s.owners.set([...playerSet].find(k=>k!==player),[...all].find(k=>!playerSet.has(k)));
+      const after=PBR.factionCapacityStats(player).territorialBonus;
+      return {levels,values,aiBonus,before,after};
+    });
+    assert.deepEqual(result.values,[0,0,.05,.05,.1,.1,.15,.15,.2,.2,.25]);
+    assert.equal(result.aiBonus,.1,"AI receives the same 20–29 municipality bonus");
+    assert.equal(result.before,.1);
+    assert.equal(result.after,.05,"losing a municipality across the 20 threshold immediately reduces the bonus");
+    assert.deepEqual(errors,[]);
+  },
+  async "regeneration breakdown includes base, NUTS III and territorial bonus before saturation"() {
+    const {page,errors}=await campaign("1106",DESKTOP,true);
+    const result=await page.evaluate(()=>{
+      const player=PBR.s.player,all=[...PBR.s.byId.keys()];
+      const region=[...PBR.s.regionMembers].find(([name,members])=>name!==PBR.reg(PBR.s.byId.get(player))&&members.length>0&&members.length<=24);
+      const members=region[1],selected=[player,...members,...all.filter(k=>k!==player&&!members.includes(k))].slice(0,25),owned=new Set(selected);
+      all.forEach(k=>{PBR.s.owners.set(k,owned.has(k)?player:k);PBR.s.military.set(k,0)});
+      const rr=PBR.regenRate(members[0]);
+      selected.forEach(k=>PBR.s.military.set(k,PBR.maxMilitary(k)));
+      const saturated=PBR.regenRate(members[0]);
+      return {base:rr.base,region:rr.regionBonus,territorial:rr.territorialBonus,total:rr.total,saturated:saturated.total,multiplier:saturated.multiplier};
+    });
+    assert.deepEqual([result.base,result.region,result.territorial,result.total],[1.15,1,.1,2.25]);
+    assert.equal(result.multiplier,2);
+    assert.equal(result.saturated,4.5);
+    assert.deepEqual(errors,[]);
+  },
+  async "overflow transfers wait 60 seconds, debit the source and respect allied adjacency and capacity"() {
+    const {page,errors}=await campaign("1106",DESKTOP,true);
+    const result=await page.evaluate(()=>{
+      const from=PBR.s.player,to=[...(PBR.s.neighbors.get(from)||[])][0];
+      PBR.s.owners.set(to,from);PBR.s.militaryCaps.set(from,100);PBR.s.militaryCaps.set(to,100);
+      PBR.s.military.set(from,100);PBR.s.military.set(to,99);PBR.s.elapsed=59;
+      PBR.s.militaryCapSince.set(from,0);PBR.s.militaryTransferTarget.set(from,to);
+      PBR.updateMilitaryTransfers();
+      const before=[PBR.s.military.get(from),PBR.s.military.get(to)];
+      PBR.s.elapsed=60;PBR.updateMilitaryTransfers();
+      return {before,from:PBR.s.military.get(from),to:PBR.s.military.get(to),sent:PBR.s.transferred.get(from),received:PBR.s.received.get(to),adjacent:PBR.s.neighbors.get(from).has(to)};
+    });
+    assert.deepEqual(result.before,[100,99],"no transfer occurs before 60 seconds");
+    assert.equal(result.adjacent,true);
+    assert.deepEqual([result.from,result.to,result.sent,result.received],[99,100,1,1]);
+    assert.equal(result.from+result.to,199,"transfers must conserve troops and never duplicate them");
     assert.deepEqual(errors,[]);
   },
   async "closing the attack-only panel keeps the map where it was"() {
