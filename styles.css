@@ -55,3 +55,25 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-
 /* Player ownership marker: patterned gold fill mirrors the map's double white/dark border. */
 .map-legend .player-dot{width:12px;height:12px;flex:none;border-radius:2px;background:repeating-linear-gradient(135deg,#fff 0 2px,#e5b95c 2px 4px);border:1px solid #fff;box-shadow:0 0 0 2px #101827,0 0 0 3px #fff}
 .map-legend .enemy-dot{width:10px;height:10px;flex:none;border-radius:50%;background:#77879b;border:1px solid #e1e8f0}
+
+/* Combined multi-municipality attack panel */
+.attack-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 8px}
+.attack-summary>div{display:grid;gap:4px;padding:10px;border:1px solid #405670;border-radius:8px;background:#111c2c}
+.attack-summary small{font-size:8px;letter-spacing:1px;color:#aab8c8;font-weight:800}
+.attack-summary strong{font-size:19px;color:#f4dfb0;font-variant-numeric:tabular-nums}
+.attack-instruction{font-size:11px!important;line-height:1.5!important;margin:5px 0 9px!important}
+.combined-source-list{display:grid;gap:6px;max-height:230px;overflow:auto}
+.source-select{width:100%;min-height:54px}
+.source-select>span{display:grid;gap:4px;min-width:0}
+.source-select>span strong{font-size:11px}
+.source-select>span small{font-size:9px;color:#aebdcb}
+.source-select>b{font-size:9px;white-space:nowrap;color:#c3cfdb}
+.source-select.active{background:linear-gradient(110deg,#5b4a2d,#3d3426);border-color:#e5b95c;box-shadow:inset 0 0 0 1px #e5b95c55}
+.source-select.active>b{color:#f3d48f}
+.combined-total{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0;padding:10px;border:1px solid #405670;border-radius:8px;background:#111c2c;font-size:10px;color:#b9c6d5}
+.combined-total>span:last-child{grid-column:1/-1;font-weight:800}
+.combined-total strong{color:#f4e3bf;font-size:13px}
+.attack-enough{color:#63dfaa!important}.attack-short{color:#f1a4a4!important}
+.combined-confirm{width:100%;min-height:50px}
+.combined-confirm:disabled{opacity:.42;filter:saturate(.4);cursor:not-allowed}
+@media(max-width:850px){.combined-source-list{max-height:34dvh}.attack-summary strong{font-size:18px}}
