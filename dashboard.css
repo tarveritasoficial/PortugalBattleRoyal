@@ -88,3 +88,10 @@
 
 /* Visible player-only capacity action, including the collapsed mobile dashboard. */
 .md-faction-regen{padding:5px 14px 8px;color:#c9d4e2;background:#0d1828;font-size:10px;font-variant-numeric:tabular-nums}.md-upgrade-cta{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0d1828;border-top:1px solid #536a84;border-bottom:1px solid #536a84}.md-upgrade-cta>div{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.md-upgrade-cta strong{font-size:11px;color:var(--gold);letter-spacing:.25px}.md-upgrade-cta small{font-size:9.5px;line-height:1.35;color:#c9d4e2}.md-upgrade-cta .md-btn{flex:none;min-height:44px;padding:8px 10px;white-space:nowrap;font-size:10px}@media(max-width:420px){.md-upgrade-cta{align-items:stretch;flex-direction:column}.md-upgrade-cta .md-btn{width:100%}}
+
+/* Transparent regeneration arithmetic and faction-wide NUTS III progress. */
+.md-regen-breakdown .md-total{margin-top:8px}
+.md-regen-breakdown .md-row b{font-variant-numeric:tabular-nums}
+.md-subheading{margin:10px 0 4px;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+.md-sec .md-bar{margin:6px 0}
+@media(max-width:850px){.md-regen-breakdown .md-row{gap:8px}.md-regen-breakdown .md-row span{max-width:62%}.md-regen-breakdown .md-row b{font-size:11px}}
