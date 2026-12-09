@@ -140,9 +140,10 @@ function regenerationBreakdown(k) {
   return '<div class="md-regen-breakdown">'+
     row("Base municipal","+"+fmtRate(b.base)+"/s","Regeneração base antes dos bónus")+
     row("Conclusão NUTS III",b.region?"+"+fmtRate(b.region)+"/s (+"+pct(b.region)+"%)":"inativo",rr.regionComplete?"A região está totalmente controlada; +1/s em cada município desta região":"Só ativa quando a facção controla todos os municípios desta região")+
-    row("Saturação da facção","+"+fmtRate(b.saturation)+"/s (+"+Math.round((rr.multiplier-1)*100)+"%)","Aplicada multiplicativamente sobre a base + bónus regional")+
+    row("Expansão territorial",b.territorial?"+"+fmtRate(b.territorial)+"/s":"inativo",rr.owned+" municípios controlados pela facção; bónus dinâmico até +0,25/s")+
+    row("Saturação da facção","+"+fmtRate(b.saturation)+"/s (+"+Math.round((rr.multiplier-1)*100)+"%)","Aplicada multiplicativamente sobre base + NUTS III + expansão territorial")+
     row("Outros bónus","+"+fmtRate(b.other)+"/s","Outros modificadores atualmente ativos")+
-    '<div class="md-total">'+row("Total calculado","+"+fmtRate(b.total)+"/s","(base + NUTS III) × "+rr.multiplier.toFixed(2))+
+    '<div class="md-total">'+row("Total calculado","+"+fmtRate(b.total)+"/s","(base + NUTS III + territorial) × "+rr.multiplier.toFixed(2))+
     row("Ritmo real do jogo","+"+fmtRate(b.total*speed)+"/s",speed!==1?"×"+speed+" velocidade":"velocidade 1×")+'</div>'+
     note("Os componentes são calculados pelo mesmo motor usado para adicionar tropas. A regeneração para no limite individual do município." )+
     '</div>';
@@ -153,6 +154,7 @@ function factionRegionSummary(owner) {
   return sec("nuts-summary","Conquista NUTS III",
     row("Regiões completas",stats.completedCount+"/"+stats.total,"Controlo integral pela tua facção")+
     row("Bónus regional local","+"+stats.localBonus+"/s (+"+stats.localBonusPercent+"%)","Em cada município pertencente a uma região completa")+
+    row("Bónus territorial atual","+"+fmtRate(stats.territorialBonus)+"/s","Dinâmico: depende dos municípios atualmente controlados")+
     (complete?'<div class="md-subheading">Regiões completas</div>'+complete:'')+
     (partial?'<div class="md-subheading">Progresso nas regiões incompletas</div>'+partial:'')+
     note("A perda de um único município remove imediatamente o estado de região completa e o respetivo bónus."));
