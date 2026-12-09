@@ -290,7 +290,7 @@ function attackForecastHTML(m) {
     exposureHTML(a.exposure)+efficiencyHTML(a.efficiency)+comparisonHTML(a.comparison,p.mode);
 }
 function attackOnlyModalHTML(m) {
-  const a=m.a,plan=a.plan,{s,nm}=P();
+  const a=m.a,plan=a.plan;
   const targetName='<h3>Pré-visualização tática</h3><p class="md-attack-subtitle">'+(plan.mode==="individual"?"ATAQUE INDIVIDUAL":"ATAQUE COMBINADO")+'</p>';
   const slider='<div class="md-commitment"><label for="attackCommitmentModal">Compromisso de tropas <strong>'+plan.commitment+'%</strong></label><input id="attackCommitmentModal" type="range" min="10" max="100" step="5" value="'+plan.commitment+'" data-act="commitment" aria-label="Percentagem de tropas a comprometer"><div class="md-range-labels"><span>10%</span><span>100%</span></div></div>';
   return '<div class="md-modal-card md-attack-only md-attack-intelligence"><span class="md-kicker">PAINEL DE ATAQUE</span>'+targetName+attackModeSelector(plan)+slider+attackForecastHTML(m)+
