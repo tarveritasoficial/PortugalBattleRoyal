@@ -343,3 +343,5 @@
  .dip-map-summary-stats>span{padding:5px 3px}
  .dip-map-summary-stats b{font-size:13px}
 }
+
+.dip-map-picker.hidden{display:none}
