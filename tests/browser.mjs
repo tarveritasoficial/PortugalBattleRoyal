@@ -225,6 +225,7 @@ const tests = {
       return [...PBR.s.owners].find(([id, owner]) => owner !== targetId && id !== PBR.s.inspected && isMainland(PBR.s.byId.get(id)))?.[0];
     }, target);
     assert.ok(transferId, "A mainland municipality should be available for an ownership transfer");
+    const previousOwner = await page.evaluate(id => PBR.s.owners.get(id), transferId);
     const beforeCount = await page.evaluate(id => PBR.diplomacy.factionTerritoryStats(id).count, target);
     await page.evaluate(({ id, targetId }) => { PBR.s.owners.set(id, targetId); PBR.refresh(); }, { id: transferId, targetId: target });
     const afterCount = await page.evaluate(id => PBR.diplomacy.factionTerritoryStats(id).count, target);
@@ -236,6 +237,7 @@ const tests = {
     }, transferId);
     assert.equal(transferredStyle.color, await page.evaluate(id => PBR.col(id), target));
     assert.ok(transferredStyle.opacity > 0.9, "Newly captured territory should immediately receive the selected faction highlight");
+    await page.evaluate(({ id, owner }) => { PBR.s.owners.set(id, owner); PBR.refresh(); }, { id: transferId, owner: previousOwner });
     const municipality = transferId;
     const before = await page.evaluate(id => ({ owner: PBR.s.owners.get(id), attacks: PBR.s.attackSources.size }), municipality);
     await page.evaluate(id => PBR.mapClick(id), municipality);
