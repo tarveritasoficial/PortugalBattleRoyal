@@ -50,6 +50,10 @@ assert.match(game, /MILITARY_MAX=100/, "Each municipality must have a military c
 assert.match(game, /MILITARY_BASE_REGEN=1/, "Each municipality must regenerate one military point per second");
 assert.match(game, /REGION_MILITARY_BONUS=1/, "A completed NUTS III region must add one local military regeneration point");
 assert.match(game, /function regenerateMilitary\(\)/, "Military regeneration must be automatic");
+assert.match(game, /function factionCapacityStats\(owner\)/, "Faction saturation must be calculated from owned municipalities");
+assert.match(game, /multiplier:Math\.max\(1,Math\.min\(2,1\+percentageAtCapacity\)\)/, "Faction regeneration multiplier must remain between 1x and 2x");
+assert.match(game, /regenRate\(k,capacityByFaction\.get\(owner\)\)/, "Regeneration must use each faction own saturation");
+assert.match(html, /dashboard\.css\?v=20261209-capacityregen1/, "The dashboard stylesheet cache must be refreshed");
 assert.match(game, /function regionCompletedBy\(region,owner\)/, "The regional military bonus must require full regional ownership");
 assert.match(game, /wins:total>defence/, "A municipality is conquered only when attacking troops strictly exceed defence");
 assert.doesNotMatch(game, /s\.points|COST=10|awardRegionBonus|REGION_BONUS/, "The global economic points system must be removed");

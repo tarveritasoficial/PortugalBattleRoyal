@@ -19,6 +19,7 @@ let root, modal, cur = null;
 const P = () => window.PBR;
 const phone = () => window.matchMedia("(max-width: 850px)").matches;
 const fmt = n => Math.floor(n).toLocaleString("pt-PT");
+const fmtRate = n => String(Number(Number(n).toFixed(2)));
 function fmtTime(sec) {
   if (!isFinite(sec)) return "—";
   sec = Math.ceil(sec);
@@ -80,8 +81,10 @@ function bonusLines(k) {
     row("Município · base", "+" + MILITARY_BASE_REGEN + "/s", "Todo o município regenera tropas") +
     row("Região · NUTS III", done ? "+" + REGION_MILITARY_BONUS + "/s (+" + Math.round(REGION_MILITARY_BONUS / MILITARY_BASE_REGEN * 100) + "%)" : "inativo",
       done ? "Região completa: bónus ativo em todos os seus municípios" : "Faltam " + (rs.total - have) + " municípios de " + esc(rs.name) + " (" + have + "/" + rs.total + ")") +
-    row("Global", "—", "Não existem bónus globais nas regras atuais")};
+    row("Saturação da facção", rsat(e.rr), "Municípios desta facção que já atingiram o próprio limite") +
+    row("Multiplicador ativo", "×" + e.rr.multiplier.toFixed(2), "Acelera apenas municípios da facção ainda abaixo do limite")};
 }
+const rsat = rr => rr.atCapacity + "/" + rr.owned + " (" + Math.round(rr.percentageAtCapacity * 100) + "%)";
 const esc = v => P().esc(v);
 
 function headHTML(k, m) {
@@ -91,17 +94,19 @@ function headHTML(k, m) {
     '<span class="md-badge ' + (mine ? "own" : "enemy") + '">' + (mine ? "TEU" : "INIMIGO") + '</span>' +
     '<button type="button" class="md-ico md-toggle" data-act="toggle" aria-label="Expandir ou reduzir">' + ico("up") + '</button>' +
     '<button type="button" class="md-ico" data-act="close" aria-label="Fechar painel">' + ico("close") + '</button></div>' +
-    '<div class="md-live"><div class="md-live-top"><span class="md-live-l">' + label + '</span><b>' + fmt(e.mil) + '</b><span>/ ' + fmt(e.cap) + '</span><em class="' + (e.full ? "full" : "") + '">' + (e.full ? "NO LIMITE" : "+" + fmt(e.perSec) + "/s") + '</em></div>' +
+    '<div class="md-live"><div class="md-live-top"><span class="md-live-l">' + label + '</span><b>' + fmt(e.mil) + '</b><span>/ ' + fmt(e.cap) + '</span><em class="' + (e.full ? "full" : "") + '">' + (e.full ? "NO LIMITE" : "+" + fmtRate(e.perSec) + "/s") + '</em></div>' +
     bar(e.pct, e.full ? "full" : "") +
-    '<div class="md-live-sub"><span>' + e.pct.toFixed(0) + '% da capacidade</span><span>' + (e.full ? "Capacidade máxima" : e.paused ? "Em pausa" : "Cheio em " + fmtTime(e.eta)) + '</span></div></div>';
+    '<div class="md-live-sub"><span>' + e.pct.toFixed(0) + '% da capacidade</span><span>' + (e.full ? "Capacidade máxima" : e.paused ? "Em pausa" : "Cheio em " + fmtTime(e.eta)) + '</span></div></div>' +
+    '<div class="md-faction-regen">Faction at capacity: ' + rsat(e.rr) + ' · regeneration ×' + e.rr.multiplier.toFixed(2) + '</div>' +
+    (mine ? '<div class="md-upgrade-cta"><div><strong>Increase Military Capacity</strong><small>Cost: 80 local soldiers · Effect: +1 maximum capacity · ' + fmt(e.cap) + ' → ' + fmt(e.cap + 1) + '</small></div><button type="button" class="md-btn" data-act="upgrade"' + (e.mil >= P().MILITARY_UPGRADE_COST ? "" : " disabled") + '>Upgrade · 80 soldiers</button></div>' : "");
 }
 
 function tabResumo(k, m) {
   const {s, nm, reg, counts} = P(), e = m.e, rs = m.rs, owner = s.owners.get(k), mine = owner === s.player, b = bonusLines(k);
   if (mine) {
     const targets = P().targetsForOwner(k, s.player).length;
-    return '<div class="md-tiles">' + tile("Tropas locais", fmt(e.mil), "defesa e ataque") + tile("Capacidade", fmt(e.cap), "máximo atual") + tile("Regeneração", "+" + fmt(e.perSec) + "/s", e.rr.bonus ? "com bónus regional" : "sem bónus regional", e.rr.bonus ? "gold" : "") + tile("Região", rs.mine + "/" + rs.total, Math.round(rs.mine / rs.total * 100) + "% controlada") + '</div>' +
-      sec("how", "Como gera pontos", row("Base", "+" + e.rr.base + "/s") + row("Bónus regional", e.rr.bonus ? "+" + e.rr.bonus + "/s" : "—") + row("Total", "+" + e.rr.total + "/s", e.perSec !== e.rr.total ? "× " + s.speed + " de velocidade = +" + fmt(e.perSec) + "/s reais" : "") + note("A regeneração para exatamente no limite de " + fmt(e.cap) + ". " + (e.transferTo ? "A sobra está a ser transferida para " + esc(nm(s.byId.get(e.transferTo))) + "." : e.transferIn !== null ? "Transferência automática da sobra em " + e.transferIn + "s." : ""))) +
+    return '<div class="md-tiles">' + tile("Tropas locais", fmt(e.mil), "defesa e ataque") + tile("Capacidade", fmt(e.cap), "máximo atual") + tile("Regeneração", "+" + fmtRate(e.perSec) + "/s", e.rr.bonus ? "com bónus regional" : "sem bónus regional", e.rr.bonus ? "gold" : "") + tile("Região", rs.mine + "/" + rs.total, Math.round(rs.mine / rs.total * 100) + "% controlada") + '</div>' +
+      sec("how", "Como gera pontos", row("Base", "+" + e.rr.base + "/s") + row("Bónus regional", e.rr.bonus ? "+" + e.rr.bonus + "/s" : "—") + row("Total", "+" + e.rr.total + "/s", e.perSec !== e.rr.total ? "× " + s.speed + " de velocidade = +" + fmtRate(e.perSec) + "/s reais" : "") + note("A regeneração para exatamente no limite de " + fmt(e.cap) + ". " + (e.transferTo ? "A sobra está a ser transferida para " + esc(nm(s.byId.get(e.transferTo))) + "." : e.transferIn !== null ? "Transferência automática da sobra em " + e.transferIn + "s." : ""))) +
       sec("own", "Propriedade", row("Dono", "O teu território") + row("Facção", esc(nm(s.byId.get(owner)))) + row("Municípios teus", counts().get(s.player) || 0, "de 308") + row("Alvos alcançáveis", targets, targets ? "vê-los no separador Militar" : "sem inimigos adjacentes")) +
       '<div class="md-actions"><button type="button" class="md-btn" data-act="tab" data-tab="mil">Gerir tropas →</button><button type="button" class="md-btn ghost" data-act="tab" data-tab="eco">Ver economia →</button></div>';
   }
@@ -110,27 +115,26 @@ function tabResumo(k, m) {
   const rows=breakdown.length?'<div class="md-srcs">'+breakdown.map(r=>'<div class="md-src"><span>'+esc(nm(s.byId.get(r.id)))+' <small>'+fmt(r.available)+' disponíveis</small></span><b>'+fmt(r.committed)+' enviados · '+fmt(r.remaining)+' ficam</b></div>').join('')+'</div>':'<p class="md-note">Nenhum município com acesso e tropas disponíveis.</p>';
   const verdict=a.plan.wins?'<div class="md-verdict ok"><strong>PODES CONQUISTAR</strong><span>'+fmt(a.total)+' contra '+fmt(a.defence)+'. Sobrevivem '+fmt(a.survivors)+' soldados.</span></div>':a.can?'<div class="md-verdict no"><strong>ATAQUE INSUFICIENTE</strong><span>Faltam '+fmt(a.plan.needed)+' soldados. Se confirmares, perdes as tropas enviadas e os defensores mantêm o município.</span></div>':'<div class="md-verdict no"><strong>ATAQUE INDISPONÍVEL</strong><span>'+esc(a.reason)+'</span></div>';
   return '<div class="md-tiles">'+tile("Defesa inimiga",fmt(a.defence),"de "+fmt(e.cap))+tile("Força disponível",fmt(a.available),plural(a.access.length,"município","municípios")+" com acesso")+tile("A enviar",fmt(a.total),a.plan.commitment+"% por município")+tile("Resultado",a.plan.wins?"Vitória":a.can?"Falha":"Sem ataque","determinístico",a.plan.wins?"good":"bad")+'</div>'+slider+rows+verdict+
-    sec("intel","Informação sobre o inimigo",row("Facção",esc(nm(s.byId.get(owner))))+row("Municípios",cnt,"controlados por esta facção")+row("Na região",m.rs.ownerCount+"/"+m.rs.total,esc(m.rs.name))+row("Regeneração","+"+fmt(e.perSec)+"/s",e.rr.bonus?"com bónus regional":"sem bónus regional")+note("Os valores são exatos e atualizados em tempo real."))+
+    sec("intel","Informação sobre o inimigo",row("Facção",esc(nm(s.byId.get(owner))))+row("Municípios",cnt,"controlados por esta facção")+row("Na região",m.rs.ownerCount+"/"+m.rs.total,esc(m.rs.name))+row("Regeneração","+"+fmtRate(e.perSec)+"/s",e.rr.bonus?"com bónus regional":"sem bónus regional")+note("Os valores são exatos e atualizados em tempo real."))+
     '<div class="md-actions"><button type="button" class="md-btn ghost" data-act="tab" data-tab="mil">Ver plano detalhado →</button></div>';
 }
 
 function tabEco(k, m) {
   const {s} = P(), e = m.e, b = bonusLines(k), mine = s.owners.get(k) === s.player;
   const speedNote = s.speed !== 1 ? row("Velocidade do jogo", "×" + s.speed, "multiplica a regeneração por segundo real") : "";
-  return sec("gen", "Como gera pontos", b.lines + '<div class="md-total">' + row("Total por segundo", "+" + fmt(e.perSec), e.rr.total + "/s de jogo" + (s.speed !== 1 ? " × " + s.speed : "")) + row("Total por minuto", "+" + fmt(e.perMin)) + speedNote + '</div>') +
+  return sec("gen", "Como gera pontos", b.lines + '<div class="md-total">' + row("Total por segundo", "+" + fmtRate(e.perSec), fmtRate(e.rr.total) + "/s de jogo" + (s.speed !== 1 ? " × " + s.speed : "")) + row("Total por minuto", "+" + fmtRate(e.perMin)) + speedNote + '</div>') +
     sec("cap", "Capacidade", row(mine ? "Pontos atuais" : "Defesa atual", fmt(e.mil) + " / " + fmt(e.cap)) + bar(e.pct, e.full ? "full" : "") + row("Capacidade restante", fmt(e.remaining)) + row("Tempo até ao limite", e.full ? "já no limite" : e.paused ? "em pausa" : fmtTime(e.eta)) + row("Progresso", e.pct.toFixed(1) + "%") +
       note(e.full ? (e.transferTo ? "Município no limite: a sobra é enviada para um vizinho aliado." : e.transferIn !== null ? "No limite. Se não for usado, transfere a sobra para um vizinho aliado em " + e.transferIn + "s." : "No limite sem vizinho aliado que a possa receber.") : "A regeneração para automaticamente no limite.")) +
     sec("tot", "Acumulado desde o início", row("Gerado por regeneração", fmt(e.generated)) + row("Recebido por transferência", fmt(e.received)) + row("Gasto (ataques e melhorias)", fmt(e.spent)) + note("Os contadores seguem este município durante toda a partida, mesmo que mude de dono."), false);
 }
 
 function tabMil(k, m) {
-  const {s,nm,targetsForOwner,MILITARY_UPGRADE_COST,MILITARY_CAP_INCREASE,MILITARY_BASE_REGEN}=P(),e=m.e,owner=s.owners.get(k);
+  const {s,nm,targetsForOwner}=P(),e=m.e,owner=s.owners.get(k);
   if(owner===s.player){
-    const targets=targetsForOwner(k,s.player),canUp=e.mil>=MILITARY_UPGRADE_COST;
+    const targets=targetsForOwner(k,s.player);
     const list=targets.length?targets.map(t=>{const p=P().buildAttackPlan(t,s.player),d=Math.floor(s.military.get(t)||0),sea=s.seaLinks.has(k+">"+t)||s.seaLinks.has(t+">"+k);return '<button type="button" class="md-target" data-act="goto" data-id="'+esc(t)+'"><span><strong>'+esc(nm(s.byId.get(t)))+'</strong><small>Defesa '+fmt(d)+' · '+(sea?"por mar":"por terra")+'</small></span><b class="'+(p.wins?"ok":"no")+'">'+(p.wins?"VITÓRIA PREVISTA":"FORÇA INSUF.")+'</b></button>'}).join(""):'<p class="md-note">Sem territórios inimigos acessíveis a partir daqui.</p>';
     return sec("troops","Tropas",row("Tropas locais",fmt(e.mil))+row("Defesa",fmt(e.mil),"as tropas locais defendem o município")+row("Força de ataque",fmt(e.mil),"as mesmas tropas contam nos ataques") + note("A percentagem mobilizada sai deste município; o restante fica na reserva local."))+
-      sec("regen","Regeneração das tropas",row("Por segundo","+"+fmt(e.perSec))+row("Limite máximo",fmt(e.cap))+note("Regenera até ao limite; ao ficar cheio durante 60s transfere excedente para um vizinho aliado."))+
-      sec("up","Melhoria do limite",row("Custo",MILITARY_UPGRADE_COST+" soldados")+row("Efeito","+"+MILITARY_CAP_INCREASE+" no limite")+'<button type="button" class="md-btn" data-act="upgrade"'+(canUp?"":" disabled")+'>'+(canUp?"Aumentar limite · sacrificar "+MILITARY_UPGRADE_COST:"Faltam "+(MILITARY_UPGRADE_COST-e.mil)+" soldados")+'</button>')+
+      sec("regen","Regeneração das tropas",row("Por segundo","+"+fmtRate(e.perSec))+row("Limite máximo",fmt(e.cap))+row("Facção no limite",rsat(e.rr))+row("Multiplicador ativo","×"+e.rr.multiplier.toFixed(2))+note("A aceleração aplica-se apenas aos municípios desta facção que ainda estejam abaixo do seu próprio limite. Ao ficar cheio durante 60s, o excedente pode ser transferido para um vizinho aliado."))+
       sec("targets","Alvos a partir daqui ("+targets.length+")",'<div class="md-targets">'+list+'</div>');
   }
   const a=m.a,rows=a.plan.breakdown.length?a.plan.breakdown.map(r=>'<div class="md-src"><span>'+esc(nm(s.byId.get(r.id)))+' · '+fmt(r.available)+' disponíveis</span><b>'+fmt(r.committed)+' enviados / '+fmt(r.remaining)+' ficam</b></div>').join(""):'<p class="md-note">Sem origens elegíveis.</p>';
@@ -146,7 +150,7 @@ function tabDef(k, m) {
   const rows = [...foes].map(o => { const p = buildAttackPlan(k, o), you = o === s.player, force = p.available;
     return '<div class="md-threat ' + (p.sources.length ? "danger" : "safe") + '"><span><strong>' + (you ? "Tu" : esc(nm(s.byId.get(o)))) + '</strong><small>Força com acesso: ' + fmt(force) + ' · defesa: ' + fmt(e.mil) + '</small></span><b>' + (p.sources.length ? (you ? "PODES CONQUISTAR" : "PODE CONQUISTAR") : "NÃO CONSEGUE") + '</b></div>'; }).join("");
   const vuln = [...foes].filter(o => buildAttackPlan(k, o).sources.length).length;
-  return '<div class="md-tiles">' + tile("Defesa", fmt(e.mil), "tropas locais") + tile("Regeneração", "+" + fmt(e.perSec) + "/s", e.rr.bonus ? "bónus regional" : "base") + '</div>' +
+  return '<div class="md-tiles">' + tile("Defesa", fmt(e.mil), "tropas locais") + tile("Regeneração", "+" + fmtRate(e.perSec) + "/s", e.rr.bonus ? "bónus regional" : "base") + '</div>' +
     sec("shield", "Estado da defesa", row("Tropas / limite", fmt(e.mil) + " / " + fmt(e.cap)) + bar(e.pct, e.full ? "full" : "") + row("Tempo até ao limite", e.full ? "já no limite" : e.paused ? "em pausa" : fmtTime(e.eta)) + note("A defesa é o número de tropas locais. Um ataque vence se a força somada for superior a esse número.")) +
     sec("threats", mine ? "Ameaças vizinhas (" + foes.size + ")" : "Quem pode atacar (" + foes.size + ")", foes.size ? '<div class="md-threats">' + rows + '</div>' + (mine ? note(vuln ? "Atenção: " + plural(vuln, "facção pode", "facções podem") + " conquistar este município agora." : "Nenhuma facção vizinha consegue conquistar este município neste momento.", vuln ? "warn" : "") : "") : '<p class="md-note">Sem vizinhos de outras facções.</p>');
 }
