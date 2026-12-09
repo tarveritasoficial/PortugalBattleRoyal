@@ -64,7 +64,7 @@ assert.match(dashboard, /attackModeSelector\(plan\)/, "Individual / Combined cho
 assert.match(dashboard, /function enemyAttackPanelHTML\(k, m\)/, "Enemy taps must render a dedicated attack-only panel");
 assert.match(dashboard, /patch\(root, enemyAttackPanelHTML\(k, m\)\)/, "Enemy taps must bypass municipality details and tabs");
 assert.match(dashboard, /s\.owners\.get\(cur\.id\) !== s\.player \|\| cur\.confirm\?\.type === "attack"/, "Attack mode must be selectable immediately on the enemy attack panel and in confirmation");
-assert.doesNotMatch(dashboard, /patch\(root, headHTML\(k, m\)/, "Enemy panels must not render the municipality data header");
+assert.match(dashboard, /if \(!mine\) \{[\s\S]*?patch\(root, enemyAttackPanelHTML\(k, m\)\)[\s\S]*?return;[\s\S]*?patch\(root, headHTML\(k, m\)/, "Enemy rendering must return before the friendly municipality data header");
 assert.match(dashboard, /cur\.confirm\?\.type === "attack"/, "Changing attack mode must keep the attack dialog open and recalculate its preview");
 assert.match(dashboard, /function regenerationBreakdown\(k\)/, "The municipality dashboard must render the engine's exact regeneration breakdown");
 assert.match(dashboard, /function factionRegionSummary\(owner\)/, "The military tab must display faction-wide NUTS III completion and progress");
