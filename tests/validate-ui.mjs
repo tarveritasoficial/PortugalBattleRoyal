@@ -57,7 +57,7 @@ assert.match(game, /function regenerateMilitary\(\)/, "Military regeneration mus
 assert.match(game, /function factionCapacityStats\(owner\)/, "Faction saturation must be calculated from owned municipalities");
 assert.match(game, /multiplier:Math\.max\(1,Math\.min\(2,1\+percentageAtCapacity\)\)/, "Faction regeneration multiplier must remain between 1x and 2x");
 assert.match(game, /regenRate\(k,capacityByFaction\.get\(owner\)\)/, "Regeneration must use each faction own saturation");
-assert.match(html, /dashboard\.css\?v=20261209-attackdialog1/, "The dashboard stylesheet cache must be refreshed for the attack-dialog UI");
+assert.match(html, /dashboard\.css\?v=20261209-attackonly1/, "The dashboard stylesheet cache must be refreshed for the attack-dialog UI");
 assert.match(game, /function regionCompletedBy\(region,owner\)/, "The regional military bonus must require full regional ownership");
 assert.match(game, /function factionRegionStats\(owner\)/, "Faction-wide NUTS III completion and partial progress must use live map ownership");
 assert.match(dashboard, /attackModeSelector\(plan\)/, "Individual / Combined choices must be rendered in the enemy attack panel and confirmation dialog");
