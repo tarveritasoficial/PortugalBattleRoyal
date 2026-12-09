@@ -85,3 +85,6 @@
 .md-modal-card .md-row small{color:#9aabc0}.md-modal-card .md-srcs{margin:0 0 4px;padding:4px 10px;background:#ffffff08;border-radius:8px}
 .md-modal-card .md-note{margin-top:10px}.md-modal-actions{display:flex;gap:10px;margin-top:14px}
 @media(prefers-reduced-motion:reduce){.mdash,.md-modal-card{animation:none}.md-bar i,.md-svg{transition:none}.md-bar i::after{animation:none}}
+
+/* Visible player-only capacity action, including the collapsed mobile dashboard. */
+.md-faction-regen{padding:5px 14px 8px;color:#c9d4e2;background:#0d1828;font-size:10px;font-variant-numeric:tabular-nums}.md-upgrade-cta{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0d1828;border-top:1px solid #536a84;border-bottom:1px solid #536a84}.md-upgrade-cta>div{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.md-upgrade-cta strong{font-size:11px;color:var(--gold);letter-spacing:.25px}.md-upgrade-cta small{font-size:9.5px;line-height:1.35;color:#c9d4e2}.md-upgrade-cta .md-btn{flex:none;min-height:44px;padding:8px 10px;white-space:nowrap;font-size:10px}@media(max-width:420px){.md-upgrade-cta{align-items:stretch;flex-direction:column}.md-upgrade-cta .md-btn{width:100%}}
