@@ -57,11 +57,26 @@ function attackStateSignature(k, mode, percentage) {
 function stableAttackPlan(k, mode, percentage) {
   const signature=attackStateSignature(k,mode,percentage);
   cur.planCache ||= new Map();
+  cur.tieChoiceCache ||= new Map();
   const key=mode+"|"+signature;
   if(cur.planCache.has(key)) return {plan:cur.planCache.get(key),signature};
-  const plan=P().buildAttackPlan(k,P().s.player,percentage,null,mode);
+  const {s,attackSourcesForTarget,buildAttackPlan}=P();
+  let plan;
+  if(mode==="individual"){
+    const eligible=attackSourcesForTarget(k,s.player);
+    const strongest=Math.max(0,...eligible.map(id=>Math.floor(s.military.get(id)||0)));
+    const tied=eligible.filter(id=>Math.floor(s.military.get(id)||0)===strongest);
+    if(tied.length>1){
+      const tieKey=JSON.stringify([k,s.owners.get(k),Math.floor(s.military.get(k)||0),tied.map(id=>[id,Math.floor(s.military.get(id)||0)])]);
+      let selected=cur.tieChoiceCache.get(tieKey);
+      if(!tied.includes(selected)){selected=tied[Math.floor(Math.random()*tied.length)];cur.tieChoiceCache.set(tieKey,selected);}
+      plan=buildAttackPlan(k,s.player,percentage,[selected],mode);
+      plan.selectedSource=selected;plan.tieBreak=true;plan.tiedSources=tied.slice();
+    }else plan=buildAttackPlan(k,s.player,percentage,null,mode);
+  }else plan=buildAttackPlan(k,s.player,percentage,null,mode);
   cur.planCache.set(key,plan);
-  while(cur.planCache.size>6) cur.planCache.delete(cur.planCache.keys().next().value);
+  while(cur.planCache.size>12) cur.planCache.delete(cur.planCache.keys().next().value);
+  while(cur.tieChoiceCache.size>40) cur.tieChoiceCache.delete(cur.tieChoiceCache.keys().next().value);
   return {plan,signature};
 }
 function calculateDefensiveExposure(plan) {
@@ -76,8 +91,8 @@ function calculateDefensiveExposure(plan) {
   rows.forEach(r=>summary[r.status]++);
   return {rows,summary};
 }
-function calculateAttackEfficiency(plan, exposure) {
-  const losses=plan.wins?plan.defence:plan.total,lossPct=plan.total>0?losses/plan.total*100:100,participants=plan.breakdown.length;
+function calculateAttackEfficiency(plan, exposure, survivors) {
+  const losses=plan.total-Math.max(0,survivors||0),lossPct=plan.total>0?losses/plan.total*100:100,participants=plan.breakdown.length;
   const exposed=exposure.summary.EXPOSED+exposure.summary.CRITICAL+exposure.summary.UNDEFENDED;
   if(!plan.sources.length||!plan.wins) return {level:"INEFFICIENT",reason:!plan.sources.length?"Não há tropas comprometidas suficientes entre "+participants+" município(s) participante(s).":"O ataque com "+participants+" município(s) não supera a defesa; todas as tropas enviadas serão perdidas.",losses,lossPct,participants};
   if(exposed>0||lossPct>50) return {level:"RISKY",reason:exposed>0?"Vitória com "+participants+" município(s), mas "+exposed+" origem(ns) ficam com reservas vulneráveis.":"Vitória com "+participants+" município(s), mas as perdas previstas representam "+Math.round(lossPct)+"% da força comprometida.",losses,lossPct,participants};
@@ -85,14 +100,15 @@ function calculateAttackEfficiency(plan, exposure) {
 }
 function calculateAttackComparison(k, selectedMode, percentage) {
   return ["individual","combined"].map(mode=>{
-    const {plan}=stableAttackPlan(k,mode,percentage),exposure=calculateDefensiveExposure(plan);
-    return {mode,selected:mode===selectedMode,municipalities:plan.breakdown.length,available:plan.available,committed:plan.total,remaining:plan.breakdown.reduce((n,r)=>n+r.remaining,0),result:!plan.sources.length?"INSUFFICIENT TROOPS":plan.wins?"EXPECTED VICTORY":"EXPECTED DEFEAT",survivors:plan.wins?Math.min(P().maxMilitary(k),plan.total-plan.defence):0,exposure};
+    const {plan}=stableAttackPlan(k,mode,percentage),exposure=calculateDefensiveExposure(plan),survivors=plan.wins?Math.min(P().maxMilitary(k),plan.total-plan.defence):0,committed=new Map(plan.breakdown.map(r=>[r.id,r.committed]));
+    const remainingFriendly=plan.eligibleAll.reduce((sum,id)=>sum+Math.max(0,Math.floor(P().s.military.get(id)||0)-(committed.get(id)||0)),0);
+    return {mode,selected:mode===selectedMode,municipalities:plan.breakdown.length,available:plan.available,committed:plan.total,remaining:remainingFriendly,survivors,result:!plan.sources.length?"INSUFFICIENT TROOPS":plan.wins?"EXPECTED VICTORY":"EXPECTED DEFEAT",exposure};
   });
 }
 function calculateAttackIntelligence(k, mode=cur?.attackMode||"individual") {
   const {s,nm,maxMilitary}=P(),percentage=s.attackCommitment,{plan,signature}=stableAttackPlan(k,mode,percentage);
   const access=plan.eligibleAll.slice(),available=plan.available,total=plan.total,defence=plan.defence,can=plan.sources.length>0&&!s.paused;
-  const cap=maxMilitary(k),survivors=plan.wins?Math.min(cap,total-defence):0,exposure=calculateDefensiveExposure(plan),efficiency=calculateAttackEfficiency(plan,exposure);
+  const cap=maxMilitary(k),survivors=plan.wins?Math.min(cap,total-defence):0,exposure=calculateDefensiveExposure(plan),efficiency=calculateAttackEfficiency(plan,exposure,survivors),committedBySource=new Map(plan.breakdown.map(r=>[r.id,r.committed])),remainingFriendly=plan.eligibleAll.reduce((sum,id)=>sum+Math.max(0,Math.floor(s.military.get(id)||0)-(committedBySource.get(id)||0)),0);
   const comparison=calculateAttackComparison(k,mode,percentage),region=regionStats(k),f=s.byId.get(k),completes=plan.wins&&region.mine===region.total-1&&region.members.includes(k);
   let reason="";
   if(s.paused)reason="O jogo está em pausa. Retoma para atacar.";
@@ -101,7 +117,7 @@ function calculateAttackIntelligence(k, mode=cur?.attackMode||"individual") {
   else if(!plan.wins)reason="Ataque possível, mas insuficiente: faltam "+plan.needed+" soldados para superar a defesa. Se confirmares, as tropas comprometidas serão perdidas e os defensores permanecem no município.";
   const exposed=new Map();
   for(const row of plan.breakdown){const foes=[...(s.neighbors.get(row.id)||[])].filter(n=>s.owners.get(n)!==s.player&&n!==k);exposed.set(row.id,foes.length)}
-  return {plan,signature,defence,available,total,can,access,survivors,overflow:plan.wins?Math.max(0,total-defence-cap):0,completes,reason,exposed,cap,name:nm(f),exposure,efficiency,comparison,losses:efficiency.losses};
+  return {plan,signature,defence,available,total,remainingFriendly,can,access,survivors,overflow:plan.wins?Math.max(0,total-defence-cap):0,completes,reason,exposed,cap,name:nm(f),exposure,efficiency,comparison,losses:efficiency.losses};
 }
 function analyse(k, mode = cur?.attackMode || "individual") {
   const intelligence=calculateAttackIntelligence(k,mode);
@@ -268,17 +284,17 @@ function comparisonHTML(comparison, selectedMode) {
 function attackForecastHTML(m) {
   const a=m.a,p=a.plan,rows=p.breakdown.map(r=>'<div class="md-src"><span>'+esc(P().nm(P().s.byId.get(r.id)))+' <small>'+fmt(r.available)+' disponíveis</small></span><b>'+fmt(r.committed)+' enviados · '+fmt(r.remaining)+' ficam</b></div>').join("");
   const result=!p.sources.length?'<div class="md-verdict no"><strong>INSUFFICIENT TROOPS</strong><span>'+esc(a.reason||"Não existem tropas elegíveis para este ataque.")+'</span></div>':p.wins?'<div class="md-verdict ok"><strong>EXPECTED VICTORY</strong><span>'+fmt(a.total)+' tropas contra '+fmt(a.defence)+' de defesa. '+fmt(a.survivors)+' sobreviventes previstos no município conquistado.</span></div>':'<div class="md-verdict no"><strong>EXPECTED DEFEAT</strong><span>'+fmt(a.total)+' contra '+fmt(a.defence)+'. Perderás as '+fmt(a.total)+' tropas comprometidas; a defesa inimiga mantém-se.</span></div>';
-  return '<div class="md-intel-metrics">'+tile("Disponíveis",fmt(a.available),p.breakdown.length+" município(s) participantes")+tile("Comprometidas",fmt(a.total),p.commitment+"% por origem")+tile("Restantes",fmt(p.breakdown.reduce((n,r)=>n+r.remaining,0)),"nas origens")+tile("Defesa necessária",fmt(a.defence+1),"defesa atual: "+fmt(a.defence))+'</div>'+result+
+  return '<div class="md-intel-metrics">'+tile("Disponíveis",fmt(a.available),p.breakdown.length+" município(s) participantes")+tile("Comprometidas",fmt(a.total),p.commitment+"% por origem")+tile("Restantes",fmt(a.remainingFriendly),"em todos os municípios elegíveis")+tile("Defesa inimiga",fmt(a.defence),"mínimo para vencer: "+fmt(a.defence+1))+'</div>'+result+
     '<section class="md-intel-section"><div class="md-intel-heading">FORÇA DE ATAQUE POR MUNICÍPIO</div><div class="md-srcs">'+(rows||'<p class="md-note">Nenhum município elegível.</p>')+'</div></section>'+
     exposureHTML(a.exposure)+efficiencyHTML(a.efficiency)+comparisonHTML(a.comparison,p.mode);
 }
 function attackOnlyModalHTML(m) {
   const a=m.a,plan=a.plan,{s,nm}=P(),confirming=!!cur.confirmStage;
-  const targetName=confirming?'<h3>'+esc(nm(s.byId.get(cur.id)))+'</h3>':'<h3>Pré-visualização tática</h3>';
+  const targetName='<h3>'+esc(nm(s.byId.get(cur.id)))+'</h3><p class="md-attack-subtitle">'+(confirming?"CONFIRMAÇÃO FINAL":"PRÉ-VISUALIZAÇÃO TÁTICA")+'</p>';
   const stale=cur.staleReview?'<p class="md-note warn">As tropas, a propriedade ou a elegibilidade mudaram. A previsão foi atualizada; revê-a e confirma novamente.</p>':"";
   const slider='<div class="md-commitment"><label for="attackCommitmentModal">Compromisso de tropas <strong>'+plan.commitment+'%</strong></label><input id="attackCommitmentModal" type="range" min="10" max="100" step="5" value="'+plan.commitment+'" data-act="commitment" aria-label="Percentagem de tropas a comprometer"><div class="md-range-labels"><span>10%</span><span>100%</span></div></div>';
   if(confirming){
-    const summary='<section class="md-intel-section"><div class="md-intel-heading">RESUMO FINAL</div>'+row("Alvo",esc(nm(s.byId.get(cur.id))) )+row("Modo",plan.mode==="individual"?"Individual · "+esc(nm(s.byId.get(plan.selectedSource)))+(plan.tieBreak?" · desempate aleatório":""):"Combinado · todos os "+plan.eligibleAll.length+" elegíveis")+row("Compromisso",plan.commitment+"% por município")+row("Municípios participantes",plan.breakdown.length)+row("Tropas comprometidas",fmt(plan.total))+row("Tropas restantes",fmt(plan.breakdown.reduce((n,r)=>n+r.remaining,0)))+row(plan.wins?"Sobreviventes previstos":"Perdas previstas",fmt(plan.wins?a.survivors:plan.total))+row("Eficiência",a.efficiency.level,a.efficiency.reason)+row("Exposição",a.exposure.summary.CRITICAL+" críticas · "+a.exposure.summary.UNDEFENDED+" sem defesa","aviso informativo")+'</section>';
+    const summary='<section class="md-intel-section"><div class="md-intel-heading">RESUMO FINAL</div>'+row("Alvo",esc(nm(s.byId.get(cur.id))) )+row("Modo",plan.mode==="individual"?"Individual · "+esc(nm(s.byId.get(plan.selectedSource)))+(plan.tieBreak?" · desempate aleatório":""):"Combinado · todos os "+plan.eligibleAll.length+" elegíveis")+row("Compromisso",plan.commitment+"% por município")+row("Municípios participantes",plan.breakdown.length)+row("Tropas comprometidas",fmt(plan.total))+row("Tropas restantes",fmt(a.remainingFriendly))+row(plan.wins?"Sobreviventes previstos":"Perdas previstas",fmt(plan.wins?a.survivors:plan.total))+row("Eficiência",a.efficiency.level,a.efficiency.reason)+row("Exposição",a.exposure.summary.CRITICAL+" críticas · "+a.exposure.summary.UNDEFENDED+" sem defesa","aviso informativo")+'</section>';
     return '<div class="md-modal-card md-attack-only md-attack-intelligence"><span class="md-kicker">CONFIRMAÇÃO FINAL</span>'+targetName+attackModeSelector(plan)+slider+stale+summary+exposureHTML(a.exposure)+
       '<div class="md-modal-actions"><button type="button" class="md-btn ghost" data-act="back-review">Voltar ao plano</button><button type="button" class="md-btn danger" data-act="do-attack"'+(a.can?'':' disabled')+'>Confirmar ataque</button></div></div>';
   }
