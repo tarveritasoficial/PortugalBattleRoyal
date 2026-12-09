@@ -28,8 +28,8 @@ assert.match(game, /s\.selected=null;s\.inspected=k;buildAttackPlan\(k,s\.player
 assert.match(game, /Painel de ataque aberto\. Escolhe Individual ou Combinado\./, "The command panel must not display enemy statistics");
 assert.match(game, /Escolhe Individual ou Combinado no painel de ataque\./, "Enemy tap feedback must point to the attack-only panel");
 assert.match(game, /function renderAttackTargets\(\)/, "An inspected enemy must render the combined attack panel");
-assert.match(game, /target-confirm-btn/, "The combined attack must have an explicit confirmation action");
-assert.match(game, /ATACAR /, "The panel must clearly identify the combined attack confirmation");
+assert.match(game, /PREPARAR ATAQUE/, "Friendly target buttons must open the attack panel");
+assert.match(game, /Painel de ataque aberto/, "Enemy selection must not show target statistics");
 assert.match(game, /function buildAttackPlan\(to,attacker=s\.player,percentage=s\.attackCommitment,sourceIds=null,mode=s\.attackMode\)/, "Every eligible municipality calculates its own commitment percentage");
 assert.match(game, /PREPARAR ATAQUE/, "Friendly target list must route into the attack-only panel");
 assert.match(game, /function attackSourcesForTarget\(to,attacker=s\.player\)/, "All friendly municipalities with valid access to the target must be considered as attack sources");
@@ -65,6 +65,7 @@ assert.match(game, /function factionRegionStats\(owner\)/, "Faction-wide NUTS II
 const dashboard = await readFile(new URL("../dashboard.js", import.meta.url), "utf8");
 assert.match(dashboard, /attackModeSelector\(plan\)/, "Individual / Combined choices must be rendered in the attack-only panel");
 assert.match(dashboard, /function attackOnlyModalHTML\(m\)/, "Enemy taps must open a dedicated attack-only panel");
+assert.match(dashboard, /data-act="do-attack"/, "The attack-only panel must require explicit attack confirmation");
 assert.match(dashboard, /if \(!mine && cur\.attackOnly\)/, "Enemy inspection must bypass the enemy statistics dashboard");
 assert.doesNotMatch(dashboard, /patch\(root, headHTML\(k, m\) \+ \(mine \? '' : attackModeSelector/, "The enemy municipality dashboard must not render attack-mode choices");
 assert.match(dashboard, /cur\.confirm\?\.type === "attack"/, "Changing attack mode must keep the attack dialog open and recalculate its preview");
