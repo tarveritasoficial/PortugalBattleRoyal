@@ -76,7 +76,7 @@ const chip = (t, cls = "") => '<span class="md-chip ' + cls + '">' + t + '</span
 
 function regenerationBreakdown(k) {
   const {s,regenRate}=P(),rr=regenRate(k),speed=s.speed||1,b=rr.breakdown;
-  const pct=n=>rr.rawTotal?Math.round(n/rr.rawTotal*100):0;
+  const pct=n=>rr.base?Math.round(n/rr.base*100):0;
   return '<div class="md-regen-breakdown">'+
     row("Base municipal","+"+fmtRate(b.base)+"/s","Regeneração base antes dos bónus")+
     row("Conclusão NUTS III",b.region?"+"+fmtRate(b.region)+"/s (+"+pct(b.region)+"%)":"inativo",rr.regionComplete?"A região está totalmente controlada; +1/s em cada município desta região":"Só ativa quando a facção controla todos os municípios desta região")+
