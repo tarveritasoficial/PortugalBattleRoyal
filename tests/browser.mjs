@@ -138,19 +138,46 @@ const tests = {
     assert.deepEqual(errors, []);
   },
   async "an attack conquers a weaker neighbour using local military and shows in both views"() {
-    const { page, errors } = await campaign("1106", undefined, true);
+    const {page,errors}=await campaign("1106",undefined,true);
+    await page.evaluate(()=>{PBR.s.military.set("1106",100);for(const k of PBR.targetsForOwner("1106","1106"))PBR.s.military.set(k,20);PBR.refresh()});
     await page.locator("#openPanelFab").click();
     await page.locator("#attackTargets [data-target]").first().click();
-    assert.match(await page.locator("#attackTargets").textContent(), /PODES ATACAR/);
+    assert.match(await page.locator("#attackTargets").textContent(),/VITÓRIA PREVISTA/);
     await page.locator("#attackTargets [data-combined-attack]:not([disabled])").click();
-    assert.equal(await page.locator("#panelOwned").textContent(), "2");
+    assert.equal(await page.locator("#panelOwned").textContent(),"2");
     await page.locator("#pauseBtn").click();
-    const snapshot = () => page.evaluate(() => ["panelOwned", "factionsStat", "ranking"].map(id => document.getElementById(id).textContent));
-    const before = await snapshot();
-    await page.evaluate(() => { for (const view of ["nuts", "municipality", "nuts"]) document.querySelector(`[data-view="${view}"]`).click(); });
-    assert.deepEqual(await snapshot(), before);
-    assert.equal(await page.locator("#pointsStat").count(), 0, "Global economic points must not appear in the interface");
-    assert.deepEqual(errors, []);
+    const snapshot=()=>page.evaluate(()=>["panelOwned","factionsStat","ranking"].map(id=>document.getElementById(id).textContent));
+    const before=await snapshot();
+    await page.evaluate(()=>{for(const view of ["nuts","municipality","nuts"])document.querySelector('[data-view="'+view+'"]').click()});
+    assert.deepEqual(await snapshot(),before);
+    assert.equal(await page.locator("#pointsStat").count(),0);
+    assert.deepEqual(errors,[]);
+  },
+  async "percentage commitments are calculated per municipality and failed attacks retain defenders"() {
+    const {page,errors}=await campaign("1106",DESKTOP,true);
+    const result=await page.evaluate(async()=>{
+      PBR.s.military.set("1106",100);PBR.s.military.set("1107",70);PBR.mapClick("1107");
+      const p10=PBR.buildAttackPlan("1107","1106",10),p70=PBR.buildAttackPlan("1107","1106",70),p100=PBR.buildAttackPlan("1107","1106",100);
+      PBR.s.military.set("1106",9);const small=PBR.buildAttackPlan("1107","1106",10);
+      const second=[...PBR.s.neighbors.get("1107")].find(k=>k!=="1106"&&PBR.s.owners.get(k)!=="1106");
+      if(second){PBR.s.owners.set(second,"1106");PBR.s.military.set(second,81)}
+      const multi=second?PBR.buildAttackPlan("1107","1106",70):null;
+      if(second)PBR.s.military.set(second,0);
+      PBR.s.military.set("1106",100);
+      const stale=PBR.buildAttackPlan("1107","1106",70);PBR.s.military.set("1106",99);
+      const staleResult=PBR.executeCombinedAttack("1107","1106",stale);
+      PBR.s.military.set("1106",100);
+      const failed=PBR.combinedAttack("1107",70);
+      const afterFailure={source:PBR.s.military.get("1106"),target:PBR.s.military.get("1107"),owner:PBR.s.owners.get("1107")};
+      await new Promise(resolve=>setTimeout(resolve,550));PBR.s.military.set("1106",100);
+      const won=PBR.combinedAttack("1107",75);
+      return{ten:[p10.breakdown[0].committed,p10.breakdown[0].remaining],seventy:[p70.breakdown[0].committed,p70.breakdown[0].remaining],hundred:[p100.breakdown[0].committed,p100.breakdown[0].remaining],small:small.breakdown[0].committed,multi:multi?.breakdown.map(r=>[r.committed,r.remaining]),stale:staleResult.stale,failed:failed===false,afterFailure,won:won===true,finalSource:PBR.s.military.get("1106"),finalOwner:PBR.s.owners.get("1107")};
+    });
+    assert.deepEqual(result.ten,[10,90]);assert.deepEqual(result.seventy,[70,30]);assert.deepEqual(result.hundred,[100,0]);
+    assert.equal(result.small,0);assert.deepEqual(result.multi,[[70,30],[56,25]]);assert.equal(result.stale,true);assert.equal(result.failed,true);
+    assert.deepEqual(result.afterFailure,{source:30,target:70,owner:"1107"});
+    assert.equal(result.won,true);assert.equal(result.finalSource,25);assert.equal(result.finalOwner,"1106");
+    assert.deepEqual(errors,[]);
   },
   async "military strength regenerates without recreating attack buttons"() {
     const { page, errors } = await campaign();
@@ -360,24 +387,23 @@ Object.assign(tests, {
     assert.ok(after.spent >= committed);
     assert.deepEqual(errors, []);
   },
-  async "unavailable attacks explain why and cannot be launched"() {
-    const { page, errors } = await campaign("1106", DESKTOP, true);
-    const attack = page.locator('[data-act="attack"]');
-    await page.evaluate(() => { PBR.s.military.set("1106", 3); PBR.s.military.set("1107", 90); PBR.mapClick("1107"); });
-    assert.ok(await attack.isDisabled());
+  async "under-strength attacks explain their cost and invalid routes remain blocked"() {
+    const {page,errors}=await campaign("1106",DESKTOP,true);
+    const attack=page.locator('[data-act="attack"]');
+    await page.evaluate(()=>{PBR.s.military.set("1106",3);PBR.s.military.set("1107",90);PBR.mapClick("1107")});
+    assert.ok(await attack.isEnabled(),"A player may launch an under-strength attack and accept the loss");
     await page.locator('.md-tab[data-tab="mil"]').click();
-    assert.match(await page.locator(".md-body").textContent(), /faltam \d+ soldados/);
-    assert.match(await page.locator(".md-body").textContent(), /0%/);
-    await page.evaluate(() => PBR.mapClick("0205")); // Beja has no border with Lisboa
+    assert.match(await page.locator(".md-body").textContent(),/faltam \d+ soldados/);
+    assert.match(await page.locator(".md-body").textContent(),/70%/);
+    await page.evaluate(()=>PBR.mapClick("0205"));
     assert.ok(await attack.isDisabled());
-    assert.match(await page.locator(".md-body").textContent(), /fronteira terrestre ou rota marítima/);
-    await page.evaluate(() => { PBR.s.military.set("1106", 99); PBR.mapClick("1107"); });
-    assert.ok(await attack.isEnabled());
-    await page.locator("#pauseBtn").evaluate(b => b.click());
-    await page.waitForFunction(() => document.querySelector('[data-act="attack"]').disabled);
-    assert.match(await page.locator(".md-body").textContent(), /pausa/);
-    assert.equal(await owner(page, "1107"), "1107");
-    assert.deepEqual(errors, []);
+    assert.match(await page.locator(".md-body").textContent(),/fronteira terrestre ou rota marítima/);
+    await page.evaluate(()=>PBR.mapClick("1107"));
+    await page.locator("#pauseBtn").evaluate(b=>b.click());
+    await page.waitForFunction(()=>document.querySelector('[data-act="attack"]').disabled);
+    assert.match(await page.locator(".md-body").textContent(),/pausa/);
+    assert.equal(await owner(page,"1107"),"1107");
+    assert.deepEqual(errors,[]);
   },
   async "upgrading a municipality needs confirmation and updates only that municipality"() {
     const { page, errors } = await campaign("1106", DESKTOP, true);

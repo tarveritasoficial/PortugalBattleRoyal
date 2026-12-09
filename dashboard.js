@@ -49,24 +49,20 @@ function econ(k) {
     transferTo: target, transferIn: since !== undefined && full && !target ? Math.max(0, MILITARY_CAP_WAIT - (s.elapsed - since)) : null};
 }
 function analyse(k) {
-  const {s, nm, canAttackFrom, buildAttackPlan, maxMilitary, regenRate, id} = P();
-  const plan = buildAttackPlan(k, s.player), defence = Math.floor(s.military.get(k) || 0), access = [];
-  for (const f of s.features) { const a = id(f); if (s.owners.get(a) === s.player && canAttackFrom(a, k, s.player)) access.push(a); }
-  const available = plan.available, total = plan.total, can = plan.sources.length > 0 && !s.paused;
-  const cap = maxMilitary(k), survivors = plan.sources.length ? Math.min(cap, total - defence) : 0;
-  const region = regionStats(k), f = s.byId.get(k);
-  const completes = plan.sources.length && region.mine === region.total - 1 && region.members.includes(k);
-  let reason = "", wait = null;
-  if (s.paused) reason = "O jogo está em pausa. Retoma para atacar.";
-  else if (!access.length) reason = "Nenhum município teu tem fronteira terrestre ou rota marítima com este alvo. Conquista um território vizinho primeiro.";
-  else if (!plan.sources.length) {
-    reason = "As forças somadas dos teus " + plural(access.length, "município com acesso", "municípios com acesso") + " são " + available + " e a defesa é " + defence + ". É preciso superar a defesa: faltam " + (defence + 1 - available) + " soldados.";
-    const mineGrowth = access.reduce((n, a) => n + ((s.military.get(a) || 0) < maxMilitary(a) ? regenRate(a).total : 0), 0), theirs = defence < cap ? regenRate(k).total : 0, net = mineGrowth - theirs;
-    if (net > 0) wait = (defence + 1 - available) / (net * s.speed); else reason += " A regeneração inimiga acompanha a tua: não há progresso previsto.";
-  }
-  const exposed = new Map();
-  for (const a of plan.sources) { const foes = [...(s.neighbors.get(a) || [])].filter(n => s.owners.get(n) !== s.player && n !== k); exposed.set(a, foes.length); }
-  return {plan, defence, available, total, can, access, survivors, overflow: plan.sources.length ? Math.max(0, total - defence - cap) : 0, completes, reason, wait, exposed, cap, name: nm(f)};
+  const {s,nm,canAttackFrom,buildAttackPlan,maxMilitary,id}=P(),percentage=s.attackCommitment;
+  const plan=buildAttackPlan(k,s.player,percentage),defence=Math.floor(s.military.get(k)||0),access=[];
+  for(const f of s.features){const a=id(f);if(s.owners.get(a)===s.player&&canAttackFrom(a,k,s.player))access.push(a)}
+  const available=plan.available,total=plan.total,can=plan.sources.length>0&&!s.paused;
+  const cap=maxMilitary(k),survivors=plan.wins?Math.min(cap,total-defence):0;
+  const region=regionStats(k),f=s.byId.get(k),completes=plan.wins&&region.mine===region.total-1&&region.members.includes(k);
+  let reason="";
+  if(s.paused)reason="O jogo está em pausa. Retoma para atacar.";
+  else if(!access.length)reason="Nenhum município teu tem fronteira terrestre ou rota marítima com este alvo. Conquista um território vizinho primeiro.";
+  else if(!plan.sources.length)reason="Com "+percentage+"%, nenhuma origem envia soldados (as tropas de municípios pequenos arredondam para zero). Aumenta a percentagem.";
+  else if(!plan.wins)reason="Ataque possível, mas insuficiente: faltam "+plan.needed+" soldados para superar a defesa. Se confirmares, as tropas comprometidas serão perdidas e os defensores permanecem no município.";
+  const exposed=new Map();
+  for(const row of plan.breakdown){const foes=[...(s.neighbors.get(row.id)||[])].filter(n=>s.owners.get(n)!==s.player&&n!==k);exposed.set(row.id,foes.length)}
+  return{plan,defence,available,total,can,access,survivors,overflow:plan.wins?Math.max(0,total-defence-cap):0,completes,reason,exposed,cap,name:nm(f)};
 }
 
 /* ---------- HTML builders ---------- */
@@ -109,13 +105,13 @@ function tabResumo(k, m) {
       sec("own", "Propriedade", row("Dono", "O teu território") + row("Facção", esc(nm(s.byId.get(owner)))) + row("Municípios teus", counts().get(s.player) || 0, "de 308") + row("Alvos alcançáveis", targets, targets ? "vê-los no separador Militar" : "sem inimigos adjacentes")) +
       '<div class="md-actions"><button type="button" class="md-btn" data-act="tab" data-tab="mil">Gerir tropas →</button><button type="button" class="md-btn ghost" data-act="tab" data-tab="eco">Ver economia →</button></div>';
   }
-  const a = m.a, cnt = counts().get(owner) || 0;
-  const verdict = a.plan.sources.length
-    ? '<div class="md-verdict ok"><strong>PODES ATACAR</strong><span>Vitória certa: ' + fmt(a.total) + ' contra ' + fmt(a.defence) + '. Sobrevivem ' + fmt(a.survivors) + ' soldados no município conquistado.</span></div>'
-    : '<div class="md-verdict no"><strong>NÃO PODES ATACAR AGORA</strong><span>' + esc(a.reason) + '</span></div>';
-  return '<div class="md-tiles">' + tile("Defesa inimiga", fmt(a.defence), "de " + fmt(e.cap)) + tile("Força disponível", fmt(a.available), plural(a.access.length, "município", "municípios") + " com acesso") + tile("A enviar", fmt(a.total), a.plan.sources.length ? plural(a.plan.sources.length, "origem", "origens") : "—") + tile("Resultado", a.plan.sources.length ? "Vitória" : "Sem ataque", "determinístico", a.plan.sources.length ? "good" : "bad") + '</div>' + verdict +
-    sec("intel", "Informação sobre o inimigo", row("Facção", esc(nm(s.byId.get(owner)))) + row("Municípios", cnt, "controlados por esta facção") + row("Na região", m.rs.ownerCount + "/" + m.rs.total, esc(m.rs.name)) + row("Regeneração", "+" + fmt(e.perSec) + "/s", e.rr.bonus ? "com bónus regional" : "sem bónus regional") + note("Neste jogo todas as forças são visíveis: os valores mostrados são exatos, não estimativas.")) +
-    '<div class="md-actions"><button type="button" class="md-btn ghost" data-act="tab" data-tab="mil">Ver plano de ataque →</button></div>';
+  const a=m.a,cnt=counts().get(owner)||0,breakdown=a.plan.breakdown;
+  const slider='<div class="md-commitment"><label for="attackCommitment">Compromisso de ataque <strong>'+a.plan.commitment+'%</strong></label><input id="attackCommitment" type="range" min="10" max="100" step="5" value="'+a.plan.commitment+'" data-act="commitment" aria-label="Percentagem de tropas a comprometer"><div class="md-range-labels"><span>10% · Reserva máxima</span><span>100% · Tudo</span></div></div>';
+  const rows=breakdown.length?'<div class="md-srcs">'+breakdown.map(r=>'<div class="md-src"><span>'+esc(nm(s.byId.get(r.id)))+' <small>'+fmt(r.available)+' disponíveis</small></span><b>'+fmt(r.committed)+' enviados · '+fmt(r.remaining)+' ficam</b></div>').join('')+'</div>':'<p class="md-note">Nenhum município com acesso e tropas disponíveis.</p>';
+  const verdict=a.plan.wins?'<div class="md-verdict ok"><strong>PODES CONQUISTAR</strong><span>'+fmt(a.total)+' contra '+fmt(a.defence)+'. Sobrevivem '+fmt(a.survivors)+' soldados.</span></div>':a.can?'<div class="md-verdict no"><strong>ATAQUE INSUFICIENTE</strong><span>Faltam '+fmt(a.plan.needed)+' soldados. Se confirmares, perdes as tropas enviadas e os defensores mantêm o município.</span></div>':'<div class="md-verdict no"><strong>ATAQUE INDISPONÍVEL</strong><span>'+esc(a.reason)+'</span></div>';
+  return '<div class="md-tiles">'+tile("Defesa inimiga",fmt(a.defence),"de "+fmt(e.cap))+tile("Força disponível",fmt(a.available),plural(a.access.length,"município","municípios")+" com acesso")+tile("A enviar",fmt(a.total),a.plan.commitment+"% por município")+tile("Resultado",a.plan.wins?"Vitória":a.can?"Falha":"Sem ataque","determinístico",a.plan.wins?"good":"bad")+'</div>'+slider+rows+verdict+
+    sec("intel","Informação sobre o inimigo",row("Facção",esc(nm(s.byId.get(owner))))+row("Municípios",cnt,"controlados por esta facção")+row("Na região",m.rs.ownerCount+"/"+m.rs.total,esc(m.rs.name))+row("Regeneração","+"+fmt(e.perSec)+"/s",e.rr.bonus?"com bónus regional":"sem bónus regional")+note("Os valores são exatos e atualizados em tempo real."))+
+    '<div class="md-actions"><button type="button" class="md-btn ghost" data-act="tab" data-tab="mil">Ver plano detalhado →</button></div>';
 }
 
 function tabEco(k, m) {
@@ -128,24 +124,21 @@ function tabEco(k, m) {
 }
 
 function tabMil(k, m) {
-  const {s, nm, targetsForOwner, MILITARY_UPGRADE_COST, MILITARY_CAP_INCREASE, MILITARY_BASE_REGEN} = P(), e = m.e, owner = s.owners.get(k);
-  if (owner === s.player) {
-    const targets = targetsForOwner(k, s.player), canUp = e.mil >= MILITARY_UPGRADE_COST;
-    const list = targets.length ? targets.map(t => { const p = P().buildAttackPlan(t, s.player), d = Math.floor(s.military.get(t) || 0), sea = s.seaLinks.has(k + ">" + t) || s.seaLinks.has(t + ">" + k);
-      return '<button type="button" class="md-target" data-act="goto" data-id="' + esc(t) + '"><span><strong>' + esc(nm(s.byId.get(t))) + '</strong><small>Defesa ' + fmt(d) + ' · ' + (sea ? "por mar" : "por terra") + '</small></span><b class="' + (p.sources.length ? "ok" : "no") + '">' + (p.sources.length ? "PODES ATACAR" : "FORÇA INSUF.") + '</b></button>'; }).join("") : '<p class="md-note">Sem territórios inimigos acessíveis a partir daqui.</p>';
-    return sec("troops", "Tropas", row("Tropas locais", fmt(e.mil)) + row("Defesa", fmt(e.mil), "as tropas locais defendem o município") + row("Força de ataque", fmt(e.mil), "as mesmas tropas contam nos ataques combinados") + note("Não há dois reservatórios: o mesmo valor serve de defesa e de ataque. Num ataque, as tropas dos municípios mobilizados ficam a 0.")) +
-      sec("regen", "Regeneração das tropas", row("Por segundo", "+" + fmt(e.perSec)) + row("Limite máximo", fmt(e.cap)) + note("Regenera +" + MILITARY_BASE_REGEN + "/s (e +1/s com a região completa) até ao limite. Quando está no limite há 60s, transfere a sobra para um vizinho aliado.")) +
-      sec("up", "Melhoria do limite", row("Custo", MILITARY_UPGRADE_COST + " soldados", "sacrificados deste município") + row("Efeito", "+" + MILITARY_CAP_INCREASE + " no limite", "de " + fmt(e.cap) + " para " + fmt(e.cap + MILITARY_CAP_INCREASE)) +
-        '<button type="button" class="md-btn" data-act="upgrade"' + (canUp ? "" : " disabled") + '>' + (canUp ? "Aumentar limite · sacrificar " + MILITARY_UPGRADE_COST : "Faltam " + (MILITARY_UPGRADE_COST - e.mil) + " soldados") + '</button>' + note("Pede sempre confirmação antes de gastar tropas.")) +
-      sec("targets", "Alvos a partir daqui (" + targets.length + ")", '<div class="md-targets">' + list + '</div>');
+  const {s,nm,targetsForOwner,MILITARY_UPGRADE_COST,MILITARY_CAP_INCREASE,MILITARY_BASE_REGEN}=P(),e=m.e,owner=s.owners.get(k);
+  if(owner===s.player){
+    const targets=targetsForOwner(k,s.player),canUp=e.mil>=MILITARY_UPGRADE_COST;
+    const list=targets.length?targets.map(t=>{const p=P().buildAttackPlan(t,s.player),d=Math.floor(s.military.get(t)||0),sea=s.seaLinks.has(k+">"+t)||s.seaLinks.has(t+">"+k);return '<button type="button" class="md-target" data-act="goto" data-id="'+esc(t)+'"><span><strong>'+esc(nm(s.byId.get(t)))+'</strong><small>Defesa '+fmt(d)+' · '+(sea?"por mar":"por terra")+'</small></span><b class="'+(p.wins?"ok":"no")+'">'+(p.wins?"VITÓRIA PREVISTA":"FORÇA INSUF.")+'</b></button>'}).join(""):'<p class="md-note">Sem territórios inimigos acessíveis a partir daqui.</p>';
+    return sec("troops","Tropas",row("Tropas locais",fmt(e.mil))+row("Defesa",fmt(e.mil),"as tropas locais defendem o município")+row("Força de ataque",fmt(e.mil),"as mesmas tropas contam nos ataques") + note("A percentagem mobilizada sai deste município; o restante fica na reserva local."))+
+      sec("regen","Regeneração das tropas",row("Por segundo","+"+fmt(e.perSec))+row("Limite máximo",fmt(e.cap))+note("Regenera até ao limite; ao ficar cheio durante 60s transfere excedente para um vizinho aliado."))+
+      sec("up","Melhoria do limite",row("Custo",MILITARY_UPGRADE_COST+" soldados")+row("Efeito","+"+MILITARY_CAP_INCREASE+" no limite")+'<button type="button" class="md-btn" data-act="upgrade"'+(canUp?"":" disabled")+'>'+(canUp?"Aumentar limite · sacrificar "+MILITARY_UPGRADE_COST:"Faltam "+(MILITARY_UPGRADE_COST-e.mil)+" soldados")+'</button>')+
+      sec("targets","Alvos a partir daqui ("+targets.length+")",'<div class="md-targets">'+list+'</div>');
   }
-  const a = m.a;
-  const src = a.plan.sources.length ? a.plan.sources.map(a2 => '<div class="md-src"><span>' + esc(nm(s.byId.get(a2))) + '</span><b>' + fmt(s.military.get(a2) || 0) + '</b></div>').join("") : '<p class="md-note">Ainda não há uma força suficiente.</p>';
-  return sec("plan", "Plano de ataque", row("Defesa inimiga", fmt(a.defence)) + row("Força disponível", fmt(a.available), plural(a.access.length, "município", "municípios") + " com acesso") + row("Força a enviar", fmt(a.total), "o menor conjunto que supera a defesa") + row("Vantagem", a.plan.sources.length ? "+" + fmt(a.total - a.defence) : "—") + row("Probabilidade de vitória", a.plan.sources.length ? "100%" : "0%", "sem sorte envolvida: ganha quem tiver mais soldados") + (a.can ? "" : '<div class="md-verdict no"><strong>Ataque indisponível</strong><span>' + esc(a.reason) + (a.wait !== null ? " Estimativa: ~" + fmtTime(a.wait) + " se mantiveres o ritmo atual." : "") + '</span></div>')) +
-    sec("src", "Origens mobilizadas (" + a.plan.sources.length + ")", src) +
-    sec("after", "Depois da conquista", row("Sobreviventes na guarnição", fmt(a.survivors)) + (a.overflow ? row("Perdidos por excesso de limite", fmt(a.overflow), "o limite do alvo é " + fmt(a.cap)) : "") + row("Municípios teus", "+1") + (a.completes ? row("Região completa", "+1/s", "bónus em todos os municípios de " + esc(m.rs.name)) : ""));
+  const a=m.a,rows=a.plan.breakdown.length?a.plan.breakdown.map(r=>'<div class="md-src"><span>'+esc(nm(s.byId.get(r.id)))+' · '+fmt(r.available)+' disponíveis</span><b>'+fmt(r.committed)+' enviados / '+fmt(r.remaining)+' ficam</b></div>').join(""):'<p class="md-note">Sem origens elegíveis.</p>';
+  const exposed=a.plan.breakdown.filter(r=>r.remaining===0||r.remaining<=Math.max(2,Math.floor(r.available*.2)));
+  return sec("plan","Plano de ataque",row("Compromisso",a.plan.commitment+"% em cada município")+row("Defesa inimiga",fmt(a.defence))+row("Força disponível",fmt(a.available),plural(a.access.length,"município","municípios")+" com acesso")+row("Força comprometida",fmt(a.total))+row("Força necessária",fmt(a.defence+1))+row("Resultado",a.plan.wins?"Vitória certa":a.can?"Ataque repelido":"Sem força mobilizada","determinístico")+(a.can&&!a.plan.wins?'<div class="md-verdict no"><strong>Faltam '+fmt(a.plan.needed)+' soldados</strong><span>Se confirmares, as tropas enviadas perdem-se; a defesa inimiga fica intacta.</span></div>':""))+
+    sec("src","Mobilização por município ("+a.plan.breakdown.length+")",rows+(exposed.length?note("Atenção: "+exposed.length+" município(s) ficam com pouca ou nenhuma defesa após o compromisso.","warn"):""))+
+    sec("after","Depois da batalha",row("Sobreviventes no alvo",fmt(a.survivors))+row("Tropas que ficam nas origens",fmt(a.plan.breakdown.reduce((n,r)=>n+r.remaining,0)))+(a.overflow?row("Excesso acima da capacidade",fmt(a.overflow),"não pode ser guardado no alvo"):"")+(a.plan.wins?row("Municípios teus","+1"):""));
 }
-
 function tabDef(k, m) {
   const {s, nm, buildAttackPlan, maxMilitary} = P(), e = m.e, owner = s.owners.get(k), mine = owner === s.player;
   const foes = new Set();
@@ -180,24 +173,21 @@ function footHTML(k, m) {
 }
 
 function modalHTML(m) {
-  if (!cur.confirm) return "";
-  const {s, nm, MILITARY_UPGRADE_COST, MILITARY_CAP_INCREASE} = P(), k = cur.id, name = esc(nm(s.byId.get(k)));
-  if (cur.confirm.type === "upgrade") {
-    const e = m.e, ok = e.mil >= MILITARY_UPGRADE_COST && s.owners.get(k) === s.player;
-    return '<div class="md-modal-card"><span class="md-kicker">CONFIRMAR MELHORIA</span><h3>' + name + '</h3>' + row("Soldados sacrificados", MILITARY_UPGRADE_COST) + row("Tropas depois", fmt(Math.max(0, e.mil - MILITARY_UPGRADE_COST))) + row("Limite", fmt(e.cap) + " → " + fmt(e.cap + MILITARY_CAP_INCREASE)) + note("Os soldados sacrificados desaparecem. O benefício é permanente para este município.", "warn") +
-      '<div class="md-modal-actions"><button type="button" class="md-btn ghost" data-act="cancel">Cancelar</button><button type="button" class="md-btn" data-act="do-upgrade"' + (ok ? "" : " disabled") + '>Confirmar</button></div></div>';
+  if(!cur.confirm)return "";
+  const {s,nm,MILITARY_UPGRADE_COST,MILITARY_CAP_INCREASE}=P(),k=cur.id,name=esc(nm(s.byId.get(k)));
+  if(cur.confirm.type==="upgrade"){
+    const e=m.e,ok=e.mil>=MILITARY_UPGRADE_COST&&s.owners.get(k)===s.player;
+    return '<div class="md-modal-card"><span class="md-kicker">CONFIRMAR MELHORIA</span><h3>'+name+'</h3>'+row("Soldados sacrificados",MILITARY_UPGRADE_COST)+row("Tropas depois",fmt(Math.max(0,e.mil-MILITARY_UPGRADE_COST)))+row("Limite",fmt(e.cap)+" → "+fmt(e.cap+MILITARY_CAP_INCREASE))+note("Os soldados sacrificados desaparecem. O benefício é permanente para este município.","warn")+'<div class="md-modal-actions"><button type="button" class="md-btn ghost" data-act="cancel">Cancelar</button><button type="button" class="md-btn" data-act="do-upgrade"'+(ok?"":" disabled")+'>Confirmar</button></div></div>';
   }
-  const a = m.a, src = a.plan.sources.map(x => '<div class="md-src"><span>' + esc(nm(s.byId.get(x))) + '</span><b>' + fmt(s.military.get(x) || 0) + '</b></div>').join("");
-  const exposedN = [...a.exposed.values()].filter(n => n > 0).length;
-  return '<div class="md-modal-card"><span class="md-kicker">CONFIRMAR ATAQUE</span><h3>' + name + '</h3>' +
-    row("1 · Tropas comprometidas", fmt(a.total), plural(a.plan.sources.length, "município de origem", "municípios de origem")) + '<div class="md-srcs">' + src + '</div>' +
-    row("2 · Força de ataque disponível", fmt(a.available), "soma de todos os municípios com acesso") +
-    row("3 · Defesa inimiga", fmt(a.defence), "valor exato, em tempo real") +
-    row("4 · Resultado esperado", a.plan.sources.length ? "Vitória" : "Falha", a.plan.sources.length ? "Probabilidade 100%: o combate não tem aleatoriedade" : "O ataque não é permitido") +
-    row("5 · Consequências", "Origens a 0", "todas as tropas comprometidas são gastas" + (exposedN ? "; " + plural(exposedN, "origem fica", "origens ficam") + " ao lado de territórios inimigos" : "")) +
-    row("6 · Recompensa", "+1 município", "guarnição de " + fmt(a.survivors) + (a.overflow ? " (" + fmt(a.overflow) + " perdidos pelo limite)" : "") + (a.completes ? " · completa a região" : "")) +
-    (a.can ? "" : '<div class="md-verdict no"><strong>Já não é possível</strong><span>' + esc(a.reason) + '</span></div>') +
-    '<div class="md-modal-actions"><button type="button" class="md-btn ghost" data-act="cancel">Cancelar</button><button type="button" class="md-btn danger" data-act="do-attack"' + (a.can ? "" : " disabled") + '>Atacar agora</button></div></div>';
+  const a=m.a,rows=a.plan.breakdown.map(r=>'<div class="md-src"><span>'+esc(nm(s.byId.get(r.id)))+' · '+fmt(r.available)+' disponíveis</span><b>'+fmt(r.committed)+' enviados / '+fmt(r.remaining)+' ficam</b></div>').join("");
+  const exposed=a.plan.breakdown.filter(r=>r.remaining===0||r.remaining<=Math.max(2,Math.floor(r.available*.2)));
+  const warning=exposed.length?note("Atenção: "+exposed.length+" origem(ns) ficam com pouca ou nenhuma defesa.","warn"):"";
+  const result=a.plan.wins?"Vitória determinística · "+fmt(a.total-a.defence)+" sobreviventes antes do limite.":"Ataque repelido · faltam "+fmt(a.plan.needed)+" soldados; os defensores mantêm o município.";
+  return '<div class="md-modal-card"><span class="md-kicker">CONFIRMAR ATAQUE</span><h3>'+name+'</h3>'+
+    '<div class="md-commitment"><label for="attackCommitmentModal">Compromisso por município <strong>'+a.plan.commitment+'%</strong></label><input id="attackCommitmentModal" type="range" min="10" max="100" step="5" value="'+a.plan.commitment+'" data-act="commitment" aria-label="Percentagem de tropas a comprometer"><div class="md-range-labels"><span>10%</span><span>100%</span></div></div>'+
+    row("Força disponível",fmt(a.available),plural(a.access.length,"município com acesso","municípios com acesso"))+row("Força comprometida",fmt(a.total),a.plan.commitment+"% calculados separadamente em cada município")+
+    '<div class="md-srcs">'+rows+'</div>'+row("Defesa inimiga",fmt(a.defence),"proprietário: "+esc(nm(s.byId.get(s.owners.get(k)))))+row("Resultado esperado",a.plan.wins?"Conquista":"Ataque repelido",result)+warning+
+    '<div class="md-modal-actions"><button type="button" class="md-btn ghost" data-act="cancel">Cancelar</button><button type="button" class="md-btn danger" data-act="do-attack"'+(a.can?"":" disabled")+'>Confirmar ataque</button></div></div>';
 }
 
 /* ---------- DOM patching: keeps buttons alive between ticks and lets the bars animate ---------- */
@@ -271,9 +261,9 @@ function act(el) {
     return;
   }
   if (a === "do-attack") {
-    if (Date.now() - cur.confirm.at < 350) return; // ignore a double tap carried over from the ATTACK button
-    const k = cur.id; cur.confirm = null;
-    s.inspected = k; P().combinedAttack(k); render();
+    if (!cur.confirm || Date.now() - cur.confirm.at < 350) return;
+    const k=cur.id,commitment=s.attackCommitment;cur.confirm=null;
+    s.inspected=k;P().combinedAttack(k,commitment);render();return;
   }
 }
 
@@ -284,9 +274,11 @@ function init() {
   modal = document.createElement("div");
   modal.id = "muniDashModal"; modal.className = "md-modal hidden"; modal.innerHTML = "<div></div>";
   document.body.appendChild(modal);
-  const handle = e => { const el = e.target.closest("[data-act]"); if (el && !el.disabled) act(el); };
-  root.addEventListener("click", handle);
-  modal.addEventListener("click", e => { if (e.target === modal) { cur.confirm = null; render(); } else handle(e); });
+  const handle=e=>{const el=e.target.closest("[data-act]");if(el&&!el.disabled)act(el)};
+  const handleInput=e=>{const el=e.target.closest('[data-act="commitment"]');if(!el||!cur)return;P().setAttackCommitment(Number(el.value))};
+  root.addEventListener("click",handle);root.addEventListener("input",handleInput);
+  modal.addEventListener("click",e=>{if(e.target===modal){cur.confirm=null;render()}else handle(e)});
+  modal.addEventListener("input",handleInput);
   // Keep taps on the panel from reaching the map underneath.
   for (const el of [root, modal]) for (const t of ["pointerdown", "touchstart", "wheel", "dblclick"]) el.addEventListener(t, e => e.stopPropagation(), {passive: true});
   document.addEventListener("pbr:inspect", e => show(e.detail.id));

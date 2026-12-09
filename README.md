@@ -6,15 +6,16 @@ Jogo de estratégia em tempo real baseado nos 308 municípios de Portugal.
 1. Escolhe um município no mapa para ser a tua facção.
 2. Toca num município teu para consultar força militar, limite e regeneração.
 3. Toca num município inimigo para ver a defesa e a força aliada disponível.
-4. Se houver força suficiente, o jogo seleciona automaticamente o menor conjunto de municípios aliados necessário. Confirma com um único botão; esses soldados são enviados em conjunto.
-5. Se a força não chegar, espera pela regeneração ou conquista territórios mais próximos.
-6. A IA também junta forças de municípios vizinhos, escolhe alvos e expande automaticamente. Vence a facção que controlar os 308 municípios.
+4. Ao selecionar um alvo, ajusta a percentagem de compromisso (10–100%, passos de 5%; começa em 70%). O cálculo é feito separadamente em cada município: `Math.floor(tropasLocais * percentagem / 100)`.
+5. O painel mostra, por origem, tropas disponíveis, enviadas e a reserva que fica a defender o município. Confirma apenas depois de rever o resultado.
+6. Se a força enviada superar a defesa, conquistas o município e os sobreviventes passam para a nova guarnição. Se for igual ou inferior, o ataque é repelido: perdes as tropas enviadas e os defensores mantêm o município.
+7. A IA usa o mesmo cálculo: agressiva (90–100%), equilibrada (percentagem mínima para vencer) ou defensiva (não compromete mais de 40%, preservando pelo menos 60% em cada origem). A prioridade de completar regiões NUTS III mantém-se.
 
 ## Painel do município
 Tocar (ou clicar) em qualquer município, teu ou inimigo, abre um painel com cinco separadores: **Resumo**, **Economia**, **Militar**, **Defesa** e **Região**. Todos os números vêm diretamente do motor do jogo (`window.PBR`, definido em `game.js`); `dashboard.js` só apresenta e pede ações ao motor.
 
 - **Pontos = tropas.** Cada município tem um único valor de tropas (limite 100) que serve de defesa *e* de força de ataque. Regenera +1/s, mais +1/s quando o dono controla toda a região NUTS III. A barra animada mostra o valor atual, o limite, a regeneração por segundo/minuto, o tempo até ao limite e a origem de cada bónus. Não existem bónus globais.
-- **Ataques.** O combate é determinístico: ganha quem tiver mais soldados, por isso a probabilidade é 100% ou 0%. O botão ATACAR abre sempre uma confirmação com tropas comprometidas, força disponível, defesa, resultado, consequências e recompensa. Se não for possível atacar, o painel diz porquê (pausa, sem fronteira/rota marítima, ou quantos soldados faltam).
+- **Ataques.** A percentagem é aplicada separadamente a cada município elegível e arredondada para baixo. As reservas permanecem no território de origem. O combate é determinístico: só há conquista se a força comprometida for estritamente superior à defesa. Um ataque insuficiente pode ser confirmado, mas perde as tropas comprometidas; os defensores permanecem intactos. A confirmação volta a validar propriedade, tropas e acesso antes de gastar qualquer unidade.
 - **Melhoria do limite.** Sacrifica 80 soldados do município para +1 no limite; pede confirmação.
 - **Mapa.** O município selecionado ganha um contorno dourado; passar o rato mostra tropas, limite e regeneração. Fechar o painel não mexe no mapa.
 

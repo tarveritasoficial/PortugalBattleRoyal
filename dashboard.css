@@ -69,6 +69,15 @@
 .md-attack{width:100%;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid #ff9aa0;border-radius:12px;background:linear-gradient(135deg,#d9505a,#9d2f3c);color:#fff;font-weight:900;letter-spacing:1.6px;font-size:13px;cursor:pointer;box-shadow:0 5px 18px #9d2f3c66,inset 0 1px #fff5}
 .md-attack span{display:flex;align-items:center;gap:7px}.md-attack small{font-weight:600;letter-spacing:.2px;font-size:10.5px;opacity:.95}
 .md-attack:disabled{background:linear-gradient(135deg,#34465f,#24344a);border-color:#4b6580;box-shadow:none}
+/* Percentage-based local troop commitment */
+.md-commitment{margin:12px 0;padding:11px 12px;border:1px solid #536a84;border-radius:11px;background:#ffffff09}
+.md-commitment label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#dce7f4;font-weight:700}
+.md-commitment label strong{color:var(--gold);font-size:17px;font-variant-numeric:tabular-nums}
+.md-commitment input[type=range]{width:100%;margin:12px 0 4px;accent-color:var(--gold);min-height:28px;touch-action:pan-y}
+.md-range-labels{display:flex;justify-content:space-between;color:var(--mut);font-size:9px}
+.md-src small{display:block;color:var(--mut);font-size:9px;font-weight:500}.md-src b{font-size:10px;text-align:right}.md-src{gap:10px;align-items:center}
+.md-modal-card{width:min(520px,100%);max-height:92dvh}
+@media(max-width:850px){.md-modal{padding:10px;align-items:end}.md-modal-card{max-height:88dvh;padding:14px}.md-commitment input[type=range]{min-height:36px}}
 /* confirmation modal */
 .md-modal{position:fixed;z-index:960;inset:0;background:#050a12d9;display:grid;place-items:center;padding:14px}.md-modal.hidden{display:none}
 .md-modal-card{width:min(420px,100%);max-height:92dvh;overflow:auto;background:linear-gradient(160deg,#1c2f47,#0e1929);border:1px solid #71859b;border-top:2px solid var(--gold);border-radius:16px;padding:16px;color:#edf3fb;font-size:12px;box-shadow:0 20px 70px #000c;animation:md-in .2s ease-out}
