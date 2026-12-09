@@ -201,7 +201,7 @@ const tests = {
     assert.equal(result.individualSources, 1);
     assert.deepEqual(errors, []);
   },
-  async "player chooses attack mode inside the attack dialog and combined commits every eligible source"() {
+  async "enemy tap opens attack-only panel and combined mode commits every eligible source"() {
     const { page, errors } = await campaign("1106", DESKTOP, true);
     const expected = await page.evaluate(() => {
       const s=PBR.s,target="1107";
@@ -218,11 +218,13 @@ const tests = {
     assert.equal(await page.locator('#muniDash .md-tiles').count(),1,"enemy tap may show only the player's attack mobilisation preview");
     const panelText=await attackPanel.textContent();
     assert.doesNotMatch(panelText,/Defesa inimiga|Proprietário|Região:|Regeneração|municípios controlados/i);
-    const individual=attackPanel.locator('[data-act="attack-mode"][data-mode="individual"]');
-    const combined=attackPanel.locator('[data-act="attack-mode"][data-mode="combined"]');
-    assert.equal(await individual.getAttribute("aria-pressed"),"true");
-    await combined.click();
-    assert.equal(await combined.getAttribute("aria-pressed"),"true","mode selection must work immediately on enemy tap");
+    const panelIndividual=attackPanel.locator('[data-act="attack-mode"][data-mode="individual"]');
+    const panelCombined=attackPanel.locator('[data-act="attack-mode"][data-mode="combined"]');
+    assert.equal(await panelIndividual.getAttribute("aria-pressed"),"true");
+    await panelCombined.click();
+    assert.equal(await panelCombined.getAttribute("aria-pressed"),"true","mode selection must work immediately on enemy tap");
+    await panelIndividual.click();
+    assert.equal(await panelIndividual.getAttribute("aria-pressed"),"true");
     await attackPanel.locator('[data-act="attack"]').click();
     const dialog=page.locator('#muniDashModal:not(.hidden) .md-modal-card');
     await dialog.waitFor();
