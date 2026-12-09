@@ -10,6 +10,14 @@ Jogo de estratégia em tempo real baseado nos 308 municípios de Portugal.
 5. Se a força não chegar, espera pela regeneração ou conquista territórios mais próximos.
 6. A IA também junta forças de municípios vizinhos, escolhe alvos e expande automaticamente. Vence a facção que controlar os 308 municípios.
 
+## Painel do município
+Tocar (ou clicar) em qualquer município, teu ou inimigo, abre um painel com cinco separadores: **Resumo**, **Economia**, **Militar**, **Defesa** e **Região**. Todos os números vêm diretamente do motor do jogo (`window.PBR`, definido em `game.js`); `dashboard.js` só apresenta e pede ações ao motor.
+
+- **Pontos = tropas.** Cada município tem um único valor de tropas (limite 100) que serve de defesa *e* de força de ataque. Regenera +1/s, mais +1/s quando o dono controla toda a região NUTS III. A barra animada mostra o valor atual, o limite, a regeneração por segundo/minuto, o tempo até ao limite e a origem de cada bónus. Não existem bónus globais.
+- **Ataques.** O combate é determinístico: ganha quem tiver mais soldados, por isso a probabilidade é 100% ou 0%. O botão ATACAR abre sempre uma confirmação com tropas comprometidas, força disponível, defesa, resultado, consequências e recompensa. Se não for possível atacar, o painel diz porquê (pausa, sem fronteira/rota marítima, ou quantos soldados faltam).
+- **Melhoria do limite.** Sacrifica 80 soldados do município para +1 no limite; pede confirmação.
+- **Mapa.** O município selecionado ganha um contorno dourado; passar o rato mostra tropas, limite e regeneração. Fechar o painel não mexe no mapa.
+
 ## Rotas marítimas
 Definidas em `data/sea-routes.json` e válidas nos dois sentidos, para o jogador e para o computador:
 - Continente: Portimão – Funchal e Lisboa – Ponta Delgada.
@@ -41,4 +49,5 @@ Aplicação estática HTML/CSS/JavaScript, sem processo de build. Pode ser publi
 ```
 node tests/validate-map.mjs && node tests/validate-adjacency.mjs && node tests/validate-ui.mjs
 npm install --no-save playwright && node tests/browser.mjs
+ONLY=dashboard node tests/browser.mjs   # só os testes cujo nome contém "dashboard"
 ```
