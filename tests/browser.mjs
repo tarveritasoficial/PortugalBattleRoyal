@@ -752,7 +752,7 @@ Object.assign(tests, {
     const {page,errors}=await campaign("1106",DESKTOP,true);
     const result=await page.evaluate(()=>{
       const player=PBR.s.player,all=[...PBR.s.byId.keys()];
-      const region=[...PBR.s.regionMembers].find(([name,members])=>name!==PBR.reg(PBR.s.byId.get(player))&&members.length>0);
+      const region=[...PBR.s.regionMembers].find(([name,members])=>name!==PBR.reg(PBR.s.byId.get(player))&&members.length>0&&members.length<=24);
       const members=region[1],selected=[player,...members,...all.filter(k=>k!==player&&!members.includes(k))].slice(0,25),owned=new Set(selected);
       all.forEach(k=>{PBR.s.owners.set(k,owned.has(k)?player:k);PBR.s.military.set(k,0)});
       const rr=PBR.regenRate(members[0]);
@@ -770,17 +770,17 @@ Object.assign(tests, {
     const result=await page.evaluate(()=>{
       const from=PBR.s.player,to=[...(PBR.s.neighbors.get(from)||[])][0];
       PBR.s.owners.set(to,from);PBR.s.militaryCaps.set(from,100);PBR.s.militaryCaps.set(to,100);
-      PBR.s.military.set(from,100);PBR.s.military.set(to,0);PBR.s.elapsed=59;
+      PBR.s.military.set(from,100);PBR.s.military.set(to,99);PBR.s.elapsed=59;
       PBR.s.militaryCapSince.set(from,0);PBR.s.militaryTransferTarget.set(from,to);
       PBR.updateMilitaryTransfers();
       const before=[PBR.s.military.get(from),PBR.s.military.get(to)];
       PBR.s.elapsed=60;PBR.updateMilitaryTransfers();
       return {before,from:PBR.s.military.get(from),to:PBR.s.military.get(to),sent:PBR.s.transferred.get(from),received:PBR.s.received.get(to),adjacent:PBR.s.neighbors.get(from).has(to)};
     });
-    assert.deepEqual(result.before,[100,0],"no transfer occurs before 60 seconds");
+    assert.deepEqual(result.before,[100,99],"no transfer occurs before 60 seconds");
     assert.equal(result.adjacent,true);
-    assert.deepEqual([result.from,result.to,result.sent,result.received],[99,1,1,1]);
-    assert.equal(result.from+result.to,100,"transfers must conserve troops and never duplicate them");
+    assert.deepEqual([result.from,result.to,result.sent,result.received],[99,100,1,1]);
+    assert.equal(result.from+result.to,199,"transfers must conserve troops and never duplicate them");
     assert.deepEqual(errors,[]);
   },
   async "closing the attack-only panel keeps the map where it was"() {
