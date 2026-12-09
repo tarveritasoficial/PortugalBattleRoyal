@@ -44,7 +44,7 @@ const persist = () => {
     localStorage.setItem("pbr:diplomacy:v1",JSON.stringify({
       version:1, player:game()?.player, elapsed:elapsed(),
       relations:[...state.relations], treaties:[...state.treaties], proposals:state.proposals.slice(-100),
-      wars:[...state.wars], history:state.history.slice(-100), cooldowns:[...state.cooldowns], brokenTreaties:[...state.brokenTreaties], lastAiAt:state.lastAiAt, serial:state.serial, serial:state.serial
+      wars:[...state.wars], history:state.history.slice(-100), cooldowns:[...state.cooldowns], brokenTreaties:[...state.brokenTreaties], lastAiAt:state.lastAiAt, serial:state.serial
     }));
     window.PBR?.saveGame?.();
   } catch(error) { console.warn("Diplomacy state could not be persisted",error); }
@@ -79,7 +79,7 @@ const commonEnemy = (a,b) => {
 const hasPending = (a,b,type) => state.proposals.some(p=>p.status==="pending"&&pairKey(p.sender,p.recipient)===pairKey(a,b)&&(!type||p.type===type));
 const createProposal = (sender,recipient,type) => {
   if(!TYPES[type]||sender===recipient||treaty(sender,recipient)||hasPending(sender,recipient))return null;
-  if(type==="peace"&&!atWar(sender,recipient))return null;
+  if((type==="peace")!==atWar(sender,recipient))return null;
   const p={id:"dip-"+(++state.serial),sender,recipient,type,createdAt:elapsed(),expiresAt:elapsed()+CONFIG.proposalLifetime,status:"pending"};
   state.proposals.push(p);if(state.proposals.length>500)state.proposals.splice(0,state.proposals.length-500);record("proposal-sent",{proposalId:p.id,sender,recipient,type});
   return p;
@@ -112,6 +112,9 @@ const cancelProposal = (proposalId,byFaction=game()?.player) => {
 const respond = (proposalId,accept,byPlayer=false) => {
   const p=state.proposals.find(item=>item.id===proposalId&&item.status==="pending");
   if(!p)return false;
+  // The situation may have changed since the proposal was sent (war, elimination, expiry).
+  const alive=factions();
+  if(!alive.includes(p.sender)||!alive.includes(p.recipient)||(accept&&(p.type==="peace")!==atWar(p.sender,p.recipient))){p.status="expired";persist();if(byPlayer)notify("Esta proposta já não é válida.");render();return false}
   p.status=accept?"accepted":"rejected";p.respondedAt=elapsed();
   if(accept)applyTreaty(p.sender,p.recipient,p.type);
   else {adjust(p.sender,p.recipient,CONFIG.modifiers.reject);record("proposal-rejected",{proposalId:p.id,sender:p.sender,recipient:p.recipient,type:p.type});}
@@ -124,7 +127,10 @@ const propose = (recipient,type) => {
   if(!s?.running||!sender||!factions().includes(recipient)||recipient===sender){notify("Não é possível negociar com esta facção.");return false}
   if(treaty(sender,recipient)){notify("Já existe um acordo ativo com esta facção.");return false}
   if(type==="peace"&&!atWar(sender,recipient)){notify("Não existe uma guerra ativa com esta facção.");return false}
+  if(type!=="peace"&&atWar(sender,recipient)){notify("Em guerra só podes propor um tratado de paz.");return false}
   if(hasPending(sender,recipient)){notify("Já existe uma proposta pendente.");return false}
+  const wait=Math.ceil((state.cooldowns.get(pairKey(sender,recipient))||0)-elapsed());
+  if(wait>0&&state.proposals.some(p=>p.status==="rejected"&&p.sender===sender&&p.recipient===recipient&&p.type===type)){notify("Aguarda "+wait+"s antes de repetir a proposta.");return false}
   const p=createProposal(sender,recipient,type);if(!p)return false;
   const cooldownKey=pairKey(sender,recipient);state.cooldowns.set(cooldownKey,elapsed()+CONFIG.proposalCooldown);
   if(recipient===s.player)return false;
@@ -150,10 +156,23 @@ const noteAttack = (attacker,defender) => {
     for(const other of factions())if(other!==attacker&&other!==defender)state.relations.set(pairKey(attacker,other),clamp(relation(attacker,other)-2));
     persist();record("third-party-reaction",{breaker:attacker,target:defender});
   }
-  if(!state.wars.has(key)){state.wars.add(key);adjust(attacker,defender,CONFIG.modifiers.declareWar);record("war-started",{attacker,defender});notifyDiplomacyChange();}
+  if(!state.wars.has(key)){for(const p of state.proposals)if(p.status==="pending"&&p.type!=="peace"&&pairKey(p.sender,p.recipient)===key)p.status="cancelled";state.wars.add(key);if(defender===game()?.player)notify(name(attacker)+" declarou-te guerra.");adjust(attacker,defender,CONFIG.modifiers.declareWar);record("war-started",{attacker,defender});notifyDiplomacyChange();}
+};
+// Factions without territory can no longer hold wars, treaties or proposals.
+const prune = () => {
+  if(!game()?.owners?.size)return false;
+  const alive=new Set(factions()),gone=key=>key.split("::").some(id=>!alive.has(id));
+  let changed=false;
+  for(const map of [state.relations,state.treaties,state.cooldowns,state.brokenTreaties])for(const key of map.keys())if(gone(key)){map.delete(key);changed=true;}
+  for(const key of state.wars)if(gone(key)){state.wars.delete(key);changed=true;}
+  const kept=state.proposals.filter(p=>alive.has(p.sender)&&alive.has(p.recipient));
+  if(kept.length!==state.proposals.length){state.proposals=kept;changed=true;}
+  // Older saves could hold a war and a pact at the same time: the pact wins, it already blocks attacks.
+  for(const [key,t] of state.treaties)if(t.type!=="peace"&&state.wars.delete(key))changed=true;
+  return changed;
 };
 const expire = () => {
-  let changed=false,now=elapsed();
+  let changed=prune(),now=elapsed();
   for(const [key,t] of state.treaties){
     if(t.type==="alliance"&&now-(t.lastBonusAt??t.createdAt)>=60){t.lastBonusAt=now;adjust(t.a,t.b,CONFIG.modifiers.successfulAlliance);record("alliance-maintained",{a:t.a,b:t.b});}
     if(now>=t.expiresAt){state.treaties.delete(key);if(t.type==="peace")state.wars.add(key);record("treaty-expired",{a:t.a,b:t.b,type:t.type});if(t.a===game()?.player||t.b===game()?.player)notify(t.type==="peace"?"Tratado de paz expirou. A guerra recomeçou entre "+name(t.a)+" e "+name(t.b)+".":TYPES[t.type]+" expirou entre "+name(t.a)+" e "+name(t.b)+".");changed=true;}
@@ -267,6 +286,8 @@ const detailsHTML = id => {
     (t?'<div class="dip-active"><strong>'+esc(TYPES[t.type])+'</strong><span>Termina em '+Math.max(0,Math.ceil(t.expiresAt-elapsed()))+'s de jogo</span></div>':"")+
     '<div class="dip-actions">'+actions+'</div></div>';
 };
+const lastMarkup = new Map();
+const setMarkup = (id,html) => { const el=$(id); if(lastMarkup.get(el)!==html){lastMarkup.set(el,html);el.innerHTML=html;} };
 const render = () => {
   const s=game(),root=$("diplomacyPanel");if(!root||!s?.running)return;
   const counts=getDiplomaticCounts(),ids=filterFactionsByDiplomaticStatus(state.filter,state.search);
@@ -275,10 +296,10 @@ const render = () => {
   for(const key of ["war","peace","nap","alliance"]){$("dipCount-"+key).textContent=counts[key];$("dipCount-"+key+"-tab").textContent=counts[key];}
   root.querySelectorAll("[data-dip-filter]").forEach(button=>{const active=button.dataset.dipFilter===state.filter;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
   const search=$("dipFactionSearch");if(search&&search.value!==state.search)search.value=state.search;
-  $("dipFactionList").innerHTML=ids.length?ids.map(factionRow).join(""):'<p class="dip-empty">Nenhuma facção corresponde a este filtro.</p>';
-  $("dipFactionDetails").innerHTML=state.selected?detailsHTML(state.selected):'<p class="dip-muted">Não existem outras facções.</p>';
+  setMarkup("dipFactionList",ids.length?ids.map(factionRow).join(""):'<p class="dip-empty">Nenhuma facção corresponde a este filtro.</p>');
+  setMarkup("dipFactionDetails",state.selected?detailsHTML(state.selected):'<p class="dip-muted">Não existem outras facções.</p>');
   $("dipPendingCount").textContent=activeProposalsForPlayer().filter(p=>p.recipient===s.player).length;
-  $("dipHistory").innerHTML=state.history.slice(-8).reverse().map(item=>'<li>'+esc(item.event.replace(/-/g," "))+' · '+Math.floor(item.at)+'s</li>').join("")||'<li>Sem eventos diplomáticos.</li>';
+  setMarkup("dipHistory",state.history.slice(-8).reverse().map(item=>'<li>'+esc(item.event.replace(/-/g," "))+' · '+Math.floor(item.at)+'s</li>').join("")||'<li>Sem eventos diplomáticos.</li>');
   root.classList.toggle("hidden",!root.classList.contains("open"));
 };
 const open = () => {const root=$("diplomacyPanel");if(!root)return;root.classList.add("open");root.classList.remove("hidden");render();$("dipOpenBtn")?.classList.add("active");};
@@ -322,7 +343,7 @@ document.addEventListener("pbr:inspect",event=>{if(game()?.running&&game()?.mapM
 document.addEventListener("pbr:diplomacy-change",()=>{if(game()?.running&&$("diplomacyPanel")?.classList.contains("open"))render();if(game()?.mapMode==="diplomatic"&&game()?.inspected)inspectTerritory(game().inspected);});
 document.addEventListener("pbr:map-mode",event=>{if(event.detail?.mode==="diplomatic"&&game()?.inspected)inspectTerritory(game().inspected);else closeTerritoryInfo();});
 document.addEventListener("pbr:reset",()=>{close();document.body.classList.remove("diplomacy-active");state.initialized=false;state.relations.clear();state.treaties.clear();state.proposals=[];state.wars.clear();state.history=[];state.cooldowns.clear();state.brokenTreaties.clear();try{localStorage.removeItem("pbr:diplomacy:v1")}catch{};});
-const api={config:CONFIG,initialize,relation,category,treaty,atWar,canAttack,propose,respond,cancelProposal,breakTreaty,noteAttack,expire,aiCycle,getDiplomaticStatus,getDiplomaticCounts,filterFactionsByDiplomaticStatus,getDiplomaticMapColor,inspectTerritory,closeTerritoryInfo,exportState:()=>JSON.stringify({relations:[...state.relations],treaties:[...state.treaties],proposals:state.proposals,wars:[...state.wars],history:state.history,cooldowns:[...state.cooldowns],brokenTreaties:[...state.brokenTreaties],lastAiAt:state.lastAiAt,serial:state.serial}),importState:data=>{try{const x=typeof data==="string"?JSON.parse(data):data;if(!x||!Array.isArray(x.relations)||!Array.isArray(x.treaties))return false;state.relations=new Map(x.relations);state.treaties=new Map(x.treaties);state.proposals=Array.isArray(x.proposals)?x.proposals:[];state.wars=new Set(x.wars||[]);state.history=Array.isArray(x.history)?x.history:[];state.cooldowns=new Map(x.cooldowns||[]);state.brokenTreaties=new Map(x.brokenTreaties||[]);state.lastAiAt=Number(x.lastAiAt)||elapsed();state.serial=Number(x.serial)||state.proposals.length;render();return true}catch{return false}},render,open,close};
+const api={config:CONFIG,initialize,relation,category,treaty,atWar,canAttack,propose,respond,cancelProposal,breakTreaty,noteAttack,expire,aiCycle,getDiplomaticStatus,getDiplomaticCounts,filterFactionsByDiplomaticStatus,getDiplomaticMapColor,inspectTerritory,closeTerritoryInfo,exportState:()=>JSON.stringify({relations:[...state.relations],treaties:[...state.treaties],proposals:state.proposals,wars:[...state.wars],history:state.history,cooldowns:[...state.cooldowns],brokenTreaties:[...state.brokenTreaties],lastAiAt:state.lastAiAt,serial:state.serial}),importState:data=>{try{const x=typeof data==="string"?JSON.parse(data):data;if(!x||!Array.isArray(x.relations)||!Array.isArray(x.treaties))return false;state.relations=new Map(x.relations);state.treaties=new Map(x.treaties);state.proposals=Array.isArray(x.proposals)?x.proposals:[];state.wars=new Set(x.wars||[]);state.history=Array.isArray(x.history)?x.history:[];state.cooldowns=new Map(x.cooldowns||[]);state.brokenTreaties=new Map(x.brokenTreaties||[]);state.lastAiAt=Number(x.lastAiAt)||elapsed();state.serial=Number(x.serial)||state.proposals.length;prune();render();return true}catch{return false}},render,open,close};
 mount();
 window.PBR.diplomacy=api;
 window.PBR.diplomacyCanAttack=canAttack;
