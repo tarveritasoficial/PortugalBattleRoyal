@@ -249,7 +249,7 @@ const handle = event => {
   if(action==="break")breakTreaty(player,id,true);
 };
 const mount = () => {
-  const top=$(".topbar"),dock=$(".mobile-bottom-dock");
+  const top=document.querySelector(".topbar"),dock=document.querySelector(".mobile-bottom-dock");
   if(top&&!$("dipOpenBtn")){const b=document.createElement("button");b.id="dipOpenBtn";b.type="button";b.className="diplomacy-open-btn";b.textContent="Diplomacia";b.addEventListener("click",open);top.appendChild(b);}
   if(dock&&!$("dockDiplomacy")){const b=document.createElement("button");b.id="dockDiplomacy";b.type="button";b.className="dock-item";b.innerHTML="<span>⚖</span><small>Diplomacia</small>";b.addEventListener("click",open);dock.appendChild(b);}
   if(!$("diplomacyPanel")){
