@@ -426,6 +426,39 @@ Object.assign(tests, {
     assert.equal(await page.locator(".md-live-top em").textContent(), `+${picked.after}/s`);
     assert.deepEqual(errors, []);
   },
+  async "regeneration breakdown and faction NUTS III summary match the live engine"() {
+    const {page,errors}=await campaign("1106",DESKTOP,true);
+    const state=await page.evaluate(()=>{
+      const mine=PBR.s.player, ownRegion=PBR.reg(PBR.s.byId.get(mine));
+      const [region,members]=[...PBR.s.regionMembers].filter(([r])=>r!==ownRegion).sort((a,b)=>a[1].length-b[1].length)[0];
+      members.forEach(k=>PBR.s.owners.set(k,mine));
+      const [partialName,partialMembers]=[...PBR.s.regionMembers].filter(([r])=>r!==region&&r!==ownRegion&&r!==PBR.reg(PBR.s.byId.get(mine))).sort((a,b)=>a[1].length-b[1].length)[0]||[];
+      if(partialMembers) partialMembers.slice(0,Math.max(1,partialMembers.length-1)).forEach(k=>PBR.s.owners.set(k,mine));
+      PBR.s.military.set(mine,100);
+      PBR.refresh();PBR.mapClick(mine);
+      const rr=PBR.regenRate(mine),stats=PBR.factionRegionStats(mine);
+      return {rr,stats,partialName,partialTotal:partialMembers?.length||0};
+    });
+    await page.locator('.md-tab[data-tab="mil"]').click();
+    const militaryText=await page.locator(".md-body").textContent();
+    assert.match(militaryText,/MILITARY REGENERATION BREAKDOWN/);
+    assert.match(militaryText,/Conquista NUTS III/);
+    assert.match(militaryText,new RegExp(state.stats.completedCount+"\/"+state.stats.total));
+    assert.match(militaryText,/Regiões completas/);
+    assert.match(militaryText,/Progresso nas regiões incompletas/);
+    await page.locator('.md-tab[data-tab="eco"]').click();
+    const ecoText=await page.locator(".md-body").textContent();
+    assert.match(ecoText,/Base municipal/);
+    assert.match(ecoText,/Conclusão NUTS III/);
+    assert.match(ecoText,/Saturação da facção/);
+    assert.match(ecoText,/Total calculado/);
+    assert.equal(state.rr.total,state.rr.breakdown.total);
+    assert.ok(Math.abs(state.rr.total-(state.rr.base+state.rr.bonus)*state.rr.multiplier)<1e-9);
+    await page.evaluate(()=>PBR.mapClick("1107"));
+    await page.locator('.md-tab[data-tab="eco"]').click();
+    assert.doesNotMatch(await page.locator(".md-body").textContent(),/MILITARY REGENERATION BREAKDOWN|Base municipal|Saturação da facção/);
+    assert.deepEqual(errors,[]);
+  },
   async "an attack always needs explicit confirmation and spends the committed troops"() {
     const {page,errors}=await campaign("1106",DESKTOP,true);
     await page.evaluate(()=>{PBR.s.military.set("1106",100);PBR.s.military.set("1107",20);PBR.mapClick("1107")});
