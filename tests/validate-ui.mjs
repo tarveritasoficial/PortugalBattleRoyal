@@ -80,6 +80,9 @@ assert.match(game, /wins:total>defence/, "A municipality is conquered only when 
 assert.doesNotMatch(game, /s\.points|COST=10|awardRegionBonus|REGION_BONUS/, "The global economic points system must be removed");
 
 assert.match(game, /expectedPlan\|\|buildAttackPlan\(to,s\.player,percentage,null,mode\)/, "The confirmed attack must use the exact preview plan rather than selecting a new random source");
+assert.match(game, /function validateAttackBeforeExecution\(to,attacker,plan\)/, "The combat engine must revalidate target, strongest source, every participant and per-source rounding immediately before spending troops");
+assert.match(game, /strongest-source-changed/, "Individual attack confirmation must reject a source that is no longer strongest");
+assert.match(game, /source-troops-changed/, "Combined attack confirmation must reject any changed source troop count");
 assert.match(game, /attackSourcesForTarget,targetsForOwner/, "The dashboard must read the engine's exact eligible-source list");
 assert.match(dashboard, /function calculateAttackIntelligence\(/, "The attack popup must calculate a reusable tactical forecast");
 assert.match(dashboard, /function calculateDefensiveExposure\(/, "The attack popup must classify defensive exposure for every participating municipality");
