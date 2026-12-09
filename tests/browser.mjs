@@ -123,19 +123,22 @@ const tests = {
       const hard = PBR.aiPlanForTarget("1106", "1107");
       const hardInterval = PBR.aiInterval();
       return {
-        easy: [easy?.commitment, easy?.sources.length, easyInterval],
-        normal: [normal?.commitment, normal?.sources.length, normalInterval],
-        hard: [hard?.commitment, hard?.sources.length, hardInterval]
+        easy: [easy?.commitment, easy?.sources.length, easyInterval, easy?.mode],
+        normal: [normal?.commitment, normal?.sources.length, normalInterval, normal?.mode],
+        hard: [hard?.commitment, hard?.sources.length, hardInterval, hard?.mode]
       };
     });
     assert.ok(plans.easy[0] >= 40 && plans.easy[0] <= 60);
-    assert.equal(plans.easy[1], 1, "Easy coordinates only one local source");
+    assert.equal(plans.easy[1], 1, "AI prefers one strongest source when it can win");
+    assert.equal(plans.easy[3], "individual");
     assert.equal(plans.easy[2], 2800);
     assert.ok(plans.normal[0] >= 65 && plans.normal[0] <= 85);
-    assert.ok(plans.normal[1] >= 2, "Normal can combine nearby friendly municipalities");
+    assert.equal(plans.normal[1], 1, "Normal preserves local reserves when one source can win");
+    assert.equal(plans.normal[3], "individual");
     assert.equal(plans.normal[2], 1700);
     assert.ok(plans.hard[0] >= 85 && plans.hard[0] <= 100);
-    assert.ok(plans.hard[1] >= 2, "Hard can coordinate all available sources");
+    assert.equal(plans.hard[1], 1, "Hard also avoids unnecessary combined attacks");
+    assert.equal(plans.hard[3], "individual");
     assert.equal(plans.hard[2], 1050);
     await page.locator('[data-difficulty="easy"]').click();
     assert.equal(await page.evaluate(() => PBR.s.difficulty), "easy");
@@ -193,6 +196,19 @@ const tests = {
     assert.equal(result.combinedSources, 2, "AI combined attacks must include all eligible municipalities");
     assert.equal(result.individualMode, "individual");
     assert.equal(result.individualSources, 1);
+    assert.deepEqual(errors, []);
+  },
+  async "player can switch attack modes in the municipality dashboard without source checkboxes"() {
+    const { page, errors } = await campaign("1106", DESKTOP, true);
+    await page.evaluate(() => PBR.mapClick("1107"));
+    const individual = page.locator('#muniDash [data-act="attack-mode"][data-mode="individual"]');
+    const combined = page.locator('#muniDash [data-act="attack-mode"][data-mode="combined"]');
+    await individual.waitFor();
+    assert.equal(await individual.getAttribute("aria-pressed"), "true");
+    await combined.click();
+    assert.equal(await page.evaluate(() => PBR.s.attackMode), "combined");
+    assert.equal(await combined.getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator('#muniDash input[type="checkbox"]').count(), 0, "Municipality participation must not be manually selectable");
     assert.deepEqual(errors, []);
   },
   async "taps select municipalities in both map views"() {
