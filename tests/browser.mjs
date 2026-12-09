@@ -322,8 +322,13 @@ const tests = {
     await page.evaluate(()=>{PBR.s.military.set("1106",100);for(const k of PBR.targetsForOwner("1106","1106"))PBR.s.military.set(k,20);PBR.refresh()});
     await page.locator("#openPanelFab").click();
     await page.locator("#attackTargets [data-target]").first().click();
-    assert.match(await page.locator("#attackTargets").textContent(),/VITÓRIA PREVISTA/);
-    await page.locator("#attackTargets [data-combined-attack]:not([disabled])").click();
+    const attackPanel=page.locator("#muniDash .md-attack-only");
+    await attackPanel.waitFor();
+    assert.equal(await attackPanel.locator('[data-act="attack-mode"][data-mode="individual"]').getAttribute("aria-pressed"),"true");
+    await attackPanel.locator('[data-act="attack-mode"][data-mode="combined"]').click();
+    await attackPanel.locator('[data-act="attack"]').click();
+    await page.waitForTimeout(400);
+    await page.locator('#muniDashModal [data-act="do-attack"]').click();
     assert.equal(await page.locator("#panelOwned").textContent(),"2");
     await page.locator("#pauseBtn").click();
     const snapshot=()=>page.evaluate(()=>["panelOwned","factionsStat","ranking"].map(id=>document.getElementById(id).textContent));
