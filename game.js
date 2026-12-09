@@ -290,10 +290,7 @@ function ai(){
 function winner(){const c=counts();if(s.running&&s.player&&!c.has(s.player)){finishGame(false,s.lastAttacker);return}if(c.size===1)finishGame([...c.keys()][0]===s.player,[...c.keys()][0])}
 function finishGame(won,w){s.running=false;s.paused=false;clearInterval(s.tickTimer);clearInterval(s.aiTimer);try{localStorage.removeItem("pbr:save:v1")}catch{}$("pauseBtn").textContent="Ⅱ Pausar";$("resultTitle").textContent=won?"Vitória!":"Derrota";$("resultText").textContent=won?"A tua facção controla os 308 municípios de Portugal.":(w?"A facção de "+nm(s.byId.get(w))+" eliminou a tua facção.":"A tua facção foi eliminada.");$("resultModal").classList.remove("hidden")}
 function renderAttackTargets(){
- if(s.mapMode==="diplomatic"){
-  $("selectedTitle").textContent="Mapa diplomático";
-  $("selectedHint").textContent=s.diplomaticFaction?"Territórios de "+nm(s.byId.get(s.diplomaticFaction))+" em destaque.":"Seleciona um município para consultar o seu controlo e estado diplomático.";
- }else if(s.selected&&s.owners.get(s.selected)===s.player){
+ if(s.selected&&s.owners.get(s.selected)===s.player){
   const k=s.selected,targets=targetsForOwner(k,s.player),power=s.military.get(k)||0;
   let html='<div class="empty-state">Tropas locais: <strong>'+power+'/'+maxMilitary(k)+'</strong><br>Escolhe um alvo acessível.</div>';
   if(targets.length)html+='<div class="combined-source-list">'+targets.map(to=>{const sea=s.seaLinks.has(k+">"+to)||s.seaLinks.has(to+">"+k);return '<button type="button" class="target-btn source-select" data-target="'+esc(to)+'"><span><strong>'+esc(nm(s.byId.get(to)))+'</strong><small>'+(sea?"POR MAR":"POR TERRA")+'</small></span><b>PREPARAR ATAQUE →</b></button>'}).join("")+'</div>';
@@ -316,7 +313,10 @@ function updateUI(){
  if(!s.features.length)return;
  const c=counts(),own=c.get(s.player)||0;$("ownedStat").textContent=s.running?own:"—";$("factionsStat").textContent=s.running?c.size:308;
  if(!s.running)return;$("panelOwned").textContent=own;
- if(s.selected&&s.owners.get(s.selected)===s.player){
+ if(s.mapMode==="diplomatic"){
+  $("selectedTitle").textContent="Mapa diplomático";
+  $("selectedHint").textContent=s.diplomaticFaction?"Territórios de "+nm(s.byId.get(s.diplomaticFaction))+" em destaque.":"Seleciona um município para consultar o seu controlo e estado diplomático.";
+ }else if(s.selected&&s.owners.get(s.selected)===s.player){
   const k=s.selected,f=s.byId.get(k),rate=regenRate(k),capacity=rate.atCapacity+"/"+rate.owned+" no limite ("+Math.round(rate.percentageAtCapacity*100)+"%)";
   $("selectedTitle").textContent=nm(f)+" · O teu município";
   let hint="Região: "+reg(f)+" · Força militar: "+(s.military.get(k)||0)+"/"+maxMilitary(k)+" (+"+rate.total.toFixed(2)+"/s) · "+capacity+" · regeneração ×"+rate.multiplier.toFixed(2)+" · "+own+" municípios controlados.";
