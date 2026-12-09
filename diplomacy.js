@@ -45,6 +45,7 @@ const persist = () => {
       relations:[...state.relations], treaties:[...state.treaties], proposals:state.proposals.slice(-100),
       wars:[...state.wars], history:state.history.slice(-100), cooldowns:[...state.cooldowns], serial:state.serial
     }));
+    window.PBR?.saveGame?.();
   } catch(error) { console.warn("Diplomacy state could not be persisted",error); }
 };
 const record = (event,details={}) => {
