@@ -500,13 +500,16 @@ Object.assign(tests, {
         cases.push([stats.atCapacity,stats.owned,stats.percentageAtCapacity,stats.multiplier]);
       }
       owned.forEach((k,i)=>PBR.s.military.set(k,i===0?100:50));
-      PBR.s.speed=1;PBR.regenerateMilitary();
-      return {cases,full:PBR.s.military.get(owned[0]),below:PBR.s.military.get(owned[1]),cap:PBR.maxMilitary(owned[0])};
+      owned.forEach((k,i)=>PBR.s.military.set(k,i===0?100:50));
+      PBR.s.speed=1;PBR.regenerateMilitary();PBR.refresh();PBR.mapClick("1107");
+      const displayed=document.querySelector(".md-live-top em").textContent,meta=document.querySelector(".md-faction-regen").textContent;
+      return {cases,full:PBR.s.military.get(owned[0]),below:PBR.s.military.get(owned[1]),cap:PBR.maxMilitary(owned[0]),displayed,meta};
     });
     assert.deepEqual(result.cases.map(x=>Number(x[3].toFixed(2))),[1,1.25,1.5,1.75,2]);
     assert.deepEqual(result.cases.map(x=>x[2]),[0,.25,.5,.75,1]);
     assert.equal(result.full,result.cap,"a full municipality must never exceed its own capacity");
     assert.ok(result.below>50&&result.below<=result.cap,"a below-cap municipality must receive accelerated regeneration");
+    assert.equal(result.displayed,"+1.25/s");assert.match(result.meta,/25%.*×1.25/);
     assert.deepEqual(errors,[]);
   },
   async "AI automatic capacity upgrades remain faction-local and keep the 80-soldier cost"() {
