@@ -60,13 +60,13 @@ assert.match(game, /function factionCapacityStats\(owner\)/, "Faction saturation
 assert.match(game, /multiplier:Math\.max\(1,Math\.min\(2,1\+percentageAtCapacity\)\)/, "Faction regeneration multiplier must remain between 1x and 2x");
 assert.match(game, /regenRate\(k,capacityByFaction\.get\(owner\)\)/, "Regeneration must use each faction own saturation");
 assert.match(html, /dashboard\.css\?v=20261209-attackintel2/, "The dashboard stylesheet cache must be refreshed for the attack-only UI");
-assert.match(html, /dashboard\.js\?v=20261209-attackintel3/, "The dashboard script cache must be refreshed for the attack-only UI");
+assert.match(html, /dashboard\.js\?v=20261209-directattack1/, "The dashboard script cache must be refreshed for direct attack execution");
 assert.match(game, /function regionCompletedBy\(region,owner\)/, "The regional military bonus must require full regional ownership");
 assert.match(game, /function factionRegionStats\(owner\)/, "Faction-wide NUTS III completion and partial progress must use live map ownership");
 const dashboard = await readFile(new URL("../dashboard.js", import.meta.url), "utf8");
 assert.match(dashboard, /attackModeSelector\(plan\)/, "Individual / Combined choices must be rendered in the attack-only panel");
 assert.match(dashboard, /function attackOnlyModalHTML\(m\)/, "Enemy taps must open a dedicated attack-only panel");
-assert.match(dashboard, /data-act="do-attack"/, "The attack-only panel must require explicit attack confirmation");
+assert.match(dashboard, /data-act="do-attack"/, "The attack-only panel must expose a direct attack action");
 assert.match(dashboard, /if \(!mine && cur\.attackOnly\)/, "Enemy inspection must bypass the enemy statistics dashboard");
 assert.doesNotMatch(dashboard, /patch\(root, headHTML\(k, m\) \+ \(mine \? '' : attackModeSelector/, "The enemy municipality dashboard must not render attack-mode choices");
 assert.match(dashboard, /cur\.confirm\?\.type === "attack"/, "Changing attack mode must keep the attack dialog open and recalculate its preview");
@@ -88,10 +88,9 @@ assert.match(dashboard, /function calculateAttackIntelligence\(/, "The attack po
 assert.match(dashboard, /function calculateDefensiveExposure\(/, "The attack popup must classify defensive exposure for every participating municipality");
 assert.match(dashboard, /function calculateAttackEfficiency\(/, "The attack popup must explain attack efficiency");
 assert.match(dashboard, /function calculateAttackComparison\(/, "The attack popup must compare Individual and Combined plans");
-assert.match(dashboard, /cur\.reviewSignature!==m\.a\.signature/, "Any state change after review must invalidate final confirmation");
 assert.match(dashboard, /combinedAttack\(k,commitment,mode,fresh\.plan\)/, "The final attack must pass the reviewed forecast to the combat engine");
-assert.match(dashboard, /data-act="review-attack"/, "The preview must require a separate final-review step");
-assert.match(dashboard, /data-act="back-review"/, "The final confirmation stage must allow returning to the forecast");
+assert.doesNotMatch(dashboard, /review-attack|back-review|confirmStage|reviewSignature|staleReview/, "The attack panel must not contain a second review or confirmation stage");
+assert.match(dashboard, /if \(!cur\?\.attackOnly \|\| !cur\.confirm \|\| cur\.confirm\.type !== "attack"\) return;/, "The direct attack action must only execute from an active enemy attack panel");
 
 
 assert.match(game, /if\(!s\.chosenStart\|\|!s\.byId\.has\(s\.chosenStart\)\)/, "Starting a game must validate the selected municipality");
@@ -124,7 +123,7 @@ for (const pane of [...game.matchAll(/getPane\("([^"]+)"\)/g)].map(m => m[1])) {
 }
 
 const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
-assert.match(sw, /portugal-battle-royal-pwa-v42/, "The service worker cache must be bumped for the attack-only flow");
+assert.match(sw, /portugal-battle-royal-pwa-v43/, "The service worker cache must be bumped for direct attack execution");
 assert.doesNotMatch(html + game, /(src|href)="https?:\/\/[^"]+\.(js|css)"|turf\./, "The game must not depend on remote libraries");
 for (const path of sw.match(/const CORE=\[(.*?)\]/)[1].split(",").map(entry => entry.replaceAll('"', ""))) {
   if (path !== "./") await readFile(new URL(`../${path}`, import.meta.url));
