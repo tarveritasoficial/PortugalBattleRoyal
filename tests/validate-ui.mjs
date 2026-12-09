@@ -26,14 +26,17 @@ assert.match(game, /s\.selected=null;s\.inspected=k;refresh\(\);\s*if\(window\.m
 assert.match(game, /function renderAttackTargets\(\)/, "An inspected enemy must render the combined attack panel");
 assert.match(game, /target-confirm-btn/, "The combined attack must have an explicit confirmation action");
 assert.match(game, /Confirmar ataque combinado/, "The panel must clearly identify the combined attack confirmation");
-assert.match(game, /data-source=/, "The panel must allow selecting multiple friendly municipalities");
+assert.match(game, /function buildAttackPlan\(to,attacker=s\.player\)/, "The game must automatically combine the minimum number of allied municipalities needed to attack");
 assert.match(game, /data-combined-attack=/, "The panel must expose the combined attack action");
 assert.match(game, /function attackSourcesForTarget\(to\)/, "All friendly municipalities with valid access to the target must be considered as attack sources");
-assert.match(game, /const total=sources\.reduce\(\(sum,k\)=>sum\+\(s\.military\.get\(k\)\|\|0\),0\)/, "Combined strength must sum all selected municipality forces");
-assert.match(game, /if\(!sources\.length\|\|total<=defence\)/, "Insufficient combined force must not consume troops");
+assert.match(game, /function executeCombinedAttack\(to,attacker,plan\)/, "Player and AI attacks must use the same combined-force resolver");
+assert.match(game, /if\(!plan\.sources\.length\|\|plan\.total<=plan\.defence\)/, "Insufficient combined force must not consume troops");
 assert.match(game, /s\.selected=to;s\.inspected=to;s\.attackSources\.clear\(\)/, "A successful combined attack must select the newly captured municipality");
 assert.match(game, /if\(owner===s\.player\)\{\s*s\.selected=k;s\.inspected=k;refresh\(\)/, "Selecting a player municipality must show its own statistics");
 assert.match(game, /function combinedAttack\(to\)/, "Combined attacks must be resolved as a single confirmed action");
+assert.match(game, /active\.slice\(0,Math\.min\(96,active\.length\)\)/, "AI must process enough factions each cycle to create visible expansion");
+assert.match(game, /buildAttackPlan\(to,faction\)/, "AI must combine forces from multiple friendly municipalities before attacking");
+assert.match(game, /data-combined-attack=/, "Enemy inspection must expose one clear attack action");
 assert.match(game, /MILITARY_MAX=100/, "Each municipality must have a military cap of 100");
 assert.match(game, /MILITARY_BASE_REGEN=1/, "Each municipality must regenerate one military point per second");
 assert.match(game, /REGION_MILITARY_BONUS=1/, "A completed NUTS III region must add one local military regeneration point");
@@ -58,7 +61,7 @@ for (const required of ["factionSearch", "factionRegion", "factionList", "factio
 }
 assert.match(game, /function renderFactionPicker\(\)/, "Faction selection must render the municipality picker from loaded map data");
 assert.ok(!game.includes("found.slice(0,100)"), "The faction picker must not hide municipalities after the first 100");
-assert.match(game, /s\.selected=null;s\.inspected=k;refresh\(\);\s*if\(window\.matchMedia\("\(max-width: 850px\)"\)\.matches\)openCommandPanel\(\)/, "Selecting an enemy target must open the command panel on mobile");
+assert.match(game, /s\.selected=null;s\.inspected=k;buildAttackPlan\(k,s\.player\)/, "Selecting an enemy target must automatically prepare the required force");
 assert.match(game, /function selectFaction\(k\)/, "Faction selection must store the chosen starting municipality");
 assert.ok(game.includes("geo.features.length!==308"), "The selection screen must use the validated 308-municipality dataset");
 assert.match(game, /factionScreen.*classList\.add\("is-hidden"\)/, "Starting the campaign must dismiss the faction selection screen");
