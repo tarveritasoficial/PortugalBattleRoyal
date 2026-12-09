@@ -23,7 +23,7 @@ const factions = () => {
   return [...new Set([...s.owners.values()])].filter(Boolean);
 };
 const name = id => { const s=game(); const f=s?.byId.get(id); return f ? window.PBR.nm(f) : String(id); };
-const relation = (a,b) => a===b ? 100 : (state.relations.get(pairKey(a,b)) ?? 0);
+const relation = (a,b) => a===b ? 100 : (state.relations.get(pairKey(a,b)) ?? CONFIG.initialRelationship);
 const category = score => score<=-60?"hostile":score<=-20?"unfriendly":score<20?"neutral":score<60?"friendly":"allied";
 const adjust = (a,b,delta) => {
   if(!a||!b||a===b)return;
@@ -58,8 +58,7 @@ const initialize = () => {
   const s=game(); if(!s?.running)return;
   document.body.classList.add("diplomacy-active");
   state.relations.clear();state.treaties.clear();state.proposals=[];state.wars.clear();state.history=[];state.cooldowns.clear();state.brokenTreaties.clear();state.lastAiAt=elapsed();state.serial=0;state.initialized=true;
-  const ids=factions();
-  for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)state.relations.set(pairKey(ids[i],ids[j]),CONFIG.initialRelationship);
+  // Neutral/default relationships are implicit; only changed pairs are stored.
   persist(); render();
 };
 const territoryCounts = () => {
