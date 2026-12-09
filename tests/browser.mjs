@@ -201,43 +201,67 @@ const tests = {
     assert.equal(result.individualSources, 1);
     assert.deepEqual(errors, []);
   },
-  async "player can switch attack modes in the municipality dashboard without source checkboxes"() {
+  async "player chooses attack mode inside the attack dialog and combined commits every eligible source"() {
     const { page, errors } = await campaign("1106", DESKTOP, true);
-    await page.evaluate(() => PBR.mapClick("1107"));
-    const individual = page.locator('#muniDash [data-act="attack-mode"][data-mode="individual"]');
-    const combined = page.locator('#muniDash [data-act="attack-mode"][data-mode="combined"]');
-    await individual.waitFor();
-    assert.equal(await individual.getAttribute("aria-pressed"), "true", "Individual mode is the initial default");
-    assert.equal(await combined.getAttribute("aria-pressed"), "false");
-    await individual.click();
-    assert.equal(await page.evaluate(() => PBR.s.attackMode), "combined", "target choice must not change a global game preference");
-    assert.equal(await individual.getAttribute("aria-pressed"), "true");
+    const expected = await page.evaluate(() => {
+      const s=PBR.s,target="1107";
+      const sources=[...(s.neighbors.get(target)||[])];
+      if(sources.length<2)throw new Error("Test target needs at least two neighbouring source municipalities");
+      for(const [i,k] of sources.entries()){s.owners.set(k,s.player);s.military.set(k,100+i)}
+      s.military.set(target,20);s.attackCommitment=100;PBR.refresh();PBR.mapClick(target);
+      return sources;
+    });
+    assert.equal(await page.locator('#muniDash [data-act="attack-mode"]').count(),0,
+      "the enemy municipality dashboard must not contain attack mode controls");
+    await page.locator('#muniDash [data-act="attack"]').click();
+    const dialog=page.locator('#muniDashModal:not(.hidden) .md-modal-card');
+    await dialog.waitFor();
+    const individual=dialog.locator('[data-act="attack-mode"][data-mode="individual"]');
+    const combined=dialog.locator('[data-act="attack-mode"][data-mode="combined"]');
+    assert.equal(await individual.getAttribute("aria-pressed"),"true","Individual is the initial mode inside the attack dialog");
+    assert.equal(await combined.getAttribute("aria-pressed"),"false");
+    assert.match(await dialog.textContent(),/Individual/);
     await combined.click();
-    assert.equal(await page.evaluate(() => PBR.s.attackMode), "combined", "the mode is local to this target");
-    assert.equal(await combined.getAttribute("aria-pressed"), "true");
-    await page.locator('#muniDash [data-act="tab"][data-tab="eco"]').click();
-    assert.equal(await individual.isVisible(), true, "attack mode choices must remain visible on every enemy tab");
-    assert.equal(await combined.getAttribute("aria-pressed"), "true", "the selected mode must persist while inspecting the same target");
-    assert.equal(await page.locator('#muniDash input[type="checkbox"]').count(), 0, "Municipality participation must not be manually selectable");
-    assert.deepEqual(errors, []);
+    assert.equal(await page.locator('#muniDash [data-act="attack-mode"]').count(),0,
+      "mode controls must remain inside the attack dialog");
+    assert.equal(await combined.getAttribute("aria-pressed"),"true","choosing a mode must not close the dialog");
+    assert.equal(await individual.getAttribute("aria-pressed"),"false");
+    assert.match(await dialog.locator(".md-row").filter({hasText:"Modo de ataque"}).textContent(),/Combinado/);
+    assert.equal(await dialog.locator(".md-srcs .md-src").count(),expected.length,
+      "combined preview must list every eligible neighbouring municipality");
+    assert.equal(await page.evaluate(()=>PBR.s.attackMode),"combined",
+      "the dialog choice must not mutate the engine's global default");
+    await page.waitForTimeout(400);
+    await dialog.locator('[data-act="do-attack"]').click();
+    const result=await page.evaluate(sources=>({
+      owner:PBR.s.owners.get("1107"),
+      spent:sources.map(k=>PBR.s.spent.get(k)||0)
+    }),expected);
+    assert.equal(result.owner,"1106","the combined attack should conquer the weak target");
+    assert.ok(result.spent.every(value=>value>0),
+      "confirming Combined must spend troops from every eligible source");
+    assert.deepEqual(errors,[]);
   },
-  async "both attack modes are visible and selectable on a narrow phone screen"() {
-    const { page, errors } = await campaign("1106", { viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true }, true);
-    await page.evaluate(() => PBR.mapClick("1107"));
-    assert.equal(await page.locator('#muniDash').getAttribute('data-expanded'), 'true', 'enemy dashboard must open expanded on a phone');
-    const individual = page.locator('#muniDash [data-act="attack-mode"][data-mode="individual"]');
-    const combined = page.locator('#muniDash [data-act="attack-mode"][data-mode="combined"]');
-    await individual.waitFor();
-    for (const control of [individual, combined]) {
-      assert.equal(await control.isVisible(), true);
-      const box = await control.boundingBox();
-      assert.ok(box && box.width >= 100 && box.height >= 44, "Attack mode control is clipped or too small");
+  async "attack mode choices are visible inside the attack dialog on a narrow phone"() {
+    const {page,errors}=await campaign("1106",{viewport:{width:360,height:800},isMobile:true,hasTouch:true},true);
+    await page.evaluate(()=>{
+      const s=PBR.s,target="1107";
+      for(const k of s.neighbors.get(target)||[]){s.owners.set(k,s.player);s.military.set(k,100)}
+      s.military.set(target,20);s.attackCommitment=100;PBR.refresh();PBR.mapClick(target);
+    });
+    assert.equal(await page.locator('#muniDash [data-act="attack-mode"]').count(),0);
+    await page.locator('#muniDash [data-act="attack"]').click();
+    const dialog=page.locator('#muniDashModal:not(.hidden) .md-modal-card');
+    await dialog.waitFor();
+    for(const mode of ["individual","combined"]){
+      const control=dialog.locator('[data-act="attack-mode"][data-mode="'+mode+'"]');
+      assert.ok(await control.isVisible(),mode+" choice must be visible in the attack dialog");
+      const box=await control.boundingBox();
+      assert.ok(box&&box.width>=100&&box.height>=44,"mobile attack mode control is too small or clipped");
     }
-    await individual.click();
-    assert.equal(await individual.getAttribute("aria-pressed"), "true");
-    await combined.click();
-    assert.equal(await page.evaluate(() => PBR.s.attackMode), "combined", "mobile selection must not write a global mode");
-    assert.deepEqual(errors, []);
+    await dialog.locator('[data-act="attack-mode"][data-mode="combined"]').click();
+    assert.equal(await dialog.locator('[data-act="attack-mode"][data-mode="combined"]').getAttribute("aria-pressed"),"true");
+    assert.deepEqual(errors,[]);
   },
   async "taps select municipalities in both map views"() {
     for (const view of ["municipality", "nuts"]) {
