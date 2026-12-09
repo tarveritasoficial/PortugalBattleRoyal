@@ -266,6 +266,7 @@ function render() {
   if (!mine) m.a = analyse(k, cur.attackMode);
   if (!mine && cur.attackOnly) {
     root.classList.add("hidden");
+    patch(root, "");
     document.querySelector(".map-wrap").classList.remove("dash-open");
     patch(modal.firstElementChild, attackOnlyModalHTML(m));
     modal.classList.remove("hidden");
