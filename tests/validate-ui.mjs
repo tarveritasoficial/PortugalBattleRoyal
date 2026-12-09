@@ -15,7 +15,7 @@ assert.match(game, /s\.owners\.get\(to\)===s\.player/, "Attacks must reject muni
 assert.match(game, /s\.selected&&s\.owners\.get\(s\.selected\)!==s\.player/, "Lost selections must be cleared after ownership changes");
 assert.match(game, /function aiInterval\(\)/, "AI action frequency must use the selected difficulty and game speed");
 assert.match(game, /DIFFICULTIES=Object\.freeze/, "All three difficulty configurations must be defined centrally");
-assert.match(game, /function aiPlanForTarget\(faction,to\)/, "AI attack planning must respect difficulty commitment and coordination limits");
+assert.match(game, /function aiPlanForTarget\(faction,to\)/, "AI attack planning must use the shared individual/combined attack rules");
 const missing = referencedIds.filter(id => !uniqueIds.has(id));
 assert.deepEqual(missing, [], `Game code references missing HTML IDs: ${missing.join(", ")}`);
 for (const required of ["map", "sidePanel", "startBtn", "pauseBtn", "restartBtn", "dockMap", "dockCommand", "dockRegions", "difficultyPicker", "difficultyDescription", "difficultyBadge", "difficultyName"]) {
@@ -28,7 +28,7 @@ assert.match(game, /s\.selected=null;s\.inspected=k;buildAttackPlan\(k,s\.player
 assert.match(game, /function renderAttackTargets\(\)/, "An inspected enemy must render the combined attack panel");
 assert.match(game, /target-confirm-btn/, "The combined attack must have an explicit confirmation action");
 assert.match(game, /ATACAR /, "The panel must clearly identify the combined attack confirmation");
-assert.match(game, /function buildAttackPlan\(to,attacker=s\.player,percentage=s\.attackCommitment,sourceIds=null\)/, "Every eligible municipality calculates its own commitment percentage");
+assert.match(game, /function buildAttackPlan\(to,attacker=s\.player,percentage=s\.attackCommitment,sourceIds=null,mode=s\.attackMode\)/, "Every eligible municipality calculates its own commitment percentage");
 assert.match(game, /data-combined-attack=/, "The panel must expose the combined attack action");
 assert.match(game, /function attackSourcesForTarget\(to,attacker=s\.player\)/, "All friendly municipalities with valid access to the target must be considered as attack sources");
 assert.match(game, /function executeCombinedAttack\(to,attacker,plan\)/, "Player and AI attacks must use the same combined-force resolver");
@@ -38,13 +38,15 @@ assert.match(game, /attackCooldownUntil/, "Repeated player confirmations are rat
 assert.match(game, /plan\.targetOwner/, "Combat revalidates target ownership before troop deductions");
 assert.match(game, /s\.selected=to;s\.inspected=to;refresh\(\)/, "A successful combined attack selects the newly captured municipality");
 assert.match(game, /if\(owner===s\.player\)\{s\.selected=k;s\.inspected=k\}/, "Selecting a player municipality must show its own statistics");
-assert.match(game, /function combinedAttack\(to,percentage=s\.attackCommitment\)/, "Player attacks use the selected percentage and shared resolver");
+assert.match(game, /function combinedAttack\(to,percentage=s\.attackCommitment,mode=s\.attackMode\)/, "Player attacks use the selected percentage and shared resolver");
 assert.match(game, /active\.slice\(0,Math\.min\(config\.maxFactionsPerCycle,active\.length\)\)/, "AI processing capacity must scale with the selected difficulty");
-assert.match(game, /buildAttackPlan\(to,faction,percentage,sources\)/, "AI uses the same percentage calculation as the player");
+assert.match(game, /buildAttackPlan\(to,faction,percentage,null,"individual"\)/, "AI uses the same percentage calculation as the player");
 assert.match(game, /function aiTactic\(faction\)/, "AI tactic is derived from the selected difficulty");
 assert.match(game, /function aiCommitment\(faction,to\)/, "AI chooses tactical percentages per target");
 assert.match(game, /config\.minCommitment/, "AI commitment ranges must be difficulty-dependent");
-assert.match(game, /maxSourcesPerAttack/, "Difficulty must change the number of local municipalities coordinated in an attack");
+assert.match(game, /buildAttackPlan\(to,faction,percentage,null,"combined"\)/, "AI combined attacks must include every eligible local municipality");
+assert.match(game, /function setAttackMode\(mode\)/, "Player must be able to choose Individual or Combined attack mode");
+assert.match(game, /tieBreak,tiedSources/, "Individual attacks must expose exact-tie random selection for validation");
 assert.match(game, /data-combined-attack=/, "Enemy inspection must expose one clear attack action");
 assert.match(game, /MILITARY_MAX=100/, "Each municipality must have a military cap of 100");
 assert.match(game, /MILITARY_BASE_REGEN=1/, "Each municipality must regenerate one military point per second");
@@ -54,7 +56,7 @@ assert.match(game, /function regenerateMilitary\(\)/, "Military regeneration mus
 assert.match(game, /function factionCapacityStats\(owner\)/, "Faction saturation must be calculated from owned municipalities");
 assert.match(game, /multiplier:Math\.max\(1,Math\.min\(2,1\+percentageAtCapacity\)\)/, "Faction regeneration multiplier must remain between 1x and 2x");
 assert.match(game, /regenRate\(k,capacityByFaction\.get\(owner\)\)/, "Regeneration must use each faction own saturation");
-assert.match(html, /dashboard\.css\?v=20261209-nutsbreakdown1/, "The dashboard stylesheet cache must be refreshed for regeneration transparency");
+assert.match(html, /dashboard\.css\?v=20261209-attackmodes1/, "The dashboard stylesheet cache must be refreshed for regeneration transparency");
 assert.match(game, /function regionCompletedBy\(region,owner\)/, "The regional military bonus must require full regional ownership");
 assert.match(game, /function factionRegionStats\(owner\)/, "Faction-wide NUTS III completion and partial progress must use live map ownership");
 const dashboard = await readFile(new URL("../dashboard.js", import.meta.url), "utf8");
