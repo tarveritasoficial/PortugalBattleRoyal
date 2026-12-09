@@ -95,7 +95,7 @@ const proposalDecision = p => {
   const ratio=own.military/Math.max(1,other.military);
   const countRatio=own.territories/Math.max(1,other.territories);
   if(p.type==="peace")return atWar(sender,receiver)&&(score>=CONFIG.thresholds.peace||wars>=2||ratio<0.7);
-  if(p.type==="nap")return score>=CONFIG.thresholds.nap||wars>=2||ratio<0.65;
+  if(p.type==="nap")return score>=CONFIG.thresholds.nap||wars>=2||ratio<1.15;
   return score>=CONFIG.thresholds.alliance&&ratio<2.8&&countRatio<3.5 || score>=55;
 };
 const respond = (proposalId,accept,byPlayer=false) => {
@@ -145,8 +145,9 @@ const expire = () => {
 const aiCycle = () => {
   const s=game();if(!s?.running||s.paused||elapsed()-state.lastAiAt<CONFIG.aiInterval)return;
   state.lastAiAt=elapsed();expire();
-  const ids=factions().filter(id=>id!==s.player),counts=territoryCounts();
+  const ids=factions().filter(id=>id!==s.player);let proposalsThisCycle=0;
   for(const faction of ids){
+    if(proposalsThisCycle>=4)break;
     const pending=state.proposals.filter(p=>p.status==="pending"&&(p.sender===faction||p.recipient===faction)).length;
     if(pending>=CONFIG.maxPendingPerFaction)continue;
     const candidates=ids.filter(other=>other!==faction&&!treaty(faction,other)&&!hasPending(faction,other)&&!hasPending(other,faction));
@@ -162,6 +163,7 @@ const aiCycle = () => {
       else if(wars>=2||militaryStrength(faction)<militaryStrength(other)*0.6)type="nap";
       if(!type)continue;
       const p=createProposal(faction,other,type);if(!p)continue;
+      proposalsThisCycle++;
       state.cooldowns.set(pairKey(faction,other),elapsed()+CONFIG.proposalCooldown);
       if(other===s.player){notify(name(faction)+" propõe "+TYPES[type].toLowerCase()+".");render();break;}
       respond(p.id,proposalDecision(p),false);break;
@@ -229,8 +231,8 @@ const mount = () => {
     document.body.appendChild(panel);panel.addEventListener("click",e=>{if(e.target.closest("[data-dip-close]"))close();else handle(e);});
   }
 };
-document.addEventListener("pbr:update",()=>{if(game()?.running){expire();render();}});
-document.addEventListener("pbr:reset",()=>{close();state.initialized=false;});
+document.addEventListener("pbr:update",()=>{if(game()?.running){expire();if($("diplomacyPanel")?.classList.contains("open"))render();}});
+document.addEventListener("pbr:reset",()=>{close();state.initialized=false;state.relations.clear();state.treaties.clear();state.proposals=[];state.wars.clear();state.history=[];state.cooldowns.clear();try{localStorage.removeItem("pbr:diplomacy:v1")}catch{};});
 const api={config:CONFIG,initialize,relation,category,treaty,atWar,canAttack,propose,respond,breakTreaty,noteAttack,expire,aiCycle,exportState:()=>JSON.stringify({relations:[...state.relations],treaties:[...state.treaties],proposals:state.proposals,wars:[...state.wars],history:state.history,cooldowns:[...state.cooldowns]}),importState:data=>{try{const x=typeof data==="string"?JSON.parse(data):data;if(!x||!Array.isArray(x.relations)||!Array.isArray(x.treaties))return false;state.relations=new Map(x.relations);state.treaties=new Map(x.treaties);state.proposals=Array.isArray(x.proposals)?x.proposals:[];state.wars=new Set(x.wars||[]);state.history=Array.isArray(x.history)?x.history:[];state.cooldowns=new Map(x.cooldowns||[]);render();return true}catch{return false}},render,open,close};
 mount();
 window.PBR.diplomacy=api;
