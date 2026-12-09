@@ -12,7 +12,7 @@ const DIFFICULTIES=Object.freeze({
 });
 function getDifficultyConfig(level=s.difficulty){return DIFFICULTIES[level]||DIFFICULTIES.normal}
 function setDifficulty(level){if(!Object.prototype.hasOwnProperty.call(DIFFICULTIES,level))return s.difficulty;if(s.running)return s.difficulty;s.difficulty=level;document.querySelectorAll("[data-difficulty]").forEach(button=>{const active=button.dataset.difficulty===level;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active))});const description=$("difficultyDescription");if(description)description.textContent=getDifficultyConfig().description;return s.difficulty}
-function aiInterval(){return Math.max(220,getDifficultyConfig().aiIntervalMs/s.speed)}
+function aiInterval(){return Math.max(160,getDifficultyConfig().aiIntervalMs/s.speed)}
 function maxMilitary(k){return s.militaryCaps.get(k)||MILITARY_MAX}
 // One definition of a municipality's regeneration, shared by the engine and by every panel that displays it.
 function regenRate(k){const f=s.byId.get(k),owner=s.owners.get(k),bonus=f&&regionCompletedBy(reg(f),owner)?REGION_MILITARY_BONUS:0;return{base:MILITARY_BASE_REGEN,bonus,total:MILITARY_BASE_REGEN+bonus}}
