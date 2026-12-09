@@ -88,7 +88,7 @@ function restoreSavedGame(){
  s.generated=new Map(validEntries(saved.generated||[])?saved.generated:[]);s.spent=new Map(validEntries(saved.spent||[])?saved.spent:[]);s.received=new Map(validEntries(saved.received||[])?saved.received:[]);
  s.view=saved.view==="nuts"?"nuts":"municipality";s.selected=s.owners.get(saved.selected)===s.player?saved.selected:s.player;
  s.inspected=s.byId.has(saved.inspected)?saved.inspected:s.player;s.lastAttacker=saved.lastAttacker||null;
- s.running=true;s.paused=true;
+ s.running=true;s.paused=true;document.body.classList.add("diplomacy-active");
  $("difficultyBadge").classList.remove("hidden");$("difficultyName").textContent=getDifficultyConfig().label;
  $("factionScreen").classList.add("is-hidden");$("mapInstruction").classList.add("hidden");
  $("setupCard").classList.add("hidden");$("gameControls").classList.remove("hidden");
