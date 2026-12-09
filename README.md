@@ -29,6 +29,16 @@ Definidas em `data/sea-routes.json` e válidas nos dois sentidos, para o jogador
 - **Municípios:** propriedade de cada município individual.
 - **NUTS III:** cada município mantém a cor de quem o controla, com as fronteiras das regiões por cima. Quando uma facção controla todos os municípios de uma região, a fronteira dessa região passa a ter a cor dessa facção. Mudar de vista não altera o jogo.
 
+## Dificuldade da campanha
+
+Antes de iniciar uma campanha, escolhe uma das três dificuldades. A seleção fica visível no cabeçalho durante a partida e aplica-se a todas as facções controladas pela IA.
+
+- **Fácil:** decisões mais lentas, menos facções processadas por ciclo, ataques com 40–60% das tropas de cada município e apenas uma origem por ataque. A IA dá prioridade a alvos vulneráveis e expande com menor coordenação.
+- **Normal (predefinição):** ritmo intermédio, ataques com 65–85% das tropas, combinação de até três municípios e prioridade equilibrada à conclusão de regiões NUTS III.
+- **Difícil:** decisões mais rápidas, maior capacidade de processamento por ciclo, ataques com 85–100% das tropas e coordenação de todas as origens locais elegíveis. A IA pondera vulnerabilidade, conclusão de regiões, apoio fronteiriço e pressão sobre a facção do jogador.
+
+A dificuldade altera a estratégia e o ritmo da IA, não concede tropas, capacidade ou regeneração artificial. O sistema militar continua local: cada município calcula a sua própria percentagem de compromisso, e as regras de adjacência, rotas marítimas, limites e defesa mantêm-se.
+
 ## Controlos
 - Toca num território teu para consultar estatísticas.
 - Toca num território inimigo para consultar a defesa e confirmar um ataque combinado automático.
