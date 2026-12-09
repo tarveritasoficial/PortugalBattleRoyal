@@ -432,7 +432,8 @@ function init() {
   modal.addEventListener("input",handleInput);
   // Keep taps on the panel from reaching the map underneath.
   for (const el of [root, modal]) for (const t of ["pointerdown", "touchstart", "wheel", "dblclick"]) el.addEventListener(t, e => e.stopPropagation(), {passive: true});
-  document.addEventListener("pbr:inspect", e => show(e.detail.id));
+  document.addEventListener("pbr:inspect", e => { if (P().s.mapMode === "diplomatic") { hide(); return; } show(e.detail.id); });
+  document.addEventListener("pbr:map-mode", e => { if (e.detail?.mode === "diplomatic") hide(); });
   document.addEventListener("pbr:update", () => { if (cur) render(); });
   document.addEventListener("pbr:reset", hide);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && cur) { if (cur.attackOnly) close(); else if (cur.confirm) { cur.confirm = null; render(); } else close(); } });
