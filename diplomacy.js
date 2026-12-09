@@ -268,9 +268,9 @@ const detailsHTML = id => {
 const render = () => {
   const s=game(),root=$("diplomacyPanel");if(!root||!s?.running)return;
   const counts=getDiplomaticCounts(),ids=filterFactionsByDiplomaticStatus(state.filter,state.search);
-  if(!state.selected||!factions().includes(state.selected)||state.selected===s.player)state.selected=ids[0]||filterFactionsByDiplomaticStatus("all")[0]||null;
+  if(!state.selected||!ids.includes(state.selected))state.selected=ids[0]||filterFactionsByDiplomaticStatus("all")[0]||null;
   $("dipCountAll").textContent=counts.all;
-  for(const key of ["war","peace","nap","alliance"])$("dipCount-"+key).textContent=counts[key];
+  for(const key of ["war","peace","nap","alliance"]){$("dipCount-"+key).textContent=counts[key];$("dipCount-"+key+"-tab").textContent=counts[key];}
   root.querySelectorAll("[data-dip-filter]").forEach(button=>{const active=button.dataset.dipFilter===state.filter;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
   const search=$("dipFactionSearch");if(search&&search.value!==state.search)search.value=state.search;
   $("dipFactionList").innerHTML=ids.length?ids.map(factionRow).join(""):'<p class="dip-empty">Nenhuma facção corresponde a este filtro.</p>';
