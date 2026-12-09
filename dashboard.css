@@ -175,3 +175,77 @@
 .md-intel-section .md-comparison-wrap{overflow-x:hidden}
 .md-intel-section .md-comparison{min-width:0;table-layout:fixed}
 .md-intel-section .md-comparison th,.md-intel-section .md-comparison td{overflow-wrap:anywhere;word-break:normal}
+
+
+/* Diplomacy V1 — compact overlay that leaves the tactical map and combat panels intact. */
+.diplomacy-open-btn{display:none;min-height:34px;padding:0 12px;border:1px solid #8a754f;border-radius:8px;background:#d9a64e18;color:#f0d49a;font-size:10px;font-weight:850;letter-spacing:.5px;cursor:pointer}
+.diplomacy-active .diplomacy-open-btn{display:block}
+.diplomacy-active #dockDiplomacy{display:flex}
+.diplomacy-panel{position:fixed;z-index:1250;inset:50% auto auto 50%;transform:translate(-50%,-46%) scale(.98);width:min(920px,calc(100vw - 28px));max-height:min(86dvh,820px);overflow:hidden;display:flex;flex-direction:column;border:1px solid #697b90;border-top:2px solid #e5b95c;border-radius:17px;background:linear-gradient(155deg,#1b2e44,#0b1422);color:#edf3fb;box-shadow:0 22px 90px #000b;opacity:0;pointer-events:none;transition:opacity .16s,transform .16s}
+.diplomacy-panel.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.diplomacy-panel.hidden{display:none}
+.diplomacy-panel>header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 19px;border-bottom:1px solid #40536a;background:#17283d}
+.diplomacy-panel>header small{font-size:8px;letter-spacing:1.6px;color:#d9b66f;font-weight:850}
+.diplomacy-panel>header h2{margin:4px 0 0;font:500 22px Georgia,serif;color:#fff4dc}
+.dip-close{width:36px;height:36px;border:1px solid #53677e;border-radius:9px;background:#ffffff0b;color:#f5e8cb;font-size:23px;cursor:pointer}
+.dip-summary{display:flex;justify-content:space-between;align-items:center;padding:9px 19px;background:#101d2e;color:#b9c7d7;font-size:10px}
+.dip-summary b{display:grid;place-items:center;min-width:24px;height:22px;border-radius:12px;background:#d9a64e;color:#172235;font-size:11px}
+.dip-layout{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr);gap:17px;padding:15px 19px 18px;overflow:auto;min-height:0}
+.dip-layout section{min-width:0}
+.dip-layout h3{margin:0 0 9px;color:#e8c987;font-size:9px;letter-spacing:1.3px;text-transform:uppercase}
+.dip-faction-list{display:grid;gap:5px;max-height:58dvh;overflow:auto;padding-right:3px}
+.dip-faction{width:100%;min-height:48px;display:flex;align-items:center;gap:9px;padding:7px 9px;border:1px solid #344a62;border-radius:8px;background:#15263a;color:#eaf0f6;text-align:left;cursor:pointer}
+.dip-faction.selected{border-color:#e5b95c;background:#3a3427}
+.dip-faction-dot{width:10px;height:28px;flex:none;border:1px solid #ffffff66;border-radius:3px}
+.dip-faction-dot.large{width:13px;height:38px}
+.dip-faction-name{display:grid;gap:3px;min-width:0;flex:1}
+.dip-faction-name strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.dip-faction-name small{font-size:9px;color:#aebdcb}
+.dip-faction>b{font-size:11px;font-variant-numeric:tabular-nums;color:#e7d19f}
+.dip-details{padding:12px;border:1px solid #40556d;border-radius:11px;background:#101d2e}
+.dip-detail-head{display:flex;align-items:center;gap:10px}
+.dip-detail-head h3{margin:0 0 3px;color:#fff1d2;font:600 17px Georgia,serif;letter-spacing:0;text-transform:none}
+.dip-detail-head small{color:#aab8c8;font-size:10px}
+.dip-score{display:flex;align-items:baseline;gap:9px;margin:12px 0;padding:9px 10px;border-radius:8px;background:#ffffff08}
+.dip-score strong{font:600 25px Georgia,serif;color:#f0d49a}
+.dip-score span{font-size:10px;color:#bdc9d6}
+.dip-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.dip-stats>div{display:grid;gap:4px;padding:8px;border:1px solid #334961;border-radius:7px}
+.dip-stats small{font-size:8px;color:#9eafc0}
+.dip-stats b{font-size:12px;color:#f1e4c6}
+.dip-active{display:grid;gap:4px;margin:8px 0;padding:9px;border:1px solid #5b86b2;border-radius:8px;background:#37658a22}
+.dip-active strong{font-size:11px;color:#b8d9f4}
+.dip-active span,.dip-muted{font-size:10px;line-height:1.5;color:#aebdcb}
+.dip-actions{display:grid;gap:6px;margin-top:10px}
+.dip-btn{width:100%;min-height:38px;padding:8px 10px;border:1px solid #92794b;border-radius:7px;background:#d9a64e1a;color:#f4dfb0;font-size:10px;font-weight:800;text-align:left;cursor:pointer}
+.dip-btn.danger{border-color:#995b5b;background:#8e35351c;color:#ffb5ad}
+.dip-proposal{display:grid;gap:7px;padding:10px;border:1px solid #6687a7;border-radius:8px;background:#25405a55}
+.dip-proposal strong{font-size:11px;color:#d3e8fa}
+.dip-proposal small{font-size:9px;color:#b4c6d6}
+.dip-proposal>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dip-history{display:grid;gap:5px;margin:0;padding:0 0 0 15px;color:#9eafc0;font-size:9px}
+.diplomacy-notice{position:fixed;z-index:1300;top:calc(78px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-8px);max-width:min(440px,calc(100vw - 28px));padding:10px 15px;border:1px solid #b18e51;border-radius:9px;background:#17283df2;color:#f4e3bf;font-size:11px;font-weight:750;line-height:1.45;text-align:center;box-shadow:0 8px 28px #0008;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.diplomacy-notice.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){
+ .diplomacy-open-btn{display:none!important}
+ .diplomacy-panel{inset:auto 0 0;width:100%;max-height:88dvh;transform:translateY(12px);border-radius:18px 18px 0 0;border-left:0;border-right:0;border-bottom:0}
+ .diplomacy-panel.open{transform:translateY(0)}
+ .diplomacy-panel>header{padding:13px 15px}
+ .diplomacy-panel>header h2{font-size:19px}
+ .dip-layout{grid-template-columns:1fr;gap:13px;padding:12px 14px calc(18px + env(safe-area-inset-bottom))}
+ .dip-faction-list{display:flex;gap:6px;max-height:none;overflow-x:auto;overflow-y:hidden;padding:0 0 5px}
+ .dip-faction{width:160px;min-width:160px;min-height:48px}
+ .dip-details{padding:10px}
+ .dip-stats>div{padding:6px}
+ .diplomacy-notice{top:calc(65px + env(safe-area-inset-top));font-size:10px}
+}
+
+.dip-faction.hostile{border-left:3px solid #d45d5d}
+.dip-faction.unfriendly{border-left:3px solid #d99a55}
+.dip-faction.neutral{border-left:3px solid #8997a7}
+.dip-faction.friendly{border-left:3px solid #65ad83}
+.dip-faction.allied,.dip-faction.agreement{border-left:3px solid #6ca9df}
+.dip-faction.hostile .dip-faction-name small{color:#ffaaa3}
+.dip-faction.unfriendly .dip-faction-name small{color:#e8b47c}
+.dip-faction.friendly .dip-faction-name small{color:#9ed4b0}
+.dip-faction.agreement .dip-faction-name small{color:#9cccf2}

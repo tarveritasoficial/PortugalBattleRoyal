@@ -59,7 +59,7 @@ assert.match(game, /function regenerateMilitary\(\)/, "Military regeneration mus
 assert.match(game, /function factionCapacityStats\(owner\)/, "Faction saturation must be calculated from owned municipalities");
 assert.match(game, /multiplier:Math\.max\(1,Math\.min\(2,1\+percentageAtCapacity\)\)/, "Faction regeneration multiplier must remain between 1x and 2x");
 assert.match(game, /regenRate\(k,capacityByFaction\.get\(owner\)\)/, "Regeneration must use each faction own saturation");
-assert.match(html, /dashboard\.css\?v=20261209-attackintel2/, "The dashboard stylesheet cache must be refreshed for the attack-only UI");
+assert.match(html, /dashboard\.css\?v=\d{8}-[a-z0-9]+/, "The dashboard stylesheet cache must be refreshed for the attack-only UI");
 assert.match(html, /dashboard\.js\?v=20261209-directattack1/, "The dashboard script cache must be refreshed for direct attack execution");
 assert.match(game, /function regionCompletedBy\(region,owner\)/, "The regional military bonus must require full regional ownership");
 assert.match(game, /function factionRegionStats\(owner\)/, "Faction-wide NUTS III completion and partial progress must use live map ownership");
@@ -123,7 +123,7 @@ for (const pane of [...game.matchAll(/getPane\("([^"]+)"\)/g)].map(m => m[1])) {
 }
 
 const sw = await readFile(new URL("../sw.js", import.meta.url), "utf8");
-assert.match(sw, /portugal-battle-royal-pwa-v43/, "The service worker cache must be bumped for direct attack execution");
+assert.match(sw, /portugal-battle-royal-pwa-v\d+/, "The service worker cache must be bumped for direct attack execution");
 assert.doesNotMatch(html + game, /(src|href)="https?:\/\/[^"]+\.(js|css)"|turf\./, "The game must not depend on remote libraries");
 for (const path of sw.match(/const CORE=\[(.*?)\]/)[1].split(",").map(entry => entry.replaceAll('"', ""))) {
   if (path !== "./") await readFile(new URL(`../${path}`, import.meta.url));

@@ -64,6 +64,26 @@ const tests = {
     assert.equal(await page.locator(".faction-option").count(), 308);
     assert.deepEqual(errors, []);
   },
+  async "mobile diplomacy panel negotiates a non-aggression pact"() {
+    const { page, errors } = await campaign("1106", undefined, true);
+    await page.locator("#dockDiplomacy").click();
+    await page.locator("#diplomacyPanel.open").waitFor();
+    await page.locator(".dip-faction").first().click();
+    const target = await page.locator(".dip-faction.selected").getAttribute("data-id");
+    await page.locator('.dip-btn[data-dip="propose"][data-type="nap"]').click();
+    await page.locator(".dip-active").waitFor();
+    const result = await page.evaluate(targetId => ({
+      type: PBR.diplomacy.treaty(PBR.s.player, targetId)?.type,
+      blocked: PBR.diplomacy.canAttack(PBR.s.player, targetId),
+      thirdPartyAllowed: PBR.diplomacy.canAttack(PBR.s.player, [...new Set(PBR.s.owners.values())].find(id => id !== PBR.s.player && id !== targetId))
+    }), target);
+    assert.equal(result.type, "nap");
+    assert.equal(result.blocked, false);
+    assert.equal(result.thirdPartyAllowed, true);
+    await page.locator("[data-dip-close]").click();
+    assert.equal(await page.locator("#diplomacyPanel.open").count(), 0);
+    assert.deepEqual(errors, []);
+  },
   async "search ignores accents and the start button stays on screen"() {
     const { page, errors } = await open();
     await page.locator("#factionSearch").fill("agueda");

@@ -1,0 +1,118 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import vm from "node:vm";
+
+const [source, gameSource, html, css] = await Promise.all([
+  readFile(new URL("../diplomacy.js", import.meta.url), "utf8"),
+  readFile(new URL("../game.js", import.meta.url), "utf8"),
+  readFile(new URL("../index.html", import.meta.url), "utf8"),
+  readFile(new URL("../dashboard.css", import.meta.url), "utf8")
+]);
+
+class FakeElement {
+  constructor(id = "") {
+    this.id = id;
+    this.className = "";
+    this.textContent = "";
+    this.innerHTML = "";
+    this.children = [];
+    this.listeners = new Map();
+    const classes = new Set();
+    this.classList = {
+      add: (...items) => items.forEach(item => classes.add(item)),
+      remove: (...items) => items.forEach(item => classes.delete(item)),
+      contains: item => classes.has(item),
+      toggle: (item, force) => {
+        const enabled = force === undefined ? !classes.has(item) : Boolean(force);
+        enabled ? classes.add(item) : classes.delete(item);
+        return enabled;
+      }
+    };
+  }
+  addEventListener(type, handler) { this.listeners.set(type, handler); }
+  appendChild(child) { this.children.push(child); if (child.id) elements.set(child.id, child); return child; }
+}
+
+const elements = new Map();
+for (const id of ["dipFactionList", "dipFactionDetails", "dipPendingCount", "dipHistory"]) elements.set(id, new FakeElement(id));
+const topbar = new FakeElement("topbar");
+const dock = new FakeElement("dock");
+const body = new FakeElement("body");
+const document = {
+  body,
+  getElementById: id => elements.get(id) || null,
+  querySelector: selector => selector === ".topbar" ? topbar : selector === ".mobile-bottom-dock" ? dock : null,
+  createElement: () => new FakeElement(),
+  addEventListener() {}
+};
+const localStorage = { data:new Map(), setItem(k,v){this.data.set(k,v)}, removeItem(k){this.data.delete(k)}, getItem(k){return this.data.get(k)||null} };
+const s = {
+  running:true, paused:false, elapsed:0, player:"A",
+  owners:new Map([["a","A"],["b","B"],["c","C"]]),
+  military:new Map([["a",100],["b",20],["c",10]]),
+  byId:new Map([["A",{name:"Alpha"}],["B",{name:"Bravo"}],["C",{name:"Charlie"}]])
+};
+const window = { PBR:{s,nm:f=>f.name,esc:String,col:id=>({A:"#a00",B:"#0a0",C:"#00a"}[id]||"#888")} };
+const context = {window,document,localStorage,console,setTimeout:()=>1,clearTimeout:()=>{},Map,Set,Math,JSON,String,Number,Object,Array};
+vm.runInNewContext(source, context, {filename:"diplomacy.js"});
+const dip = window.PBR.diplomacy;
+assert.ok(dip, "Diplomacy API must be installed on the game engine");
+dip.initialize();
+assert.equal(dip.relation("A","B"), 0, "New faction relationships start neutral");
+assert.equal(dip.canAttack("A","B"), true, "Unprotected factions may attack");
+assert.equal(dip.canAttack("A","C"), true, "Third-party conflicts remain available");
+
+assert.equal(dip.propose("B","nap"), true, "Player can propose a non-aggression pact");
+assert.equal(dip.treaty("A","B")?.type, "nap", "A weaker AI should accept a reasonable early-game NAP");
+assert.equal(dip.canAttack("A","B"), false, "NAP blocks attacks in both directions");
+assert.equal(dip.canAttack("A","C"), true, "NAP does not block attacks against third parties");
+assert.equal(dip.relation("A","B"), 10, "Accepting a NAP improves the shared relationship score");
+
+s.elapsed = 181;
+dip.expire();
+assert.equal(dip.treaty("A","B"), null, "NAP expires using the game clock");
+assert.equal(dip.canAttack("A","B"), true, "Attacks resume after treaty expiration");
+
+dip.importState({relations:[["A::B",40]],treaties:[],proposals:[],wars:[],history:[],cooldowns:[]});
+assert.equal(dip.propose("B","alliance"), true, "Player can propose an alliance");
+assert.equal(dip.treaty("A","B")?.type, "alliance", "Friendly factions can establish an alliance");
+assert.equal(dip.canAttack("A","B"), false, "Alliance blocks attacks");
+dip.breakTreaty("A","B",true);
+assert.equal(dip.treaty("A","B"), null, "Player can break an agreement");
+assert.equal(dip.canAttack("A","B"), true, "Breaking an agreement restores attack eligibility");
+const reputationBeforeViolation = dip.relation("A","B");
+dip.noteAttack("A","B");
+assert.ok(dip.relation("A","B") <= reputationBeforeViolation - 50, "Attacking a recently broken ally causes the major reputation penalty");
+assert.ok(dip.relation("A","C") < 0, "Other factions react negatively to a treaty violation");
+
+dip.noteAttack("A","C");
+assert.equal(dip.atWar("A","C"), true, "An attack establishes a war state");
+assert.equal(dip.propose("C","peace"), true, "Player can propose peace during an active war");
+assert.equal(dip.treaty("A","C")?.type, "peace", "Peace proposal can establish a peace treaty");
+assert.equal(dip.atWar("A","C"), false, "Peace ends the active war");
+dip.breakTreaty("A","C",true);
+assert.equal(dip.atWar("A","C"), true, "Breaking a peace treaty resumes the war");
+
+dip.importState({relations:[],treaties:[],proposals:[{id:"cancel-me",sender:"A",recipient:"B",type:"nap",status:"pending",createdAt:190,expiresAt:220}],wars:[],history:[],cooldowns:[]});
+assert.equal(dip.cancelProposal("cancel-me","A"), true, "A faction can cancel its own pending proposal");
+assert.equal(JSON.parse(dip.exportState()).proposals.find(p=>p.id==="cancel-me").status,"cancelled","Cancelled proposals are recorded");
+
+dip.initialize();
+s.elapsed = 190;
+dip.aiCycle();
+const snapshot = JSON.parse(dip.exportState());
+const incoming = snapshot.proposals.find(p => p.sender === "B" && p.recipient === "A" && p.status === "pending");
+assert.ok(incoming, "AI factions must be able to send proposals to the player");
+assert.equal(dip.respond(incoming.id,true,true), true, "Player can accept an incoming AI proposal");
+assert.ok(dip.treaty("A","B"), "Accepting an AI proposal creates the treaty");
+assert.equal(dip.importState(dip.exportState()), true, "Diplomatic state supports serialization and restoration");
+
+assert.match(gameSource, /diplomacyCanAttack/, "The combat engine must enforce active treaties");
+assert.match(gameSource, /diplomacyNoteAttack/, "Combat must update diplomatic war state");
+assert.match(gameSource, /diplomacy\?\.aiCycle/, "AI diplomacy must be called by the existing AI loop");
+assert.match(gameSource, /diplomacy\?\.expire/, "Treaty expiration must use the game clock");
+assert.match(gameSource, /function saveGame\(/, "Campaign autosave must include diplomatic state");
+assert.match(gameSource, /function restoreSavedGame\(/, "Campaign restore must support diplomacy data and older saves");
+assert.match(html, /diplomacy\.js/, "Diplomacy module must be loaded by the game");
+assert.match(css, /\.diplomacy-panel/, "Diplomacy interface must have responsive styling");
+console.log("Diplomacy validation passed: relationships, NAP, alliance, peace, AI proposals, combat guards and serialization.");
