@@ -202,7 +202,8 @@ const tests = {
     assert.equal(after.attacks, 0, "Inspecting a municipality must not prepare an attack");
     assert.equal(after.inspected, municipality);
     assert.match(await page.locator("#diplomaticTerritoryInfo").textContent(), /Controlo/);
-    const other = ids.find(id => id !== target && id !== PBR.s.player);
+    const playerId = await page.evaluate(() => PBR.s.player);
+    const other = ids.find(id => id !== target && id !== playerId);
     await page.locator("#dipMapFactionSelect").selectOption(other);
     assert.equal(await page.evaluate(() => PBR.s.diplomaticFaction), other, "Map selector should switch factions without leaving the map");
     await page.locator("#dipMapFactionSelect").selectOption("");
