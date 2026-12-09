@@ -61,8 +61,10 @@ const initialize = () => {
   // Neutral/default relationships are implicit; only changed pairs are stored.
   persist(); render();
 };
+let mainlandFeatureCache=null;
 const mainlandFeatures = () => {
   const s=game();if(!s?.features)return [];
+  if(mainlandFeatureCache)return mainlandFeatureCache;
   return s.features.filter(feature=>{
     const coordinates=feature?.geometry?.coordinates;if(!coordinates)return false;
     let minLng=Infinity,maxLng=-Infinity,minLat=Infinity,maxLat=-Infinity;
@@ -73,6 +75,7 @@ const mainlandFeatures = () => {
     }
     return minLng>=-9.8&&maxLng<=-5.7&&minLat>=36.6&&maxLat<=42.4;
   });
+  return mainlandFeatureCache;
 };
 const factionTerritoryStats = faction => {
   const s=game(),mainland=mainlandFeatures(),ids=new Set(mainland.map(feature=>window.PBR.id(feature)));
