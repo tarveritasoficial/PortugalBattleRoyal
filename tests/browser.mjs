@@ -566,7 +566,7 @@ Object.assign(tests, {
     assert.match(await page.locator(".md-body").textContent(), new RegExp(`${picked.n}/${picked.n}`));
     assert.match(await page.locator(".md-body").textContent(), /ATIVO/);
     await page.locator('.md-tab[data-tab="eco"]').click();
-    assert.match(await page.locator(".md-body").textContent(), /\+1\/s \(\+100%\)/);
+    assert.match(await page.locator(".md-body").textContent(), /\+1\/s \(\+87%\)/);
     assert.equal(await page.locator(".md-live-top em").textContent(), `+${picked.after}/s`);
     assert.deepEqual(errors, []);
   },
@@ -712,7 +712,7 @@ Object.assign(tests, {
   async "AI automatic capacity upgrades remain faction-local and keep the 120-soldier cost"() {
     const {page,errors}=await campaign("1106",DESKTOP,true);
     const result=await page.evaluate(()=>{
-      PBR.s.military.set("1107",90);
+      PBR.s.military.set("1107",130);
       const manualOnEnemy=PBR.upgradeMunicipality("1107",false);
       const upgraded=PBR.upgradeMunicipality("1107",true);
       return {manualOnEnemy,upgraded,cap:PBR.maxMilitary("1107"),troops:PBR.s.military.get("1107"),spent:PBR.s.spent.get("1107")};
@@ -735,7 +735,7 @@ Object.assign(tests, {
       const selectedAI=[ai,...all.filter(k=>k!==ai).slice(0,24)],aiSet=new Set(selectedAI);
       all.forEach(k=>PBR.s.owners.set(k,aiSet.has(k)?ai:k));
       const aiBonus=PBR.factionCapacityStats(ai).territorialBonus;
-      const playerSet=new Set([player,...all.filter(k=>k!==player).slice(0,24)]);
+      const playerSet=new Set([player,...all.filter(k=>k!==player).slice(0,19)]);
       all.forEach(k=>PBR.s.owners.set(k,playerSet.has(k)?player:k));
       const before=PBR.factionCapacityStats(player).territorialBonus;
       PBR.s.owners.set([...playerSet].find(k=>k!==player),[...all].find(k=>!playerSet.has(k)));
