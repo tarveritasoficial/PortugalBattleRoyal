@@ -55,3 +55,20 @@ node tests/validate-map.mjs && node tests/validate-adjacency.mjs && node tests/v
 npm install --no-save playwright && node tests/browser.mjs
 ONLY=dashboard node tests/browser.mjs   # só os testes cujo nome contém "dashboard"
 ```
+
+
+## Diplomacia
+
+Durante a campanha, abre **Diplomacia** no topo (desktop) ou na barra inferior (telemóvel) para consultar as relações com as restantes facções e negociar.
+
+- As relações variam entre -100 e +100: Hostil, Desfavorável, Neutro, Amigável e Aliado.
+- **Pacto de não-agressão:** 180 segundos de jogo.
+- **Aliança militar:** 240 segundos de jogo. Não partilha tropas nem altera o controlo de unidades.
+- **Tratado de paz:** 180 segundos de jogo e só pode ser proposto durante uma guerra.
+- Os acordos bloqueiam ataques entre as duas facções, mas não impedem ataques a terceiros.
+- A IA pode propor, aceitar, recusar e, perante uma ameaça estratégica séria, quebrar acordos.
+- Quebrar um acordo reduz a reputação; atacar a antiga facção aliada pouco depois provoca uma penalização adicional e reação diplomática das restantes facções.
+- Os tratados usam o relógio da campanha: a pausa suspende a contagem e a velocidade altera-a.
+- A campanha é guardada automaticamente no navegador e restaurada em pausa após recarregar a página. O estado diplomático acompanha a gravação.
+
+A diplomacia altera elegibilidade de ataques e decisões estratégicas, mas não altera as fórmulas de ataque, defesa, regeneração, capacidade ou conquista.
