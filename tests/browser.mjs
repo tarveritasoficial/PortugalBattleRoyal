@@ -171,7 +171,8 @@ const tests = {
     const { page, errors } = await campaign("1106");
     const ids = await page.evaluate(() => [...new Set(PBR.s.owners.values())]);
     assert.equal(ids.length, 308);
-    const target = ids.find(id => id !== PBR.s.player);
+    const playerId = await page.evaluate(() => PBR.s.player);
+    const target = ids.find(id => id !== playerId);
     const mainland = await page.evaluate(() => PBR.diplomacy.factionTerritoryStats(PBR.s.player));
     assert.ok(mainland.total > 250 && mainland.total < 308, "Territory percentage should use mainland municipalities, not island municipalities");
     await page.locator("#dockDiplomacy").click();
@@ -204,7 +205,6 @@ const tests = {
     assert.equal(await page.locator("#attackTargets [data-target]").count(), 0, "Diplomatic inspection must not render attack targets");
     assert.equal(after.inspected, municipality);
     assert.match(await page.locator("#diplomaticTerritoryInfo").textContent(), /Controlo/);
-    const playerId = await page.evaluate(() => PBR.s.player);
     const other = ids.find(id => id !== target && id !== playerId);
     await page.locator("#dipMapFactionSelect").selectOption(other);
     assert.equal(await page.evaluate(() => PBR.s.diplomaticFaction), other, "Map selector should switch factions without leaving the map");
