@@ -339,6 +339,22 @@ const detailsHTML = id => {
 };
 const lastMarkup = new Map();
 const setMarkup = (id,html) => { const el=$(id); if(lastMarkup.get(el)!==html){lastMarkup.set(el,html);el.innerHTML=html;} };
+const renderTerritoryControls = () => {
+  const s=game();if(!s?.running)return;
+  const ids=territoryFilterFactions(),list=$("dipTerritoryFactionList");
+  if(list)list.innerHTML=ids.length?ids.map(territoryFactionRow).join(""):'<p class="dip-empty">Nenhuma facção neste filtro.</p>';
+  const select=$("dipMapFactionSelect"),selected=s.diplomaticFaction||"";
+  if(select){const options=ids.slice();if(selected&&!options.includes(selected))options.unshift(selected);
+    select.innerHTML='<option value="">Visão diplomática completa</option>'+options.map(id=>'<option value="'+esc(id)+'">'+esc(name(id))+' · '+(territoryCounts().get(id)||0)+'</option>').join("");
+    select.value=selected;
+  }
+  const summary=$("dipMapTerritorySummary");
+  if(summary){if(!selected){summary.classList.add("hidden");summary.innerHTML="";}else{
+    const stats=factionTerritoryStats(selected);
+    summary.innerHTML='<div class="dip-map-summary-head"><i style="background:'+esc(window.PBR.col(selected))+'"></i><span><small>FAÇÃO EM DESTAQUE</small><strong>'+esc(name(selected))+'</strong></span><button type="button" data-dip-clear-map aria-label="Mostrar todas as facções">×</button></div><div class="dip-map-summary-stats"><span><b>'+stats.count+'</b><small>municípios</small></span><span><b>'+stats.percentage.toFixed(1)+'%</b><small>do continente</small></span><span><b>'+stats.components+'</b><small>áreas ligadas</small></span></div>';
+    summary.classList.remove("hidden");
+  }}
+};
 const render = () => {
   const s=game(),root=$("diplomacyPanel");if(!root||!s?.running)return;
   const counts=getDiplomaticCounts(),ids=filterFactionsByDiplomaticStatus(state.filter,state.search);
@@ -350,6 +366,7 @@ const render = () => {
   setMarkup("dipFactionList",ids.length?ids.map(factionRow).join(""):'<p class="dip-empty">Nenhuma facção corresponde a este filtro.</p>');
   setMarkup("dipFactionDetails",state.selected?detailsHTML(state.selected):'<p class="dip-muted">Não existem outras facções.</p>');
   $("dipPendingCount").textContent=activeProposalsForPlayer().filter(p=>p.recipient===s.player).length;
+  renderTerritoryControls();
   setMarkup("dipHistory",state.history.slice(-8).reverse().map(item=>'<li>'+esc(item.event.replace(/-/g," "))+' · '+Math.floor(item.at)+'s</li>').join("")||'<li>Sem eventos diplomáticos.</li>');
   root.classList.toggle("hidden",!root.classList.contains("open"));
 };
@@ -359,6 +376,8 @@ const handle = event => {
   const button=event.target.closest("[data-dip]");if(!button||button.disabled)return;
   const action=button.dataset.dip,id=button.dataset.id,player=game()?.player;
   if(action==="select"){state.selected=id;render();}
+  if(action==="territory-select"){if(window.PBR?.setDiplomaticFaction?.(id)){close();renderTerritoryControls();}}
+  if(action==="territory-filter"){state.territoryFilter=button.dataset.filter||"all";renderTerritoryControls();}
   if(action==="filter"){state.filter=button.dataset.filter||"all";render();}
   if(action==="propose"){propose(id,button.dataset.type);}
   if(action==="accept"||action==="reject")respond(button.dataset.proposal,action==="accept",true);
