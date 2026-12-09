@@ -221,7 +221,6 @@ const tests = {
     assert.notEqual(before["1106"], before["1107"], "Each municipality must show its own owner");
     assert.ok(!before.TESTE.includes(before["1106"]), "A divided region must keep the neutral border");
     await page.evaluate(() => {
-      document.getElementById("pauseBtn").click();
       document.querySelector('[data-target="1107"]').click();
       document.getElementById("pauseBtn").click();
       document.querySelector('[data-combined-attack="1107"]').click();
