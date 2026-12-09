@@ -136,6 +136,15 @@ assert.equal(dip.respond(incoming.id,true,true), true, "Player can accept an inc
 assert.ok(dip.treaty("A","B"), "Accepting an AI proposal creates the treaty");
 assert.equal(dip.importState(dip.exportState()), true, "Diplomatic state supports serialization and restoration");
 
+dip.importState({relations:[["A::B",40]],treaties:[],proposals:[],wars:["A::B"],history:[],cooldowns:[]});
+assert.equal(dip.propose("B","alliance"), false, "No pact can be proposed during a war");
+assert.equal(dip.propose("B","nap"), false);
+s.owners.set("c","A");
+dip.importState({relations:[["A::C",5]],treaties:[],proposals:[{id:"x",sender:"C",recipient:"A",type:"nap",status:"pending",createdAt:0,expiresAt:999}],wars:["A::C"],history:[],cooldowns:[]});
+const pruned=JSON.parse(dip.exportState());
+assert.deepEqual([pruned.relations.length,pruned.wars.length,pruned.proposals.length],[0,0,0], "Eliminated factions leave no diplomatic state behind");
+s.owners.set("c","C");
+
 assert.match(gameSource, /diplomacyCanAttack/, "The combat engine must enforce active treaties");
 assert.match(gameSource, /diplomacyNoteAttack/, "Combat must update diplomatic war state");
 assert.match(gameSource, /diplomacy\?\.aiCycle/, "AI diplomacy must be called by the existing AI loop");
