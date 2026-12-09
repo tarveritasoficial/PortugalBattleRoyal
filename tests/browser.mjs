@@ -160,6 +160,7 @@ const tests = {
       const p10=PBR.buildAttackPlan("1107","1106",10),p70=PBR.buildAttackPlan("1107","1106",70),p100=PBR.buildAttackPlan("1107","1106",100);
       PBR.s.military.set("1106",9);const small=PBR.buildAttackPlan("1107","1106",10);
       const second=[...PBR.s.neighbors.get("1107")].find(k=>k!=="1106"&&PBR.s.owners.get(k)!=="1106");
+      PBR.s.military.set("1106",100);
       if(second){PBR.s.owners.set(second,"1106");PBR.s.military.set(second,81)}
       const multi=second?PBR.buildAttackPlan("1107","1106",70):null;
       if(second)PBR.s.military.set(second,0);
