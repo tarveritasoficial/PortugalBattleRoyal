@@ -77,11 +77,11 @@ function calculateDefensiveExposure(plan) {
   return {rows,summary};
 }
 function calculateAttackEfficiency(plan, exposure) {
-  const losses=plan.wins?plan.defence:plan.total,lossPct=plan.total>0?losses/plan.total*100:100;
+  const losses=plan.wins?plan.defence:plan.total,lossPct=plan.total>0?losses/plan.total*100:100,participants=plan.breakdown.length;
   const exposed=exposure.summary.EXPOSED+exposure.summary.CRITICAL+exposure.summary.UNDEFENDED;
-  if(!plan.sources.length||!plan.wins) return {level:"INEFFICIENT",reason:!plan.sources.length?"Não há tropas comprometidas suficientes para executar o ataque.":"A força comprometida não supera a defesa; todas as tropas enviadas serão perdidas.",losses,lossPct};
-  if(exposed>0||lossPct>50) return {level:"RISKY",reason:exposed>0?exposed+" município(s) ficam com reservas vulneráveis.":"As perdas previstas representam "+Math.round(lossPct)+"% da força comprometida.",losses,lossPct};
-  return {level:"EFFICIENT",reason:"Vitória prevista e todas as origens mantêm mais de 60% das tropas atuais.",losses,lossPct};
+  if(!plan.sources.length||!plan.wins) return {level:"INEFFICIENT",reason:!plan.sources.length?"Não há tropas comprometidas suficientes entre "+participants+" município(s) participante(s).":"O ataque com "+participants+" município(s) não supera a defesa; todas as tropas enviadas serão perdidas.",losses,lossPct,participants};
+  if(exposed>0||lossPct>50) return {level:"RISKY",reason:exposed>0?"Vitória com "+participants+" município(s), mas "+exposed+" origem(ns) ficam com reservas vulneráveis.":"Vitória com "+participants+" município(s), mas as perdas previstas representam "+Math.round(lossPct)+"% da força comprometida.",losses,lossPct,participants};
+  return {level:"EFFICIENT",reason:"Vitória com "+participants+" município(s) e todas as origens mantêm mais de 60% das tropas atuais.",losses,lossPct,participants};
 }
 function calculateAttackComparison(k, selectedMode, percentage) {
   return ["individual","combined"].map(mode=>{
