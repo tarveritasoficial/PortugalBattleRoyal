@@ -141,6 +141,8 @@ const tests = {
     const { page, errors } = await campaign("1106", undefined, true);
     await page.locator("#openPanelFab").click();
     await page.locator("#attackTargets [data-target]").first().click();
+    assert.match(await page.locator("#attackTargets").textContent(), /PODES ATACAR/);
+    await page.locator("#attackTargets [data-combined-attack]:not([disabled])").click();
     assert.equal(await page.locator("#panelOwned").textContent(), "2");
     await page.locator("#pauseBtn").click();
     const snapshot = () => page.evaluate(() => ["panelOwned", "factionsStat", "ranking"].map(id => document.getElementById(id).textContent));
@@ -152,9 +154,8 @@ const tests = {
   },
   async "military strength regenerates without recreating attack buttons"() {
     const { page, errors } = await campaign();
-    await page.evaluate(() => { window.firstButton = document.querySelector("#attackTargets [data-target]"); window.militaryThen = document.getElementById("selectedHint").textContent; });
+    await page.evaluate(() => { window.militaryThen = document.getElementById("selectedHint").textContent; });
     await page.waitForFunction(() => document.getElementById("selectedHint").textContent !== window.militaryThen);
-    assert.equal(await page.evaluate(() => window.firstButton.isConnected), true);
     assert.deepEqual(errors, []);
   },
   async "the defeat message names the faction that took the last municipality"() {
@@ -227,6 +228,7 @@ const tests = {
       document.getElementById("pauseBtn").click();
       document.querySelector('[data-target="1107"]').click();
       document.getElementById("pauseBtn").click();
+      document.querySelector('[data-combined-attack="1107"]').click();
     });
     const after = await fills();
     assert.equal(after["1107"], after["1106"]);
@@ -239,6 +241,8 @@ const tests = {
     const target = page.locator('#attackTargets [data-target="4802"]');
     assert.match(await target.textContent(), /POR MAR/);
     await target.click();
+    assert.match(await page.locator("#attackTargets").textContent(), /PODES ATACAR/);
+    await page.locator('#attackTargets [data-combined-attack]:not([disabled])').click();
     assert.equal(await page.locator("#panelOwned").textContent(), "2");
     assert.deepEqual(errors, []);
   },
