@@ -465,7 +465,6 @@ const tests = {
 const DESKTOP = { viewport: { width: 1280, height: 800 } };
 const modalOpen = page => page.locator("#muniDashModal:not(.hidden)");
 const confirmAttack = async page => {
-  await page.locator("#muniDashModal [data-act='review-attack']:not([disabled])").click();
   await page.locator("#muniDashModal [data-act='do-attack']:not([disabled])").click();
 };
 const owner = (page, k) => page.evaluate(k => PBR.s.owners.get(k) === PBR.s.player ? "player" : PBR.s.owners.get(k), k);
@@ -491,14 +490,14 @@ Object.assign(tests, {
     assert.equal(selectedAfter,selectedBefore,"an equal-strength Individual tie must not change during a refresh");
     await dialog.locator('[data-act="attack-mode"][data-mode="combined"]').click();
     assert.equal(await dialog.locator(".md-exposure-row").count(),setup.length,"Combined must include every eligible municipality");
-    await dialog.locator('[data-act="review-attack"]').click();
-    await page.evaluate(source=>{PBR.s.military.set(source,101);PBR.refresh()},setup[0]);
-    assert.match(await dialog.textContent(),/As tropas, a propriedade ou a elegibilidade mudaram/);
-    assert.equal(await dialog.locator('[data-act="do-attack"]').count(),0,"stale forecast must not retain the final confirmation button");
+    await page.evaluate(source=>{PBR.s.military.set(source,99);PBR.refresh()},setup[0]);
+    assert.match(await dialog.textContent(),/99 disponíveis/,"the tactical preview must refresh from live troop counts");
+    assert.equal(await dialog.locator('[data-act="review-attack"]').count(),0,"there must be no intermediate review action");
+    assert.ok(await dialog.locator('[data-act="do-attack"]').isEnabled(),"the direct Attack action must remain available");
     await confirmAttack(page);
     assert.equal(await owner(page,"1107"),"player");
     const spent=await page.evaluate(sources=>sources.reduce((n,k)=>n+(PBR.s.spent.get(k)||0),0),setup);
-    assert.ok(spent>0,"the reviewed combined plan must execute after re-confirmation");
+    assert.ok(spent>0,"the current combined plan must execute through the existing combat engine");
     assert.deepEqual(errors,[]);
   },
   async "tapping a friendly municipality on a phone opens its dashboard without moving the map"() {
@@ -629,10 +628,11 @@ Object.assign(tests, {
     const dialog=modalOpen(page);await dialog.waitFor();
     const text=await dialog.textContent();
     for(const part of ["PAINEL DE ATAQUE","INDIVIDUAL","COMBINADO","70%"])assert.ok(text.includes(part));
-    assert.doesNotMatch(text,/Proprietário|Sobreviventes estimados/);
+    assert.doesNotMatch(text,/Proprietário|Sobreviventes estimados|Rever e confirmar/);
+    assert.equal(await dialog.locator('[data-act="review-attack"]').count(),0);
     assert.equal(await owner(page,"1107"),"1107");
-    await page.locator('[data-act="cancel"]').click();assert.equal(await modalOpen(page).count(),0);
-    assert.equal(await owner(page,"1107"),"1107");
+    await dialog.locator('[data-act="cancel"]').click();assert.equal(await modalOpen(page).count(),0);
+    assert.equal(await owner(page,"1107"),"1107","closing the panel must not execute an attack");
     await page.evaluate(()=>PBR.mapClick("1107"));await modalOpen(page).waitFor();
     await page.waitForTimeout(450);
     const committed=await page.evaluate(()=>PBR.buildAttackPlan("1107","1106").total);
@@ -646,17 +646,17 @@ Object.assign(tests, {
     const {page,errors}=await campaign("1106",DESKTOP,true);
     await page.evaluate(()=>{PBR.s.military.set("1106",3);PBR.s.military.set("1107",90);PBR.mapClick("1107")});
     let dialog=modalOpen(page);await dialog.waitFor();
-    assert.ok(await dialog.locator('[data-act="review-attack"]').isEnabled());
+    assert.ok(await dialog.locator('[data-act="do-attack"]').isEnabled(),"weak but valid attempts remain possible");
     assert.doesNotMatch(await dialog.textContent(),/fronteira terrestre|Informação sobre o inimigo|Proprietário/);
     await dialog.locator('[data-act="cancel"]').click();
     await page.evaluate(()=>PBR.mapClick("0205"));
     dialog=modalOpen(page);await dialog.waitFor();
-    assert.ok(await dialog.locator('[data-act="review-attack"]').isDisabled());
+    assert.ok(await dialog.locator('[data-act="do-attack"]').isDisabled());
     assert.match(await dialog.textContent(),/INSUFFICIENT TROOPS/);
     await dialog.locator('[data-act="cancel"]').click();
     await page.evaluate(()=>PBR.mapClick("1107"));
     await page.locator("#pauseBtn").evaluate(b=>b.click());
-    await page.waitForFunction(()=>document.querySelector('#muniDashModal [data-act="review-attack"]')?.disabled);
+    await page.waitForFunction(()=>document.querySelector('#muniDashModal [data-act="do-attack"]')?.disabled);
     assert.equal(await owner(page,"1107"),"1107");
     assert.deepEqual(errors,[]);
   },
