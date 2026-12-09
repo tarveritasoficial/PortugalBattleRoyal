@@ -22,6 +22,7 @@ for (const required of ["map", "sidePanel", "startBtn", "pauseBtn", "restartBtn"
   assert.ok(uniqueIds.has(required), `Required UI element #${required} is missing`);
 }
 console.log(`UI validation passed: ${referencedIds.length} referenced IDs exist; ${uniqueIds.size} unique HTML IDs.`);
+const dashboard = await readFile(new URL("../dashboard.js", import.meta.url), "utf8");
 
 
 assert.match(game, /s\.selected=null;s\.inspected=k;buildAttackPlan\(k,s\.player\)/, "Tapping an enemy must prepare a local attack plan");
@@ -59,7 +60,6 @@ assert.match(game, /regenRate\(k,capacityByFaction\.get\(owner\)\)/, "Regenerati
 assert.match(html, /dashboard\.css\?v=20261209-attackdialog1/, "The dashboard stylesheet cache must be refreshed for the attack-dialog UI");
 assert.match(game, /function regionCompletedBy\(region,owner\)/, "The regional military bonus must require full regional ownership");
 assert.match(game, /function factionRegionStats\(owner\)/, "Faction-wide NUTS III completion and partial progress must use live map ownership");
-const dashboard = await readFile(new URL("../dashboard.js", import.meta.url), "utf8");
 assert.match(dashboard, /attackModeSelector\(plan\)/, "Individual / Combined choices must be rendered in the enemy attack panel and confirmation dialog");
 assert.match(dashboard, /function enemyAttackPanelHTML\(k, m\)/, "Enemy taps must render a dedicated attack-only panel");
 assert.match(dashboard, /patch\(root, enemyAttackPanelHTML\(k, m\)\)/, "Enemy taps must bypass municipality details and tabs");
