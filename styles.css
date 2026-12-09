@@ -96,4 +96,4 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-
 .difficulty-chip span{font-size:7px;letter-spacing:1px;font-weight:800;color:#b8c5d3}
 .difficulty-chip b{font-size:10px;letter-spacing:.8px}
 @media(max-width:850px){.difficulty-picker{margin:13px 0 12px;padding:11px}.difficulty-heading small{font-size:9px;min-height:0}.difficulty-option{min-height:66px;padding:7px}.difficulty-option strong{font-size:10px}.difficulty-option small{font-size:8px}.difficulty-option span{font-size:7px}.difficulty-chip{padding:4px 6px}.difficulty-chip span{font-size:6px}.difficulty-chip b{font-size:8px}}
-@media(max-width:360px){.difficulty-chip{display:none!important}}
+@media(max-width:360px){.difficulty-chip span{display:none}.difficulty-chip{padding:4px 5px}}
