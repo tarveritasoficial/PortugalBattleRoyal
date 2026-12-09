@@ -208,7 +208,35 @@ const tests = {
     assert.equal(mapState.faction, target);
     assert.equal(mapState.selected.color, mapState.expected);
     assert.ok(mapState.selected.opacity > mapState.faded, "Selected faction should be brighter than other factions");
-    const municipality = await page.evaluate(targetId => [...PBR.s.owners].find(([, owner]) => owner === targetId)[0], target);
+    const transferId = await page.evaluate(targetId => {
+      const isMainland = feature => {
+        let minLng = Infinity, maxLng = -Infinity, minLat = Infinity, maxLat = -Infinity;
+        const stack = [feature?.geometry?.coordinates || []];
+        while (stack.length) {
+          const node = stack.pop();
+          if (!Array.isArray(node)) continue;
+          if (typeof node[0] === "number" && typeof node[1] === "number") {
+            minLng = Math.min(minLng, node[0]); maxLng = Math.max(maxLng, node[0]);
+            minLat = Math.min(minLat, node[1]); maxLat = Math.max(maxLat, node[1]);
+          } else for (const child of node) stack.push(child);
+        }
+        return minLng >= -9.8 && maxLng <= -5.7 && minLat >= 36.6 && maxLat <= 42.4;
+      };
+      return [...PBR.s.owners].find(([id, owner]) => owner !== targetId && id !== PBR.s.inspected && isMainland(PBR.s.byId.get(id)))?.[0];
+    }, target);
+    assert.ok(transferId, "A mainland municipality should be available for an ownership transfer");
+    const beforeCount = await page.evaluate(id => PBR.diplomacy.factionTerritoryStats(id).count, target);
+    await page.evaluate(({ id, targetId }) => { PBR.s.owners.set(id, targetId); PBR.refresh(); }, { id: transferId, targetId: target });
+    const afterCount = await page.evaluate(id => PBR.diplomacy.factionTerritoryStats(id).count, target);
+    assert.equal(afterCount, beforeCount + 1, "Mainland territory statistics should update immediately after ownership changes");
+    const transferredStyle = await page.evaluate(id => {
+      let style = null;
+      PBR.s.layer.eachLayer(layer => { if (PBR.id(layer.feature) === id) style = { color: layer.options.fillColor, opacity: layer.options.fillOpacity }; });
+      return style;
+    }, transferId);
+    assert.equal(transferredStyle.color, await page.evaluate(id => PBR.col(id), target));
+    assert.ok(transferredStyle.opacity > 0.9, "Newly captured territory should immediately receive the selected faction highlight");
+    const municipality = transferId;
     const before = await page.evaluate(id => ({ owner: PBR.s.owners.get(id), attacks: PBR.s.attackSources.size }), municipality);
     await page.evaluate(id => PBR.mapClick(id), municipality);
     await page.locator("#diplomaticTerritoryInfo:not(.hidden)").waitFor();
