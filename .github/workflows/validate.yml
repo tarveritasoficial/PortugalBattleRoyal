@@ -27,5 +27,14 @@ jobs:
           node tests/validate-adjacency.mjs
           node tests/validate-ui.mjs
           node tests/diplomacy.mjs
+          node tests/validate-geology.mjs
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test geology classification
+        run: |
+          pip install shapely==2.2.0 pyproj==3.8.0
+          python3 tests/test_build_geology.py
       - name: Run browser regression tests
         run: node tests/browser.mjs
