@@ -19,7 +19,32 @@
       "The public INE historical series located during the initial audit expose agricultural-region/island and NUTS geography, not municipality-level animal counts.",
       "Do not distribute regional totals across municipalities.",
       "Parish-level values must be confirmed before municipal aggregation."
-    ]
+    ],
+    "source_category_mapping": {
+      "cattle": [
+        "Bovinos"
+      ],
+      "sheep": [
+        "Ovinos"
+      ],
+      "goats": [
+        "Caprinos"
+      ],
+      "pigs": [
+        "Suínos"
+      ],
+      "poultry": [
+        "Aves"
+      ],
+      "other": [
+        "Equídeos",
+        "Coelhos"
+      ]
+    },
+    "excluded_source_categories": {
+      "Colmeias e cortiços povoados": "Different unit; do not aggregate with animal headcounts. Add a dedicated layer if needed."
+    },
+    "grouping_rule": "Only sum compatible animal-head categories within the same municipality and census year; retain original species values in provenance where available."
   },
   "categories": [
     {
