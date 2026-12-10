@@ -140,10 +140,6 @@ function buildUI(){
  const panel=document.createElement("div");panel.id="resourcePanel";panel.className="res-panel hidden";
  panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="resPanelTitle"><header><h2 id="resPanelTitle">Monopólios de recursos</h2><button type="button" data-res="close-panel" aria-label="Fechar">×</button></header><div class="res-panel-body"></div></section>';
  panel.addEventListener("click",e=>e.target===panel?closePanel():handle(e));document.body.appendChild(panel);
- const controls=$("gameControls");
- for(const [mode,label] of [["livestock","🐄 Mapa pecuário"],["agriculture","🌾 Mapa agrícola"]]){
-  const btn=document.createElement("button");btn.type="button";btn.className="secondary-btn res-open-btn";btn.textContent=label;btn.addEventListener("click",()=>P().setMapMode(mode));controls.insertBefore(btn,controls.querySelector(".ranking-card"));
- }
  document.addEventListener("pbr:inspect",e=>{if(["livestock","agriculture"].includes(P().s.mapMode))info(e.detail.id)});
  document.addEventListener("pbr:update",()=>{renderLegend();renderPanel();const k=$("resourceInfo")?.dataset.id;if(k)info(k)});
  let currentFamily=null;
