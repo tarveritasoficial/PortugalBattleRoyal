@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "family": "livestock",
+  "title": {
+    "pt": "Pecuária",
+    "en": "Livestock"
+  },
+  "description": "Dados municipais validados de efetivos animais. Registos ausentes significam indisponibilidade estatística, nunca zero animais.",
+  "metadata": {
+    "source_institution": "INE",
+    "preferred_source": "Recenseamento Agrícola 2019",
+    "reference_year": 2019,
+    "geographic_resolution": "municipality",
+    "measurement_unit": "animals",
+    "aggregation_method": "Only aggregate parish observations when official parish identifiers and a documented crosswalk to DICO are available.",
+    "confidence": "unavailable_until_validated",
+    "coverage": "0/308 municipalities validated",
+    "limitations": [
+      "The public INE historical series located during the initial audit expose agricultural-region/island and NUTS geography, not municipality-level animal counts.",
+      "Do not distribute regional totals across municipalities.",
+      "Parish-level values must be confirmed before municipal aggregation."
+    ]
+  },
+  "categories": [
+    {
+      "id": "cattle",
+      "name_pt": "Bovinos",
+      "name_en": "Cattle",
+      "color": "#b86f42"
+    },
+    {
+      "id": "sheep",
+      "name_pt": "Ovinos",
+      "name_en": "Sheep",
+      "color": "#e0c36d"
+    },
+    {
+      "id": "goats",
+      "name_pt": "Caprinos",
+      "name_en": "Goats",
+      "color": "#8ca66a"
+    },
+    {
+      "id": "pigs",
+      "name_pt": "Suínos",
+      "name_en": "Pigs",
+      "color": "#c87991"
+    },
+    {
+      "id": "poultry",
+      "name_pt": "Aves",
+      "name_en": "Poultry",
+      "color": "#d99b42"
+    },
+    {
+      "id": "other",
+      "name_pt": "Outros",
+      "name_en": "Other livestock",
+      "color": "#8d83b7"
+    }
+  ],
+  "municipalities": []
+}
