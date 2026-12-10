@@ -11,7 +11,7 @@
     "preferred_source": "PORDATA municipal indicator 972; INE underlying statistics",
     "reference_year": null,
     "geographic_resolution": "municipality",
-    "measurement_unit": "tonnes",
+    "measurement_unit": "toneladas",
     "aggregation_method": "Use municipality observations from the same reference year and category definition; do not infer municipal values from regional totals.",
     "confidence": "unavailable_until_validated",
     "coverage": "0/308 municipalities validated",
