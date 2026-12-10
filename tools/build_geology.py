@@ -17,9 +17,9 @@ from collections import defaultdict
 from pathlib import Path
 
 from pyproj import Transformer
-from shapely import STRtree, make_valid
+from shapely import STRtree, make_valid, transform
 from shapely.geometry import shape
-from shapely.ops import transform, unary_union
+from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parent.parent
 GROUPS = {
@@ -38,7 +38,7 @@ def projector(sample_x, source_crs):
     """Projeção de áreas iguais (EPSG:3035)."""
     crs = source_crs or ("EPSG:3763" if abs(sample_x) > 180 else "OGC:CRS84")
     t = Transformer.from_crs(crs, "EPSG:3035", always_xy=True)
-    return lambda g: make_valid(transform(t.transform, g))
+    return lambda g: make_valid(transform(g, t.transform, interleaved=False))
 
 
 def load_features(path, source_crs=None):
