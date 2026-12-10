@@ -1,4 +1,4 @@
-const CACHE="portugal-battle-royal-pwa-v78";
+const CACHE="portugal-battle-royal-pwa-v79";
 const CORE=["./","./index.html","./styles.css","./game-theme.css","./mobile-app.css","./responsive-layout.css","./dashboard.css","./game.js","./dashboard.js","./diplomacy.js","./geology.js","./geology.css","./resources.js","./resources.css","./data/livestock_resources.json","./data/agricultural_resources.json","./data/geological_resources.json","./app-shell.js","./manifest.webmanifest","./icon.svg","./icons/icon-180.png","./icons/icon-192.png","./vendor/leaflet/leaflet.js","./vendor/leaflet/leaflet.css","./data/portugal-municipalities-render.geojson","./data/municipality-adjacency.json","./data/portugal-nuts3.geojson","./data/sea-routes.json"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(CORE.map(path=>new Request(path,{cache:"reload"})));await self.skipWaiting()})()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));
