@@ -20,8 +20,9 @@ function regenRate(k,capacityStats){
  const regionBonus=regionComplete?REGION_MILITARY_BONUS:0,stats=capacityStats||factionCapacityStats(owner);
  const multiplier=Number.isFinite(stats.multiplier)?Math.max(1,Math.min(2,stats.multiplier)):1;
  const rawTotal=MILITARY_BASE_REGEN+regionBonus,saturationBonus=rawTotal*(multiplier-1);
- const otherBonus=(rawTotal+saturationBonus)*(window.PBR?.geology?.regenBonus(owner)||0),total=rawTotal+saturationBonus+otherBonus;
- return{base:MILITARY_BASE_REGEN,bonus:regionBonus,regionBonus,regionComplete,region,rawTotal,multiplier,owned:stats.owned,atCapacity:stats.atCapacity,percentageAtCapacity:stats.percentageAtCapacity,saturationBonus,otherBonus,total,breakdown:{base:MILITARY_BASE_REGEN,region:regionBonus,saturation:saturationBonus,other:otherBonus,total}};
+ const geologyBonus=window.PBR?.geology?.regenBonus(owner)||0,resourceBonus=window.PBR?.resources?.regenBonus(owner)||0;
+ const otherBonus=(rawTotal+saturationBonus)*(geologyBonus+resourceBonus),total=rawTotal+saturationBonus+otherBonus;
+ return{base:MILITARY_BASE_REGEN,bonus:regionBonus,regionBonus,regionComplete,region,rawTotal,multiplier,owned:stats.owned,atCapacity:stats.atCapacity,percentageAtCapacity:stats.percentageAtCapacity,saturationBonus,geologyBonus,resourceBonus,otherBonus,total,breakdown:{base:MILITARY_BASE_REGEN,region:regionBonus,saturation:saturationBonus,geology:(rawTotal+saturationBonus)*geologyBonus,resources:(rawTotal+saturationBonus)*resourceBonus,other:otherBonus,total}};
 }
 function factionRegionStats(owner){
  const completed=[],incomplete=[];
@@ -232,7 +233,7 @@ function regionCompletedBy(region,owner){const members=s.regionMembers.get(regio
 function regenerateMilitary(){const capacityByFaction=new Map();for(const f of s.features){const owner=s.owners.get(id(f));if(!capacityByFaction.has(owner))capacityByFaction.set(owner,factionCapacityStats(owner))}for(const f of s.features){const k=id(f),owner=s.owners.get(k),rate=regenRate(k,capacityByFaction.get(owner)).total,current=s.military.get(k)||0,cap=maxMilitary(k),next=Number.isFinite(current)&&Number.isFinite(cap)?Math.max(0,Math.min(cap,current+rate*s.speed)):Math.max(0,Number.isFinite(cap)?cap:0);s.military.set(k,next);addStat(s.generated,k,next-current)}}
 // A full, undisturbed municipality can channel its overflow into exactly one allied neighbour.
 const MILITARY_CAP_WAIT=60, MILITARY_TRANSFER_RATE=1;
-const strategic=(k,owner)=>owner!==s.player&&getDifficultyConfig().targetMode!=="simple"&&window.PBR?.geology?.isStrategic(k,owner)?1:0;
+const strategic=(k,owner)=>owner!==s.player&&getDifficultyConfig().targetMode!=="simple"&&(window.PBR?.geology?.isStrategic(k,owner)||window.PBR?.resources?.isStrategic(k,owner))?1:0;
 function updateMilitaryTransfers(){for(const f of s.features){const from=id(f),owner=s.owners.get(from),power=s.military.get(from)||0;if(power<maxMilitary(from)){s.militaryCapSince.delete(from);s.militaryTransferTarget.delete(from);continue}if(!s.militaryCapSince.has(from)){s.militaryCapSince.set(from,s.elapsed);continue}if(s.elapsed-s.militaryCapSince.get(from)<MILITARY_CAP_WAIT)continue;let target=s.militaryTransferTarget.get(from);if(!target||s.owners.get(target)!==owner||(s.military.get(target)||0)>=maxMilitary(target)||!(s.neighbors.get(from)||new Set()).has(target)){const candidates=[...(s.neighbors.get(from)||[])].filter(k=>s.owners.get(k)===owner&&(s.military.get(k)||0)<maxMilitary(k)).sort((a,b)=>strategic(b,owner)-strategic(a,owner)||(s.military.get(a)||0)-(s.military.get(b)||0)||a.localeCompare(b));target=candidates[0];if(target)s.militaryTransferTarget.set(from,target);else s.militaryTransferTarget.delete(from)}if(!target)continue;const current=s.military.get(target)||0,amount=Math.min(MILITARY_TRANSFER_RATE*s.speed,maxMilitary(target)-current);s.military.set(target,current+amount);addStat(s.received,target,amount);if(current+amount>=maxMilitary(target))s.militaryTransferTarget.delete(from)}}
 function tick(){if(!s.running||s.paused||document.hidden)return;s.elapsed+=s.speed;window.PBR?.diplomacy?.expire?.();regenerateMilitary();updateMilitaryTransfers();const day="DIA "+(Math.floor(s.elapsed/60)+1);if($("turnStat").textContent!==day)$("turnStat").textContent=day;refresh()}
 function counts(){const c=new Map();s.owners.forEach(o=>c.set(o,(c.get(o)||0)+1));return c}
@@ -259,10 +260,10 @@ function aiTargetScore(faction,to,plan){
  const completesRegion=members.length>0&&ownedInRegion+1>=members.length;
  const adjacent=[...(s.neighbors.get(to)||[])],friendly=adjacent.filter(k=>s.owners.get(k)===faction).length;
  const hostile=adjacent.filter(k=>s.owners.get(k)!==faction).length;
- const geology=window.PBR?.geology?.aiScore(faction,to,config)||0;
- if(config.targetMode==="simple")return 100-plan.defence+geology+Math.random()*4;
+ const geology=window.PBR?.geology?.aiScore(faction,to,config)||0,resources=window.PBR?.resources?.aiScore(faction,to,config)||0;
+ if(config.targetMode==="simple")return 100-plan.defence+geology+resources+Math.random()*4;
  const vulnerability=Math.max(0,18-plan.defence*.18)+Math.min(12,(plan.total/Math.max(1,plan.defence+1))*4);
- return vulnerability+geology+(completesRegion?config.completionBonus:0)+(members.length?ownedInRegion/members.length*config.regionBonus:0)+(s.owners.get(to)===s.player?config.playerTargetBonus:0)+Math.min(3,friendly)*config.supportBonus+Math.min(5,hostile)*config.frontierBonus;
+ return vulnerability+geology+resources+(completesRegion?config.completionBonus:0)+(members.length?ownedInRegion/members.length*config.regionBonus:0)+(s.owners.get(to)===s.player?config.playerTargetBonus:0)+Math.min(3,friendly)*config.supportBonus+Math.min(5,hostile)*config.frontierBonus;
 }
 function chooseAiTarget(faction,ownedFeatures,opts,plans=new Map()){
  const config=getDifficultyConfig(),ranked=opts.map(to=>({to,score:aiTargetScore(faction,to,plans.get(to)||buildAttackPlan(to,faction,config.maxCommitment))}));
