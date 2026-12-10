@@ -9,7 +9,7 @@ const resourceModule = await readFile(new URL("../resources.js", import.meta.url
 assert.ok(!resourceModule.includes("P().s.byId.has(String(row.municipality_id))"), "Resource preparation must not discard records before the campaign map finishes loading");
 
 const definitions = [
-  ["livestock", "../data/livestock_resources.json", ["cattle", "sheep", "goats", "pigs", "poultry", "other"]],
+  ["livestock", "../data/livestock_resources.json", ["cattle", "sheep", "goats", "pigs", "poultry", "equines"]],
   ["agriculture", "../data/agricultural_resources.json", ["cereals", "vegetables", "fruit", "grapes", "olives", "nuts", "other"]]
 ];
 

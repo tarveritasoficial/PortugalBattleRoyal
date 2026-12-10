@@ -14,7 +14,7 @@ const validIds = new Set(ids);
 assert.equal(validIds.size, 308, "Municipality identifiers must be unique");
 
 const definitions = [
-  ["livestock", livestock, ["cattle", "sheep", "goats", "pigs", "poultry", "other"]],
+  ["livestock", livestock, ["cattle", "sheep", "goats", "pigs", "poultry", "equines"]],
   ["agriculture", agriculture, ["cereals", "vegetables", "fruit", "grapes", "olives", "nuts", "other"]]
 ];
 for (const [family, data, expected] of definitions) {
