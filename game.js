@@ -337,7 +337,7 @@ function setView(v){if(v!=="municipality"&&v!=="nuts")return;if(s.view===v){refr
 function zoomArea(a){
  // On phones keep the target clear of the top toolbar and the bottom navigation.
  const phone=window.matchMedia("(max-width: 850px), (max-height: 500px) and (orientation: landscape) and (pointer: coarse)").matches;
- const options={paddingTopLeft:phone?[8,56]:[20,20],paddingBottomRight:phone?[8,window.innerHeight<=500?60:88]:[20,20],maxZoom:a==="all"?6:a==="mainland"?8:a==="madeira"?10:8};
+ const options={paddingTopLeft:phone?[8,window.innerHeight<=500?56:112]:[20,20],paddingBottomRight:phone?[8,window.innerHeight<=500?60:88]:[20,20],maxZoom:a==="all"?6:a==="mainland"?8:a==="madeira"?10:8};
  const bounds={mainland:[[36.95,-9.55],[42.16,-6.18]],azores:[[36.9,-31.3],[39.75,-25]],madeira:[[32.38,-17.3],[33.13,-16.25]]};
  s.map.fitBounds(bounds[a]||[[32.4,-31.3],[42.16,-6.18]],options)
 }

@@ -390,3 +390,18 @@
  .faction-screen .faction-intro>p{display:none}
  .faction-screen .faction-screen-layout{margin-top:10px}
 }
+
+/* Phones: nothing stacks on top of anything else. */
+@media(max-width:850px),(max-height:500px) and (orientation:landscape) and (pointer:coarse){
+ .map-wrap .map-title-chip{display:none}
+ .toast{top:calc(6px + env(safe-area-inset-top,0px));pointer-events:none}
+ .diplomacy-panel .dip-overview b{display:block;min-width:0;height:auto;background:none;line-height:1.2}
+}
+@media(max-width:850px) and (orientation:portrait),(max-width:850px) and (min-height:501px){
+ .map-toolbar .map-mode-switch{top:52px}
+ .map-toolbar .dip-map-picker{top:110px}
+ .map-wrap .dip-territory-info{top:166px}
+ .map-wrap:has(.diplomatic-map-legend:not(.hidden)) .mobile-command-btn{bottom:calc(134px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:420px){.faction-screen .season-chip{display:none}}
+@media(max-width:850px){.map-wrap .mdash{z-index:630}}

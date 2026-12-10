@@ -61,6 +61,20 @@ async function tapPlace(page, [, lat, lng]) {
 const LANDSCAPE = { viewport: { width: 915, height: 412 }, hasTouch: true, isMobile: true };
 
 const tests = {
+  async "map controls never overlap each other on small phones"() {
+    for (const [width, height] of [[320, 568], [360, 740]]) {
+      const { page, errors } = await campaign("1106", { viewport: { width, height }, hasTouch: true, isMobile: true });
+      const overlapping = () => page.evaluate(() => {
+        const boxes = [".view-switch", "#areaSelect", ".map-mode-switch", ".dip-map-picker", ".diplomatic-map-legend", ".map-legend", "#openPanelFab", "#mobileBottomDock"]
+          .map(sel => [sel, document.querySelector(sel)?.getBoundingClientRect()]).filter(([, r]) => r?.width && r.height);
+        return boxes.flatMap(([a, p], i) => boxes.slice(i + 1).filter(([, q]) => p.left < q.right && q.left < p.right && p.top < q.bottom && q.top < p.bottom).map(([b]) => `${a} × ${b}`));
+      });
+      assert.deepEqual(await overlapping(), [], `${width}px standard map`);
+      await page.locator('[data-map-mode="diplomatic"]').tap();
+      assert.deepEqual(await overlapping(), [], `${width}px diplomatic map`);
+      assert.deepEqual(errors, []);
+    }
+  },
   async "a wide phone held sideways gets the touch layout, with the dashboard inside the screen"() {
     const { page, errors } = await campaign("1106", LANDSCAPE);
     assert.equal(await page.locator("#mobileBottomDock").isVisible(), true);
