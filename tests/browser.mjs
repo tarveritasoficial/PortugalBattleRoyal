@@ -1136,6 +1136,34 @@ Object.assign(tests, {
     assert.equal(state.livestock.total, 0);
     assert.equal(state.agriculture.total, 0);
     assert.equal(state.livestock.holder, null);
+    await page.evaluate(() => {
+      const data = PBR.resources.dbs.get("agriculture");
+      PBR.resources.prepare("agriculture", { categories: data.categories, municipalities: [
+        { municipality_id: "1106", category_id: "cereals", value: 120, status: "measured", reference_year: 2024, source: "Fixture de teste" },
+        { municipality_id: "1106", category_id: "fruit", value: 300, status: "measured", reference_year: 2024, source: "Fixture de teste" }
+      ]});
+      PBR.setMapMode("agriculture");
+      PBR.mapClick("1106");
+    });
+    assert.match(await page.locator("#resourceInfo").textContent(), /Cereais/);
+    assert.match(await page.locator("#resourceInfo").textContent(), /Fruticultura/);
+    const dominant = await page.evaluate(() => ({
+      rows: PBR.resources.rowsFor("1106").length,
+      category: PBR.resources.record("1106").category_id,
+      fill: PBR.resources.style(PBR.s.byId.get("1106"), false).fillColor,
+      fruitColor: PBR.resources.dbs.get("agriculture").categories.find(c => c.id === "fruit").color
+    }));
+    assert.equal(dominant.rows, 2, "one municipality must retain several crop categories");
+    assert.equal(dominant.category, "fruit", "the default thematic map uses the largest comparable production value");
+    assert.equal(dominant.fill, dominant.fruitColor);
+    await page.locator('#resourceLegend [data-category="cereals"]').tap();
+    const filtered = await page.evaluate(() => ({
+      category: PBR.resources.record("1106").category_id,
+      fill: PBR.resources.style(PBR.s.byId.get("1106"), false).fillColor,
+      color: PBR.resources.dbs.get("agriculture").categories.find(c => c.id === "cereals").color
+    }));
+    assert.equal(filtered.category, "cereals");
+    assert.equal(filtered.fill, filtered.color);
     assert.deepEqual(errors, []);
   },
 
