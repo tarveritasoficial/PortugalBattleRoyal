@@ -1239,6 +1239,20 @@ Object.assign(tests, {
     assert.deepEqual(errors, []);
   },
 
+  async "a resumed campaign keeps every map mode usable"() {
+    const { page, errors } = await campaign("1106");
+    await page.reload();
+    await page.waitForSelector("#loading", { state: "hidden" });
+    await page.locator("#continueCampaignBtn").tap();
+    await page.waitForSelector("#factionScreen", { state: "hidden" });
+    assert.equal(await page.locator("[data-map-mode]:disabled").count(), 0);
+    for (const mode of ["diplomatic", "geology", "livestock", "agriculture", "standard"]) {
+      await page.locator(`[data-map-mode="${mode}"]`).tap();
+      assert.equal(await page.evaluate(() => PBR.s.mapMode), mode);
+    }
+    assert.deepEqual(errors, []);
+  },
+
 });
 
 let failed = 0;

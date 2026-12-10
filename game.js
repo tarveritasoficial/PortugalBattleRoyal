@@ -107,6 +107,7 @@ function updateContinueButton(){const button=$("continueCampaignBtn");if(!button
  document.querySelectorAll(".view-btn").forEach(button=>button.classList.toggle("active",button.dataset.view===s.view));$("dockRegions").classList.toggle("active",s.view==="nuts");if(s.view==="nuts")buildRegions();
  const diplomacyRestored=!!(saved.diplomacy&&window.PBR?.diplomacy?.importState?.(saved.diplomacy));
  if(!diplomacyRestored)window.PBR?.diplomacy?.initialize?.();
+ setMapMode(s.mapMode,false);
  refresh();clearInterval(s.tickTimer);clearInterval(s.aiTimer);
  s.tickTimer=setInterval(tick,1000);s.aiTimer=setInterval(ai,aiInterval());
  toast("Campanha restaurada · partida em pausa.");
