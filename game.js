@@ -128,7 +128,10 @@ function mapClick(k){
  else{const plan=buildAttackPlan(k,s.player),treatyBlocks=window.PBR?.diplomacyCanAttack&&!window.PBR.diplomacyCanAttack(s.player,owner);toast(treatyBlocks?"Ataque bloqueado: há um acordo ativo com esta facção.":plan.sources.length?"Escolhe Individual ou Combinado no painel de ataque.":"Ataque indisponível: não há tropas elegíveis neste momento.")}
 }
 function landConnectedForOwner(from,endpoint,owner){
- if(from===endpoint)return true;const seen=new Set([from]),queue=[from];
+ if(from===endpoint)return true;
+ // The walk only steps onto the owner's municipalities, so a port it does not hold is never reached.
+ if(s.owners.get(endpoint)!==owner)return false;
+ const seen=new Set([from]),queue=[from];
  while(queue.length){const current=queue.shift();for(const next of s.neighbors.get(current)||[]){if(byDirectSeaRoute(current,next)||s.owners.get(next)!==owner||seen.has(next))continue;if(next===endpoint)return true;seen.add(next);queue.push(next)}}
  return false;
 }
