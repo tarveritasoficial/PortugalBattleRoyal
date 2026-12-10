@@ -10,7 +10,7 @@ const CONFIG = {
 const MONOPOLY = Object.freeze({regenBonus: 0.10, stackFamilies: true});
 const P=()=>window.PBR, $=id=>document.getElementById(id);
 const esc=v=>P().esc(v);
-const validObservation=row=>!!row&&(row.status==="classified"||(row.status!=="unavailable"&&Number.isFinite(Number(row.value))&&Number(row.value)>=0));
+const validObservation=row=>!!row&&(row.status==="classified"||(row.status!=="unavailable"&&row.value!==null&&row.value!==undefined&&Number.isFinite(Number(row.value))&&Number(row.value)>=0));
 const dbs=new Map(), records=new Map(), members=new Map();
 let activeCategory=null, panelOpen=false, expanded=null, held=null;
 const bonusCache=new Map();
@@ -20,7 +20,7 @@ const family=()=>P().s.mapMode==="livestock"?"livestock":"agriculture";
 const db=()=>dbs.get(family());
 const category=id=>db()?.categories.find(c=>c.id===id);
 const rowsFor=k=>[...(records.get(family())?.get(k)?.values()||[])];
-const record=(k,catId=activeCategory)=>{const rows=rowsFor(k);if(catId)return rows.find(row=>row.category_id===catId)||null;return rows.filter(row=>row.status!=="unavailable"&&Number.isFinite(Number(row.value))).sort((a,b)=>Number(b.value)-Number(a.value))[0]||null};
+const record=(k,catId=activeCategory)=>{const rows=rowsFor(k);if(catId)return rows.find(row=>row.category_id===catId)||null;return rows.filter(validObservation).sort((a,b)=>(Number(b.value)||0)-(Number(a.value)||0))[0]||null};
 const ownerName=o=>{const f=P().s.byId.get(o);return f?P().nm(f):"—"};
 function prepare(f, data){
  const byId=new Map(), byCategory=new Map(data.categories.map(c=>[c.id,[]]));
