@@ -17,7 +17,7 @@ const family=()=>P().s.mapMode==="livestock"?"livestock":"agriculture";
 const db=()=>dbs.get(family());
 const category=id=>db()?.categories.find(c=>c.id===id);
 const rowsFor=k=>[...(records.get(family())?.get(k)?.values()||[])];
-const record=(k,catId=activeCategory)=>{const rows=rowsFor(k);if(catId)return rows.find(row=>row.category_id===catId)||null;return rows.filter(row=>row.status!=="unavailable"&&Number.isFinite(Number(row.value))).sort((a,b)=>Number(b.value)-Number(a.value))[0]||rows[0]||null};
+const record=(k,catId=activeCategory)=>{const rows=rowsFor(k);if(catId)return rows.find(row=>row.category_id===catId)||null;return rows.filter(row=>row.status!=="unavailable"&&Number.isFinite(Number(row.value))).sort((a,b)=>Number(b.value)-Number(a.value))[0]||null};
 const ownerName=o=>{const f=P().s.byId.get(o);return f?P().nm(f):"—"};
 function prepare(f, data){
  const byId=new Map(), byCategory=new Map(data.categories.map(c=>[c.id,[]]));
@@ -47,11 +47,11 @@ function stats(f,catId){
   measured:values.length,totalValue,missing:ids.filter(k=>s.owners.get(k)!==s.player)};
 }
 function style(feature,selected){
- const {s,id}=P(),k=id(feature),row=record(k),cat=category(row?.category_id),owner=s.owners.get(k);
- const out={color:"#344357",weight:.65,opacity:1,fillColor:cat?.color||"#8994a3",fillOpacity:row?0.88:0.22,dashArray:null};
+ const {s,id}=P(),k=id(feature),row=record(k),valid=!!(row&&row.status!=="unavailable"&&Number.isFinite(Number(row.value))),cat=category(valid?row.category_id:null),owner=s.owners.get(k);
+ const out={color:"#344357",weight:.65,opacity:1,fillColor:cat?.color||"#8994a3",fillOpacity:valid?0.88:0.22,dashArray:null};
  if(row?.status==="estimated")Object.assign(out,{dashArray:"3 2",weight:1.2});
  if(activeCategory){
-  if(row?.category_id!==activeCategory)return {...out,color:"#9aa5b2",weight:.35,fillOpacity:.08};
+  if(!valid||row?.category_id!==activeCategory)return {...out,color:"#9aa5b2",weight:.35,fillOpacity:.08};
   if(holder(family(),activeCategory)===owner)Object.assign(out,{color:"#ffca58",weight:2.7});
   if(owner===s.player)Object.assign(out,{color:"#ffffff",weight:2.1});
  }
@@ -146,7 +146,8 @@ function buildUI(){
  }
  document.addEventListener("pbr:inspect",e=>{if(["livestock","agriculture"].includes(P().s.mapMode))info(e.detail.id)});
  document.addEventListener("pbr:update",()=>{renderLegend();renderPanel();const k=$("resourceInfo")?.dataset.id;if(k)info(k)});
- document.addEventListener("pbr:map-mode",e=>{if(!["livestock","agriculture"].includes(e.detail.mode)){activeCategory=null;closeInfo();closePanel()}renderLegend()});
+ let currentFamily=null;
+ document.addEventListener("pbr:map-mode",e=>{const nextFamily=["livestock","agriculture"].includes(e.detail.mode)?e.detail.mode:null;if(nextFamily!==currentFamily){activeCategory=null;expanded=null;closeInfo();closePanel();currentFamily=nextFamily}renderLegend()});
  document.addEventListener("pbr:reset",()=>{activeCategory=null;expanded=null;closePanel();closeInfo();renderLegend()});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panelOpen)closePanel()});
 }
