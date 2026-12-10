@@ -63,6 +63,7 @@ assert.equal(PBR.resources.isStrategic("1", "player"), true, "a municipality com
 assert.ok(PBR.resources.aiScore("player", "1", { geologyBonus: 10, geologyDenial: 5 }) > 0);
 
 owners.set("1", "enemy");
+PBR.resources.checkMonopolies();
 assert.equal(PBR.resources.holder("livestock", "sheep"), "enemy");
 assert.equal(PBR.resources.regenBonus("player"), 0.1, "losing one family's last monopoly must remove its bonus immediately");
 console.log("Resource monopoly rules passed.");
