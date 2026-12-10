@@ -154,7 +154,7 @@ function buildUI(){
  document.addEventListener("pbr:update",()=>{checkMonopolies();renderLegend();renderPanel();const k=$("resourceInfo")?.dataset.id;if(k)info(k)});
  let currentFamily=null;
  document.addEventListener("pbr:map-mode",e=>{const nextFamily=["livestock","agriculture"].includes(e.detail.mode)?e.detail.mode:null;if(nextFamily!==currentFamily){activeCategory=null;expanded=null;closeInfo();closePanel();currentFamily=nextFamily}renderLegend()});
- document.addEventListener("pbr:reset",()=>{activeCategory=null;expanded=null;held=null;closePanel();closeInfo();renderLegend();$("resourceNotices").textContent=""});
+ document.addEventListener("pbr:reset",()=>{activeCategory=null;expanded=null;held=null;bonusCache.clear();closePanel();closeInfo();renderLegend();$("resourceNotices").textContent=""});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panelOpen)closePanel()});
 }
 async function load(){
