@@ -8,7 +8,9 @@ const makeElement = () => ({
   className: "", innerHTML: "", textContent: "", dataset: {}, children: [],
   classList: { toggle() {}, add() {}, remove() {} },
   addEventListener() {}, setAttribute() {},
-  appendChild(child) { this.children.push(child); if (child.id) elements.set(child.id, child); },
+  get firstChild() { return this.children[0] || null; },
+  remove() { if (this.parent) { const index = this.parent.children.indexOf(this); if (index >= 0) this.parent.children.splice(index, 1); } },
+  appendChild(child) { child.parent = this; this.children.push(child); if (child.id) elements.set(child.id, child); },
   querySelector() { return makeElement(); }
 });
 const wrap = makeElement();
