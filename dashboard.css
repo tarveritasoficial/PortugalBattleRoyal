@@ -405,3 +405,11 @@
 }
 @media(max-width:420px){.faction-screen .season-chip{display:none}}
 @media(max-width:850px){.map-wrap .mdash{z-index:630}}
+
+/* Touch screens: close buttons and region squares large enough to hit with a thumb. */
+@media(pointer:coarse){
+ .mdash .md-ico{width:42px;height:42px}
+ .diplomacy-panel .dip-close{width:42px;height:42px}
+ .map-wrap .dip-territory-heading button,.map-wrap .dip-map-summary-head button{width:42px;height:42px;flex:none}
+ .md-cells{gap:6px}.md-cells .md-cell{width:36px;height:36px;min-height:36px}
+}
