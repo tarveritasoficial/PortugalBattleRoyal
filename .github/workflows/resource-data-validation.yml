@@ -1,7 +1,7 @@
 name: Resource data validation
 on:
   push:
-    branches: [main, feature/livestock-agriculture-resource-maps]
+    branches: [main, feature/livestock-agriculture-maps]
   pull_request:
     branches: [main]
 jobs:
@@ -13,4 +13,4 @@ jobs:
         with:
           node-version: 22
       - name: Validate livestock and agricultural datasets
-        run: node tests/validate-resource-data.mjs
+        run: node tests/validate-resource-data.mjs && node tests/validate-resources.mjs

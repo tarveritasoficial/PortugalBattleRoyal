@@ -1108,7 +1108,67 @@ Object.assign(tests, {
     assert.deepEqual(problems.slice(0, 5), []);
     assert.ok(factions < 300, `the AI never expanded (${factions} factions left)`);
     assert.deepEqual(errors, []);
-  }
+  },
+
+  async "livestock and agriculture resource maps handle unavailable municipal data on mobile"() {
+    const { page, errors } = await campaign("1106");
+    await page.evaluate(async () => { await PBR.resources.ready; PBR.s.paused = true; });
+    await page.locator('[data-map-mode="livestock"]').tap();
+    await page.locator("#resourceLegend").waitFor();
+    assert.equal(await page.locator("#resourceLegend .res-chip").count(), 6);
+    assert.match(await page.locator("#resourceLegend").textContent(), /Dados municipais ainda não validados/);
+    await page.evaluate(() => PBR.mapClick("1106"));
+    await page.locator("#resourceInfo").waitFor();
+    assert.match(await page.locator("#resourceInfo").textContent(), /Não disponível/);
+    await page.locator('#resourceLegend [data-res="panel"]').tap();
+    assert.equal(await page.locator("#resourcePanel .res-card").count(), 6);
+    assert.match(await page.locator("#resourcePanel").textContent(), /Valor observado\s*—/, "missing data must not be rendered as a numeric zero");
+    assert.match(await page.locator("#resourcePanel").textContent(), /não há municípios classificados com dados validados/);
+    await page.locator('#resourcePanel [data-res="close-panel"]').tap();
+    await page.locator('[data-map-mode="agriculture"]').tap();
+    await page.locator("#resourceLegend").waitFor();
+    assert.equal(await page.locator("#resourceLegend .res-chip").count(), 7);
+    assert.equal(await page.locator("#resourcePanel").isHidden(), true);
+    const state = await page.evaluate(() => ({
+      mode: PBR.s.mapMode,
+      livestock: PBR.resources.stats("livestock", "cattle"),
+      agriculture: PBR.resources.stats("agriculture", "cereals")
+    }));
+    assert.equal(state.mode, "agriculture");
+    assert.equal(state.livestock.total, 0);
+    assert.equal(state.agriculture.total, 0);
+    assert.equal(state.livestock.holder, null);
+    await page.evaluate(() => {
+      const data = PBR.resources.dbs.get("agriculture");
+      PBR.resources.prepare("agriculture", { categories: data.categories, municipalities: [
+        { municipality_id: "1106", category_id: "cereals", value: 120, status: "measured", reference_year: 2024, source: "Fixture de teste" },
+        { municipality_id: "1106", category_id: "fruit", value: 300, status: "measured", reference_year: 2024, source: "Fixture de teste" }
+      ]});
+      PBR.setMapMode("agriculture");
+      PBR.mapClick("1106");
+    });
+    assert.match(await page.locator("#resourceInfo").textContent(), /Cereais/);
+    assert.match(await page.locator("#resourceInfo").textContent(), /Fruticultura/);
+    const dominant = await page.evaluate(() => ({
+      rows: PBR.resources.rowsFor("1106").length,
+      category: PBR.resources.record("1106").category_id,
+      fill: PBR.resources.style(PBR.s.byId.get("1106"), false).fillColor,
+      fruitColor: PBR.resources.dbs.get("agriculture").categories.find(c => c.id === "fruit").color
+    }));
+    assert.equal(dominant.rows, 2, "one municipality must retain several crop categories");
+    assert.equal(dominant.category, "fruit", "the default thematic map uses the largest comparable production value");
+    assert.equal(dominant.fill, dominant.fruitColor);
+    await page.locator('#resourceLegend [data-category="cereals"]').tap();
+    const filtered = await page.evaluate(() => ({
+      category: PBR.resources.record("1106").category_id,
+      fill: PBR.resources.style(PBR.s.byId.get("1106"), false).fillColor,
+      color: PBR.resources.dbs.get("agriculture").categories.find(c => c.id === "cereals").color
+    }));
+    assert.equal(filtered.category, "cereals");
+    assert.equal(filtered.fill, filtered.color);
+    assert.deepEqual(errors, []);
+  },
+
 });
 
 let failed = 0;

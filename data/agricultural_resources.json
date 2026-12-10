@@ -11,7 +11,7 @@
     "preferred_source": "PORDATA municipal indicator 972; INE underlying statistics",
     "reference_year": null,
     "geographic_resolution": "municipality",
-    "measurement_unit": "tonnes",
+    "measurement_unit": "toneladas",
     "aggregation_method": "Use municipality observations from the same reference year and category definition; do not infer municipal values from regional totals.",
     "confidence": "unavailable_until_validated",
     "coverage": "0/308 municipalities validated",
@@ -19,7 +19,38 @@
       "PORDATA indicator 972 exposes municipal maps and time-series selectors, but the initial audit has not yet extracted a complete, reproducible municipality-by-category table.",
       "National and regional totals are not municipal observations.",
       "Categories must preserve the original crop definitions; combined categories must be documented."
-    ]
+    ],
+    "last_source_update": "2026-08-03",
+    "source_category_mapping": {
+      "cereals": [
+        "Cereais para grão"
+      ],
+      "vegetables": [
+        "Culturas hortícolas"
+      ],
+      "fruit": [
+        "Principais frutos frescos",
+        "Frutos pequenos de baga",
+        "Principais frutos subtropicais",
+        "Citrinos"
+      ],
+      "grapes": [
+        "Vinha"
+      ],
+      "olives": [
+        "Olival"
+      ],
+      "nuts": [
+        "Principais frutos de casca rija"
+      ],
+      "other": [
+        "Principais leguminosas secas",
+        "Batata",
+        "Principais culturas para indústria",
+        "Principais culturas forrageiras"
+      ]
+    },
+    "grouping_rule": "Sum source categories only when municipality, reference year, measurement unit, and definitions match. Preserve each original source category in observation provenance."
   },
   "categories": [
     {
