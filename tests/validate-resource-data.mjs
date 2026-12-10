@@ -31,7 +31,8 @@ for (const [family, path, expectedCategories] of definitions) {
     }
   }
   assert.ok(db.metadata?.source_institution);
-  assert.ok(db.metadata?.geographic_resolution);\n  if (family === "livestock") { assert.equal(db.municipalities.length, 308, "Every municipality must have exactly one livestock classification"); assert.equal(new Set(db.municipalities.map(row => row.municipality_id)).size, 308, "Livestock classification must cover each municipality exactly once"); assert.ok(db.municipalities.every(row => row.status === "classified")); }
+  assert.ok(db.metadata?.geographic_resolution);
+  if (family === "livestock") { assert.equal(db.municipalities.length, 308, "Every municipality must have exactly one livestock classification"); assert.equal(new Set(db.municipalities.map(row => row.municipality_id)).size, 308, "Livestock classification must cover each municipality exactly once"); assert.ok(db.municipalities.every(row => row.status === "classified")); }
   console.log(family + ": " + db.categories.length + " categories, " + seen.size + " validated municipality/category observations");
 }
 console.log("Livestock/agriculture resource data validation passed.");
