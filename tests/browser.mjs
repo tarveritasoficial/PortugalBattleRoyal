@@ -1060,6 +1060,55 @@ Object.assign(tests, {
     assert.deepEqual([result.cap,result.troops,result.spent],[101,10,80]);
     assert.deepEqual(errors,[]);
   },
+  async "the AI only upgrades surplus troops on Normal and Hard"() {
+    const { page, errors } = await campaign("1106", DESKTOP, true);
+    const r = await page.evaluate(() => {
+      clearInterval(PBR.s.tickTimer);
+      clearInterval(PBR.s.aiTimer);
+      const s = PBR.s, k = "0205", friends = [...s.neighbors.get(k)], out = {};
+      s.military.set(k, 100);
+      out.frontier = PBR.aiShouldUpgrade(k);
+      friends.forEach(n => { s.owners.set(n, k); s.military.set(n, 100); });
+      out.safeAndFull = PBR.aiShouldUpgrade(k);
+      s.military.set(k, 90);
+      out.notFull = PBR.aiShouldUpgrade(k);
+      s.military.set(k, 100);
+      s.military.set(friends[0], 20);
+      out.neighbourNeedsTroops = PBR.aiShouldUpgrade(k);
+      s.difficulty = "easy";
+      s.military.set(k, 80);
+      out.easyKeepsOldRule = PBR.aiShouldUpgrade(k);
+      return out;
+    });
+    assert.deepEqual(r, { frontier: false, safeAndFull: true, notFull: false, neighbourNeedsTroops: false, easyKeepsOldRule: true });
+    assert.deepEqual(errors, []);
+  },
+  async "the AI refuses a pact that would leave a faction with nobody to attack, except on Easy"() {
+    const { page, errors } = await campaign("1106", DESKTOP, true);
+    const r = await page.evaluate(() => {
+      clearInterval(PBR.s.tickTimer);
+      clearInterval(PBR.s.aiTimer);
+      const s = PBR.s, D = PBR.diplomacy;
+      const [lone, [host]] = [...s.neighbors].map(([k, set]) => [k, [...set]]).find(([k, set]) => k !== s.player && set.length === 1 && set[0] !== s.player);
+      const rivals = [...D.factionBorders(host).keys()].filter(o => o !== lone && o !== s.player).slice(0, 2);
+      const signsPact = difficulty => {
+        s.difficulty = difficulty;
+        D.initialize();
+        s.military.set(lone, 10);
+        s.military.set(host, 100);
+        rivals.forEach(o => D.noteAttack(o, host)); // two fronts make the host glad to accept
+        for (let i = 0; i < 200; i++) {
+          s.elapsed += 8;
+          D.aiCycle();
+          if (D.treaty(lone, host)) return true;
+        }
+        return false;
+      };
+      return { easy: signsPact("easy"), normal: signsPact("normal"), hard: signsPact("hard") };
+    });
+    assert.deepEqual(r, { easy: true, normal: false, hard: false });
+    assert.deepEqual(errors, []);
+  },
   async "closing the attack-only panel keeps the map where it was"() {
     const { page, errors } = await campaign("1106", DESKTOP, true);
     await page.waitForTimeout(350); // let the initial command-panel resize settle before measuring the map

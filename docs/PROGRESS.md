@@ -14,15 +14,16 @@ When a script or stylesheet changes, bump its `?v=` in `index.html` and `CACHE` 
 - Side panel and tooltip showed raw fractional troops/rates.
 - Resource filter made other municipalities read as "sem classificação"; side panel showed "Painel de ataque" on resource maps.
 - Desktop 851-1200px: toolbar spilled off the map and covered the municipality panel.
+- AI decisions (owner request, Normal/Hard only): upgrades only spend surplus troops, and pacts
+  never close a faction's last front. Same-length simulations end with 7 (Normal) / 5 (Hard)
+  factions instead of 16. Easy is unchanged.
 
 ## Verified (2026-12-10)
-- All browser and data tests pass on `main`; GitHub Actions green; Pages serves `pwa-v89`.
+- All browser and data tests pass on `main`; GitHub Actions green; Pages serves `pwa-v90`.
 - Long AI runs on all three difficulties: no troop/capacity violations or console errors.
 - Layouts checked in emulation (phone portrait/landscape, desktop 860-1920px).
 - Resource, livestock and geology data match all 308 municipality ids and names.
 
 ## Next (nothing critical open)
 - Try the live game on a real Android phone (only emulated so far).
-- Owner decision, not a bug fix: the AI spends 80 troops on a capacity upgrade as soon as a
-  municipality reaches 80, so AI garrisons rarely exceed 80.
 - Minor: the game speed (e.g. 8x) carries over to a new campaign after restart.

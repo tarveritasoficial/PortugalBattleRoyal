@@ -245,6 +245,8 @@ const expire = () => {
   for(const p of state.proposals)if(p.status==="pending"&&now>=p.expiresAt){p.status="expired";record("proposal-expired",{proposalId:p.id});changed=true;}
   if(changed){notifyDiplomacyChange();render();}
 };
+// A pact with every neighbour leaves a faction with nobody it may attack, and the war stops.
+const keepsAnOpening = (faction,partner) => [...factionBorders(faction).keys()].some(other=>other!==partner&&!treaty(faction,other));
 const aiCycle = () => {
   const s=game();if(!s?.running||s.paused||elapsed()-state.lastAiAt<CONFIG.aiInterval)return;
   state.lastAiAt=elapsed();expire();
@@ -276,6 +278,13 @@ const aiCycle = () => {
       else if((relation(faction,other)>=CONFIG.thresholds.alliance||commonEnemy(faction,other))&&militaryStrength(faction)<militaryStrength(other)*1.25)type="alliance";
       else if(wars>=2||militaryStrength(faction)<militaryStrength(other)*0.6)type="nap";
       if(!type)continue;
+      // Normal and Hard never close their own last front. In a war only the stronger side minds:
+      // peace is a good deal for the weaker one.
+      if(window.PBR?.getDifficultyConfig?.().smartAi){
+        const stronger=militaryStrength(faction)>=militaryStrength(other)?faction:other;
+        const mustStayFree=type==="peace"?[stronger]:[faction,other];
+        if(mustStayFree.some(me=>me!==s.player&&!keepsAnOpening(me,me===faction?other:faction)))continue;
+      }
       const p=createProposal(faction,other,type);if(!p)continue;
       proposalsThisCycle++;
       state.cooldowns.set(pairKey(faction,other),elapsed()+CONFIG.proposalCooldown);
