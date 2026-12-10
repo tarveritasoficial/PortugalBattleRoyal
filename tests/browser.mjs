@@ -1122,7 +1122,7 @@ Object.assign(tests, {
     assert.match(await page.locator("#resourceInfo").textContent(), /Não disponível/);
     await page.locator('#resourceLegend [data-res="panel"]').tap();
     assert.equal(await page.locator("#resourcePanel .res-card").count(), 6);
-    assert.match(await page.locator("#resourcePanel").textContent(), /Valor observado\\s*—/, "missing data must not be rendered as a numeric zero");
+    assert.match(await page.locator("#resourcePanel").textContent(), /Valor observado\s*—/, "missing data must not be rendered as a numeric zero");
     assert.match(await page.locator("#resourcePanel").textContent(), /não há municípios classificados com dados validados/);
     await page.locator('[data-map-mode="agriculture"]').tap();
     await page.locator("#resourceLegend").waitFor();
