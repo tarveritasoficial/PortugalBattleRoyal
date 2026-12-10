@@ -1304,6 +1304,20 @@ Object.assign(tests, {
     assert.deepEqual(errors, []);
   },
 
+  async "side panel and tooltip never show long decimals"() {
+    const { page, errors } = await campaign("1106", DESKTOP, true);
+    const text = await page.evaluate(() => {
+      clearInterval(PBR.s.tickTimer);
+      clearInterval(PBR.s.aiTimer);
+      PBR.s.military.set(PBR.s.player, 51.1000000001);
+      PBR.refresh();
+      return document.getElementById("selectedHint").textContent + document.getElementById("attackTargets").textContent;
+    });
+    assert.match(text, /Força militar: 51\/100/);
+    assert.doesNotMatch(text, /\d\.\d{3,}/);
+    assert.deepEqual(errors, []);
+  },
+
 });
 
 let failed = 0;
