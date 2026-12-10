@@ -413,3 +413,6 @@
  .map-wrap .dip-territory-heading button,.map-wrap .dip-map-summary-head button{width:42px;height:42px;flex:none}
  .md-cells{gap:6px}.md-cells .md-cell{width:36px;height:36px;min-height:36px}
 }
+
+/* Narrow phones: the legend wraps early so wider system fonts never push it under the command button. */
+@media(max-width:420px){.map-wrap .map-legend{max-width:calc(100% - 164px)}}

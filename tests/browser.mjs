@@ -70,6 +70,10 @@ const tests = {
         return boxes.flatMap(([a, p], i) => boxes.slice(i + 1).filter(([, q]) => p.left < q.right && q.left < p.right && p.top < q.bottom && q.top < p.bottom).map(([b]) => `${a} × ${b}`));
       });
       assert.deepEqual(await overlapping(), [], `${width}px standard map`);
+      // Phones use different system fonts: the layout must also hold with much wider text.
+      const wide = await page.addStyleTag({ content: "*{font-family:'DejaVu Sans',Verdana,sans-serif!important;letter-spacing:.6px!important}" });
+      assert.deepEqual(await overlapping(), [], `${width}px standard map, wide font`);
+      await wide.evaluate(node => node.remove());
       await page.locator('[data-map-mode="diplomatic"]').tap();
       assert.deepEqual(await overlapping(), [], `${width}px diplomatic map`);
       assert.deepEqual(errors, []);
