@@ -6,8 +6,8 @@
 const CONFIG = {
   livestock: {url:"./data/livestock_resources.json", title:"Pecuária", unit:"animais", empty:"Não existem ainda observações municipais validadas para esta categoria."},
   agriculture: {url:"./data/agricultural_resources.json", title:"Produção agrícola", unit:"toneladas", empty:"Não existem ainda observações municipais validadas para esta cultura."},
-  regenBonus: 0.10, stackFamilies: true
 };
+const MONOPOLY = Object.freeze({regenBonus: 0.10, stackFamilies: true});
 const P=()=>window.PBR, $=id=>document.getElementById(id);
 const esc=v=>P().esc(v);
 const dbs=new Map(), records=new Map(), members=new Map();
@@ -122,7 +122,7 @@ function card(c){
 function renderPanel(){
  const panel=$("resourcePanel");if(!panel)return;
  panel.classList.toggle("hidden",!panelOpen);if(!panelOpen)return;
- const data=db(),f=family(),active=monopoliesOf(f,P().s.player).length>0,bonus=Math.round(CONFIG.regenBonus*100);
+ const data=db(),f=family(),active=monopoliesOf(f,P().s.player).length>0,bonus=Math.round(MONOPOLY.regenBonus*100);
  setMarkup(panel.querySelector(".res-panel-body"),'<p class="res-note">Cada família concede +'+bonus+'% de regeneração militar quando controlas pelo menos um monopólio dessa família. Monopólios da mesma família não acumulam; Pecuária e Agricultura acumulam entre si. A perda de um município retira imediatamente o monopólio.</p>'+
  '<p class="res-family-bonus">Bónus desta família: <strong>'+(active?"ATIVO · +"+bonus+"%":"INATIVO")+'</strong></p>'+
  (data?.categories||[]).map(card).join(""));
@@ -130,7 +130,7 @@ function renderPanel(){
 function openPanel(){panelOpen=true;renderPanel()}
 function closePanel(){panelOpen=false;renderPanel()}
 function notify(message,kind){const stack=$("resourceNotices"),el=document.createElement("div");el.className="res-notice "+kind;el.textContent=message;stack.appendChild(el);while(stack.children.length>3)stack.firstChild.remove();setTimeout(()=>el.remove(),4500)}
-function checkMonopolies(){if(!P().s.running){bonusCache.clear();return}const now=new Map(["livestock","agriculture"].map(f=>[f,new Map((dbs.get(f)?.categories||[]).map(c=>[c.id,holder(f,c.id)]))]));const familyCount=new Map();for(const f of ["livestock","agriculture"]){const owners=new Set([...now.get(f).values()].filter(Boolean));for(const owner of owners)familyCount.set(owner,(familyCount.get(owner)||0)+1)}bonusCache.clear();for(const [owner,count] of familyCount)bonusCache.set(owner,CONFIG.regenBonus*(CONFIG.stackFamilies?count:Math.min(1,count)));if(!held){held=now;return}for(const f of ["livestock","agriculture"]){for(const c of dbs.get(f)?.categories||[]){const before=held.get(f)?.get(c.id)||null,after=now.get(f)?.get(c.id)||null;if(before===after)continue;if(before===P().s.player)notify("Perdeste o monopólio de "+c.name_pt+".","lost");if(after===P().s.player)notify("Monopólio de "+c.name_pt+"! +"+Math.round(CONFIG.regenBonus*100)+"% de regeneração da família.","gained");else if(after)notify(ownerName(after)+" obteve o monopólio de "+c.name_pt+".","rival")}}held=now}
+function checkMonopolies(){if(!P().s.running){bonusCache.clear();return}const now=new Map(["livestock","agriculture"].map(f=>[f,new Map((dbs.get(f)?.categories||[]).map(c=>[c.id,holder(f,c.id)]))]));const familyCount=new Map();for(const f of ["livestock","agriculture"]){const owners=new Set([...now.get(f).values()].filter(Boolean));for(const owner of owners)familyCount.set(owner,(familyCount.get(owner)||0)+1)}bonusCache.clear();for(const [owner,count] of familyCount)bonusCache.set(owner,MONOPOLY.regenBonus*(MONOPOLY.stackFamilies?count:Math.min(1,count)));if(!held){held=now;return}for(const f of ["livestock","agriculture"]){for(const c of dbs.get(f)?.categories||[]){const before=held.get(f)?.get(c.id)||null,after=now.get(f)?.get(c.id)||null;if(before===after)continue;if(before===P().s.player)notify("Perdeste o monopólio de "+c.name_pt+".","lost");if(after===P().s.player)notify("Monopólio de "+c.name_pt+"! +"+Math.round(MONOPOLY.regenBonus*100)+"% de regeneração da família.","gained");else if(after)notify(ownerName(after)+" obteve o monopólio de "+c.name_pt+".","rival")}}held=now}
 function handle(e){
  const el=e.target.closest("[data-res]");if(!el)return;
  const action=el.dataset.res,cat=el.dataset.category;
