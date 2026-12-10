@@ -712,6 +712,9 @@ const tests = {
     await page.locator("#factionStartBtn").click();
     await page.locator('[data-view="nuts"]').click();
     await page.waitForFunction(() => document.querySelector(".leaflet-regions-pane canvas"));
+    await page.locator("#dockDiplomacy").click();
+    await page.locator("#diplomacyPanel.open").waitFor();
+    assert.equal(await page.locator("#dipNeighboursFilter").count(), 1, "The updated diplomacy module must be available from the refreshed offline cache");
     assert.deepEqual(errors, []);
   },
   async "NUTS III view shows each owner and colours a fully conquered region"() {
@@ -1202,6 +1205,30 @@ Object.assign(tests, {
       elapsed: 123,
       paused: true
     });
+    assert.deepEqual(errors, []);
+  },
+  async "diplomacy opens with neighbouring factions and can reveal the full faction list"() {
+    const { page, errors } = await campaign("1106", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, true);
+    await page.evaluate(() => { PBR.s.paused = true; clearInterval(PBR.s.tickTimer); clearInterval(PBR.s.aiTimer); });
+    await page.locator("#dockDiplomacy").tap();
+    await page.locator("#diplomacyPanel.open").waitFor();
+    const expected = await page.evaluate(() => [...PBR.diplomacy.getNeighbouringFactionCounts().keys()].sort());
+    const shown = await page.locator("#dipFactionList .dip-faction").evaluateAll(nodes => nodes.map(node => node.dataset.id).sort());
+    assert.ok(expected.length > 0, "The selected faction should have adjacent factions in the test map");
+    assert.deepEqual(shown, expected, "The diplomacy panel should initially show only factions adjacent by land or sea");
+    assert.equal(await page.locator("#dipNeighboursFilter").getAttribute("aria-pressed"), "true");
+    assert.match(await page.locator("#dipNeighbourHint").textContent(), /ligações terrestres e marítimas/);
+    assert.match(await page.locator("#dipFactionList").textContent(), /municípios adjacentes/);
+    await page.locator("#dipNeighboursFilter").tap();
+    assert.equal(await page.locator("#dipNeighboursFilter").getAttribute("aria-pressed"), "false");
+    assert.equal(await page.locator("#dipFactionList .dip-faction").count(), 307, "The all-factions view should include every other surviving faction");
+    await page.locator("#dipNeighboursFilter").tap();
+    assert.equal(await page.locator("#dipNeighboursFilter").getAttribute("aria-pressed"), "true", "The neighbour filter should be reversible");
+    assert.equal(await page.locator("#dipFactionList .dip-faction").count(), expected.length);
+    await page.locator("#dipNeighboursFilter").tap();
+    assert.equal(await page.locator("#dipNeighboursFilter").getAttribute("aria-pressed"), "false");
+    await page.locator('[data-dip-filter="all"]').tap();
+    assert.equal(await page.locator("#dipFactionList .dip-faction").count(), 307);
     assert.deepEqual(errors, []);
   },
 

@@ -79,6 +79,8 @@ assert.equal(dip.canAttack("A","B"), false, "NAP blocks attacks in both directio
 assert.equal(dip.getDiplomaticStatus("A","B"), "nap", "Active NAP is classified as non-aggression");
 assert.equal(dip.getDiplomaticCounts().nap, 1, "Dashboard counts active non-aggression pacts");
 assert.deepEqual(Array.from(dip.filterFactionsByDiplomaticStatus("nap")), ["B"], "NAP filter returns only the protected faction");
+assert.deepEqual(Array.from(dip.getNeighbouringFactionCounts()), [["B", 1]], "Neighbour counts include only unique enemy municipalities adjacent to player territory");
+assert.deepEqual(Array.from(dip.filterFactionsByDiplomaticStatus("all", "", true)), ["B"], "Neighbour-only filtering excludes distant factions");
 assert.deepEqual(Array.from(dip.filterFactionsByDiplomaticStatus("all","brávo")), ["B"], "Faction search ignores accents and composes with the selected filter");
 assert.equal(dip.getDiplomaticMapColor("B"), "#d6a64f", "Diplomatic map uses amber for non-aggression partners");
 
