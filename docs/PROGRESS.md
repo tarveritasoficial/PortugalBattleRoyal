@@ -7,9 +7,9 @@ When a script or stylesheet changes, bump its `?v=` in `index.html` and `CACHE` 
 ## Done
 - Resuming a saved campaign left all map mode buttons disabled.
 - Resource panel "Ver no mapa" left the panel covering the map (and toggled an active filter off).
+- Resource legend covered the "Comando" button on phones.
+- Diplomatic territory card header had a stretched colour swatch.
 
 ## Next
-- Phone: resource legend covers the "Comando" button.
-- Diplomatic territory card: colour swatch is stretched.
 - Attack panel blames borders when a treaty is what blocks the attack.
 - Audit: AI/difficulty simulation, restart, victory/defeat, Android Chrome landscape, live site.

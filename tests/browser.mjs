@@ -1268,6 +1268,23 @@ Object.assign(tests, {
     assert.deepEqual(errors, []);
   },
 
+  async "resource legend never covers the command button, and the diplomatic card header stays in one row"() {
+    const { page, errors } = await campaign("1106");
+    await page.evaluate(() => PBR.resources.ready);
+    for (const mode of ["agriculture", "livestock"]) {
+      await page.locator(`[data-map-mode="${mode}"]`).tap();
+      assert.equal(await page.locator("#openPanelFab").isVisible(), false, mode);
+    }
+    await page.locator('[data-map-mode="standard"]').tap();
+    assert.equal(await page.locator("#openPanelFab").isVisible(), true);
+    await page.locator('[data-map-mode="diplomatic"]').tap();
+    await page.evaluate(() => PBR.diplomacy.inspectTerritory("1106"));
+    const swatch = await page.locator(".dip-owner-heading > i").boundingBox();
+    const label = await page.locator(".dip-owner-heading > span").boundingBox();
+    assert.ok(swatch.x + swatch.width <= label.x, "swatch sits beside the faction name");
+    assert.deepEqual(errors, []);
+  },
+
 });
 
 let failed = 0;

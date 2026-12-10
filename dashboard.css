@@ -315,6 +315,7 @@
 .dip-territory-faction small{font-size:8px;color:#aebdcb}
 .dip-territory-faction>b{font-size:12px;color:#f1d18a;font-variant-numeric:tabular-nums}
 .dip-owner-heading{display:flex!important;align-items:center;gap:8px}
+.dip-territory-heading .dip-owner-heading{flex-direction:row}
 .dip-owner-heading>i{height:30px;width:11px}
 .dip-owner-heading>span{display:flex;flex-direction:column;gap:3px;min-width:0}
 .dip-map-picker{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:4px 7px;border:1px solid #40516a;border-radius:9px;background:#111c2cef;box-shadow:0 5px 18px #09111e35}
