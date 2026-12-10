@@ -73,3 +73,14 @@ Durante a campanha, abre **Diplomacia** no topo (desktop) ou na barra inferior (
 - A campanha é guardada automaticamente no navegador e restaurada em pausa após recarregar a página. O estado diplomático acompanha a gravação.
 
 A diplomacia altera elegibilidade de ataques e decisões estratégicas, mas não altera as fórmulas de ataque, defesa, regeneração, capacidade ou conquista.
+
+## Recursos geológicos (em preparação)
+Ainda não afeta o jogo. Revisão em `docs/GEOLOGICAL_RESOURCES_REVIEW.md` e `docs/geological-resources-review.csv`; base em `data/geological_resources.json`.
+
+Para classificar, descarrega a geologia do LNEG em GeoJSON e corre:
+```
+pip install shapely pyproj
+python3 tools/build_geology.py --geology geologia.geojson --unit-field CAMPO --list-units   # unidades a classificar
+python3 tools/build_geology.py --geology geologia.geojson                                   # depois de preencher o mapeamento
+```
+Cada unidade é atribuída em `data/geology_lithology_mapping.json`, por exemplo `"NOME": {"group": "schist", "reason": "..."}` (`"group": null` se não couber em nenhum dos sete), e `"unit_field": "CAMPO"`.
