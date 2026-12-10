@@ -16,7 +16,8 @@ const setMarkup=(el,html)=>{if(rendered.get(el)!==html){rendered.set(el,html);el
 const family=()=>P().s.mapMode==="livestock"?"livestock":"agriculture";
 const db=()=>dbs.get(family());
 const category=id=>db()?.categories.find(c=>c.id===id);
-const record=k=>records.get(family())?.get(k)||null;
+const rowsFor=k=>[...(records.get(family())?.get(k)?.values()||[])];
+const record=(k,catId=activeCategory)=>{const rows=rowsFor(k);if(catId)return rows.find(row=>row.category_id===catId)||null;return rows.filter(row=>row.status!=="unavailable"&&Number.isFinite(Number(row.value))).sort((a,b)=>Number(b.value)-Number(a.value))[0]||rows[0]||null};
 const ownerName=o=>{const f=P().s.byId.get(o);return f?P().nm(f):"—"};
 function prepare(f, data){
  const byId=new Map(), byCategory=new Map(data.categories.map(c=>[c.id,[]]));
@@ -24,12 +25,12 @@ function prepare(f, data){
   if(!P().s.byId.has(String(row.municipality_id)))continue;
   if(!byCategory.has(row.category_id))continue;
   const k=String(row.municipality_id);
-  byId.set(k,row);if(row.status!=="unavailable"&&Number.isFinite(Number(row.value))&&Number(row.value)>=0)byCategory.get(row.category_id).push(k);
+  if(!byId.has(k))byId.set(k,new Map());byId.get(k).set(row.category_id,row);if(row.status!=="unavailable"&&Number.isFinite(Number(row.value))&&Number(row.value)>=0)byCategory.get(row.category_id).push(k);
  }
  records.set(f,byId);members.set(f,byCategory);
 }
 function availableRows(f,catId){
- const byId=records.get(f);return (members.get(f)?.get(catId)||[]).map(k=>({id:k,row:byId.get(k)})).filter(x=>x.row&&x.row.status!=="unavailable"&&Number.isFinite(Number(x.row.value)));
+ const byId=records.get(f);return (members.get(f)?.get(catId)||[]).map(k=>({id:k,row:byId.get(k)?.get(catId)})).filter(x=>x.row&&x.row.status!=="unavailable"&&Number.isFinite(Number(x.row.value)));
 }
 function holder(f,catId){
  const ids=members.get(f)?.get(catId)||[];
@@ -72,16 +73,20 @@ function focus(catId,fit){
  }
 }
 function info(k){
- const box=$("resourceInfo"),s=P().s,f=s.byId.get(k),row=record(k),cat=category(row?.category_id);
+ const box=$("resourceInfo"),s=P().s,f=s.byId.get(k);
  if(!box||!f)return;
- const owner=s.owners.get(k),value=row&&row.status!=="unavailable"&&Number.isFinite(Number(row.value))?Number(row.value).toLocaleString("pt-PT"):"Não disponível";
- const unit=db()?.metadata?.measurement_unit||CONFIG[family()].unit;
+ const owner=s.owners.get(k),unit=db()?.metadata?.measurement_unit||CONFIG[family()].unit;
+ const rows=rowsFor(k).filter(row=>!activeCategory||row.category_id===activeCategory).sort((a,b)=>Number(b.value||0)-Number(a.value||0));
+ const valid=rows.filter(row=>row.status!=="unavailable"&&Number.isFinite(Number(row.value)));
+ const observations=(valid.length?valid:rows).map(row=>{
+  const cat=category(row.category_id),value=row.status!=="unavailable"&&Number.isFinite(Number(row.value))?Number(row.value).toLocaleString("pt-PT")+" "+unit:"Não disponível";
+  return '<div class="res-observation"><b>'+esc(cat?.name_pt||row.category_id)+'</b><span>'+esc(value)+'</span><small>'+esc(row.reference_year||"—")+" · "+esc(row.status==="estimated"?"Estimativa":row.status==="measured"?"Medido":"Sem dados")+" · "+esc(row.source||"Fonte não indicada")+'</small></div>';
+ }).join("");
+ const heading=activeCategory?(category(activeCategory)?.name_pt||CONFIG[family()].title):CONFIG[family()].title;
  box.dataset.id=k;box.classList.remove("hidden");
- setMarkup(box,'<div class="res-info-head"><i style="background:'+(cat?.color||"#8994a3")+'"></i><span><small>'+esc(cat?.name_pt||CONFIG[family()].title)+'</small><strong>'+esc(P().nm(f))+'</strong></span><button type="button" data-res="close-info" aria-label="Fechar">×</button></div>'+
- '<dl><dt>Controlo político</dt><dd>'+esc(owner===s.player?"Tu":ownerName(owner))+'</dd><dt>Produção / efetivo</dt><dd>'+esc(value+(value==="Não disponível"?"":" "+unit))+'</dd>'+
- '<dt>Ano de referência</dt><dd>'+esc(row?.reference_year||"—")+'</dd><dt>Qualidade</dt><dd>'+esc(row?.status==="estimated"?"Estimativa":row?.status==="measured"?"Medido":"Sem dados")+'</dd>'+
- '<dt>Fonte</dt><dd>'+esc(row?.source||"Sem observação municipal publicada")+'</dd></dl>'+
- '<p class="res-caveat">'+(row?"Valor municipal indicado pela fonte.":"Não interpretar ausência de dados como produção zero.")+'</p>');
+ setMarkup(box,'<div class="res-info-head"><i style="background:'+(category(activeCategory)?.color||"#8994a3")+'"></i><span><small>'+esc(heading)+'</small><strong>'+esc(P().nm(f))+'</strong></span><button type="button" data-res="close-info" aria-label="Fechar">×</button></div>'+
+ '<dl><dt>Controlo político</dt><dd>'+esc(owner===s.player?"Tu":ownerName(owner))+'</dd></dl><div class="res-observations">'+(observations||'<p>Não disponível</p>')+'</div>'+
+ '<p class="res-caveat">'+(valid.length?"Valores municipais publicados; as categorias são independentes.":"Não interpretar ausência de dados como produção zero.")+'</p>');
 }
 function closeInfo(){const el=$("resourceInfo");if(el){el.classList.add("hidden");delete el.dataset.id}}
 function renderLegend(){
@@ -152,5 +157,5 @@ async function load(){
  }
  renderLegend();
 }
-if(window.PBR){buildUI();window.PBR.resources={CONFIG,dbs,records,members,stats,holder,style,hoverText,ready:load()}}
+if(window.PBR){buildUI();window.PBR.resources={CONFIG,dbs,records,members,prepare,rowsFor,record,stats,holder,style,hoverText,ready:load()}}
 })();
