@@ -1,0 +1,935 @@
+{
+"description": "Estimativa de conhecimento geral (não deriva de dados do LNEG). Substituída automaticamente quando houver classificação LNEG.",
+"estimates": {
+"0101": {
+"resource": "schist"
+},
+"0102": {
+"resource": "schist"
+},
+"0103": {
+"resource": "sand"
+},
+"0104": {
+"resource": "schist"
+},
+"0105": {
+"resource": "sand"
+},
+"0106": {
+"resource": "schist"
+},
+"0107": {
+"resource": "sand"
+},
+"0108": {
+"resource": "sand"
+},
+"0109": {
+"resource": "schist"
+},
+"0110": {
+"resource": "sand"
+},
+"0111": {
+"resource": "sand"
+},
+"0112": {
+"resource": "sand"
+},
+"0113": {
+"resource": "schist"
+},
+"0114": {
+"resource": "sand"
+},
+"0115": {
+"resource": "sand"
+},
+"0116": {
+"resource": "granite"
+},
+"0117": {
+"resource": "schist"
+},
+"0118": {
+"resource": "sand"
+},
+"0119": {
+"resource": "schist"
+},
+"0201": {
+"resource": "schist"
+},
+"0202": {
+"resource": "schist"
+},
+"0203": {
+"resource": "granite"
+},
+"0204": {
+"resource": "schist"
+},
+"0205": {
+"resource": "gabbro"
+},
+"0206": {
+"resource": "schist"
+},
+"0207": {
+"resource": "gabbro"
+},
+"0208": {
+"resource": "sand"
+},
+"0209": {
+"resource": "schist"
+},
+"0210": {
+"resource": "schist"
+},
+"0211": {
+"resource": "schist"
+},
+"0212": {
+"resource": "schist"
+},
+"0213": {
+"resource": "schist"
+},
+"0214": {
+"resource": "schist"
+},
+"0301": {
+"resource": "granite"
+},
+"0302": {
+"resource": "granite"
+},
+"0303": {
+"resource": "granite"
+},
+"0304": {
+"resource": "granite"
+},
+"0305": {
+"resource": "granite"
+},
+"0306": {
+"resource": "sand"
+},
+"0307": {
+"resource": "granite"
+},
+"0308": {
+"resource": "granite"
+},
+"0309": {
+"resource": "granite"
+},
+"0310": {
+"resource": "granite"
+},
+"0311": {
+"resource": "granite"
+},
+"0312": {
+"resource": "granite"
+},
+"0313": {
+"resource": "granite"
+},
+"0314": {
+"resource": "granite"
+},
+"0401": {
+"resource": "schist"
+},
+"0402": {
+"resource": "schist"
+},
+"0403": {
+"resource": "granite"
+},
+"0404": {
+"resource": "schist"
+},
+"0405": {
+"resource": "schist"
+},
+"0406": {
+"resource": "schist"
+},
+"0407": {
+"resource": "schist"
+},
+"0408": {
+"resource": "schist"
+},
+"0409": {
+"resource": "schist"
+},
+"0410": {
+"resource": "granite"
+},
+"0411": {
+"resource": "schist"
+},
+"0412": {
+"resource": "schist"
+},
+"0501": {
+"resource": "granite"
+},
+"0502": {
+"resource": "granite"
+},
+"0503": {
+"resource": "schist"
+},
+"0504": {
+"resource": "schist"
+},
+"0505": {
+"resource": "schist"
+},
+"0506": {
+"resource": "schist"
+},
+"0507": {
+"resource": "schist"
+},
+"0508": {
+"resource": "schist"
+},
+"0509": {
+"resource": "schist"
+},
+"0510": {
+"resource": "schist"
+},
+"0511": {
+"resource": "schist"
+},
+"0601": {
+"resource": "schist"
+},
+"0602": {
+"resource": "sand"
+},
+"0603": {
+"resource": "limestone"
+},
+"0604": {
+"resource": "limestone"
+},
+"0605": {
+"resource": "sand"
+},
+"0606": {
+"resource": "schist"
+},
+"0607": {
+"resource": "schist"
+},
+"0608": {
+"resource": "sand"
+},
+"0609": {
+"resource": "schist"
+},
+"0610": {
+"resource": "sand"
+},
+"0611": {
+"resource": "granite"
+},
+"0612": {
+"resource": "schist"
+},
+"0613": {
+"resource": "schist"
+},
+"0614": {
+"resource": "limestone"
+},
+"0615": {
+"resource": "sand"
+},
+"0616": {
+"resource": "granite"
+},
+"0617": {
+"resource": "schist"
+},
+"0701": {
+"resource": "schist"
+},
+"0702": {
+"resource": "granite"
+},
+"0703": {
+"resource": "limestone",
+"note": "Inclui mármores (agrupados em Calcários)"
+},
+"0704": {
+"resource": "schist"
+},
+"0705": {
+"resource": "granite"
+},
+"0706": {
+"resource": "granite"
+},
+"0707": {
+"resource": "granite"
+},
+"0708": {
+"resource": "schist"
+},
+"0709": {
+"resource": "schist"
+},
+"0710": {
+"resource": "schist"
+},
+"0711": {
+"resource": "granite"
+},
+"0712": {
+"resource": "sand"
+},
+"0713": {
+"resource": "granite"
+},
+"0714": {
+"resource": "limestone",
+"note": "Inclui mármores (agrupados em Calcários)"
+},
+"0801": {
+"resource": "limestone"
+},
+"0802": {
+"resource": "schist"
+},
+"0803": {
+"resource": "schist"
+},
+"0804": {
+"resource": "schist"
+},
+"0805": {
+"resource": "sand"
+},
+"0806": {
+"resource": "limestone"
+},
+"0807": {
+"resource": "limestone"
+},
+"0808": {
+"resource": "limestone"
+},
+"0809": {
+"resource": "syenite",
+"secondary": "schist",
+"note": "Exceção de jogo: o maciço sienítico não é o maior em área (predomina o xisto); atribuído a Sienitos para o grupo existir"
+},
+"0810": {
+"resource": "sand"
+},
+"0811": {
+"resource": "limestone"
+},
+"0812": {
+"resource": "limestone"
+},
+"0813": {
+"resource": "schist"
+},
+"0814": {
+"resource": "schist"
+},
+"0815": {
+"resource": "schist"
+},
+"0816": {
+"resource": "sand"
+},
+"0901": {
+"resource": "granite"
+},
+"0902": {
+"resource": "granite"
+},
+"0903": {
+"resource": "granite"
+},
+"0904": {
+"resource": "schist"
+},
+"0905": {
+"resource": "granite"
+},
+"0906": {
+"resource": "granite"
+},
+"0907": {
+"resource": "granite"
+},
+"0908": {
+"resource": "granite"
+},
+"0909": {
+"resource": "granite"
+},
+"0910": {
+"resource": "granite"
+},
+"0911": {
+"resource": "granite"
+},
+"0912": {
+"resource": "granite"
+},
+"0913": {
+"resource": "granite"
+},
+"0914": {
+"resource": "schist"
+},
+"1001": {
+"resource": "limestone"
+},
+"1002": {
+"resource": "limestone"
+},
+"1003": {
+"resource": "limestone"
+},
+"1004": {
+"resource": "limestone"
+},
+"1005": {
+"resource": "limestone",
+"note": "Domínio de arenitos e argilitos consolidados, fora dos sete grupos"
+},
+"1006": {
+"resource": "sand"
+},
+"1007": {
+"resource": "schist"
+},
+"1008": {
+"resource": "schist"
+},
+"1009": {
+"resource": "sand"
+},
+"1010": {
+"resource": "sand"
+},
+"1011": {
+"resource": "sand"
+},
+"1012": {
+"resource": "sand"
+},
+"1013": {
+"resource": "schist"
+},
+"1014": {
+"resource": "limestone"
+},
+"1015": {
+"resource": "sand"
+},
+"1016": {
+"resource": "limestone"
+},
+"1101": {
+"resource": "limestone"
+},
+"1102": {
+"resource": "limestone"
+},
+"1103": {
+"resource": "sand"
+},
+"1104": {
+"resource": "limestone"
+},
+"1105": {
+"resource": "limestone"
+},
+"1106": {
+"resource": "limestone"
+},
+"1107": {
+"resource": "limestone"
+},
+"1108": {
+"resource": "limestone",
+"note": "Domínio de arenitos e argilitos consolidados, fora dos sete grupos"
+},
+"1109": {
+"resource": "limestone"
+},
+"1110": {
+"resource": "limestone"
+},
+"1111": {
+"resource": "limestone"
+},
+"1112": {
+"resource": "limestone"
+},
+"1113": {
+"resource": "limestone"
+},
+"1114": {
+"resource": "sand"
+},
+"1115": {
+"resource": "basalt"
+},
+"1116": {
+"resource": "limestone"
+},
+"1201": {
+"resource": "granite"
+},
+"1202": {
+"resource": "schist"
+},
+"1203": {
+"resource": "granite"
+},
+"1204": {
+"resource": "sand"
+},
+"1205": {
+"resource": "granite"
+},
+"1206": {
+"resource": "granite"
+},
+"1207": {
+"resource": "schist"
+},
+"1208": {
+"resource": "schist"
+},
+"1209": {
+"resource": "schist"
+},
+"1210": {
+"resource": "granite"
+},
+"1211": {
+"resource": "granite"
+},
+"1212": {
+"resource": "granite"
+},
+"1213": {
+"resource": "sand"
+},
+"1214": {
+"resource": "granite"
+},
+"1215": {
+"resource": "schist"
+},
+"1301": {
+"resource": "granite"
+},
+"1302": {
+"resource": "granite"
+},
+"1303": {
+"resource": "granite"
+},
+"1304": {
+"resource": "schist"
+},
+"1305": {
+"resource": "granite"
+},
+"1306": {
+"resource": "granite"
+},
+"1307": {
+"resource": "granite"
+},
+"1308": {
+"resource": "granite"
+},
+"1309": {
+"resource": "granite"
+},
+"1310": {
+"resource": "schist"
+},
+"1311": {
+"resource": "granite"
+},
+"1312": {
+"resource": "granite"
+},
+"1313": {
+"resource": "granite"
+},
+"1314": {
+"resource": "granite"
+},
+"1315": {
+"resource": "schist"
+},
+"1316": {
+"resource": "granite"
+},
+"1317": {
+"resource": "granite"
+},
+"1318": {
+"resource": "granite"
+},
+"1401": {
+"resource": "sand"
+},
+"1402": {
+"resource": "limestone"
+},
+"1403": {
+"resource": "sand"
+},
+"1404": {
+"resource": "sand"
+},
+"1405": {
+"resource": "sand"
+},
+"1406": {
+"resource": "sand"
+},
+"1407": {
+"resource": "sand"
+},
+"1408": {
+"resource": "sand"
+},
+"1409": {
+"resource": "sand"
+},
+"1410": {
+"resource": "sand"
+},
+"1411": {
+"resource": "schist"
+},
+"1412": {
+"resource": "sand"
+},
+"1413": {
+"resource": "schist"
+},
+"1414": {
+"resource": "sand"
+},
+"1415": {
+"resource": "sand"
+},
+"1416": {
+"resource": "sand"
+},
+"1417": {
+"resource": "schist"
+},
+"1418": {
+"resource": "limestone"
+},
+"1419": {
+"resource": "limestone"
+},
+"1420": {
+"resource": "sand"
+},
+"1421": {
+"resource": "limestone"
+},
+"1501": {
+"resource": "sand"
+},
+"1502": {
+"resource": "sand"
+},
+"1503": {
+"resource": "sand"
+},
+"1504": {
+"resource": "sand"
+},
+"1505": {
+"resource": "sand"
+},
+"1506": {
+"resource": "sand"
+},
+"1507": {
+"resource": "sand"
+},
+"1508": {
+"resource": "sand"
+},
+"1509": {
+"resource": "sand"
+},
+"1510": {
+"resource": "sand"
+},
+"1511": {
+"resource": "sand"
+},
+"1512": {
+"resource": "sand"
+},
+"1513": {
+"resource": "sand"
+},
+"1601": {
+"resource": "granite"
+},
+"1602": {
+"resource": "granite"
+},
+"1603": {
+"resource": "granite"
+},
+"1604": {
+"resource": "granite"
+},
+"1605": {
+"resource": "granite"
+},
+"1606": {
+"resource": "granite"
+},
+"1607": {
+"resource": "granite"
+},
+"1608": {
+"resource": "granite"
+},
+"1609": {
+"resource": "granite"
+},
+"1610": {
+"resource": "granite"
+},
+"1701": {
+"resource": "granite"
+},
+"1702": {
+"resource": "granite"
+},
+"1703": {
+"resource": "granite"
+},
+"1704": {
+"resource": "schist"
+},
+"1705": {
+"resource": "granite"
+},
+"1706": {
+"resource": "granite"
+},
+"1707": {
+"resource": "granite"
+},
+"1708": {
+"resource": "schist"
+},
+"1709": {
+"resource": "granite"
+},
+"1710": {
+"resource": "granite"
+},
+"1711": {
+"resource": "schist"
+},
+"1712": {
+"resource": "schist"
+},
+"1713": {
+"resource": "granite"
+},
+"1714": {
+"resource": "granite"
+},
+"1801": {
+"resource": "granite"
+},
+"1802": {
+"resource": "granite"
+},
+"1803": {
+"resource": "granite"
+},
+"1804": {
+"resource": "granite"
+},
+"1805": {
+"resource": "schist"
+},
+"1806": {
+"resource": "granite"
+},
+"1807": {
+"resource": "granite"
+},
+"1808": {
+"resource": "schist"
+},
+"1809": {
+"resource": "granite"
+},
+"1810": {
+"resource": "granite"
+},
+"1811": {
+"resource": "granite"
+},
+"1812": {
+"resource": "granite"
+},
+"1813": {
+"resource": "granite"
+},
+"1814": {
+"resource": "granite"
+},
+"1815": {
+"resource": "schist"
+},
+"1816": {
+"resource": "granite"
+},
+"1817": {
+"resource": "granite"
+},
+"1818": {
+"resource": "granite"
+},
+"1819": {
+"resource": "granite"
+},
+"1820": {
+"resource": "granite"
+},
+"1821": {
+"resource": "granite"
+},
+"1822": {
+"resource": "granite"
+},
+"1823": {
+"resource": "granite"
+},
+"1824": {
+"resource": "granite"
+},
+"3101": {
+"resource": "basalt"
+},
+"3102": {
+"resource": "basalt"
+},
+"3103": {
+"resource": "basalt"
+},
+"3104": {
+"resource": "basalt"
+},
+"3105": {
+"resource": "basalt"
+},
+"3106": {
+"resource": "basalt"
+},
+"3107": {
+"resource": "basalt"
+},
+"3108": {
+"resource": "basalt"
+},
+"3109": {
+"resource": "basalt"
+},
+"3110": {
+"resource": "basalt"
+},
+"3201": {
+"resource": "basalt"
+},
+"4101": {
+"resource": "basalt"
+},
+"4201": {
+"resource": "basalt"
+},
+"4202": {
+"resource": "basalt"
+},
+"4203": {
+"resource": "basalt"
+},
+"4204": {
+"resource": "basalt"
+},
+"4205": {
+"resource": "basalt"
+},
+"4206": {
+"resource": "basalt"
+},
+"4301": {
+"resource": "basalt"
+},
+"4302": {
+"resource": "basalt"
+},
+"4401": {
+"resource": "basalt"
+},
+"4501": {
+"resource": "basalt"
+},
+"4502": {
+"resource": "basalt"
+},
+"4601": {
+"resource": "basalt"
+},
+"4602": {
+"resource": "basalt"
+},
+"4603": {
+"resource": "basalt"
+},
+"4701": {
+"resource": "basalt"
+},
+"4801": {
+"resource": "basalt"
+},
+"4802": {
+"resource": "basalt"
+},
+"4901": {
+"resource": "basalt"
+}
+}
+}

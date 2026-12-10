@@ -14,10 +14,20 @@ for (const m of db.municipalities) {
   const id = m.municipality_id;
   assert.equal(m.municipality_name, names.get(id), id);
   for (const key of ["predominant_resource", "secondary_resource"]) assert.ok(m[key] === null || groups.includes(m[key]), `${id} ${key}`);
-  assert.equal(m.predominant_resource === null, m.predominant_coverage === null, id);
-  assert.equal(m.predominant_resource === null, m.confidence === "pending", id);
-  if (m.predominant_resource === null) assert.equal(m.review_required, true, id);
-  else assert.ok(db.geology_files.length && m.geological_unit, `${id}: classificação sem origem`);
+  if (m.confidence === "estimated") {
+    // Uma estimativa nunca pode passar por medição.
+    assert.ok(m.predominant_resource && m.review_required, id);
+    assert.equal(m.predominant_coverage, null, id);
+    assert.equal(m.geological_unit, null, id);
+    assert.match(m.source, /Estimativa/, id);
+  } else if (m.predominant_resource === null) {
+    assert.equal(m.confidence, "pending", id);
+    assert.equal(m.review_required, true, id);
+  } else {
+    assert.ok(db.geology_files.length && m.geological_unit && m.predominant_coverage !== null, `${id}: classificação sem origem`);
+  }
 }
+for (const group of groups) assert.ok(db.municipalities.some((m) => m.predominant_resource === group), `${group} sem municípios`);
 const done = db.municipalities.filter((m) => m.predominant_resource).length;
-console.log(`Geology database validation passed: 308 municipalities, ${done} classified, ${308 - done} pending.`);
+const estimated = db.municipalities.filter((m) => m.confidence === "estimated").length;
+console.log(`Geology database validation passed: 308 municipalities, ${done} assigned (${estimated} estimated).`);

@@ -1,309 +1,309 @@
 ﻿municipality_id,municipality_name,predominant_resource,secondary_resource,predominant_coverage,secondary_coverage,geological_unit,secondary_geological_unit,unclassified_coverage,data_coverage,source,confidence,review_required,review_reasons
-0101,ÁGUEDA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0102,ALBERGARIA-A-VELHA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0103,ANADIA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0104,AROUCA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0105,AVEIRO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0106,CASTELO DE PAIVA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0107,ESPINHO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0108,ESTARREJA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0109,SANTA MARIA DA FEIRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0110,ÍLHAVO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0111,MEALHADA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0112,MURTOSA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0113,OLIVEIRA DE AZEMÉIS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0114,OLIVEIRA DO BAIRRO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0115,OVAR,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0116,SÃO JOÃO DA MADEIRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0117,SEVER DO VOUGA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0118,VAGOS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0119,VALE DE CAMBRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0201,ALJUSTREL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0202,ALMODÔVAR,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0203,ALVITO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0204,BARRANCOS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0205,BEJA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0206,CASTRO VERDE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0207,CUBA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0208,FERREIRA DO ALENTEJO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0209,MÉRTOLA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0210,MOURA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0211,ODEMIRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0212,OURIQUE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0213,SERPA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0214,VIDIGUEIRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0301,AMARES,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0302,BARCELOS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0303,BRAGA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0304,CABECEIRAS DE BASTO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0305,CELORICO DE BASTO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0306,ESPOSENDE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0307,FAFE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0308,GUIMARÃES,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0309,PÓVOA DE LANHOSO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0310,TERRAS DE BOURO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0311,VIEIRA DO MINHO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0312,VILA NOVA DE FAMALICÃO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0313,VILA VERDE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0314,VIZELA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0401,ALFÂNDEGA DA FÉ,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0402,BRAGANÇA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0403,CARRAZEDA DE ANSIÃES,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0404,FREIXO DE ESPADA À CINTA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0405,MACEDO DE CAVALEIROS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0406,MIRANDA DO DOURO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0407,MIRANDELA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0408,MOGADOURO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0409,TORRE DE MONCORVO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0410,VILA FLOR,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0411,VIMIOSO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0412,VINHAIS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0501,BELMONTE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0502,CASTELO BRANCO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0503,COVILHÃ,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0504,FUNDÃO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0505,IDANHA-A-NOVA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0506,OLEIROS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0507,PENAMACOR,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0508,PROENÇA-A-NOVA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0509,SERTÃ,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0510,VILA DE REI,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0511,VILA VELHA DE RÓDÃO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0601,ARGANIL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0602,CANTANHEDE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0603,COIMBRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0604,CONDEIXA-A-NOVA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0605,FIGUEIRA DA FOZ,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0606,GÓIS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0607,LOUSÃ,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0608,MIRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0609,MIRANDA DO CORVO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0610,MONTEMOR-O-VELHO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0611,OLIVEIRA DO HOSPITAL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0612,PAMPILHOSA DA SERRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0613,PENACOVA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0614,PENELA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0615,SOURE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0616,TÁBUA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0617,VILA NOVA DE POIARES,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0701,ALANDROAL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0702,ARRAIOLOS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0703,BORBA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0704,ESTREMOZ,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0705,ÉVORA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0706,MONTEMOR-O-NOVO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0707,MORA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0708,MOURÃO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0709,PORTEL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0710,REDONDO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0711,REGUENGOS DE MONSARAZ,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0712,VENDAS NOVAS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0713,VIANA DO ALENTEJO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0714,VILA VIÇOSA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0801,ALBUFEIRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0802,ALCOUTIM,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0803,ALJEZUR,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0804,CASTRO MARIM,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0805,FARO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0806,LAGOA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0807,LAGOS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0808,LOULÉ,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0809,MONCHIQUE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0810,OLHÃO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0811,PORTIMÃO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0812,SÃO BRÁS DE ALPORTEL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0813,SILVES,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0814,TAVIRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0815,VILA DO BISPO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0816,VILA REAL DE SANTO ANTÓNIO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0901,AGUIAR DA BEIRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0902,ALMEIDA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0903,CELORICO DA BEIRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0904,FIGUEIRA DE CASTELO RODRIGO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0905,FORNOS DE ALGODRES,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0906,GOUVEIA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0907,GUARDA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0908,MANTEIGAS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0909,MÊDA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0910,PINHEL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0911,SABUGAL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0912,SEIA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0913,TRANCOSO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-0914,VILA NOVA DE FOZ CÔA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1001,ALCOBAÇA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1002,ALVAIÁZERE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1003,ANSIÃO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1004,BATALHA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1005,BOMBARRAL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1006,CALDAS DA RAINHA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1007,CASTANHEIRA DE PÊRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1008,FIGUEIRÓ DOS VINHOS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1009,LEIRIA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1010,MARINHA GRANDE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1011,NAZARÉ,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1012,ÓBIDOS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1013,PEDRÓGÃO GRANDE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1014,PENICHE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1015,POMBAL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1016,PORTO DE MÓS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1101,ALENQUER,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1102,ARRUDA DOS VINHOS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1103,AZAMBUJA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1104,CADAVAL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1105,CASCAIS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1106,LISBOA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1107,LOURES,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1108,LOURINHÃ,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1109,MAFRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1110,OEIRAS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1111,SINTRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1112,SOBRAL DE MONTE AGRAÇO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1113,TORRES VEDRAS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1114,VILA FRANCA DE XIRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1115,AMADORA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1116,ODIVELAS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1201,ALTER DO CHÃO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1202,ARRONCHES,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1203,AVIS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1204,CAMPO MAIOR,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1205,CASTELO DE VIDE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1206,CRATO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1207,ELVAS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1208,FRONTEIRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1209,GAVIÃO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1210,MARVÃO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1211,MONFORTE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1212,NISA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1213,PONTE DE SOR,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1214,PORTALEGRE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1215,SOUSEL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1301,AMARANTE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1302,BAIÃO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1303,FELGUEIRAS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1304,GONDOMAR,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1305,LOUSADA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1306,MAIA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1307,MARCO DE CANAVESES,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1308,MATOSINHOS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1309,PAÇOS DE FERREIRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1310,PAREDES,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1311,PENAFIEL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1312,PORTO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1313,PÓVOA DE VARZIM,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1314,SANTO TIRSO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1315,VALONGO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1316,VILA DO CONDE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1317,VILA NOVA DE GAIA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1318,TROFA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1401,ABRANTES,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1402,ALCANENA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1403,ALMEIRIM,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1404,ALPIARÇA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1405,BENAVENTE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1406,CARTAXO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1407,CHAMUSCA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1408,CONSTÂNCIA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1409,CORUCHE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1410,ENTRONCAMENTO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1411,FERREIRA DO ZÊZERE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1412,GOLEGÃ,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1413,MAÇÃO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1414,RIO MAIOR,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1415,SALVATERRA DE MAGOS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1416,SANTARÉM,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1417,SARDOAL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1418,TOMAR,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1419,TORRES NOVAS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1420,VILA NOVA DA BARQUINHA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1421,OURÉM,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1501,ALCÁCER DO SAL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1502,ALCOCHETE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1503,ALMADA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1504,BARREIRO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1505,GRÂNDOLA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1506,MOITA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1507,MONTIJO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1508,PALMELA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1509,SANTIAGO DO CACÉM,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1510,SEIXAL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1511,SESIMBRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1512,SETÚBAL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1513,SINES,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1601,ARCOS DE VALDEVEZ,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1602,CAMINHA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1603,MELGAÇO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1604,MONÇÃO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1605,PAREDES DE COURA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1606,PONTE DA BARCA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1607,PONTE DE LIMA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1608,VALENÇA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1609,VIANA DO CASTELO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1610,VILA NOVA DE CERVEIRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1701,ALIJÓ,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1702,BOTICAS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1703,CHAVES,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1704,MESÃO FRIO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1705,MONDIM DE BASTO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1706,MONTALEGRE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1707,MURÇA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1708,PESO DA RÉGUA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1709,RIBEIRA DE PENA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1710,SABROSA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1711,SANTA MARTA DE PENAGUIÃO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1712,VALPAÇOS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1713,VILA POUCA DE AGUIAR,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1714,VILA REAL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1801,ARMAMAR,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1802,CARREGAL DO SAL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1803,CASTRO DAIRE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1804,CINFÃES,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1805,LAMEGO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1806,MANGUALDE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1807,MOIMENTA DA BEIRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1808,MORTÁGUA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1809,NELAS,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1810,OLIVEIRA DE FRADES,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1811,PENALVA DO CASTELO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1812,PENEDONO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1813,RESENDE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1814,SANTA COMBA DÃO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1815,SÃO JOÃO DA PESQUEIRA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1816,SÃO PEDRO DO SUL,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1817,SÁTÃO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1818,SERNANCELHE,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1819,TABUAÇO,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1820,TAROUCA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1821,TONDELA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1822,VILA NOVA DE PAIVA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1823,VISEU,,,,,,,,,LNEG,pending,True,sem dados geológicos
-1824,VOUZELA,,,,,,,,,LNEG,pending,True,sem dados geológicos
-3101,Calheta,,,,,,,,,LNEG,pending,True,sem dados geológicos
-3102,Câmara de Lobos,,,,,,,,,LNEG,pending,True,sem dados geológicos
-3103,Funchal,,,,,,,,,LNEG,pending,True,sem dados geológicos
-3104,Machico,,,,,,,,,LNEG,pending,True,sem dados geológicos
-3105,Ponta do Sol,,,,,,,,,LNEG,pending,True,sem dados geológicos
-3106,Porto Moniz,,,,,,,,,LNEG,pending,True,sem dados geológicos
-3107,Ribeira Brava,,,,,,,,,LNEG,pending,True,sem dados geológicos
-3108,Santa Cruz,,,,,,,,,LNEG,pending,True,sem dados geológicos
-3109,Santana,,,,,,,,,LNEG,pending,True,sem dados geológicos
-3110,São Vicente,,,,,,,,,LNEG,pending,True,sem dados geológicos
-3201,Porto Santo,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4101,Vila do Porto,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4201,Lagoa,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4202,Nordeste,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4203,Ponta Delgada,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4204,Povoação,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4205,Ribeira Grande,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4206,Vila Franca do Campo,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4301,Angra do Heroísmo,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4302,Praia da Vitória,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4401,Santa Cruz da Graciosa,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4501,Calheta,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4502,Velas,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4601,Lajes do Pico,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4602,Madalena,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4603,São Roque do Pico,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4701,Horta,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4801,Lajes das Flores,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4802,Santa Cruz das Flores,,,,,,,,,LNEG,pending,True,sem dados geológicos
-4901,Corvo,,,,,,,,,LNEG,pending,True,sem dados geológicos
+0101,ÁGUEDA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0102,ALBERGARIA-A-VELHA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0103,ANADIA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0104,AROUCA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0105,AVEIRO,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0106,CASTELO DE PAIVA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0107,ESPINHO,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0108,ESTARREJA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0109,SANTA MARIA DA FEIRA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0110,ÍLHAVO,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0111,MEALHADA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0112,MURTOSA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0113,OLIVEIRA DE AZEMÉIS,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0114,OLIVEIRA DO BAIRRO,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0115,OVAR,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0116,SÃO JOÃO DA MADEIRA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0117,SEVER DO VOUGA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0118,VAGOS,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0119,VALE DE CAMBRA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0201,ALJUSTREL,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0202,ALMODÔVAR,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0203,ALVITO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0204,BARRANCOS,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0205,BEJA,gabbro,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0206,CASTRO VERDE,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0207,CUBA,gabbro,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0208,FERREIRA DO ALENTEJO,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0209,MÉRTOLA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0210,MOURA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0211,ODEMIRA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0212,OURIQUE,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0213,SERPA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0214,VIDIGUEIRA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0301,AMARES,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0302,BARCELOS,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0303,BRAGA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0304,CABECEIRAS DE BASTO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0305,CELORICO DE BASTO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0306,ESPOSENDE,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0307,FAFE,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0308,GUIMARÃES,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0309,PÓVOA DE LANHOSO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0310,TERRAS DE BOURO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0311,VIEIRA DO MINHO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0312,VILA NOVA DE FAMALICÃO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0313,VILA VERDE,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0314,VIZELA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0401,ALFÂNDEGA DA FÉ,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0402,BRAGANÇA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0403,CARRAZEDA DE ANSIÃES,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0404,FREIXO DE ESPADA À CINTA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0405,MACEDO DE CAVALEIROS,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0406,MIRANDA DO DOURO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0407,MIRANDELA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0408,MOGADOURO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0409,TORRE DE MONCORVO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0410,VILA FLOR,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0411,VIMIOSO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0412,VINHAIS,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0501,BELMONTE,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0502,CASTELO BRANCO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0503,COVILHÃ,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0504,FUNDÃO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0505,IDANHA-A-NOVA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0506,OLEIROS,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0507,PENAMACOR,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0508,PROENÇA-A-NOVA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0509,SERTÃ,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0510,VILA DE REI,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0511,VILA VELHA DE RÓDÃO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0601,ARGANIL,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0602,CANTANHEDE,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0603,COIMBRA,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0604,CONDEIXA-A-NOVA,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0605,FIGUEIRA DA FOZ,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0606,GÓIS,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0607,LOUSÃ,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0608,MIRA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0609,MIRANDA DO CORVO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0610,MONTEMOR-O-VELHO,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0611,OLIVEIRA DO HOSPITAL,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0612,PAMPILHOSA DA SERRA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0613,PENACOVA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0614,PENELA,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0615,SOURE,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0616,TÁBUA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0617,VILA NOVA DE POIARES,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0701,ALANDROAL,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0702,ARRAIOLOS,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0703,BORBA,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG; Inclui mármores (agrupados em Calcários)
+0704,ESTREMOZ,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0705,ÉVORA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0706,MONTEMOR-O-NOVO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0707,MORA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0708,MOURÃO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0709,PORTEL,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0710,REDONDO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0711,REGUENGOS DE MONSARAZ,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0712,VENDAS NOVAS,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0713,VIANA DO ALENTEJO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0714,VILA VIÇOSA,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG; Inclui mármores (agrupados em Calcários)
+0801,ALBUFEIRA,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0802,ALCOUTIM,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0803,ALJEZUR,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0804,CASTRO MARIM,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0805,FARO,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0806,LAGOA,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0807,LAGOS,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0808,LOULÉ,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0809,MONCHIQUE,syenite,schist,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG; Exceção de jogo: o maciço sienítico não é o maior em área (predomina o xisto); atribuído a Sienitos para o grupo existir
+0810,OLHÃO,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0811,PORTIMÃO,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0812,SÃO BRÁS DE ALPORTEL,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0813,SILVES,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0814,TAVIRA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0815,VILA DO BISPO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0816,VILA REAL DE SANTO ANTÓNIO,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0901,AGUIAR DA BEIRA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0902,ALMEIDA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0903,CELORICO DA BEIRA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0904,FIGUEIRA DE CASTELO RODRIGO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0905,FORNOS DE ALGODRES,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0906,GOUVEIA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0907,GUARDA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0908,MANTEIGAS,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0909,MÊDA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0910,PINHEL,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0911,SABUGAL,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0912,SEIA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0913,TRANCOSO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+0914,VILA NOVA DE FOZ CÔA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1001,ALCOBAÇA,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1002,ALVAIÁZERE,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1003,ANSIÃO,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1004,BATALHA,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1005,BOMBARRAL,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,"estimativa por confirmar com o LNEG; Domínio de arenitos e argilitos consolidados, fora dos sete grupos"
+1006,CALDAS DA RAINHA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1007,CASTANHEIRA DE PÊRA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1008,FIGUEIRÓ DOS VINHOS,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1009,LEIRIA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1010,MARINHA GRANDE,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1011,NAZARÉ,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1012,ÓBIDOS,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1013,PEDRÓGÃO GRANDE,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1014,PENICHE,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1015,POMBAL,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1016,PORTO DE MÓS,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1101,ALENQUER,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1102,ARRUDA DOS VINHOS,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1103,AZAMBUJA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1104,CADAVAL,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1105,CASCAIS,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1106,LISBOA,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1107,LOURES,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1108,LOURINHÃ,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,"estimativa por confirmar com o LNEG; Domínio de arenitos e argilitos consolidados, fora dos sete grupos"
+1109,MAFRA,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1110,OEIRAS,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1111,SINTRA,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1112,SOBRAL DE MONTE AGRAÇO,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1113,TORRES VEDRAS,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1114,VILA FRANCA DE XIRA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1115,AMADORA,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1116,ODIVELAS,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1201,ALTER DO CHÃO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1202,ARRONCHES,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1203,AVIS,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1204,CAMPO MAIOR,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1205,CASTELO DE VIDE,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1206,CRATO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1207,ELVAS,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1208,FRONTEIRA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1209,GAVIÃO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1210,MARVÃO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1211,MONFORTE,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1212,NISA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1213,PONTE DE SOR,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1214,PORTALEGRE,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1215,SOUSEL,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1301,AMARANTE,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1302,BAIÃO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1303,FELGUEIRAS,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1304,GONDOMAR,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1305,LOUSADA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1306,MAIA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1307,MARCO DE CANAVESES,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1308,MATOSINHOS,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1309,PAÇOS DE FERREIRA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1310,PAREDES,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1311,PENAFIEL,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1312,PORTO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1313,PÓVOA DE VARZIM,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1314,SANTO TIRSO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1315,VALONGO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1316,VILA DO CONDE,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1317,VILA NOVA DE GAIA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1318,TROFA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1401,ABRANTES,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1402,ALCANENA,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1403,ALMEIRIM,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1404,ALPIARÇA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1405,BENAVENTE,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1406,CARTAXO,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1407,CHAMUSCA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1408,CONSTÂNCIA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1409,CORUCHE,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1410,ENTRONCAMENTO,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1411,FERREIRA DO ZÊZERE,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1412,GOLEGÃ,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1413,MAÇÃO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1414,RIO MAIOR,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1415,SALVATERRA DE MAGOS,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1416,SANTARÉM,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1417,SARDOAL,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1418,TOMAR,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1419,TORRES NOVAS,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1420,VILA NOVA DA BARQUINHA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1421,OURÉM,limestone,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1501,ALCÁCER DO SAL,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1502,ALCOCHETE,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1503,ALMADA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1504,BARREIRO,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1505,GRÂNDOLA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1506,MOITA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1507,MONTIJO,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1508,PALMELA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1509,SANTIAGO DO CACÉM,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1510,SEIXAL,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1511,SESIMBRA,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1512,SETÚBAL,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1513,SINES,sand,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1601,ARCOS DE VALDEVEZ,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1602,CAMINHA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1603,MELGAÇO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1604,MONÇÃO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1605,PAREDES DE COURA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1606,PONTE DA BARCA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1607,PONTE DE LIMA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1608,VALENÇA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1609,VIANA DO CASTELO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1610,VILA NOVA DE CERVEIRA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1701,ALIJÓ,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1702,BOTICAS,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1703,CHAVES,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1704,MESÃO FRIO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1705,MONDIM DE BASTO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1706,MONTALEGRE,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1707,MURÇA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1708,PESO DA RÉGUA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1709,RIBEIRA DE PENA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1710,SABROSA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1711,SANTA MARTA DE PENAGUIÃO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1712,VALPAÇOS,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1713,VILA POUCA DE AGUIAR,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1714,VILA REAL,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1801,ARMAMAR,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1802,CARREGAL DO SAL,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1803,CASTRO DAIRE,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1804,CINFÃES,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1805,LAMEGO,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1806,MANGUALDE,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1807,MOIMENTA DA BEIRA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1808,MORTÁGUA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1809,NELAS,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1810,OLIVEIRA DE FRADES,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1811,PENALVA DO CASTELO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1812,PENEDONO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1813,RESENDE,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1814,SANTA COMBA DÃO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1815,SÃO JOÃO DA PESQUEIRA,schist,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1816,SÃO PEDRO DO SUL,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1817,SÁTÃO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1818,SERNANCELHE,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1819,TABUAÇO,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1820,TAROUCA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1821,TONDELA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1822,VILA NOVA DE PAIVA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1823,VISEU,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+1824,VOUZELA,granite,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+3101,Calheta,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+3102,Câmara de Lobos,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+3103,Funchal,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+3104,Machico,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+3105,Ponta do Sol,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+3106,Porto Moniz,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+3107,Ribeira Brava,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+3108,Santa Cruz,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+3109,Santana,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+3110,São Vicente,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+3201,Porto Santo,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4101,Vila do Porto,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4201,Lagoa,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4202,Nordeste,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4203,Ponta Delgada,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4204,Povoação,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4205,Ribeira Grande,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4206,Vila Franca do Campo,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4301,Angra do Heroísmo,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4302,Praia da Vitória,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4401,Santa Cruz da Graciosa,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4501,Calheta,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4502,Velas,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4601,Lajes do Pico,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4602,Madalena,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4603,São Roque do Pico,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4701,Horta,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4801,Lajes das Flores,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4802,Santa Cruz das Flores,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG
+4901,Corvo,basalt,,,,,,,,Estimativa (sem dados LNEG),estimated,True,estimativa por confirmar com o LNEG

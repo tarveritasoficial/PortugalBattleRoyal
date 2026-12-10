@@ -13,7 +13,7 @@
   {
    "municipality_id": "0101",
    "municipality_name": "ÁGUEDA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -21,17 +21,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0102",
    "municipality_name": "ALBERGARIA-A-VELHA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -39,17 +39,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0103",
    "municipality_name": "ANADIA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -57,17 +57,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0104",
    "municipality_name": "AROUCA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -75,17 +75,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0105",
    "municipality_name": "AVEIRO",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -93,17 +93,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0106",
    "municipality_name": "CASTELO DE PAIVA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -111,17 +111,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0107",
    "municipality_name": "ESPINHO",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -129,17 +129,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0108",
    "municipality_name": "ESTARREJA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -147,17 +147,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0109",
    "municipality_name": "SANTA MARIA DA FEIRA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -165,17 +165,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0110",
    "municipality_name": "ÍLHAVO",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -183,17 +183,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0111",
    "municipality_name": "MEALHADA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -201,17 +201,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0112",
    "municipality_name": "MURTOSA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -219,17 +219,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0113",
    "municipality_name": "OLIVEIRA DE AZEMÉIS",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -237,17 +237,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0114",
    "municipality_name": "OLIVEIRA DO BAIRRO",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -255,17 +255,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0115",
    "municipality_name": "OVAR",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -273,17 +273,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0116",
    "municipality_name": "SÃO JOÃO DA MADEIRA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -291,17 +291,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0117",
    "municipality_name": "SEVER DO VOUGA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -309,17 +309,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0118",
    "municipality_name": "VAGOS",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -327,17 +327,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0119",
    "municipality_name": "VALE DE CAMBRA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -345,17 +345,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0201",
    "municipality_name": "ALJUSTREL",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -363,17 +363,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0202",
    "municipality_name": "ALMODÔVAR",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -381,17 +381,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0203",
    "municipality_name": "ALVITO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -399,17 +399,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0204",
    "municipality_name": "BARRANCOS",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -417,17 +417,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0205",
    "municipality_name": "BEJA",
-   "predominant_resource": null,
+   "predominant_resource": "gabbro",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -435,17 +435,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0206",
    "municipality_name": "CASTRO VERDE",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -453,17 +453,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0207",
    "municipality_name": "CUBA",
-   "predominant_resource": null,
+   "predominant_resource": "gabbro",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -471,17 +471,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0208",
    "municipality_name": "FERREIRA DO ALENTEJO",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -489,17 +489,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0209",
    "municipality_name": "MÉRTOLA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -507,17 +507,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0210",
    "municipality_name": "MOURA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -525,17 +525,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0211",
    "municipality_name": "ODEMIRA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -543,17 +543,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0212",
    "municipality_name": "OURIQUE",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -561,17 +561,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0213",
    "municipality_name": "SERPA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -579,17 +579,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0214",
    "municipality_name": "VIDIGUEIRA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -597,17 +597,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0301",
    "municipality_name": "AMARES",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -615,17 +615,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0302",
    "municipality_name": "BARCELOS",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -633,17 +633,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0303",
    "municipality_name": "BRAGA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -651,17 +651,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0304",
    "municipality_name": "CABECEIRAS DE BASTO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -669,17 +669,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0305",
    "municipality_name": "CELORICO DE BASTO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -687,17 +687,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0306",
    "municipality_name": "ESPOSENDE",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -705,17 +705,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0307",
    "municipality_name": "FAFE",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -723,17 +723,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0308",
    "municipality_name": "GUIMARÃES",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -741,17 +741,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0309",
    "municipality_name": "PÓVOA DE LANHOSO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -759,17 +759,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0310",
    "municipality_name": "TERRAS DE BOURO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -777,17 +777,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0311",
    "municipality_name": "VIEIRA DO MINHO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -795,17 +795,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0312",
    "municipality_name": "VILA NOVA DE FAMALICÃO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -813,17 +813,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0313",
    "municipality_name": "VILA VERDE",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -831,17 +831,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0314",
    "municipality_name": "VIZELA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -849,17 +849,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0401",
    "municipality_name": "ALFÂNDEGA DA FÉ",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -867,17 +867,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0402",
    "municipality_name": "BRAGANÇA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -885,17 +885,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0403",
    "municipality_name": "CARRAZEDA DE ANSIÃES",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -903,17 +903,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0404",
    "municipality_name": "FREIXO DE ESPADA À CINTA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -921,17 +921,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0405",
    "municipality_name": "MACEDO DE CAVALEIROS",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -939,17 +939,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0406",
    "municipality_name": "MIRANDA DO DOURO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -957,17 +957,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0407",
    "municipality_name": "MIRANDELA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -975,17 +975,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0408",
    "municipality_name": "MOGADOURO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -993,17 +993,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0409",
    "municipality_name": "TORRE DE MONCORVO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1011,17 +1011,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0410",
    "municipality_name": "VILA FLOR",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1029,17 +1029,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0411",
    "municipality_name": "VIMIOSO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1047,17 +1047,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0412",
    "municipality_name": "VINHAIS",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1065,17 +1065,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0501",
    "municipality_name": "BELMONTE",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1083,17 +1083,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0502",
    "municipality_name": "CASTELO BRANCO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1101,17 +1101,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0503",
    "municipality_name": "COVILHÃ",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1119,17 +1119,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0504",
    "municipality_name": "FUNDÃO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1137,17 +1137,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0505",
    "municipality_name": "IDANHA-A-NOVA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1155,17 +1155,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0506",
    "municipality_name": "OLEIROS",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1173,17 +1173,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0507",
    "municipality_name": "PENAMACOR",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1191,17 +1191,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0508",
    "municipality_name": "PROENÇA-A-NOVA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1209,17 +1209,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0509",
    "municipality_name": "SERTÃ",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1227,17 +1227,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0510",
    "municipality_name": "VILA DE REI",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1245,17 +1245,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0511",
    "municipality_name": "VILA VELHA DE RÓDÃO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1263,17 +1263,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0601",
    "municipality_name": "ARGANIL",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1281,17 +1281,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0602",
    "municipality_name": "CANTANHEDE",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1299,17 +1299,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0603",
    "municipality_name": "COIMBRA",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1317,17 +1317,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0604",
    "municipality_name": "CONDEIXA-A-NOVA",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1335,17 +1335,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0605",
    "municipality_name": "FIGUEIRA DA FOZ",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1353,17 +1353,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0606",
    "municipality_name": "GÓIS",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1371,17 +1371,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0607",
    "municipality_name": "LOUSÃ",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1389,17 +1389,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0608",
    "municipality_name": "MIRA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1407,17 +1407,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0609",
    "municipality_name": "MIRANDA DO CORVO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1425,17 +1425,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0610",
    "municipality_name": "MONTEMOR-O-VELHO",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1443,17 +1443,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0611",
    "municipality_name": "OLIVEIRA DO HOSPITAL",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1461,17 +1461,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0612",
    "municipality_name": "PAMPILHOSA DA SERRA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1479,17 +1479,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0613",
    "municipality_name": "PENACOVA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1497,17 +1497,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0614",
    "municipality_name": "PENELA",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1515,17 +1515,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0615",
    "municipality_name": "SOURE",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1533,17 +1533,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0616",
    "municipality_name": "TÁBUA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1551,17 +1551,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0617",
    "municipality_name": "VILA NOVA DE POIARES",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1569,17 +1569,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0701",
    "municipality_name": "ALANDROAL",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1587,17 +1587,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0702",
    "municipality_name": "ARRAIOLOS",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1605,17 +1605,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0703",
    "municipality_name": "BORBA",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1623,17 +1623,18 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG",
+    "Inclui mármores (agrupados em Calcários)"
    ]
   },
   {
    "municipality_id": "0704",
    "municipality_name": "ESTREMOZ",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1641,17 +1642,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0705",
    "municipality_name": "ÉVORA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1659,17 +1660,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0706",
    "municipality_name": "MONTEMOR-O-NOVO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1677,17 +1678,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0707",
    "municipality_name": "MORA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1695,17 +1696,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0708",
    "municipality_name": "MOURÃO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1713,17 +1714,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0709",
    "municipality_name": "PORTEL",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1731,17 +1732,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0710",
    "municipality_name": "REDONDO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1749,17 +1750,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0711",
    "municipality_name": "REGUENGOS DE MONSARAZ",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1767,17 +1768,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0712",
    "municipality_name": "VENDAS NOVAS",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1785,17 +1786,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0713",
    "municipality_name": "VIANA DO ALENTEJO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1803,17 +1804,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0714",
    "municipality_name": "VILA VIÇOSA",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1821,17 +1822,18 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG",
+    "Inclui mármores (agrupados em Calcários)"
    ]
   },
   {
    "municipality_id": "0801",
    "municipality_name": "ALBUFEIRA",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1839,17 +1841,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0802",
    "municipality_name": "ALCOUTIM",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1857,17 +1859,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0803",
    "municipality_name": "ALJEZUR",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1875,17 +1877,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0804",
    "municipality_name": "CASTRO MARIM",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1893,17 +1895,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0805",
    "municipality_name": "FARO",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1911,17 +1913,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0806",
    "municipality_name": "LAGOA",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1929,17 +1931,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0807",
    "municipality_name": "LAGOS",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1947,17 +1949,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0808",
    "municipality_name": "LOULÉ",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -1965,35 +1967,36 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0809",
    "municipality_name": "MONCHIQUE",
-   "predominant_resource": null,
-   "secondary_resource": null,
+   "predominant_resource": "syenite",
+   "secondary_resource": "schist",
    "predominant_coverage": null,
    "secondary_coverage": null,
    "geological_unit": null,
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG",
+    "Exceção de jogo: o maciço sienítico não é o maior em área (predomina o xisto); atribuído a Sienitos para o grupo existir"
    ]
   },
   {
    "municipality_id": "0810",
    "municipality_name": "OLHÃO",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2001,17 +2004,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0811",
    "municipality_name": "PORTIMÃO",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2019,17 +2022,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0812",
    "municipality_name": "SÃO BRÁS DE ALPORTEL",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2037,17 +2040,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0813",
    "municipality_name": "SILVES",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2055,17 +2058,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0814",
    "municipality_name": "TAVIRA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2073,17 +2076,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0815",
    "municipality_name": "VILA DO BISPO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2091,17 +2094,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0816",
    "municipality_name": "VILA REAL DE SANTO ANTÓNIO",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2109,17 +2112,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0901",
    "municipality_name": "AGUIAR DA BEIRA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2127,17 +2130,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0902",
    "municipality_name": "ALMEIDA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2145,17 +2148,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0903",
    "municipality_name": "CELORICO DA BEIRA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2163,17 +2166,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0904",
    "municipality_name": "FIGUEIRA DE CASTELO RODRIGO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2181,17 +2184,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0905",
    "municipality_name": "FORNOS DE ALGODRES",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2199,17 +2202,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0906",
    "municipality_name": "GOUVEIA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2217,17 +2220,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0907",
    "municipality_name": "GUARDA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2235,17 +2238,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0908",
    "municipality_name": "MANTEIGAS",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2253,17 +2256,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0909",
    "municipality_name": "MÊDA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2271,17 +2274,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0910",
    "municipality_name": "PINHEL",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2289,17 +2292,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0911",
    "municipality_name": "SABUGAL",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2307,17 +2310,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0912",
    "municipality_name": "SEIA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2325,17 +2328,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0913",
    "municipality_name": "TRANCOSO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2343,17 +2346,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "0914",
    "municipality_name": "VILA NOVA DE FOZ CÔA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2361,17 +2364,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1001",
    "municipality_name": "ALCOBAÇA",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2379,17 +2382,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1002",
    "municipality_name": "ALVAIÁZERE",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2397,17 +2400,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1003",
    "municipality_name": "ANSIÃO",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2415,17 +2418,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1004",
    "municipality_name": "BATALHA",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2433,17 +2436,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1005",
    "municipality_name": "BOMBARRAL",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2451,17 +2454,18 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG",
+    "Domínio de arenitos e argilitos consolidados, fora dos sete grupos"
    ]
   },
   {
    "municipality_id": "1006",
    "municipality_name": "CALDAS DA RAINHA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2469,17 +2473,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1007",
    "municipality_name": "CASTANHEIRA DE PÊRA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2487,17 +2491,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1008",
    "municipality_name": "FIGUEIRÓ DOS VINHOS",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2505,17 +2509,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1009",
    "municipality_name": "LEIRIA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2523,17 +2527,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1010",
    "municipality_name": "MARINHA GRANDE",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2541,17 +2545,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1011",
    "municipality_name": "NAZARÉ",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2559,17 +2563,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1012",
    "municipality_name": "ÓBIDOS",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2577,17 +2581,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1013",
    "municipality_name": "PEDRÓGÃO GRANDE",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2595,17 +2599,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1014",
    "municipality_name": "PENICHE",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2613,17 +2617,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1015",
    "municipality_name": "POMBAL",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2631,17 +2635,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1016",
    "municipality_name": "PORTO DE MÓS",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2649,17 +2653,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1101",
    "municipality_name": "ALENQUER",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2667,17 +2671,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1102",
    "municipality_name": "ARRUDA DOS VINHOS",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2685,17 +2689,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1103",
    "municipality_name": "AZAMBUJA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2703,17 +2707,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1104",
    "municipality_name": "CADAVAL",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2721,17 +2725,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1105",
    "municipality_name": "CASCAIS",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2739,17 +2743,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1106",
    "municipality_name": "LISBOA",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2757,17 +2761,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1107",
    "municipality_name": "LOURES",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2775,17 +2779,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1108",
    "municipality_name": "LOURINHÃ",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2793,17 +2797,18 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG",
+    "Domínio de arenitos e argilitos consolidados, fora dos sete grupos"
    ]
   },
   {
    "municipality_id": "1109",
    "municipality_name": "MAFRA",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2811,17 +2816,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1110",
    "municipality_name": "OEIRAS",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2829,17 +2834,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1111",
    "municipality_name": "SINTRA",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2847,17 +2852,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1112",
    "municipality_name": "SOBRAL DE MONTE AGRAÇO",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2865,17 +2870,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1113",
    "municipality_name": "TORRES VEDRAS",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2883,17 +2888,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1114",
    "municipality_name": "VILA FRANCA DE XIRA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2901,17 +2906,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1115",
    "municipality_name": "AMADORA",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2919,17 +2924,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1116",
    "municipality_name": "ODIVELAS",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2937,17 +2942,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1201",
    "municipality_name": "ALTER DO CHÃO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2955,17 +2960,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1202",
    "municipality_name": "ARRONCHES",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2973,17 +2978,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1203",
    "municipality_name": "AVIS",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -2991,17 +2996,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1204",
    "municipality_name": "CAMPO MAIOR",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3009,17 +3014,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1205",
    "municipality_name": "CASTELO DE VIDE",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3027,17 +3032,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1206",
    "municipality_name": "CRATO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3045,17 +3050,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1207",
    "municipality_name": "ELVAS",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3063,17 +3068,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1208",
    "municipality_name": "FRONTEIRA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3081,17 +3086,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1209",
    "municipality_name": "GAVIÃO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3099,17 +3104,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1210",
    "municipality_name": "MARVÃO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3117,17 +3122,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1211",
    "municipality_name": "MONFORTE",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3135,17 +3140,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1212",
    "municipality_name": "NISA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3153,17 +3158,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1213",
    "municipality_name": "PONTE DE SOR",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3171,17 +3176,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1214",
    "municipality_name": "PORTALEGRE",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3189,17 +3194,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1215",
    "municipality_name": "SOUSEL",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3207,17 +3212,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1301",
    "municipality_name": "AMARANTE",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3225,17 +3230,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1302",
    "municipality_name": "BAIÃO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3243,17 +3248,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1303",
    "municipality_name": "FELGUEIRAS",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3261,17 +3266,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1304",
    "municipality_name": "GONDOMAR",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3279,17 +3284,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1305",
    "municipality_name": "LOUSADA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3297,17 +3302,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1306",
    "municipality_name": "MAIA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3315,17 +3320,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1307",
    "municipality_name": "MARCO DE CANAVESES",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3333,17 +3338,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1308",
    "municipality_name": "MATOSINHOS",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3351,17 +3356,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1309",
    "municipality_name": "PAÇOS DE FERREIRA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3369,17 +3374,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1310",
    "municipality_name": "PAREDES",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3387,17 +3392,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1311",
    "municipality_name": "PENAFIEL",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3405,17 +3410,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1312",
    "municipality_name": "PORTO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3423,17 +3428,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1313",
    "municipality_name": "PÓVOA DE VARZIM",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3441,17 +3446,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1314",
    "municipality_name": "SANTO TIRSO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3459,17 +3464,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1315",
    "municipality_name": "VALONGO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3477,17 +3482,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1316",
    "municipality_name": "VILA DO CONDE",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3495,17 +3500,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1317",
    "municipality_name": "VILA NOVA DE GAIA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3513,17 +3518,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1318",
    "municipality_name": "TROFA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3531,17 +3536,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1401",
    "municipality_name": "ABRANTES",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3549,17 +3554,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1402",
    "municipality_name": "ALCANENA",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3567,17 +3572,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1403",
    "municipality_name": "ALMEIRIM",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3585,17 +3590,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1404",
    "municipality_name": "ALPIARÇA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3603,17 +3608,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1405",
    "municipality_name": "BENAVENTE",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3621,17 +3626,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1406",
    "municipality_name": "CARTAXO",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3639,17 +3644,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1407",
    "municipality_name": "CHAMUSCA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3657,17 +3662,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1408",
    "municipality_name": "CONSTÂNCIA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3675,17 +3680,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1409",
    "municipality_name": "CORUCHE",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3693,17 +3698,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1410",
    "municipality_name": "ENTRONCAMENTO",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3711,17 +3716,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1411",
    "municipality_name": "FERREIRA DO ZÊZERE",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3729,17 +3734,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1412",
    "municipality_name": "GOLEGÃ",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3747,17 +3752,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1413",
    "municipality_name": "MAÇÃO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3765,17 +3770,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1414",
    "municipality_name": "RIO MAIOR",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3783,17 +3788,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1415",
    "municipality_name": "SALVATERRA DE MAGOS",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3801,17 +3806,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1416",
    "municipality_name": "SANTARÉM",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3819,17 +3824,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1417",
    "municipality_name": "SARDOAL",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3837,17 +3842,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1418",
    "municipality_name": "TOMAR",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3855,17 +3860,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1419",
    "municipality_name": "TORRES NOVAS",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3873,17 +3878,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1420",
    "municipality_name": "VILA NOVA DA BARQUINHA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3891,17 +3896,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1421",
    "municipality_name": "OURÉM",
-   "predominant_resource": null,
+   "predominant_resource": "limestone",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3909,17 +3914,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1501",
    "municipality_name": "ALCÁCER DO SAL",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3927,17 +3932,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1502",
    "municipality_name": "ALCOCHETE",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3945,17 +3950,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1503",
    "municipality_name": "ALMADA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3963,17 +3968,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1504",
    "municipality_name": "BARREIRO",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3981,17 +3986,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1505",
    "municipality_name": "GRÂNDOLA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -3999,17 +4004,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1506",
    "municipality_name": "MOITA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4017,17 +4022,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1507",
    "municipality_name": "MONTIJO",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4035,17 +4040,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1508",
    "municipality_name": "PALMELA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4053,17 +4058,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1509",
    "municipality_name": "SANTIAGO DO CACÉM",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4071,17 +4076,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1510",
    "municipality_name": "SEIXAL",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4089,17 +4094,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1511",
    "municipality_name": "SESIMBRA",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4107,17 +4112,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1512",
    "municipality_name": "SETÚBAL",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4125,17 +4130,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1513",
    "municipality_name": "SINES",
-   "predominant_resource": null,
+   "predominant_resource": "sand",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4143,17 +4148,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1601",
    "municipality_name": "ARCOS DE VALDEVEZ",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4161,17 +4166,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1602",
    "municipality_name": "CAMINHA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4179,17 +4184,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1603",
    "municipality_name": "MELGAÇO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4197,17 +4202,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1604",
    "municipality_name": "MONÇÃO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4215,17 +4220,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1605",
    "municipality_name": "PAREDES DE COURA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4233,17 +4238,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1606",
    "municipality_name": "PONTE DA BARCA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4251,17 +4256,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1607",
    "municipality_name": "PONTE DE LIMA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4269,17 +4274,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1608",
    "municipality_name": "VALENÇA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4287,17 +4292,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1609",
    "municipality_name": "VIANA DO CASTELO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4305,17 +4310,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1610",
    "municipality_name": "VILA NOVA DE CERVEIRA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4323,17 +4328,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1701",
    "municipality_name": "ALIJÓ",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4341,17 +4346,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1702",
    "municipality_name": "BOTICAS",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4359,17 +4364,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1703",
    "municipality_name": "CHAVES",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4377,17 +4382,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1704",
    "municipality_name": "MESÃO FRIO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4395,17 +4400,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1705",
    "municipality_name": "MONDIM DE BASTO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4413,17 +4418,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1706",
    "municipality_name": "MONTALEGRE",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4431,17 +4436,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1707",
    "municipality_name": "MURÇA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4449,17 +4454,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1708",
    "municipality_name": "PESO DA RÉGUA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4467,17 +4472,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1709",
    "municipality_name": "RIBEIRA DE PENA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4485,17 +4490,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1710",
    "municipality_name": "SABROSA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4503,17 +4508,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1711",
    "municipality_name": "SANTA MARTA DE PENAGUIÃO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4521,17 +4526,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1712",
    "municipality_name": "VALPAÇOS",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4539,17 +4544,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1713",
    "municipality_name": "VILA POUCA DE AGUIAR",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4557,17 +4562,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1714",
    "municipality_name": "VILA REAL",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4575,17 +4580,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1801",
    "municipality_name": "ARMAMAR",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4593,17 +4598,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1802",
    "municipality_name": "CARREGAL DO SAL",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4611,17 +4616,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1803",
    "municipality_name": "CASTRO DAIRE",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4629,17 +4634,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1804",
    "municipality_name": "CINFÃES",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4647,17 +4652,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1805",
    "municipality_name": "LAMEGO",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4665,17 +4670,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1806",
    "municipality_name": "MANGUALDE",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4683,17 +4688,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1807",
    "municipality_name": "MOIMENTA DA BEIRA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4701,17 +4706,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1808",
    "municipality_name": "MORTÁGUA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4719,17 +4724,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1809",
    "municipality_name": "NELAS",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4737,17 +4742,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1810",
    "municipality_name": "OLIVEIRA DE FRADES",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4755,17 +4760,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1811",
    "municipality_name": "PENALVA DO CASTELO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4773,17 +4778,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1812",
    "municipality_name": "PENEDONO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4791,17 +4796,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1813",
    "municipality_name": "RESENDE",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4809,17 +4814,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1814",
    "municipality_name": "SANTA COMBA DÃO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4827,17 +4832,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1815",
    "municipality_name": "SÃO JOÃO DA PESQUEIRA",
-   "predominant_resource": null,
+   "predominant_resource": "schist",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4845,17 +4850,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1816",
    "municipality_name": "SÃO PEDRO DO SUL",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4863,17 +4868,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1817",
    "municipality_name": "SÁTÃO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4881,17 +4886,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1818",
    "municipality_name": "SERNANCELHE",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4899,17 +4904,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1819",
    "municipality_name": "TABUAÇO",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4917,17 +4922,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1820",
    "municipality_name": "TAROUCA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4935,17 +4940,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1821",
    "municipality_name": "TONDELA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4953,17 +4958,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1822",
    "municipality_name": "VILA NOVA DE PAIVA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4971,17 +4976,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1823",
    "municipality_name": "VISEU",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -4989,17 +4994,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "1824",
    "municipality_name": "VOUZELA",
-   "predominant_resource": null,
+   "predominant_resource": "granite",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5007,17 +5012,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "3101",
    "municipality_name": "Calheta",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5025,17 +5030,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "3102",
    "municipality_name": "Câmara de Lobos",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5043,17 +5048,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "3103",
    "municipality_name": "Funchal",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5061,17 +5066,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "3104",
    "municipality_name": "Machico",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5079,17 +5084,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "3105",
    "municipality_name": "Ponta do Sol",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5097,17 +5102,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "3106",
    "municipality_name": "Porto Moniz",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5115,17 +5120,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "3107",
    "municipality_name": "Ribeira Brava",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5133,17 +5138,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "3108",
    "municipality_name": "Santa Cruz",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5151,17 +5156,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "3109",
    "municipality_name": "Santana",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5169,17 +5174,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "3110",
    "municipality_name": "São Vicente",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5187,17 +5192,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "3201",
    "municipality_name": "Porto Santo",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5205,17 +5210,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4101",
    "municipality_name": "Vila do Porto",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5223,17 +5228,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4201",
    "municipality_name": "Lagoa",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5241,17 +5246,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4202",
    "municipality_name": "Nordeste",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5259,17 +5264,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4203",
    "municipality_name": "Ponta Delgada",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5277,17 +5282,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4204",
    "municipality_name": "Povoação",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5295,17 +5300,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4205",
    "municipality_name": "Ribeira Grande",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5313,17 +5318,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4206",
    "municipality_name": "Vila Franca do Campo",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5331,17 +5336,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4301",
    "municipality_name": "Angra do Heroísmo",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5349,17 +5354,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4302",
    "municipality_name": "Praia da Vitória",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5367,17 +5372,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4401",
    "municipality_name": "Santa Cruz da Graciosa",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5385,17 +5390,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4501",
    "municipality_name": "Calheta",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5403,17 +5408,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4502",
    "municipality_name": "Velas",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5421,17 +5426,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4601",
    "municipality_name": "Lajes do Pico",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5439,17 +5444,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4602",
    "municipality_name": "Madalena",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5457,17 +5462,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4603",
    "municipality_name": "São Roque do Pico",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5475,17 +5480,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4701",
    "municipality_name": "Horta",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5493,17 +5498,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4801",
    "municipality_name": "Lajes das Flores",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5511,17 +5516,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4802",
    "municipality_name": "Santa Cruz das Flores",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5529,17 +5534,17 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   },
   {
    "municipality_id": "4901",
    "municipality_name": "Corvo",
-   "predominant_resource": null,
+   "predominant_resource": "basalt",
    "secondary_resource": null,
    "predominant_coverage": null,
    "secondary_coverage": null,
@@ -5547,11 +5552,11 @@
    "secondary_geological_unit": null,
    "unclassified_coverage": null,
    "data_coverage": null,
-   "source": "LNEG",
-   "confidence": "pending",
+   "source": "Estimativa (sem dados LNEG)",
+   "confidence": "estimated",
    "review_required": true,
    "review_reasons": [
-    "sem dados geológicos"
+    "estimativa por confirmar com o LNEG"
    ]
   }
  ]

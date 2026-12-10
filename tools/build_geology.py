@@ -134,11 +134,23 @@ def load_mapping(path):
     return cfg
 
 
+def apply_estimates(records, estimates):
+    """Preenche, e marca como tal, os municípios sem classificação a partir do LNEG."""
+    for r in records:
+        e = estimates.get(r["municipality_id"])
+        if r["predominant_resource"] or not e:
+            continue
+        r.update(predominant_resource=e["resource"], secondary_resource=e.get("secondary"),
+                 source="Estimativa (sem dados LNEG)", confidence="estimated", review_required=True,
+                 review_reasons=["estimativa por confirmar com o LNEG"] + ([e["note"]] if e.get("note") else []))
+
+
 def write_outputs(records, sources, outdir):
     (outdir / "data").mkdir(parents=True, exist_ok=True)
     (outdir / "docs").mkdir(parents=True, exist_ok=True)
     counts = {g: sum(r["predominant_resource"] == g for r in records) for g in GROUPS}
     classified = sum(counts.values())
+    estimated = sum(r["confidence"] == "estimated" for r in records)
     review = [r for r in records if r["review_required"]]
     db = {"groups": GROUPS, "geology_files": sources, "municipalities": records}
     (outdir / "data/geological_resources.json").write_text(
@@ -151,16 +163,18 @@ def write_outputs(records, sources, outdir):
             w.writerow({**r, "review_reasons": "; ".join(r["review_reasons"])})
 
     def cell(resource, coverage):
-        return f"{GROUPS[resource]} ({coverage:.1f}%)" if resource else "—"
+        if not resource:
+            return "—"
+        return GROUPS[resource] if coverage is None else f"{GROUPS[resource]} ({coverage:.1f}%)"
 
     md = ["# Revisão dos recursos geológicos", "",
           "> Gerado por `tools/build_geology.py`. Não editar à mão.", ""]
-    if not sources:
-        md += ["**Estado: nenhum município classificado.** Os polígonos geológicos do LNEG ainda não foram "
-               "fornecidos; nenhum valor foi estimado ou inventado.", ""]
+    if estimated:
+        md += [f"**Atenção: {estimated} municípios têm uma ESTIMATIVA de conhecimento geral, não uma medição.** "
+               "Não foram calculadas áreas nem unidades geológicas. Ver `data/geology_estimates.json`.", ""]
     md += ["## Resumo", "",
            f"- Municípios na base: {len(records)}",
-           f"- Municípios classificados: {classified}",
+           f"- Municípios com recurso atribuído: {classified} (estimados: {estimated}; medidos com LNEG: {classified - estimated})",
            f"- Municípios que requerem revisão manual: {len(review)}", "",
            "| Grupo | ID | Municípios |", "|---|---|---|"]
     md += [f"| {name} | `{g}` | {counts[g]} |" for g, name in GROUPS.items()]
@@ -199,6 +213,8 @@ def main(argv=None):
     ap.add_argument("--municipalities", default=ROOT / "data/portugal-municipalities.geojson")
     ap.add_argument("--mapping", default=ROOT / "data/geology_lithology_mapping.json")
     ap.add_argument("--outdir", type=Path, default=ROOT)
+    ap.add_argument("--estimates", default=ROOT / "data/geology_estimates.json",
+                    help="estimativas para municípios sem dados ('' para não usar)")
     args = ap.parse_args(argv)
 
     cfg = load_mapping(args.mapping)
@@ -224,6 +240,8 @@ def main(argv=None):
         for props, geom in load_features(args.municipalities)
     ]
     records.sort(key=lambda r: r["municipality_id"])
+    if args.estimates:
+        apply_estimates(records, json.loads(Path(args.estimates).read_text(encoding="utf-8"))["estimates"])
     write_outputs(records, [Path(p).name for p in args.geology], args.outdir)
     print(f"{len(records)} municípios; {sum(bool(r['predominant_resource']) for r in records)} classificados.")
 
