@@ -59,3 +59,13 @@
 
 /* Em modo de recursos a legenda substitui as outras sobreposições do fundo do mapa (como no modo geológico). */
 .map-wrap:has(.res-legend:not(.hidden)) .map-legend,.map-wrap:has(.res-legend:not(.hidden)) .mobile-command-btn,.map-wrap:has(.res-legend:not(.hidden)) .map-title-chip{display:none}
+/* Narrow desktop windows: the toolbar does not fit on one row, so the map modes get their own
+   and the panels start below it. */
+@media (min-width:851px) and (max-width:1200px) and (min-height:501px){
+ .map-wrap .map-toolbar{left:8px;right:8px;flex-wrap:wrap;justify-content:space-between;row-gap:6px}
+ .map-wrap .map-toolbar .map-mode-btn{padding:8px 6px;letter-spacing:.2px}
+ .map-wrap .map-toolbar .view-switch{display:flex;flex:none}
+ .map-wrap .map-toolbar .map-mode-switch{order:3;flex:1 1 100%;flex-wrap:wrap;justify-content:center}
+ .map-wrap .mdash{top:122px;max-height:calc(100% - 222px)}
+ .map-wrap .res-info,.map-wrap .geo-info,.map-wrap .dip-territory-info,.map-wrap .dip-map-territory-summary,.map-wrap .map-title-chip{top:122px}
+}

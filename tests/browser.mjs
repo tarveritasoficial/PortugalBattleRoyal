@@ -1338,6 +1338,20 @@ Object.assign(tests, {
     assert.deepEqual(errors, []);
   },
 
+  async "desktop toolbar stays on the map and clear of the municipality panel"() {
+    for (const [width, height] of [[860, 700], [1100, 700], [1440, 900]]) {
+      const { page, errors } = await campaign("1106", { viewport: { width, height } }, true);
+      await page.evaluate(() => PBR.mapClick("1106"));
+      await page.locator("#muniDash").waitFor();
+      await page.waitForTimeout(500); // the panel slides in
+      const [wrap, area, modes, bar, panel] = await Promise.all([".map-wrap", "#areaSelect", ".map-mode-switch", ".map-toolbar", "#muniDash"].map(q => page.locator(q).boundingBox()));
+      for (const box of [area, modes]) assert.ok(box.x + box.width <= wrap.x + wrap.width + 1, `${width}px: toolbar leaves the map`);
+      assert.ok(panel.y >= bar.y + bar.height - 1, `${width}px: panel under the toolbar`);
+      assert.deepEqual(errors, []);
+      await page.context().close();
+    }
+  },
+
 });
 
 let failed = 0;
