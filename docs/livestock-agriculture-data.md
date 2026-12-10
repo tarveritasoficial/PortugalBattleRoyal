@@ -22,7 +22,7 @@ Sources: https://www.ine.pt/ ; https://ra2019.ine.pt/ ; https://dados.gov.pt/pt/
 
 ## Agriculture
 
-Preferred source: PORDATA municipal indicator 972, backed by INE: https://www.pordata.pt/municipios/producao%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-972-7300
+Preferred source: PORDATA municipal indicator 972, backed by INE: https://www.pordata.pt/municipios/producao%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-972-6762
 
 The municipal interface exposes municipality maps and selectable years. Its source categories include cereals for grain, dried legumes, potatoes, industrial crops, horticultural crops, forage crops, fresh fruit, small berries, subtropical fruit, citrus, nuts, vines, and olives. The page reports a latest update of 2026-08-03. A complete municipality-by-category extract still needs to be obtained and validated before the game can colour municipalities or calculate monopolies.
 
