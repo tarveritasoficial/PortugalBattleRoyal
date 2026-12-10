@@ -61,11 +61,102 @@ async function tapPlace(page, [, lat, lng]) {
 const LANDSCAPE = { viewport: { width: 915, height: 412 }, hasTouch: true, isMobile: true };
 
 const tests = {
+  async "geology monopolies activate, stack once, apply +10% and are lost"() {
+    const { page, errors } = await campaign("0205");
+    await page.evaluate(() => PBR.geology.ready);
+    const r = await page.evaluate(() => {
+      PBR.s.paused = true;
+      const take = (ids, owner) => { ids.forEach(k => PBR.s.owners.set(k, owner)); PBR.refresh(); };
+      const G = PBR.geology, me = PBR.s.player, gabbro = G.members.get("gabbro"), basalt = G.members.get("basalt");
+      const out = { before: PBR.regenRate(me).total, empty: G.monopoliesOf(me) };
+      take(gabbro, me);
+      out.one = G.monopoliesOf(me); out.rate = PBR.regenRate(me); out.cap = PBR.maxMilitary(me);
+      take(basalt, me);
+      out.two = G.monopoliesOf(me).length; out.twoBonus = G.regenBonus(me);
+      PBR.saveGame();
+      const saved = localStorage.getItem("pbr:save:v1"); // every refresh autosaves, so keep this snapshot
+      take([gabbro[1]], gabbro[1]);
+      out.lost = G.monopoliesOf(me); take(basalt.slice(0, 1), basalt[0]);
+      out.none = G.regenBonus(me); out.notices = document.getElementById("geologyNotices").textContent;
+      localStorage.setItem("pbr:save:v1", saved);
+      out.restored = PBR.continueSavedGame() && G.monopoliesOf(PBR.s.player).length;
+      PBR.s.paused = true;
+      const rival = PBR.s.byId.has("1106") ? "1106" : null;
+      take(gabbro, rival); out.rival = G.monopoliesOf(rival); out.rivalBonus = G.regenBonus(rival);
+      return out;
+    });
+    assert.deepEqual(r.empty, []);
+    assert.deepEqual(r.one, ["gabbro"]);
+    assert.ok(Math.abs(r.rate.total - (r.rate.rawTotal * r.rate.multiplier) * 1.1) < 1e-9, "+10% on top of the existing regeneration");
+    assert.equal(r.cap, 100, "military capacity is unchanged");
+    assert.equal(r.two, 2);
+    assert.equal(r.twoBonus, 0.1, "two monopolies do not multiply the bonus");
+    assert.deepEqual(r.lost, ["basalt"]);
+    assert.equal(r.none, 0);
+    assert.match(r.notices, /Perdeste o monopólio/);
+    assert.equal(r.restored, 2, "monopolies survive save and load");
+    assert.deepEqual(r.rival, ["gabbro"]);
+    assert.equal(r.rivalBonus, 0.1, "AI factions get the same bonus");
+    await page.evaluate(() => { PBR.s.paused = true; });
+    page.on("dialog", dialog => dialog.accept());
+    await page.evaluate(() => document.getElementById("restartBtn").click());
+    assert.deepEqual(await page.evaluate(() => PBR.geology.monopoliesOf("1106")), [], "a new game has no leftover monopoly");
+    assert.deepEqual(errors, []);
+  },
+
+  async "geology map colours all 308, shows details and the dashboard highlights a group"() {
+    const { page, errors } = await campaign("1106");
+    await page.evaluate(() => { PBR.geology.ready; PBR.s.paused = true; });
+    await page.locator('[data-map-mode="geology"]').tap();
+    const wrong = await page.evaluate(() => {
+      let bad = 0;
+      PBR.s.layer.eachLayer(l => { const g = PBR.geology.resourceOf(PBR.id(l.feature)); if (!g || l.options.fillColor !== PBR.geology.GROUPS[g].color) bad++; });
+      return bad;
+    });
+    assert.equal(wrong, 0);
+    assert.equal(await page.locator(".geo-chip").count(), 7);
+    await tapPlace(page, PLACES.beja);
+    await page.locator("#geologyInfo").waitFor();
+    assert.match(await page.locator("#geologyInfo").textContent(), /Gabros.*Estimativa/s);
+    assert.ok(await page.locator("#muniDash").isHidden(), "inspection only: no municipality dashboard");
+    await page.locator('#geologyLegend [data-geo="panel"]').tap();
+    assert.equal(await page.locator(".geo-card").count(), 7);
+    await page.locator('[data-geo="missing"][data-group="gabbro"]').tap();
+    assert.equal(await page.locator('.geo-card[data-group="gabbro"] .geo-missing button').count(), 2);
+    await page.locator('[data-geo="highlight"][data-group="gabbro"]').tap();
+    assert.ok(await page.locator("#geologyPanel").isHidden());
+    const faded = await page.evaluate(() => { let n = 0; PBR.s.layer.eachLayer(l => { if (l.options.fillOpacity < 0.2) n++; }); return n; });
+    assert.equal(faded, 306, "only the two gabbro municipalities stay highlighted");
+    await page.locator('[data-map-mode="standard"]').tap();
+    assert.ok(await page.locator("#geologyLegend").isHidden());
+    const restored = await page.evaluate(() => { let dashed = 0; PBR.s.layer.eachLayer(l => { if (l.options.dashArray) dashed++; }); return dashed; });
+    assert.equal(restored, 0);
+    assert.deepEqual(errors, []);
+  },
+
+  async "geology steers the AI by difficulty without changing attack rules"() {
+    const { page, errors } = await campaign("1106");
+    const r = await page.evaluate(async () => {
+      await PBR.geology.ready; PBR.s.paused = true;
+      const G = PBR.geology, [beja, cuba] = G.members.get("gabbro");
+      PBR.s.owners.set("0201", beja); PBR.s.owners.set(beja, beja);
+      const score = level => G.aiScore(beja, cuba, PBR.DIFFICULTIES[level]);
+      const out = { easy: score("easy"), normal: score("normal"), hard: score("hard") };
+      PBR.s.owners.set(cuba, "1106");
+      const defence = PBR.buildAttackPlan(cuba, beja).defence;
+      out.sameDefence = defence === Math.floor(PBR.s.military.get(cuba));
+      return out;
+    });
+    assert.ok(r.easy < r.normal && r.normal < r.hard, JSON.stringify(r));
+    assert.ok(r.sameDefence);
+    assert.deepEqual(errors, []);
+  },
+
   async "map controls never overlap each other on small phones"() {
     for (const [width, height] of [[320, 568], [360, 740]]) {
       const { page, errors } = await campaign("1106", { viewport: { width, height }, hasTouch: true, isMobile: true });
       const overlapping = () => page.evaluate(() => {
-        const boxes = [".view-switch", "#areaSelect", ".map-mode-switch", ".dip-map-picker", ".diplomatic-map-legend", ".map-legend", "#openPanelFab", "#mobileBottomDock"]
+        const boxes = [".view-switch", "#areaSelect", ".map-mode-switch", ".dip-map-picker", ".geo-legend", ".diplomatic-map-legend", ".map-legend", "#openPanelFab", "#mobileBottomDock"]
           .map(sel => [sel, document.querySelector(sel)?.getBoundingClientRect()]).filter(([, r]) => r?.width && r.height);
         return boxes.flatMap(([a, p], i) => boxes.slice(i + 1).filter(([, q]) => p.left < q.right && q.left < p.right && p.top < q.bottom && q.top < p.bottom).map(([b]) => `${a} × ${b}`));
       });
