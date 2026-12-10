@@ -1222,6 +1222,11 @@ Object.assign(tests, {
     await page.locator("#dipNeighboursFilter").tap();
     assert.equal(await page.locator("#dipNeighboursFilter").getAttribute("aria-pressed"), "false");
     assert.equal(await page.locator("#dipFactionList .dip-faction").count(), 307, "The all-factions view should include every other surviving faction");
+    await page.locator("#dipNeighboursFilter").tap();
+    assert.equal(await page.locator("#dipNeighboursFilter").getAttribute("aria-pressed"), "true", "The neighbour filter should be reversible");
+    assert.equal(await page.locator("#dipFactionList .dip-faction").count(), expected.length);
+    await page.locator("#dipNeighboursFilter").tap();
+    assert.equal(await page.locator("#dipNeighboursFilter").getAttribute("aria-pressed"), "false");
     await page.locator('[data-dip-filter="all"]').tap();
     assert.equal(await page.locator("#dipFactionList .dip-faction").count(), 307);
     assert.deepEqual(errors, []);
