@@ -1253,6 +1253,21 @@ Object.assign(tests, {
     assert.deepEqual(errors, []);
   },
 
+  async "resource panel 'Ver no mapa' closes the panel and keeps the category selected"() {
+    const { page, errors } = await campaign("1106");
+    await page.evaluate(() => PBR.resources.ready);
+    for (const mode of ["agriculture", "livestock"]) {
+      await page.locator(`[data-map-mode="${mode}"]`).tap();
+      const chip = page.locator("#resourceLegend .res-chip").first();
+      await chip.tap(); // already focused before opening the panel
+      await page.locator('#resourceLegend [data-res="panel"]').tap();
+      await page.locator('#resourcePanel [data-res="highlight"]').first().tap();
+      assert.equal(await page.locator("#resourcePanel").isVisible(), false, mode);
+      assert.equal(await chip.getAttribute("aria-pressed"), "true", mode);
+    }
+    assert.deepEqual(errors, []);
+  },
+
 });
 
 let failed = 0;

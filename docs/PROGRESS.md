@@ -6,9 +6,9 @@ When a script or stylesheet changes, bump its `?v=` in `index.html` and `CACHE` 
 
 ## Done
 - Resuming a saved campaign left all map mode buttons disabled.
+- Resource panel "Ver no mapa" left the panel covering the map (and toggled an active filter off).
 
 ## Next
-- Resource panel "Ver no mapa" does not close the panel.
 - Phone: resource legend covers the "Comando" button.
 - Diplomatic territory card: colour swatch is stretched.
 - Attack panel blames borders when a treaty is what blocks the attack.
