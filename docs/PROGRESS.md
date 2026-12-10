@@ -15,5 +15,14 @@ When a script or stylesheet changes, bump its `?v=` in `index.html` and `CACHE` 
 - Resource filter made other municipalities read as "sem classificação"; side panel showed "Painel de ataque" on resource maps.
 - Desktop 851-1200px: toolbar spilled off the map and covered the municipality panel.
 
-## Next
-- Audit: AI/difficulty simulation, restart, victory/defeat, Android Chrome landscape, live site.
+## Verified (2026-12-10)
+- All browser and data tests pass on `main`; GitHub Actions green; Pages serves `pwa-v89`.
+- Long AI runs on all three difficulties: no troop/capacity violations or console errors.
+- Layouts checked in emulation (phone portrait/landscape, desktop 860-1920px).
+- Resource, livestock and geology data match all 308 municipality ids and names.
+
+## Next (nothing critical open)
+- Try the live game on a real Android phone (only emulated so far).
+- Owner decision, not a bug fix: the AI spends 80 troops on a capacity upgrade as soon as a
+  municipality reaches 80, so AI garrisons rarely exceed 80.
+- Minor: the game speed (e.g. 8x) carries over to a new campaign after restart.
