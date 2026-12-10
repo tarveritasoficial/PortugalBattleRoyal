@@ -1,0 +1,2143 @@
+[
+ {
+  "code": "0010417",
+  "name": "Explorações agrícolas com efetivo animal (N.º) por Localização geográfica (Região agrária/ Ilha) e Espécie animal; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Espécie animal"
+  ],
+  "cats": {
+   "Dim_Num3_1": "Bovinos",
+   "Dim_Num3_2": "Suínos",
+   "Dim_Num3_3": "Ovinos",
+   "Dim_Num3_4": "Caprinos",
+   "Dim_Num3_5": "Equídeos",
+   "Dim_Num3_6": "Aves",
+   "Dim_Num3_7": "Coelhos",
+   "Dim_Num3_8": "Colmeias e cortiços povoados"
+  }
+ },
+ {
+  "code": "0010418",
+  "name": "Explorações agrícolas com efetivo animal (N.º) por Localização geográfica (NUTS - 2013) e Espécie animal; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Espécie animal"
+  ],
+  "cats": {
+   "Dim_Num3_1": "Bovinos",
+   "Dim_Num3_2": "Suínos",
+   "Dim_Num3_3": "Ovinos",
+   "Dim_Num3_4": "Caprinos",
+   "Dim_Num3_5": "Equídeos",
+   "Dim_Num3_6": "Aves",
+   "Dim_Num3_7": "Coelhos",
+   "Dim_Num3_8": "Colmeias e cortiços povoados"
+  }
+ },
+ {
+  "code": "0010419",
+  "name": "Efetivo animal (N.º) das explorações agrícolas por Localização geográfica (Região agrária/ Ilha) e Espécie animal; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Espécie animal"
+  ],
+  "cats": {
+   "Dim_Num3_1": "Bovinos",
+   "Dim_Num3_2": "Suínos",
+   "Dim_Num3_3": "Ovinos",
+   "Dim_Num3_4": "Caprinos",
+   "Dim_Num3_5": "Equídeos",
+   "Dim_Num3_6": "Aves",
+   "Dim_Num3_7": "Coelhos",
+   "Dim_Num3_8": "Colmeias e cortiços povoados"
+  }
+ },
+ {
+  "code": "0010420",
+  "name": "Efetivo animal (N.º) das explorações agrícolas por Localização geográfica (NUTS - 2013) e Espécie animal; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Espécie animal"
+  ],
+  "cats": {
+   "Dim_Num3_1": "Bovinos",
+   "Dim_Num3_2": "Suínos",
+   "Dim_Num3_3": "Ovinos",
+   "Dim_Num3_4": "Caprinos",
+   "Dim_Num3_5": "Equídeos",
+   "Dim_Num3_6": "Aves",
+   "Dim_Num3_7": "Coelhos",
+   "Dim_Num3_8": "Colmeias e cortiços povoados"
+  }
+ },
+ {
+  "code": "0010421",
+  "name": "Cabeças normais por superfície agrícola utilizada (CN/ ha) por Localização geográfica (NUTS - 2013); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010422",
+  "name": "Explorações agrícolas com aves (N.º) por Localização geográfica (NUTS - 2013) e Categoria (efetivo de aves); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Categoria (efetivo de aves)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Frangos de carne (inclui galos)",
+   "Dim_Num3_2": "Galinhas poedeiras e reprodutoras",
+   "Dim_Num3_3": "Perús",
+   "Dim_Num3_4": "Patos",
+   "Dim_Num3_5": "Outras aves"
+  }
+ },
+ {
+  "code": "0010423",
+  "name": "Efetivo de aves (N.º) por Localização geográfica (Região agrária/ Ilha) e Categoria (efetivo de aves); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Categoria (efetivo de aves)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Frangos de carne (inclui galos)",
+   "Dim_Num3_2": "Galinhas poedeiras e reprodutoras",
+   "Dim_Num3_3": "Perús",
+   "Dim_Num3_4": "Patos",
+   "Dim_Num3_5": "Outras aves"
+  }
+ },
+ {
+  "code": "0010424",
+  "name": "Explorações agrícolas com aves (N.º) por Localização geográfica (NUTS - 2013) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010425",
+  "name": "Efetivo de aves (N.º) por Localização geográfica (Região agrária/ Ilha) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010426",
+  "name": "Cabeças normais (aves - N.º) por Localização geográfica (NUTS - 2013) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010427",
+  "name": "Explorações agrícolas com bovinos (N.º) por Localização geográfica (Região agrária/ Ilha), Categoria (efetivo bovino) e Classes de número de bovinos; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Categoria (efetivo bovino)",
+   "Classes de número de bovinos"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Bovinos com menos de 1 ano (Vitelos)",
+   "Dim_Num3_11": "Vitelos de carne",
+   "Dim_Num3_12": "Outros vitelos",
+   "Dim_Num3_121": "Machos",
+   "Dim_Num3_122": "Fêmeas",
+   "Dim_Num3_2": "Adultos",
+   "Dim_Num3_21": "Bovinos de 1 ano a menos de 2 anos",
+   "Dim_Num3_211": "Machos",
+   "Dim_Num3_212": "Fêmeas",
+   "Dim_Num3_2121": "Fêmeas para abate",
+   "Dim_Num3_2122": "Fêmeas reprodutoras",
+   "Dim_Num3_22": "Bovinos de 2 anos e mais",
+   "Dim_Num3_221": "Machos",
+   "Dim_Num3_222": "Novilhas",
+   "Dim_Num3_2221": "Novilhas para abate",
+   "Dim_Num3_2222": "Novilhas reprodutoras",
+   "Dim_Num3_223": "Vacas",
+   "Dim_Num3_2231": "Vacas leiteiras",
+   "Dim_Num3_2232": "Outras vacas",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "1",
+   "Dim_Num4_2": "2",
+   "Dim_Num4_3": "3 - 4",
+   "Dim_Num4_4": "5 - 9",
+   "Dim_Num4_5": "10 - 14",
+   "Dim_Num4_6": "15 - 19",
+   "Dim_Num4_7": "20 - 29",
+   "Dim_Num4_8": "30 - 39",
+   "Dim_Num4_9": "40 - 49",
+   "Dim_Num4_10": "50 - 59",
+   "Dim_Num4_11": "60 - 99",
+   "Dim_Num4_12": "100 - 199",
+   "Dim_Num4_13": "200 - 299",
+   "Dim_Num4_14": ">=300"
+  }
+ },
+ {
+  "code": "0010428",
+  "name": "Efetivo bovino (N.º) por Localização geográfica (NUTS - 2013), Categoria (Efetivo bovino) e Classes de número de bovinos; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Categoria (efetivo bovino)",
+   "Classes de número de bovinos"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Bovinos com menos de 1 ano (Vitelos)",
+   "Dim_Num3_11": "Vitelos de carne",
+   "Dim_Num3_12": "Outros vitelos",
+   "Dim_Num3_121": "Machos",
+   "Dim_Num3_122": "Fêmeas",
+   "Dim_Num3_2": "Adultos",
+   "Dim_Num3_21": "Bovinos de 1 ano a menos de 2 anos",
+   "Dim_Num3_211": "Machos",
+   "Dim_Num3_212": "Fêmeas",
+   "Dim_Num3_2121": "Fêmeas para abate",
+   "Dim_Num3_2122": "Fêmeas reprodutoras",
+   "Dim_Num3_22": "Bovinos de 2 anos e mais",
+   "Dim_Num3_221": "Machos",
+   "Dim_Num3_222": "Novilhas",
+   "Dim_Num3_2221": "Novilhas para abate",
+   "Dim_Num3_2222": "Novilhas reprodutoras",
+   "Dim_Num3_223": "Vacas",
+   "Dim_Num3_2231": "Vacas leiteiras",
+   "Dim_Num3_2232": "Outras vacas",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "1",
+   "Dim_Num4_2": "2",
+   "Dim_Num4_3": "3 - 4",
+   "Dim_Num4_4": "5 - 9",
+   "Dim_Num4_5": "10 - 14",
+   "Dim_Num4_6": "15 - 19",
+   "Dim_Num4_7": "20 - 29",
+   "Dim_Num4_8": "30 - 39",
+   "Dim_Num4_9": "40 - 49",
+   "Dim_Num4_10": "50 - 59",
+   "Dim_Num4_11": "60 - 99",
+   "Dim_Num4_12": "100 - 199",
+   "Dim_Num4_13": "200 - 299",
+   "Dim_Num4_14": ">=300"
+  }
+ },
+ {
+  "code": "0010429",
+  "name": "Explorações agrícolas com bovinos (N.º) por Localização geográfica (Região agrária/ Ilha) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010430",
+  "name": "Efetivo bovino (N.º) por Localização geográfica (NUTS - 2013) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010431",
+  "name": "Vacas leiteiras por exploração (N.º) por Localização geográfica (NUTS - 2013); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010432",
+  "name": "Cabeças normais (bovinos - N.º) por Localização geográfica (Região agrária/ Ilha) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010433",
+  "name": "Bovinos por exploração (N.º) por Localização geográfica (NUTS - 2013); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010434",
+  "name": "Explorações agrícolas com bovinos (N.º) por Localização geográfica (Região agrária/ Ilha) e Classes de superfície forrageira; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Classes de superfície forrageira"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 ha",
+   "Dim_Num3_2": "0 - <0,5 ha",
+   "Dim_Num3_3": "0,5 - <1ha",
+   "Dim_Num3_4": "1 - <2 ha",
+   "Dim_Num3_5": "2 - <3 ha",
+   "Dim_Num3_6": "3 - <5 ha",
+   "Dim_Num3_7": "5 - <10 ha",
+   "Dim_Num3_8": "10 - <20 ha",
+   "Dim_Num3_9": "20 - <50 ha",
+   "Dim_Num3_10": ">= 50 ha"
+  }
+ },
+ {
+  "code": "0010435",
+  "name": "Efetivo bovino (N.º) por Localização geográfica (NUTS - 2013) e Classes de superfície forrageira; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de superfície forrageira"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 ha",
+   "Dim_Num3_2": "0 - <0,5 ha",
+   "Dim_Num3_3": "0,5 - <1ha",
+   "Dim_Num3_4": "1 - <2 ha",
+   "Dim_Num3_5": "2 - <3 ha",
+   "Dim_Num3_6": "3 - <5 ha",
+   "Dim_Num3_7": "5 - <10 ha",
+   "Dim_Num3_8": "10 - <20 ha",
+   "Dim_Num3_9": "20 - <50 ha",
+   "Dim_Num3_10": ">= 50 ha"
+  }
+ },
+ {
+  "code": "0010436",
+  "name": "Cabeças normais (bovinos - N.º) por Localização geográfica (NUTS - 2013) e Classes de superfície forrageira; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de superfície forrageira"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 ha",
+   "Dim_Num3_2": "0 - <0,5 ha",
+   "Dim_Num3_3": "0,5 - <1ha",
+   "Dim_Num3_4": "1 - <2 ha",
+   "Dim_Num3_5": "2 - <3 ha",
+   "Dim_Num3_6": "3 - <5 ha",
+   "Dim_Num3_7": "5 - <10 ha",
+   "Dim_Num3_8": "10 - <20 ha",
+   "Dim_Num3_9": "20 - <50 ha",
+   "Dim_Num3_10": ">= 50 ha"
+  }
+ },
+ {
+  "code": "0010437",
+  "name": "Caprinos por exploração (N.º) por Localização geográfica (NUTS - 2013); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010438",
+  "name": "Efetivo caprino leiteiro por exploração agrícola (N.º) por Localização geográfica (NUTS - 2013); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010439",
+  "name": "Explorações agrícolas com caprinos (N.º) por Localização geográfica (NUTS - 2013), Categoria (efetivo caprino) e Classes de número de caprinos; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Categoria (efetivo caprino)",
+   "Classes de número de caprinos"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Cabras e chibas cobertas",
+   "Dim_Num3_11": "Cabras",
+   "Dim_Num3_12": "Chibas cobertas",
+   "Dim_Num3_2": "Outros caprinos",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "1 - 9",
+   "Dim_Num4_2": "10 - 19",
+   "Dim_Num4_3": "20 - 49",
+   "Dim_Num4_4": "50 - 99",
+   "Dim_Num4_5": "100 - 499",
+   "Dim_Num4_6": ">=500"
+  }
+ },
+ {
+  "code": "0010440",
+  "name": "Efetivo caprino (N.º) por Localização geográfica (NUTS - 2013), Categoria (efetivo caprino) e Classes de número de caprinos; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Categoria (efetivo caprino)",
+   "Classes de número de caprinos"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Cabras e chibas cobertas",
+   "Dim_Num3_11": "Cabras",
+   "Dim_Num3_12": "Chibas cobertas",
+   "Dim_Num3_2": "Outros caprinos",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "1 - 9",
+   "Dim_Num4_2": "10 - 19",
+   "Dim_Num4_3": "20 - 49",
+   "Dim_Num4_4": "50 - 99",
+   "Dim_Num4_5": "100 - 499",
+   "Dim_Num4_6": ">=500"
+  }
+ },
+ {
+  "code": "0010441",
+  "name": "Explorações agrícolas com caprinos (N.º) por Localização geográfica (NUTS - 2013) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010442",
+  "name": "Efetivo caprino (N.º) por Localização geográfica (NUTS - 2013) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010443",
+  "name": "Cabeças normais (caprinos) (N.º) por Localização geográfica (NUTS - 2013) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010444",
+  "name": "Explorações agrícolas com caprinos (N.º) por Localização geográfica (NUTS - 2013) e Classes de superfície forrageira; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de superfície forrageira"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 ha",
+   "Dim_Num3_2": "0 - <0,5 ha",
+   "Dim_Num3_3": "0,5 - <1ha",
+   "Dim_Num3_4": "1 - <2 ha",
+   "Dim_Num3_5": "2 - <3 ha",
+   "Dim_Num3_6": "3 - <5 ha",
+   "Dim_Num3_7": "5 - <10 ha",
+   "Dim_Num3_8": "10 - <20 ha",
+   "Dim_Num3_9": "20 - <50 ha",
+   "Dim_Num3_10": ">= 50 ha"
+  }
+ },
+ {
+  "code": "0010445",
+  "name": "Efetivo caprino (N.º) por Localização geográfica (NUTS - 2013) e Classes de superfície forrageira; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de superfície forrageira"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 ha",
+   "Dim_Num3_2": "0 - <0,5 ha",
+   "Dim_Num3_3": "0,5 - <1ha",
+   "Dim_Num3_4": "1 - <2 ha",
+   "Dim_Num3_5": "2 - <3 ha",
+   "Dim_Num3_6": "3 - <5 ha",
+   "Dim_Num3_7": "5 - <10 ha",
+   "Dim_Num3_8": "10 - <20 ha",
+   "Dim_Num3_9": "20 - <50 ha",
+   "Dim_Num3_10": ">= 50 ha"
+  }
+ },
+ {
+  "code": "0010446",
+  "name": "Cabeças normais (caprinos) (N.º) por Localização geográfica (NUTS - 2013) e Classes de superfície forrageira; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de superfície forrageira"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 ha",
+   "Dim_Num3_2": "0 - <0,5 ha",
+   "Dim_Num3_3": "0,5 - <1ha",
+   "Dim_Num3_4": "1 - <2 ha",
+   "Dim_Num3_5": "2 - <3 ha",
+   "Dim_Num3_6": "3 - <5 ha",
+   "Dim_Num3_7": "5 - <10 ha",
+   "Dim_Num3_8": "10 - <20 ha",
+   "Dim_Num3_9": "20 - <50 ha",
+   "Dim_Num3_10": ">= 50 ha"
+  }
+ },
+ {
+  "code": "0010447",
+  "name": "Explorações agrícolas com coelhos (N.º) por Localização geográfica (NUTS - 2013) e Categoria (efectivo de coelhos); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Categoria (efetivo de coelhos)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Coelhas reprodutoras",
+   "Dim_Num3_2": "Outros coelhos"
+  }
+ },
+ {
+  "code": "0010448",
+  "name": "Efectivo de coelhos (N.º) por Localização geográfica (NUTS - 2013) e Categoria (efectivo de coelhos); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Categoria (efetivo de coelhos)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Coelhas reprodutoras",
+   "Dim_Num3_2": "Outros coelhos"
+  }
+ },
+ {
+  "code": "0010449",
+  "name": "Explorações agrícolas com coelhos (N.º) por Localização geográfica (NUTS - 2013) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010450",
+  "name": "Efectivo de coelhos (N.º) por Localização geográfica (NUTS - 2013) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010451",
+  "name": "Cabeças normais (coelhos - N.º) por Localização geográfica (NUTS - 2013) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010452",
+  "name": "Explorações agrícolas com colmeias e cortiços povoados (N.º) por Localização geográfica (NUTS - 2013); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010453",
+  "name": "Colmeias e cortiços povoados (N.º) por Localização geográfica (NUTS - 2013); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010454",
+  "name": "Explorações agrícolas com equídeos (N.º) por Localização geográfica (NUTS - 2013) e Categoria (efetivo equídeo); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Categoria (efetivo equídeo)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Equinos",
+   "Dim_Num3_2": "Outros equídeos"
+  }
+ },
+ {
+  "code": "0010455",
+  "name": "Efetivo equídeo (N.º) por Localização geográfica (Região agrária/ Ilha) e Categoria (efetivo equídeo); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Categoria (efetivo equídeo)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Equinos",
+   "Dim_Num3_2": "Outros equídeos"
+  }
+ },
+ {
+  "code": "0010456",
+  "name": "Explorações agrícolas com equídeos (N.º) por Localização geográfica (NUTS - 2013) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010457",
+  "name": "Efetivo equídeo (N.º) por Localização geográfica (Região agrária/ Ilha) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010458",
+  "name": "Cabeças normais (equídeo - N.º) por Localização geográfica (Região agrária/ Ilha) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010459",
+  "name": "Explorações agrícolas com equídeos (N.º) por Localização geográfica (NUTS - 2013) e Classes de superfície forrageira; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de superfície forrageira"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 ha",
+   "Dim_Num3_2": "0 - <0,5 ha",
+   "Dim_Num3_3": "0,5 - <1ha",
+   "Dim_Num3_4": "1 - <2 ha",
+   "Dim_Num3_5": "2 - <3 ha",
+   "Dim_Num3_6": "3 - <5 ha",
+   "Dim_Num3_7": "5 - <10 ha",
+   "Dim_Num3_8": "10 - <20 ha",
+   "Dim_Num3_9": "20 - <50 ha",
+   "Dim_Num3_10": ">= 50 ha"
+  }
+ },
+ {
+  "code": "0010460",
+  "name": "Efetivo equídeo (N.º) por Localização geográfica (Região agrária/ Ilha) e Classes de superfície forrageira; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Classes de superfície forrageira"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 ha",
+   "Dim_Num3_2": "0 - <0,5 ha",
+   "Dim_Num3_3": "0,5 - <1ha",
+   "Dim_Num3_4": "1 - <2 ha",
+   "Dim_Num3_5": "2 - <3 ha",
+   "Dim_Num3_6": "3 - <5 ha",
+   "Dim_Num3_7": "5 - <10 ha",
+   "Dim_Num3_8": "10 - <20 ha",
+   "Dim_Num3_9": "20 - <50 ha",
+   "Dim_Num3_10": ">= 50 ha"
+  }
+ },
+ {
+  "code": "0010461",
+  "name": "Cabeças normais (equídeo - N.º) por Localização geográfica (NUTS - 2013) e Classes de superfície forrageira; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de superfície forrageira"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 ha",
+   "Dim_Num3_2": "0 - <0,5 ha",
+   "Dim_Num3_3": "0,5 - <1ha",
+   "Dim_Num3_4": "1 - <2 ha",
+   "Dim_Num3_5": "2 - <3 ha",
+   "Dim_Num3_6": "3 - <5 ha",
+   "Dim_Num3_7": "5 - <10 ha",
+   "Dim_Num3_8": "10 - <20 ha",
+   "Dim_Num3_9": "20 - <50 ha",
+   "Dim_Num3_10": ">= 50 ha"
+  }
+ },
+ {
+  "code": "0010462",
+  "name": "Ovinos por exploração (N.º) por Localização geográfica (NUTS - 2013); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010463",
+  "name": "Efetivo ovino leiteiro por exploração agrícola (N.º) por Localização geográfica (NUTS - 2013); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010464",
+  "name": "Explorações agrícolas com ovinos (N.º) por Localização geográfica (NUTS - 2013), Categoria (efetivo ovino) e Classes de número de ovinos; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Categoria (efetivo ovino)",
+   "Classes de número de ovinos"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Ovelhas e borregas cobertas",
+   "Dim_Num3_11": "Ovelhas e borregas leiteiras",
+   "Dim_Num3_12": "Outras ovelhas e borregas cobertas",
+   "Dim_Num3_2": "Outros ovinos",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "1 - 9",
+   "Dim_Num4_2": "10 - 19",
+   "Dim_Num4_3": "20 - 49",
+   "Dim_Num4_4": "50 - 99",
+   "Dim_Num4_5": "100 - 199",
+   "Dim_Num4_6": "200 - 499",
+   "Dim_Num4_7": ">=500"
+  }
+ },
+ {
+  "code": "0010465",
+  "name": "Efetivo ovino (N.º) por Localização geográfica (NUTS - 2013), Categoria (Efetivo ovino) e Classes de número de ovinos; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Categoria (efetivo ovino)",
+   "Classes de número de ovinos"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Ovelhas e borregas cobertas",
+   "Dim_Num3_11": "Ovelhas e borregas leiteiras",
+   "Dim_Num3_12": "Outras ovelhas e borregas cobertas",
+   "Dim_Num3_2": "Outros ovinos",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "1 - 9",
+   "Dim_Num4_2": "10 - 19",
+   "Dim_Num4_3": "20 - 49",
+   "Dim_Num4_4": "50 - 99",
+   "Dim_Num4_5": "100 - 199",
+   "Dim_Num4_6": "200 - 499",
+   "Dim_Num4_7": ">=500"
+  }
+ },
+ {
+  "code": "0010466",
+  "name": "Explorações agrícolas com ovinos (N.º) por Localização geográfica (NUTS - 2013) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010467",
+  "name": "Efetivo ovino (N.º) por Localização geográfica (NUTS - 2013) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010468",
+  "name": "Cabeças normais (ovinos - N.º) por Localização geográfica (NUTS - 2013) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010469",
+  "name": "Explorações agrícolas com ovinos (N.º) por Localização geográfica (NUTS - 2013) e Classes de superfície forrageira; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de superfície forrageira"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 ha",
+   "Dim_Num3_2": "0 - <0,5 ha",
+   "Dim_Num3_3": "0,5 - <1ha",
+   "Dim_Num3_4": "1 - <2 ha",
+   "Dim_Num3_5": "2 - <3 ha",
+   "Dim_Num3_6": "3 - <5 ha",
+   "Dim_Num3_7": "5 - <10 ha",
+   "Dim_Num3_8": "10 - <20 ha",
+   "Dim_Num3_9": "20 - <50 ha",
+   "Dim_Num3_10": ">= 50 ha"
+  }
+ },
+ {
+  "code": "0010470",
+  "name": "Efetivo ovino (N.º) por Localização geográfica (NUTS - 2013) e Classes de superfície forrageira; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de superfície forrageira"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 ha",
+   "Dim_Num3_2": "0 - <0,5 ha",
+   "Dim_Num3_3": "0,5 - <1ha",
+   "Dim_Num3_4": "1 - <2 ha",
+   "Dim_Num3_5": "2 - <3 ha",
+   "Dim_Num3_6": "3 - <5 ha",
+   "Dim_Num3_7": "5 - <10 ha",
+   "Dim_Num3_8": "10 - <20 ha",
+   "Dim_Num3_9": "20 - <50 ha",
+   "Dim_Num3_10": ">= 50 ha"
+  }
+ },
+ {
+  "code": "0010471",
+  "name": "Cabeças normais (ovinos - N.º) por Localização geográfica (NUTS - 2013) e Classes de superfície forrageira; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de superfície forrageira"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 ha",
+   "Dim_Num3_2": "0 - <0,5 ha",
+   "Dim_Num3_3": "0,5 - <1ha",
+   "Dim_Num3_4": "1 - <2 ha",
+   "Dim_Num3_5": "2 - <3 ha",
+   "Dim_Num3_6": "3 - <5 ha",
+   "Dim_Num3_7": "5 - <10 ha",
+   "Dim_Num3_8": "10 - <20 ha",
+   "Dim_Num3_9": "20 - <50 ha",
+   "Dim_Num3_10": ">= 50 ha"
+  }
+ },
+ {
+  "code": "0010472",
+  "name": "Suínos por exploração (N.º) por Localização geográfica (NUTS - 2013); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010473",
+  "name": "Porcas reprodutoras por exploração agrícola (N.º) por Localização geográfica (NUTS - 2013); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010474",
+  "name": "Explorações agrícolas com suínos (N.º) por Localização geográfica (NUTS - 2013), Categoria (efetivo suíno) e Classes de número de suínos; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Categoria (efetivo suíno)",
+   "Classes de número de suínos"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Suínos com menos de 20 kg PV",
+   "Dim_Num3_2": "Fêmeas reprodutoras com 50 kg PV e mais",
+   "Dim_Num3_3": "Porcos engorda (>= 50 kg PV)",
+   "Dim_Num3_4": "Outros suínos",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "1 - 2",
+   "Dim_Num4_2": "3 - 4",
+   "Dim_Num4_3": "5 - 9",
+   "Dim_Num4_4": "10 - 19",
+   "Dim_Num4_5": "20 - 49",
+   "Dim_Num4_6": "50 - 99",
+   "Dim_Num4_7": "100 - 199",
+   "Dim_Num4_8": "200 - 399",
+   "Dim_Num4_9": "400 - 999",
+   "Dim_Num4_10": ">=1000"
+  }
+ },
+ {
+  "code": "0010475",
+  "name": "Efetivo suíno (N.º) por Localização geográfica (NUTS - 2013), Categoria (Efetivo suíno) e Classes de número de suínos; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Categoria (efetivo suíno)",
+   "Classes de número de suínos"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Suínos com menos de 20 kg PV",
+   "Dim_Num3_2": "Fêmeas reprodutoras com 50 kg PV e mais",
+   "Dim_Num3_3": "Porcos engorda (>= 50 kg PV)",
+   "Dim_Num3_4": "Outros suínos",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "1 - 2",
+   "Dim_Num4_2": "3 - 4",
+   "Dim_Num4_3": "5 - 9",
+   "Dim_Num4_4": "10 - 19",
+   "Dim_Num4_5": "20 - 49",
+   "Dim_Num4_6": "50 - 99",
+   "Dim_Num4_7": "100 - 199",
+   "Dim_Num4_8": "200 - 399",
+   "Dim_Num4_9": "400 - 999",
+   "Dim_Num4_10": ">=1000"
+  }
+ },
+ {
+  "code": "0010476",
+  "name": "Explorações agrícolas com suínos (N.º) por Localização geográfica (NUTS - 2013) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010477",
+  "name": "Efetivo suíno (N.º) por Localização geográfica (NUTS - 2013) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010478",
+  "name": "Cabeças normais (suínos - N.º) por Localização geográfica (NUTS - 2013) e Classes de cabeças normais; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de cabeças normais"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 - <1",
+   "Dim_Num3_2": "1 - <3",
+   "Dim_Num3_3": "3 - <5",
+   "Dim_Num3_4": "5 - <10",
+   "Dim_Num3_5": "10 - <20",
+   "Dim_Num3_6": "20 - <30",
+   "Dim_Num3_7": "30 - <40",
+   "Dim_Num3_8": "40 - <50",
+   "Dim_Num3_9": ">= 50"
+  }
+ },
+ {
+  "code": "0010479",
+  "name": "Explorações agrícolas com suínos (N.º) por Localização geográfica (NUTS - 2013) e Classes de superfície forrageira; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de superfície forrageira"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 ha",
+   "Dim_Num3_2": "0 - <0,5 ha",
+   "Dim_Num3_3": "0,5 - <1ha",
+   "Dim_Num3_4": "1 - <2 ha",
+   "Dim_Num3_5": "2 - <3 ha",
+   "Dim_Num3_6": "3 - <5 ha",
+   "Dim_Num3_7": "5 - <10 ha",
+   "Dim_Num3_8": "10 - <20 ha",
+   "Dim_Num3_9": "20 - <50 ha",
+   "Dim_Num3_10": ">= 50 ha"
+  }
+ },
+ {
+  "code": "0010480",
+  "name": "Efetivo suíno (N.º) por Localização geográfica (NUTS - 2013) e Classes de superfície forrageira; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de superfície forrageira"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 ha",
+   "Dim_Num3_2": "0 - <0,5 ha",
+   "Dim_Num3_3": "0,5 - <1ha",
+   "Dim_Num3_4": "1 - <2 ha",
+   "Dim_Num3_5": "2 - <3 ha",
+   "Dim_Num3_6": "3 - <5 ha",
+   "Dim_Num3_7": "5 - <10 ha",
+   "Dim_Num3_8": "10 - <20 ha",
+   "Dim_Num3_9": "20 - <50 ha",
+   "Dim_Num3_10": ">= 50 ha"
+  }
+ },
+ {
+  "code": "0010481",
+  "name": "Cabeças normais (suínos - N.º) por Localização geográfica (NUTS - 2013) e Classes de superfície forrageira; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Classes de superfície forrageira"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "0 ha",
+   "Dim_Num3_2": "0 - <0,5 ha",
+   "Dim_Num3_3": "0,5 - <1ha",
+   "Dim_Num3_4": "1 - <2 ha",
+   "Dim_Num3_5": "2 - <3 ha",
+   "Dim_Num3_6": "3 - <5 ha",
+   "Dim_Num3_7": "5 - <10 ha",
+   "Dim_Num3_8": "10 - <20 ha",
+   "Dim_Num3_9": "20 - <50 ha",
+   "Dim_Num3_10": ">= 50 ha"
+  }
+ },
+ {
+  "code": "0010482",
+  "name": "Explorações agrícolas com atividades lucrativas não agrícolas (N.º) por Localização geográfica (NUTS - 2013) e Tipo de atividade (lucrativa não agrícola); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Tipo de atividade (lucrativa não agrícola)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Turismo rural e atividades diretamente relacionadas",
+   "Dim_Num3_2": "Artesanato e transformação de produtos agrícolas não alimentares",
+   "Dim_Num3_3": "Transformação de produtos agrícolas alimentares",
+   "Dim_Num3_4": "Produção florestal",
+   "Dim_Num3_5": "Prestação de serviços",
+   "Dim_Num3_6": "Transformação de madeira",
+   "Dim_Num3_7": "Aquacultura",
+   "Dim_Num3_8": "Produção de energias renováveis",
+   "Dim_Num3_9": "Outras atividades lucrativas"
+  }
+ },
+ {
+  "code": "0010483",
+  "name": "Proporção das explorações agrícolas com atividades lucrativas não agrícolas (%) por Localização geográfica (NUTS - 2013); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010484",
+  "name": "Produtores agrícolas singulares com 65 e mais anos de idade (N.º) por Localização geográfica (Região agrária/ Ilha); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010485",
+  "name": "Produtores agrícolas singulares com 65 e mais anos de idade (N.º) por Localização geográfica (NUTS - 2013); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010486",
+  "name": "Produtores agrícolas singulares com atividades remuneradas exteriores à exploração agrícola (N.º) por Localização geográfica (Região agrária/ Ilha); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010487",
+  "name": "Produtores agrícolas singulares com atividades remuneradas exteriores à exploração agrícola (N.º) por Localização geográfica (NUTS - 2013); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010488",
+  "name": "Produtores agrícolas singulares do sexo feminino (N.º) por Localização geográfica (Região agrária/ Ilha); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010489",
+  "name": "Produtores agrícolas singulares do sexo feminino (N.º) por Localização geográfica (NUTS - 2013); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)"
+  ],
+  "cats": {}
+ },
+ {
+  "code": "0010490",
+  "name": "Proporção de produtores agrícolas singulares (%) por Localização geográfica (Região agrária/ Ilha) e Nível de escolaridade; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Nível de escolaridade"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Nenhum",
+   "Dim_Num3_11": "Não sabe ler nem escrever",
+   "Dim_Num3_12": "Sabe ler e escrever",
+   "Dim_Num3_2": "Básico",
+   "Dim_Num3_21": "1º ciclo ou 4º ano",
+   "Dim_Num3_22": "2º ciclo ou 6º ano",
+   "Dim_Num3_23": "3º ciclo ou 9º ano",
+   "Dim_Num3_3": "Secundário/Pós-secundário",
+   "Dim_Num3_31": "Agrícola/florestal",
+   "Dim_Num3_32": "Não agrícola/não florestal",
+   "Dim_Num3_4": "Superior",
+   "Dim_Num3_41": "Agrícola/florestal",
+   "Dim_Num3_42": "Não agrícola/não florestal"
+  }
+ },
+ {
+  "code": "0010491",
+  "name": "Proporção de produtores agrícolas singulares (%) por Localização geográfica (NUTS - 2013) e Nível de escolaridade; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Nível de escolaridade"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Nenhum",
+   "Dim_Num3_11": "Não sabe ler nem escrever",
+   "Dim_Num3_12": "Sabe ler e escrever",
+   "Dim_Num3_2": "Básico",
+   "Dim_Num3_21": "1º ciclo ou 4º ano",
+   "Dim_Num3_22": "2º ciclo ou 6º ano",
+   "Dim_Num3_23": "3º ciclo ou 9º ano",
+   "Dim_Num3_3": "Secundário/Pós-secundário",
+   "Dim_Num3_31": "Agrícola/florestal",
+   "Dim_Num3_32": "Não agrícola/não florestal",
+   "Dim_Num3_4": "Superior",
+   "Dim_Num3_41": "Agrícola/florestal",
+   "Dim_Num3_42": "Não agrícola/não florestal"
+  }
+ },
+ {
+  "code": "0010492",
+  "name": "Proporção de produtores agrícolas singulares (%) por Localização geográfica (Região agrária/ Ilha) e Tempo de atividade agrícola na exploração agrícola; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Tempo de atividade agrícola na exploração agrícola"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Tempo completo (225 dias ou 1800 horas/ano)",
+   "Dim_Num3_11": "Tempo completo",
+   "Dim_Num3_2": "Tempo parcial",
+   "Dim_Num3_21": "> 0 - < 25%",
+   "Dim_Num3_22": "25 - < 50%",
+   "Dim_Num3_23": "50 - < 75%",
+   "Dim_Num3_24": "75 - < 100%"
+  }
+ },
+ {
+  "code": "0010493",
+  "name": "Proporção de produtores agrícolas singulares (%) por Localização geográfica (NUTS - 2013) e Tempo de atividade agrícola na exploração agrícola; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Tempo de atividade agrícola na exploração agrícola"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Tempo completo (225 dias ou 1800 horas/ano)",
+   "Dim_Num3_11": "Tempo completo",
+   "Dim_Num3_2": "Tempo parcial",
+   "Dim_Num3_21": "> 0 - < 25%",
+   "Dim_Num3_22": "25 - < 50%",
+   "Dim_Num3_23": "50 - < 75%",
+   "Dim_Num3_24": "75 - < 100%"
+  }
+ },
+ {
+  "code": "0010495",
+  "name": "Produtores agrícolas singulares (N.º) por Localização geográfica (Região agrária/ Ilha) e Grupo etário; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Grupo etário"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "16 - 24 anos",
+   "Dim_Num3_2": "25 - 34 anos",
+   "Dim_Num3_3": "35 - 44 anos",
+   "Dim_Num3_4": "45 - 54 anos",
+   "Dim_Num3_5": "55 - 64 anos",
+   "Dim_Num3_6": "65 e mais anos"
+  }
+ },
+ {
+  "code": "0010497",
+  "name": "Explorações agrícolas com culturas permanentes (N.º) por Localização geográfica (Região agrária/ Ilha) e Tipo (culturas permanentes); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Tipo (culturas permanentes)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Frutos frescos (excepto citrinos)",
+   "Dim_Num3_2": "Citrinos",
+   "Dim_Num3_3": "Frutos sub-tropicais",
+   "Dim_Num3_5": "Frutos de casca rija",
+   "Dim_Num3_6": "Olival",
+   "Dim_Num3_7": "Vinha",
+   "Dim_Num3_9": "Outras culturas permanentes"
+  }
+ },
+ {
+  "code": "0010499",
+  "name": "Superfície das culturas permanentes (ha) por Localização geográfica (Região agrária/ Ilha) e Tipo (culturas permanentes); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Tipo (culturas permanentes)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Frutos frescos (excepto citrinos)",
+   "Dim_Num3_2": "Citrinos",
+   "Dim_Num3_3": "Frutos sub-tropicais",
+   "Dim_Num3_5": "Frutos de casca rija",
+   "Dim_Num3_6": "Olival",
+   "Dim_Num3_7": "Vinha",
+   "Dim_Num3_9": "Outras culturas permanentes"
+  }
+ },
+ {
+  "code": "0010503",
+  "name": "Explorações agrícolas com culturas permanentes (N.º) por Localização geográfica (NUTS - 2013), Tipo (culturas permanentes) e Classes de área (cultura agrícola); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Tipo (culturas permanentes)",
+   "Classes de área (cultura agrícola)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Frutos frescos (excepto citrinos)",
+   "Dim_Num3_11": "Macieiras",
+   "Dim_Num3_111": "Macieiras",
+   "Dim_Num3_12": "Pereiras",
+   "Dim_Num3_121": "Pereiras",
+   "Dim_Num3_13": "Pessegueiros",
+   "Dim_Num3_131": "Pessegueiros",
+   "Dim_Num3_14": "Cerejeiras",
+   "Dim_Num3_141": "Cerejeiras",
+   "Dim_Num3_19": "Outros frutos frescos (inclui frutos pequenos de baga)",
+   "Dim_Num3_191": "Outros frutos frescos (inclui frutos pequenos de baga)",
+   "Dim_Num3_2": "Citrinos",
+   "Dim_Num3_21": "Laranjeiras",
+   "Dim_Num3_211": "Laranjeiras",
+   "Dim_Num3_22": "Tangerineiras",
+   "Dim_Num3_221": "Tangerineiras",
+   "Dim_Num3_23": "Limoeiros",
+   "Dim_Num3_231": "Limoeiros",
+   "Dim_Num3_29": "Outros Citrinos",
+   "Dim_Num3_291": "Outros Citrinos",
+   "Dim_Num3_3": "Frutos sub-tropicais",
+   "Dim_Num3_31": "Kiwis",
+   "Dim_Num3_311": "Kiwis",
+   "Dim_Num3_32": "Outros frutos sub-tropicais",
+   "Dim_Num3_321": "Anoneiras",
+   "Dim_Num3_322": "Bananeiras",
+   "Dim_Num3_323": "Abacateiros",
+   "Dim_Num3_324": "Ananaseiros",
+   "Dim_Num3_325": "Maracujazeiros",
+   "Dim_Num3_329": "Outros frutos sub-tropicais",
+   "Dim_Num3_5": "Frutos de casca rija",
+   "Dim_Num3_51": "Amendoeiras",
+   "Dim_Num3_511": "Amendoeiras",
+   "Dim_Num3_52": "Castanheiros",
+   "Dim_Num3_521": "Castanheiros",
+   "Dim_Num3_53": "Nogueiras",
+   "Dim_Num3_531": "Nogueiras",
+   "Dim_Num3_54": "Alfarrobeiras",
+   "Dim_Num3_541": "Alfarrobeiras",
+   "Dim_Num3_59": "Outros frutos secos",
+   "Dim_Num3_591": "Outros frutos secos",
+   "Dim_Num3_6": "Olival",
+   "Dim_Num3_61": "Para azeitona de mesa",
+   "Dim_Num3_611": "Para azeitona de mesa",
+   "Dim_Num3_62": "Para azeite",
+   "Dim_Num3_621": "Para azeite",
+   "Dim_Num3_7": "Vinha",
+   "Dim_Num3_71": "Vinha para vinho",
+   "Dim_Num3_711": "Para vinho VQPRD",
+   "Dim_Num3_712": "Para outro vinho",
+   "Dim_Num3_72": "Vinha para uva de mesa",
+   "Dim_Num3_721": "Vinha para uva de mesa",
+   "Dim_Num3_9": "Outras culturas permanentes",
+   "Dim_Num3_91": "Chá",
+   "Dim_Num3_911": "Chá",
+   "Dim_Num3_92": "Vime",
+   "Dim_Num3_921": "Vime",
+   "Dim_Num3_93": "Outras",
+   "Dim_Num3_931": "Outras",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "<0,5 ha",
+   "Dim_Num4_2": "0,5 - <1 ha",
+   "Dim_Num4_3": "1 - <2 ha",
+   "Dim_Num4_4": "2 - <5 ha",
+   "Dim_Num4_5": "5 - <20 ha",
+   "Dim_Num4_6": "20 - <50 ha",
+   "Dim_Num4_7": "50 - <100 ha",
+   "Dim_Num4_8": ">= 100 ha"
+  }
+ },
+ {
+  "code": "0010504",
+  "name": "Superfície das culturas permanentes (ha) por Localização geográfica (NUTS - 2013), Tipo (culturas permanentes) e Classes de área (cultura agrícola); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Tipo (culturas permanentes)",
+   "Classes de área (cultura agrícola)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Frutos frescos (excepto citrinos)",
+   "Dim_Num3_11": "Macieiras",
+   "Dim_Num3_111": "Macieiras",
+   "Dim_Num3_12": "Pereiras",
+   "Dim_Num3_121": "Pereiras",
+   "Dim_Num3_13": "Pessegueiros",
+   "Dim_Num3_131": "Pessegueiros",
+   "Dim_Num3_14": "Cerejeiras",
+   "Dim_Num3_141": "Cerejeiras",
+   "Dim_Num3_19": "Outros frutos frescos (inclui frutos pequenos de baga)",
+   "Dim_Num3_191": "Outros frutos frescos (inclui frutos pequenos de baga)",
+   "Dim_Num3_2": "Citrinos",
+   "Dim_Num3_21": "Laranjeiras",
+   "Dim_Num3_211": "Laranjeiras",
+   "Dim_Num3_22": "Tangerineiras",
+   "Dim_Num3_221": "Tangerineiras",
+   "Dim_Num3_23": "Limoeiros",
+   "Dim_Num3_231": "Limoeiros",
+   "Dim_Num3_29": "Outros Citrinos",
+   "Dim_Num3_291": "Outros Citrinos",
+   "Dim_Num3_3": "Frutos sub-tropicais",
+   "Dim_Num3_31": "Kiwis",
+   "Dim_Num3_311": "Kiwis",
+   "Dim_Num3_32": "Outros frutos sub-tropicais",
+   "Dim_Num3_321": "Anoneiras",
+   "Dim_Num3_322": "Bananeiras",
+   "Dim_Num3_323": "Abacateiros",
+   "Dim_Num3_324": "Ananaseiros",
+   "Dim_Num3_325": "Maracujazeiros",
+   "Dim_Num3_329": "Outros frutos sub-tropicais",
+   "Dim_Num3_5": "Frutos de casca rija",
+   "Dim_Num3_51": "Amendoeiras",
+   "Dim_Num3_511": "Amendoeiras",
+   "Dim_Num3_52": "Castanheiros",
+   "Dim_Num3_521": "Castanheiros",
+   "Dim_Num3_53": "Nogueiras",
+   "Dim_Num3_531": "Nogueiras",
+   "Dim_Num3_54": "Alfarrobeiras",
+   "Dim_Num3_541": "Alfarrobeiras",
+   "Dim_Num3_59": "Outros frutos secos",
+   "Dim_Num3_591": "Outros frutos secos",
+   "Dim_Num3_6": "Olival",
+   "Dim_Num3_61": "Para azeitona de mesa",
+   "Dim_Num3_611": "Para azeitona de mesa",
+   "Dim_Num3_62": "Para azeite",
+   "Dim_Num3_621": "Para azeite",
+   "Dim_Num3_7": "Vinha",
+   "Dim_Num3_71": "Vinha para vinho",
+   "Dim_Num3_711": "Para vinho VQPRD",
+   "Dim_Num3_712": "Para outro vinho",
+   "Dim_Num3_72": "Vinha para uva de mesa",
+   "Dim_Num3_721": "Vinha para uva de mesa",
+   "Dim_Num3_9": "Outras culturas permanentes",
+   "Dim_Num3_91": "Chá",
+   "Dim_Num3_911": "Chá",
+   "Dim_Num3_92": "Vime",
+   "Dim_Num3_921": "Vime",
+   "Dim_Num3_93": "Outras",
+   "Dim_Num3_931": "Outras",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "<0,5 ha",
+   "Dim_Num4_2": "0,5 - <1 ha",
+   "Dim_Num4_3": "1 - <2 ha",
+   "Dim_Num4_4": "2 - <5 ha",
+   "Dim_Num4_5": "5 - <20 ha",
+   "Dim_Num4_6": "20 - <50 ha",
+   "Dim_Num4_7": "50 - <100 ha",
+   "Dim_Num4_8": ">= 100 ha"
+  }
+ },
+ {
+  "code": "0010505",
+  "name": "Explorações agrícolas com culturas temporárias (N.º) por Localização geográfica (Região agrária/ Ilha) e Tipo (culturas temporárias); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Tipo (culturas temporárias)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Cereais para grão",
+   "Dim_Num3_2": "Leguminosas secas para grão",
+   "Dim_Num3_3": "Prados temporários",
+   "Dim_Num3_4": "Culturas forrageiras",
+   "Dim_Num3_5": "Batata",
+   "Dim_Num3_6": "Beterraba sacarina",
+   "Dim_Num3_7": "Culturas industriais",
+   "Dim_Num3_8": "Culturas hortícolas",
+   "Dim_Num3_9": "Flores e plantas ornamentais",
+   "Dim_Num3_10": "Outras culturas temporárias"
+  }
+ },
+ {
+  "code": "0010507",
+  "name": "Superfície das culturas temporárias (ha) por Localização geográfica (Região agrária/ Ilha), Tipo (culturas temporárias) e Classes de área (cultura agrícola); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Tipo (culturas temporárias)",
+   "Classes de área (cultura agrícola)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Cereais para grão",
+   "Dim_Num3_11": "Trigo",
+   "Dim_Num3_12": "Centeio",
+   "Dim_Num3_13": "Cevada",
+   "Dim_Num3_14": "Aveia",
+   "Dim_Num3_15": "Triticale",
+   "Dim_Num3_16": "Milho",
+   "Dim_Num3_17": "Arroz",
+   "Dim_Num3_19": "Outros cereais",
+   "Dim_Num3_2": "Leguminosas secas para grão",
+   "Dim_Num3_21": "Em cultura extreme para gado",
+   "Dim_Num3_22": "Feijão",
+   "Dim_Num3_23": "Grão-de-bico",
+   "Dim_Num3_29": "Outras leguminosas secas para grão (inclui Fava seca)",
+   "Dim_Num3_3": "Prados temporários",
+   "Dim_Num3_31": "Prados temporários",
+   "Dim_Num3_4": "Culturas forrageiras",
+   "Dim_Num3_41": "Raízes e couves forrageiras (sachadas)",
+   "Dim_Num3_42": "Consociações anuais",
+   "Dim_Num3_43": "Sorgo forrageiro",
+   "Dim_Num3_44": "Aveia forrageira",
+   "Dim_Num3_46": "Centeio forrageiro",
+   "Dim_Num3_45": "Milho forrageiro",
+   "Dim_Num3_49": "Outras culturas forrageiras",
+   "Dim_Num3_5": "Batata",
+   "Dim_Num3_51": "Batata",
+   "Dim_Num3_6": "Beterraba sacarina",
+   "Dim_Num3_61": "Beterraba sacarina",
+   "Dim_Num3_7": "Culturas industriais",
+   "Dim_Num3_71": "Girassol",
+   "Dim_Num3_79": "Outras culturas industriais",
+   "Dim_Num3_8": "Culturas hortícolas",
+   "Dim_Num3_81": "Extensivas",
+   "Dim_Num3_82": "Intensivas",
+   "Dim_Num3_9": "Flores e plantas ornamentais",
+   "Dim_Num3_91": "Ar livre/abrigo abaixo",
+   "Dim_Num3_92": "Estufa/abrigo alto",
+   "Dim_Num3_10": "Outras culturas temporárias",
+   "Dim_Num3_101": "Outras culturas temporárias",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "<0,5 ha",
+   "Dim_Num4_2": "0,5 - <1 ha",
+   "Dim_Num4_3": "1 - <2 ha",
+   "Dim_Num4_4": "2 - <5 ha",
+   "Dim_Num4_5": "5 - <20 ha",
+   "Dim_Num4_6": "20 - <50 ha",
+   "Dim_Num4_7": "50 - <100 ha",
+   "Dim_Num4_8": ">= 100 ha"
+  }
+ },
+ {
+  "code": "0010509",
+  "name": "Explorações agrícolas com culturas temporárias (N.º) por Localização geográfica (NUTS - 2013), Tipo (culturas temporárias) e Importância; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Tipo (culturas temporárias)",
+   "Importância"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Cereais para grão",
+   "Dim_Num3_11": "Trigo",
+   "Dim_Num3_12": "Centeio",
+   "Dim_Num3_13": "Cevada",
+   "Dim_Num3_14": "Aveia",
+   "Dim_Num3_15": "Triticale",
+   "Dim_Num3_16": "Milho",
+   "Dim_Num3_17": "Arroz",
+   "Dim_Num3_19": "Outros cereais",
+   "Dim_Num3_2": "Leguminosas secas para grão",
+   "Dim_Num3_21": "Em cultura extreme para gado",
+   "Dim_Num3_22": "Feijão",
+   "Dim_Num3_23": "Grão-de-bico",
+   "Dim_Num3_29": "Outras leguminosas secas para grão (inclui Fava seca)",
+   "Dim_Num3_3": "Prados temporários",
+   "Dim_Num3_31": "Prados temporários",
+   "Dim_Num3_4": "Culturas forrageiras",
+   "Dim_Num3_41": "Raízes e couves forrageiras (sachadas)",
+   "Dim_Num3_42": "Consociações anuais",
+   "Dim_Num3_43": "Sorgo forrageiro",
+   "Dim_Num3_44": "Aveia forrageira",
+   "Dim_Num3_46": "Centeio forrageiro",
+   "Dim_Num3_45": "Milho forrageiro",
+   "Dim_Num3_49": "Outras culturas forrageiras",
+   "Dim_Num3_5": "Batata",
+   "Dim_Num3_51": "Batata",
+   "Dim_Num3_6": "Beterraba sacarina",
+   "Dim_Num3_61": "Beterraba sacarina",
+   "Dim_Num3_7": "Culturas industriais",
+   "Dim_Num3_71": "Girassol",
+   "Dim_Num3_79": "Outras culturas industriais",
+   "Dim_Num3_8": "Culturas hortícolas",
+   "Dim_Num3_81": "Extensivas",
+   "Dim_Num3_82": "Intensivas",
+   "Dim_Num3_9": "Flores e plantas ornamentais",
+   "Dim_Num3_91": "Ar livre/abrigo abaixo",
+   "Dim_Num3_92": "Estufa/abrigo alto",
+   "Dim_Num3_10": "Outras culturas temporárias",
+   "Dim_Num3_101": "Outras culturas temporárias",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "Em cultura principal",
+   "Dim_Num4_2": "Em cultura secundária"
+  }
+ },
+ {
+  "code": "0010510",
+  "name": "Superfície das culturas temporárias (ha) por Localização geográfica (NUTS - 2013), Tipo (culturas temporárias) e Importância; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Tipo (culturas temporárias)",
+   "Importância"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Cereais para grão",
+   "Dim_Num3_11": "Trigo",
+   "Dim_Num3_12": "Centeio",
+   "Dim_Num3_13": "Cevada",
+   "Dim_Num3_14": "Aveia",
+   "Dim_Num3_15": "Triticale",
+   "Dim_Num3_16": "Milho",
+   "Dim_Num3_17": "Arroz",
+   "Dim_Num3_19": "Outros cereais",
+   "Dim_Num3_2": "Leguminosas secas para grão",
+   "Dim_Num3_21": "Em cultura extreme para gado",
+   "Dim_Num3_22": "Feijão",
+   "Dim_Num3_23": "Grão-de-bico",
+   "Dim_Num3_29": "Outras leguminosas secas para grão (inclui Fava seca)",
+   "Dim_Num3_3": "Prados temporários",
+   "Dim_Num3_31": "Prados temporários",
+   "Dim_Num3_4": "Culturas forrageiras",
+   "Dim_Num3_41": "Raízes e couves forrageiras (sachadas)",
+   "Dim_Num3_42": "Consociações anuais",
+   "Dim_Num3_43": "Sorgo forrageiro",
+   "Dim_Num3_44": "Aveia forrageira",
+   "Dim_Num3_46": "Centeio forrageiro",
+   "Dim_Num3_45": "Milho forrageiro",
+   "Dim_Num3_49": "Outras culturas forrageiras",
+   "Dim_Num3_5": "Batata",
+   "Dim_Num3_51": "Batata",
+   "Dim_Num3_6": "Beterraba sacarina",
+   "Dim_Num3_61": "Beterraba sacarina",
+   "Dim_Num3_7": "Culturas industriais",
+   "Dim_Num3_71": "Girassol",
+   "Dim_Num3_79": "Outras culturas industriais",
+   "Dim_Num3_8": "Culturas hortícolas",
+   "Dim_Num3_81": "Extensivas",
+   "Dim_Num3_82": "Intensivas",
+   "Dim_Num3_9": "Flores e plantas ornamentais",
+   "Dim_Num3_91": "Ar livre/abrigo abaixo",
+   "Dim_Num3_92": "Estufa/abrigo alto",
+   "Dim_Num3_10": "Outras culturas temporárias",
+   "Dim_Num3_101": "Outras culturas temporárias",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "Em cultura principal",
+   "Dim_Num4_2": "Em cultura secundária"
+  }
+ },
+ {
+  "code": "0010511",
+  "name": "Explorações agrícolas com culturas temporárias (N.º) por Localização geográfica (NUTS - 2013), Tipo (culturas temporárias) e Tipo de ocupação (Cultura secundária); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Tipo (culturas temporárias)",
+   "Tipo de ocupação (Cultura secundária)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Cereais para grão",
+   "Dim_Num3_11": "Trigo",
+   "Dim_Num3_12": "Centeio",
+   "Dim_Num3_13": "Cevada",
+   "Dim_Num3_14": "Aveia",
+   "Dim_Num3_15": "Triticale",
+   "Dim_Num3_16": "Milho",
+   "Dim_Num3_17": "Arroz",
+   "Dim_Num3_19": "Outros cereais",
+   "Dim_Num3_2": "Leguminosas secas para grão",
+   "Dim_Num3_21": "Em cultura extreme para gado",
+   "Dim_Num3_22": "Feijão",
+   "Dim_Num3_23": "Grão-de-bico",
+   "Dim_Num3_29": "Outras leguminosas secas para grão (inclui Fava seca)",
+   "Dim_Num3_3": "Prados temporários",
+   "Dim_Num3_31": "Prados temporários",
+   "Dim_Num3_4": "Culturas forrageiras",
+   "Dim_Num3_41": "Raízes e couves forrageiras (sachadas)",
+   "Dim_Num3_42": "Consociações anuais",
+   "Dim_Num3_43": "Sorgo forrageiro",
+   "Dim_Num3_44": "Aveia forrageira",
+   "Dim_Num3_46": "Centeio forrageiro",
+   "Dim_Num3_45": "Milho forrageiro",
+   "Dim_Num3_49": "Outras culturas forrageiras",
+   "Dim_Num3_5": "Batata",
+   "Dim_Num3_51": "Batata",
+   "Dim_Num3_6": "Beterraba sacarina",
+   "Dim_Num3_61": "Beterraba sacarina",
+   "Dim_Num3_7": "Culturas industriais",
+   "Dim_Num3_71": "Girassol",
+   "Dim_Num3_79": "Outras culturas industriais",
+   "Dim_Num3_8": "Culturas hortícolas",
+   "Dim_Num3_81": "Extensivas",
+   "Dim_Num3_82": "Intensivas",
+   "Dim_Num3_9": "Flores e plantas ornamentais",
+   "Dim_Num3_91": "Ar livre/abrigo abaixo",
+   "Dim_Num3_92": "Estufa/abrigo alto",
+   "Dim_Num3_10": "Outras culturas temporárias",
+   "Dim_Num3_101": "Outras culturas temporárias",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "Sucessivas",
+   "Dim_Num4_2": "Sob-coberto de permanentes"
+  }
+ },
+ {
+  "code": "0010512",
+  "name": "Superfície das culturas temporárias (ha) por Localização geográfica (NUTS - 2013), Tipo (culturas temporárias) e Tipo de ocupação (Cultura secundária); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Tipo (culturas temporárias)",
+   "Tipo de ocupação (Cultura secundária)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Cereais para grão",
+   "Dim_Num3_11": "Trigo",
+   "Dim_Num3_12": "Centeio",
+   "Dim_Num3_13": "Cevada",
+   "Dim_Num3_14": "Aveia",
+   "Dim_Num3_15": "Triticale",
+   "Dim_Num3_16": "Milho",
+   "Dim_Num3_17": "Arroz",
+   "Dim_Num3_19": "Outros cereais",
+   "Dim_Num3_2": "Leguminosas secas para grão",
+   "Dim_Num3_21": "Em cultura extreme para gado",
+   "Dim_Num3_22": "Feijão",
+   "Dim_Num3_23": "Grão-de-bico",
+   "Dim_Num3_29": "Outras leguminosas secas para grão (inclui Fava seca)",
+   "Dim_Num3_3": "Prados temporários",
+   "Dim_Num3_31": "Prados temporários",
+   "Dim_Num3_4": "Culturas forrageiras",
+   "Dim_Num3_41": "Raízes e couves forrageiras (sachadas)",
+   "Dim_Num3_42": "Consociações anuais",
+   "Dim_Num3_43": "Sorgo forrageiro",
+   "Dim_Num3_44": "Aveia forrageira",
+   "Dim_Num3_46": "Centeio forrageiro",
+   "Dim_Num3_45": "Milho forrageiro",
+   "Dim_Num3_49": "Outras culturas forrageiras",
+   "Dim_Num3_5": "Batata",
+   "Dim_Num3_51": "Batata",
+   "Dim_Num3_6": "Beterraba sacarina",
+   "Dim_Num3_61": "Beterraba sacarina",
+   "Dim_Num3_7": "Culturas industriais",
+   "Dim_Num3_71": "Girassol",
+   "Dim_Num3_79": "Outras culturas industriais",
+   "Dim_Num3_8": "Culturas hortícolas",
+   "Dim_Num3_81": "Extensivas",
+   "Dim_Num3_82": "Intensivas",
+   "Dim_Num3_9": "Flores e plantas ornamentais",
+   "Dim_Num3_91": "Ar livre/abrigo abaixo",
+   "Dim_Num3_92": "Estufa/abrigo alto",
+   "Dim_Num3_10": "Outras culturas temporárias",
+   "Dim_Num3_101": "Outras culturas temporárias",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "Sucessivas",
+   "Dim_Num4_2": "Sob-coberto de permanentes"
+  }
+ },
+ {
+  "code": "0010513",
+  "name": "Explorações agrícolas com culturas temporárias (N.º) por Localização geográfica (NUTS - 2013), Tipo (culturas temporárias) e Classes de área (cultura agrícola); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Tipo (culturas temporárias)",
+   "Classes de área (cultura agrícola)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Cereais para grão",
+   "Dim_Num3_11": "Trigo",
+   "Dim_Num3_12": "Centeio",
+   "Dim_Num3_13": "Cevada",
+   "Dim_Num3_14": "Aveia",
+   "Dim_Num3_15": "Triticale",
+   "Dim_Num3_16": "Milho",
+   "Dim_Num3_17": "Arroz",
+   "Dim_Num3_19": "Outros cereais",
+   "Dim_Num3_2": "Leguminosas secas para grão",
+   "Dim_Num3_21": "Em cultura extreme para gado",
+   "Dim_Num3_22": "Feijão",
+   "Dim_Num3_23": "Grão-de-bico",
+   "Dim_Num3_29": "Outras leguminosas secas para grão (inclui Fava seca)",
+   "Dim_Num3_3": "Prados temporários",
+   "Dim_Num3_31": "Prados temporários",
+   "Dim_Num3_4": "Culturas forrageiras",
+   "Dim_Num3_41": "Raízes e couves forrageiras (sachadas)",
+   "Dim_Num3_42": "Consociações anuais",
+   "Dim_Num3_43": "Sorgo forrageiro",
+   "Dim_Num3_44": "Aveia forrageira",
+   "Dim_Num3_46": "Centeio forrageiro",
+   "Dim_Num3_45": "Milho forrageiro",
+   "Dim_Num3_49": "Outras culturas forrageiras",
+   "Dim_Num3_5": "Batata",
+   "Dim_Num3_51": "Batata",
+   "Dim_Num3_6": "Beterraba sacarina",
+   "Dim_Num3_61": "Beterraba sacarina",
+   "Dim_Num3_7": "Culturas industriais",
+   "Dim_Num3_71": "Girassol",
+   "Dim_Num3_79": "Outras culturas industriais",
+   "Dim_Num3_8": "Culturas hortícolas",
+   "Dim_Num3_81": "Extensivas",
+   "Dim_Num3_82": "Intensivas",
+   "Dim_Num3_9": "Flores e plantas ornamentais",
+   "Dim_Num3_91": "Ar livre/abrigo abaixo",
+   "Dim_Num3_92": "Estufa/abrigo alto",
+   "Dim_Num3_10": "Outras culturas temporárias",
+   "Dim_Num3_101": "Outras culturas temporárias",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "<0,5 ha",
+   "Dim_Num4_2": "0,5 - <1 ha",
+   "Dim_Num4_3": "1 - <2 ha",
+   "Dim_Num4_4": "2 - <5 ha",
+   "Dim_Num4_5": "5 - <20 ha",
+   "Dim_Num4_6": "20 - <50 ha",
+   "Dim_Num4_7": "50 - <100 ha",
+   "Dim_Num4_8": ">= 100 ha"
+  }
+ },
+ {
+  "code": "0010514",
+  "name": "Superfície das culturas temporárias (ha) por Localização geográfica (NUTS - 2013), Tipo (culturas temporárias) e Classes de área (cultura agrícola); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Tipo (culturas temporárias)",
+   "Classes de área (cultura agrícola)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Cereais para grão",
+   "Dim_Num3_2": "Leguminosas secas para grão",
+   "Dim_Num3_3": "Prados temporários",
+   "Dim_Num3_4": "Culturas forrageiras",
+   "Dim_Num3_5": "Batata",
+   "Dim_Num3_6": "Beterraba sacarina",
+   "Dim_Num3_7": "Culturas industriais",
+   "Dim_Num3_8": "Culturas hortícolas",
+   "Dim_Num3_9": "Flores e plantas ornamentais",
+   "Dim_Num3_10": "Outras culturas temporárias",
+   "Dim_Num4_T": "Total",
+   "Dim_Num4_1": "<0,5 ha",
+   "Dim_Num4_2": "0,5 - <1 ha",
+   "Dim_Num4_3": "1 - <2 ha",
+   "Dim_Num4_4": "2 - <5 ha",
+   "Dim_Num4_5": "5 - <20 ha",
+   "Dim_Num4_6": "20 - <50 ha",
+   "Dim_Num4_7": "50 - <100 ha",
+   "Dim_Num4_8": ">= 100 ha"
+  }
+ },
+ {
+  "code": "0010515",
+  "name": "Explorações agrícolas (N.º) por Localização geográfica (Região agrária/ Ilha) e Natureza jurídica; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Natureza jurídica"
+  ],
+  "cats": {
+   "Dim_Num3_1": "Produtor singular",
+   "Dim_Num3_11": "Autónomo (utilização maioritária de mão-de-obra familiar)",
+   "Dim_Num3_12": "Empresário (utilização maioritária de mão-de-obra assalariada)",
+   "Dim_Num3_2": "Sociedades",
+   "Dim_Num3_21": "Sociedades",
+   "Dim_Num3_3": "Baldios",
+   "Dim_Num3_31": "Baldios",
+   "Dim_Num3_4": "Outras formas da natureza jurídica do produtor (cooperativas, associações, fundações, mosteiros, conventos, seminários, escolas privadas)",
+   "Dim_Num3_41": "Outras formas da natureza jurídica do produtor (cooperativas, associações, fundações, mosteiros, conventos, seminários, escolas privadas)"
+  }
+ },
+ {
+  "code": "0010516",
+  "name": "Explorações agrícolas (N.º) por Localização geográfica (NUTS - 2013) e Natureza jurídica; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (NUTS - 2013)",
+   "Natureza jurídica"
+  ],
+  "cats": {
+   "Dim_Num3_1": "Produtor singular",
+   "Dim_Num3_11": "Autónomo (utilização maioritária de mão-de-obra familiar)",
+   "Dim_Num3_12": "Empresário (utilização maioritária de mão-de-obra assalariada)",
+   "Dim_Num3_2": "Sociedades",
+   "Dim_Num3_21": "Sociedades",
+   "Dim_Num3_3": "Baldios",
+   "Dim_Num3_31": "Baldios",
+   "Dim_Num3_4": "Outras formas da natureza jurídica do produtor (cooperativas, associações, fundações, mosteiros, conventos, seminários, escolas privadas)",
+   "Dim_Num3_41": "Outras formas da natureza jurídica do produtor (cooperativas, associações, fundações, mosteiros, conventos, seminários, escolas privadas)"
+  }
+ },
+ {
+  "code": "0010517",
+  "name": "Explorações agrícolas (N.º) por Localização geográfica (Região agrária/ Ilha) e Forma de exploração (superfície agrícola utilizada); Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Forma de exploração (superfície agrícola utilizada)"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total da SAU",
+   "Dim_Num3_1": "Conta própria",
+   "Dim_Num3_2": "Arrendamento",
+   "Dim_Num3_3": "Outras formas"
+  }
+ },
+ {
+  "code": "0010519",
+  "name": "Explorações agrícolas (N.º) por Localização geográfica (Região agrária/ Ilha) e Tipo de utilização das terras; Decenal - INE, Recenseamento agrícola - séries históricas",
+  "dims": [
+   "Período de referência dos dados",
+   "Localização geográfica (Região agrária/ Ilha)",
+   "Tipo de utilização das terras"
+  ],
+  "cats": {
+   "Dim_Num3_T": "Total",
+   "Dim_Num3_1": "Superfície agrícola utilizada",
+   "Dim_Num3_2": "Matas e florestas sem culturas sob-coberto",
+   "Dim_Num3_3": "Superfície agrícola não utilizada",
+   "Dim_Num3_4": "Outras superfícies"
+  }
+ }
+]
