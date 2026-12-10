@@ -87,7 +87,7 @@ function info(k){
  const valid=rows.filter(validObservation);
  const observations=(valid.length?valid:rows).map(row=>{
   const cat=category(row.category_id),value=row.status==="classified"?"Especialização dominante":validObservation(row)?Number(row.value).toLocaleString("pt-PT")+" "+unit:"Não disponível";
-  return '<div class="res-observation"><b>'+esc(cat?.name_pt||row.category_id)+'</b><span>'+esc(value)+'</span><small>'+esc(row.reference_year||"—")+" · "+esc(row.status==="classified"?"Classificação territorial":row.status==="classified"?"Classificação territorial":row.status==="estimated"?"Estimativa":row.status==="measured"?"Medido":"Sem dados")+" · "+esc(row.source||"Fonte não indicada")+'</small></div>';
+  return '<div class="res-observation"><b>'+esc(cat?.name_pt||row.category_id)+'</b><span>'+esc(value)+'</span><small>'+esc(row.reference_year||"—")+" · "+esc(row.status==="classified"?"Classificação territorial":row.status==="estimated"?"Estimativa":row.status==="measured"?"Medido":"Sem dados")+" · "+esc(row.source||"Fonte não indicada")+'</small></div>';
  }).join("");
  const heading=activeCategory?(category(activeCategory)?.name_pt||CONFIG[family()].title):CONFIG[family()].title;
  box.dataset.id=k;box.classList.remove("hidden");
