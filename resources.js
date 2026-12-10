@@ -1,0 +1,156 @@
+/* Livestock and agriculture resource maps.
+   Observations are sourced from the JSON datasets; missing municipal values are never
+   converted to zero or inferred from regional totals. Ownership always comes from PBR. */
+(() => {
+"use strict";
+const CONFIG = {
+  livestock: {url:"./data/livestock_resources.json", title:"Pecuária", unit:"animais", empty:"Não existem ainda observações municipais validadas para esta categoria."},
+  agriculture: {url:"./data/agricultural_resources.json", title:"Produção agrícola", unit:"toneladas", empty:"Não existem ainda observações municipais validadas para esta cultura."}
+};
+const P=()=>window.PBR, $=id=>document.getElementById(id);
+const esc=v=>P().esc(v);
+const dbs=new Map(), records=new Map(), members=new Map();
+let activeCategory=null, panelOpen=false, expanded=null;
+const rendered=new Map();
+const setMarkup=(el,html)=>{if(rendered.get(el)!==html){rendered.set(el,html);el.innerHTML=html}};
+const family=()=>P().s.mapMode==="livestock"?"livestock":"agriculture";
+const db=()=>dbs.get(family());
+const category=id=>db()?.categories.find(c=>c.id===id);
+const record=k=>records.get(family())?.get(k)||null;
+const ownerName=o=>{const f=P().s.byId.get(o);return f?P().nm(f):"—"};
+function prepare(f, data){
+ const byId=new Map(), byCategory=new Map(data.categories.map(c=>[c.id,[]]));
+ for(const row of data.municipalities||[]){
+  if(!P().s.byId.has(String(row.municipality_id)))continue;
+  if(!byCategory.has(row.category_id))continue;
+  const k=String(row.municipality_id);
+  byId.set(k,row);byCategory.get(row.category_id).push(k);
+ }
+ records.set(f,byId);members.set(f,byCategory);
+}
+function availableRows(f,catId){
+ const byId=records.get(f);return (members.get(f)?.get(catId)||[]).map(k=>({id:k,row:byId.get(k)})).filter(x=>x.row&&x.row.status!=="unavailable"&&Number.isFinite(Number(x.row.value)));
+}
+function holder(f,catId){
+ const ids=members.get(f)?.get(catId)||[];
+ if(!ids.length)return null;
+ const owners=P().s.owners, first=owners.get(ids[0]);
+ return ids.every(k=>owners.get(k)===first)?first:null;
+}
+function stats(f,catId){
+ const ids=members.get(f)?.get(catId)||[], s=P().s, byOwner=new Map();
+ for(const k of ids){const o=s.owners.get(k);byOwner.set(o,(byOwner.get(o)||0)+1)}
+ const values=availableRows(f,catId), totalValue=values.reduce((sum,x)=>sum+Number(x.row.value),0);
+ return {total:ids.length,player:ids.filter(k=>s.owners.get(k)===s.player).length,holder:holder(f,catId),
+  leader:[...byOwner].filter(([o])=>o!==s.player).sort((a,b)=>b[1]-a[1])[0]||null,
+  measured:values.length,totalValue,missing:ids.filter(k=>s.owners.get(k)!==s.player)};
+}
+function style(feature,selected){
+ const {s,id}=P(),k=id(feature),row=record(k),cat=category(row?.category_id),owner=s.owners.get(k);
+ const out={color:"#344357",weight:.65,opacity:1,fillColor:cat?.color||"#8994a3",fillOpacity:row?0.88:0.22,dashArray:null};
+ if(row?.status==="estimated")Object.assign(out,{dashArray:"3 2",weight:1.2});
+ if(activeCategory){
+  if(row?.category_id!==activeCategory)return {...out,color:"#9aa5b2",weight:.35,fillOpacity:.08};
+  if(holder(family(),activeCategory)===owner)Object.assign(out,{color:"#ffca58",weight:2.7});
+  if(owner===s.player)Object.assign(out,{color:"#ffffff",weight:2.1});
+ }
+ if(selected)Object.assign(out,{color:"#0b1422",weight:3.1,fillOpacity:1});
+ return out;
+}
+function hoverText(k){
+ const f=P().s.byId.get(k),row=record(k),cat=category(row?.category_id);
+ const value=row&&row.status!=="unavailable"&&Number.isFinite(Number(row.value))?Number(row.value).toLocaleString("pt-PT")+" "+(db()?.metadata?.measurement_unit||CONFIG[family()].unit):"sem dado municipal validado";
+ return "<b>"+esc(P().nm(f))+"</b><br>"+esc(cat?.name_pt||"Sem observação") +" · "+esc(value);
+}
+function focus(catId,fit){
+ activeCategory=activeCategory===catId?null:catId;
+ if(activeCategory!==null)activeCategory=catId;
+ renderLegend();renderPanel();P().refreshMap();
+ if(fit){
+  const ids=members.get(family())?.get(catId)||[],features=ids.map(k=>P().s.byId.get(k)).filter(Boolean);
+  if(features.length)P().s.map.fitBounds(L.geoJSON(features).getBounds(),{paddingTopLeft:[12,110],paddingBottomRight:[12,130],maxZoom:9});
+ }
+}
+function info(k){
+ const box=$("resourceInfo"),s=P().s,f=s.byId.get(k),row=record(k),cat=category(row?.category_id);
+ if(!box||!f)return;
+ const owner=s.owners.get(k),value=row&&row.status!=="unavailable"&&Number.isFinite(Number(row.value))?Number(row.value).toLocaleString("pt-PT"):"Não disponível";
+ const unit=db()?.metadata?.measurement_unit||CONFIG[family()].unit;
+ box.dataset.id=k;box.classList.remove("hidden");
+ setMarkup(box,'<div class="res-info-head"><i style="background:'+(cat?.color||"#8994a3")+'"></i><span><small>'+esc(cat?.name_pt||CONFIG[family()].title)+'</small><strong>'+esc(P().nm(f))+'</strong></span><button type="button" data-res="close-info" aria-label="Fechar">×</button></div>'+
+ '<dl><dt>Controlo político</dt><dd>'+esc(owner===s.player?"Tu":ownerName(owner))+'</dd><dt>Produção / efetivo</dt><dd>'+esc(value+(value==="Não disponível"?"":" "+unit))+'</dd>'+
+ '<dt>Ano de referência</dt><dd>'+esc(row?.reference_year||"—")+'</dd><dt>Qualidade</dt><dd>'+esc(row?.status==="estimated"?"Estimativa":row?.status==="measured"?"Medido":"Sem dados")+'</dd>'+
+ '<dt>Fonte</dt><dd>'+esc(row?.source||"Sem observação municipal publicada")+'</dd></dl>'+
+ '<p class="res-caveat">'+(row?"Valor municipal indicado pela fonte.":"Não interpretar ausência de dados como produção zero.")+'</p>');
+}
+function closeInfo(){const el=$("resourceInfo");if(el){el.classList.add("hidden");delete el.dataset.id}}
+function renderLegend(){
+ const el=$("resourceLegend");if(!el)return;
+ const f=family(),data=dbs.get(f),visible=P().s.running&&["livestock","agriculture"].includes(P().s.mapMode);
+ el.classList.toggle("hidden",!visible);
+ if(!visible){closeInfo();return}
+ if(!data){setMarkup(el,'<strong>Não foi possível carregar os dados de recursos.</strong>');return}
+ const cats=data.categories.map(c=>{
+  const st=stats(f,c.id),selected=activeCategory===c.id;
+  return '<button type="button" class="res-chip'+(selected?' active':'')+'" data-res="focus" data-category="'+esc(c.id)+'" aria-pressed="'+selected+'"><i style="background:'+c.color+'"></i>'+esc(c.name_pt)+' <b>'+st.total+'</b></button>';
+ }).join("");
+ const measured=[...data.categories].reduce((n,c)=>n+availableRows(f,c.id).length,0);
+ setMarkup(el,'<div class="res-legend-head"><span>'+esc(data.title?.pt||CONFIG[f].title)+' · '+measured+' observações municipais</span><button type="button" class="res-primary" data-res="panel">Monopólios</button></div><div class="res-chips">'+cats+'</div><p class="res-warning">'+(measured?"Os valores são apresentados apenas onde existem observações.":"Dados municipais ainda não validados: o mapa permanece neutro e não inventa produção ou efetivos.")+'</p>');
+}
+function card(c){
+ const f=family(),st=stats(f,c.id),mine=st.holder===P().s.player,has=st.total>0;
+ const status=!has?"Sem dados":mine?"MONOPÓLIO TEU":st.holder?"Monopólio de "+ownerName(st.holder):"Disputado";
+ const source=(db()?.metadata?.preferred_source||"Fonte não indicada");
+ const open=expanded===c.id;
+ return '<article class="res-card'+(mine?" mine":st.holder?" rival":"")+'"><header><i style="background:'+c.color+'"></i><h3>'+esc(c.name_pt)+'</h3><span>'+status+'</span></header>'+
+ '<div class="res-bar"><i style="width:'+(st.total?st.player/st.total*100:0)+'%"></i></div><dl><div><dt>Municípios</dt><dd>'+st.total+'</dd></div><div><dt>Teus</dt><dd>'+st.player+'</dd></div><div><dt>Observações</dt><dd>'+st.measured+'</dd></div><div><dt>Valor observado</dt><dd>'+Math.round(st.totalValue).toLocaleString("pt-PT")+'</dd></div></dl>'+
+ '<p>Fonte de referência: '+esc(source)+'. '+(has?"O controlo é calculado pelos municípios classificados nesta categoria.":"Ainda não há municípios classificados com dados validados; não existe monopólio calculável.")+'</p>'+
+ '<div class="res-actions"><button class="res-primary" type="button" data-res="highlight" data-category="'+esc(c.id)+'">Ver no mapa</button><button type="button" data-res="missing" data-category="'+esc(c.id)+'" '+(!st.missing.length?"disabled":"")+'>'+ (open?"Ocultar":"Municípios em falta")+' ('+st.missing.length+')</button></div>'+
+ (open&&st.missing.length?'<div class="res-missing">'+st.missing.slice(0,40).map(k=>'<span>'+esc(P().nm(P().s.byId.get(k)))+' · '+esc(ownerName(P().s.owners.get(k)))+'</span>').join("")+'</div>':'')+'</article>';
+}
+function renderPanel(){
+ const panel=$("resourcePanel");if(!panel)return;
+ panel.classList.toggle("hidden",!panelOpen);if(!panelOpen)return;
+ const data=db(),f=family();
+ setMarkup(panel.querySelector(".res-panel-body"),'<p class="res-note">O monopólio só é calculado sobre municípios com classificação e observação válidas. A ausência de dados nunca conta como zero. Os bónus militares não são alterados por este módulo.</p>'+
+ (data?.categories||[]).map(card).join(""));
+}
+function openPanel(){panelOpen=true;renderPanel()}
+function closePanel(){panelOpen=false;renderPanel()}
+function handle(e){
+ const el=e.target.closest("[data-res]");if(!el)return;
+ const action=el.dataset.res,cat=el.dataset.category;
+ if(action==="panel")openPanel();
+ else if(action==="close-panel")closePanel();
+ else if(action==="close-info")closeInfo();
+ else if(action==="focus"||action==="highlight"){activeCategory=cat;P().setMapMode(family());renderLegend();renderPanel();P().refreshMap();if(action==="highlight")focus(cat,true)}
+ else if(action==="missing"){expanded=expanded===cat?null:cat;renderPanel()}
+}
+function buildUI(){
+ const wrap=document.querySelector(".map-wrap");
+ for(const [id,cls] of [["resourceLegend","res-legend hidden"],["resourceInfo","res-info hidden"]]){
+  const el=document.createElement("aside");el.id=id;el.className=cls;wrap.appendChild(el);el.addEventListener("click",handle);
+  for(const type of ["pointerdown","touchstart","wheel","dblclick"])el.addEventListener(type,e=>e.stopPropagation(),{passive:true});
+ }
+ const panel=document.createElement("div");panel.id="resourcePanel";panel.className="res-panel hidden";
+ panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="resPanelTitle"><header><h2 id="resPanelTitle">Monopólios de recursos</h2><button type="button" data-res="close-panel" aria-label="Fechar">×</button></header><div class="res-panel-body"></div></section>';
+ panel.addEventListener("click",e=>e.target===panel?closePanel():handle(e));document.body.appendChild(panel);
+ const controls=$("gameControls");
+ for(const [mode,label] of [["livestock","🐄 Mapa pecuário"],["agriculture","🌾 Mapa agrícola"]]){
+  const btn=document.createElement("button");btn.type="button";btn.className="secondary-btn res-open-btn";btn.textContent=label;btn.addEventListener("click",()=>P().setMapMode(mode));controls.insertBefore(btn,controls.querySelector(".ranking-card"));
+ }
+ document.addEventListener("pbr:inspect",e=>{if(["livestock","agriculture"].includes(P().s.mapMode))info(e.detail.id)});
+ document.addEventListener("pbr:update",()=>{renderLegend();renderPanel();const k=$("resourceInfo")?.dataset.id;if(k)info(k)});
+ document.addEventListener("pbr:map-mode",e=>{if(!["livestock","agriculture"].includes(e.detail.mode)){activeCategory=null;closeInfo();closePanel()}renderLegend()});
+ document.addEventListener("pbr:reset",()=>{activeCategory=null;expanded=null;closePanel();closeInfo();renderLegend()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panelOpen)closePanel()});
+}
+async function load(){
+ for(const f of Object.keys(CONFIG)){
+  try{const response=await fetch(CONFIG[f].url);if(!response.ok)throw Error("HTTP "+response.status);const data=await response.json();if(!Array.isArray(data.categories)||!Array.isArray(data.municipalities))throw Error("Formato de dados inválido");dbs.set(f,data);prepare(f,data)}
+  catch(error){console.error("Resource data load failed:",f,error)}
+ }
+ renderLegend();
+}
+if(window.PBR){buildUI();window.PBR.resources={CONFIG,dbs,records,members,stats,holder,style,hoverText,ready:load()}}
+})();
