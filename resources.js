@@ -12,6 +12,7 @@ const P=()=>window.PBR, $=id=>document.getElementById(id);
 const esc=v=>P().esc(v);
 const dbs=new Map(), records=new Map(), members=new Map();
 let activeCategory=null, panelOpen=false, expanded=null, held=null;
+const bonusCache=new Map();
 const rendered=new Map();
 const setMarkup=(el,html)=>{if(rendered.get(el)!==html){rendered.set(el,html);el.innerHTML=html}};
 const family=()=>P().s.mapMode==="livestock"?"livestock":"agriculture";
@@ -40,7 +41,7 @@ function holder(f,catId){
  return ids.every(k=>owners.get(k)===first)?first:null;
 }
 function monopoliesOf(f,owner){return (dbs.get(f)?.categories||[]).filter(c=>holder(f,c.id)===owner).map(c=>c.id)}
-function regenBonus(owner){if(!owner||!P().s.running)return 0;const count=["livestock","agriculture"].filter(f=>monopoliesOf(f,owner).length>0).length;return CONFIG.regenBonus*(CONFIG.stackFamilies?count:Math.min(1,count))}
+function regenBonus(owner){return !owner||!P().s.running?0:(bonusCache.get(owner)||0)}
 function aiScore(faction,to,config={}){let score=0;for(const f of ["livestock","agriculture"]){const cats=dbs.get(f)?.categories||[];for(const c of cats){const ids=members.get(f)?.get(c.id)||[];if(!ids.length)continue;const mine=ids.filter(k=>P().s.owners.get(k)===faction).length;const weight=Number(config.geologyBonus)||0;score+=weight*(mine+1)/ids.length;if(mine+1>=ids.length)score+=weight;const current=holder(f,c.id);if(current&&current!==faction)score+=Number(config.geologyDenial)||0}}return score}
 function isStrategic(k,owner){for(const f of ["livestock","agriculture"]){for(const c of dbs.get(f)?.categories||[]){const ids=members.get(f)?.get(c.id)||[];if(ids.includes(k)&&P().s.owners.get(k)===owner){const mine=ids.filter(id=>P().s.owners.get(id)===owner).length;if(mine===ids.length||(mine>=2&&mine/ids.length>=0.5))return true}}}return false}
 function stats(f,catId){
@@ -129,7 +130,7 @@ function renderPanel(){
 function openPanel(){panelOpen=true;renderPanel()}
 function closePanel(){panelOpen=false;renderPanel()}
 function notify(message,kind){const stack=$("resourceNotices"),el=document.createElement("div");el.className="res-notice "+kind;el.textContent=message;stack.appendChild(el);while(stack.children.length>3)stack.firstChild.remove();setTimeout(()=>el.remove(),4500)}
-function checkMonopolies(){if(!P().s.running)return;const now=new Map(["livestock","agriculture"].map(f=>[f,new Map((dbs.get(f)?.categories||[]).map(c=>[c.id,holder(f,c.id)]))]));if(!held){held=now;return}for(const f of ["livestock","agriculture"]){for(const c of dbs.get(f)?.categories||[]){const before=held.get(f)?.get(c.id)||null,after=now.get(f)?.get(c.id)||null;if(before===after)continue;if(before===P().s.player)notify("Perdeste o monopólio de "+c.name_pt+".","lost");if(after===P().s.player)notify("Monopólio de "+c.name_pt+"! +"+Math.round(CONFIG.regenBonus*100)+"% de regeneração da família.","gained");else if(after)notify(ownerName(after)+" obteve o monopólio de "+c.name_pt+".","rival")}}held=now}
+function checkMonopolies(){if(!P().s.running){bonusCache.clear();return}const now=new Map(["livestock","agriculture"].map(f=>[f,new Map((dbs.get(f)?.categories||[]).map(c=>[c.id,holder(f,c.id)]))]));const familyCount=new Map();for(const f of ["livestock","agriculture"]){const owners=new Set([...now.get(f).values()].filter(Boolean));for(const owner of owners)familyCount.set(owner,(familyCount.get(owner)||0)+1)}bonusCache.clear();for(const [owner,count] of familyCount)bonusCache.set(owner,CONFIG.regenBonus*(CONFIG.stackFamilies?count:Math.min(1,count)));if(!held){held=now;return}for(const f of ["livestock","agriculture"]){for(const c of dbs.get(f)?.categories||[]){const before=held.get(f)?.get(c.id)||null,after=now.get(f)?.get(c.id)||null;if(before===after)continue;if(before===P().s.player)notify("Perdeste o monopólio de "+c.name_pt+".","lost");if(after===P().s.player)notify("Monopólio de "+c.name_pt+"! +"+Math.round(CONFIG.regenBonus*100)+"% de regeneração da família.","gained");else if(after)notify(ownerName(after)+" obteve o monopólio de "+c.name_pt+".","rival")}}held=now}
 function handle(e){
  const el=e.target.closest("[data-res]");if(!el)return;
  const action=el.dataset.res,cat=el.dataset.category;
@@ -161,7 +162,8 @@ async function load(){
   try{const response=await fetch(CONFIG[f].url);if(!response.ok)throw Error("HTTP "+response.status);const data=await response.json();if(!Array.isArray(data.categories)||!Array.isArray(data.municipalities))throw Error("Formato de dados inválido");dbs.set(f,data);prepare(f,data)}
   catch(error){console.error("Resource data load failed:",f,error)}
  }
+ if(P().s.running)checkMonopolies();
  renderLegend();
 }
-if(window.PBR){buildUI();window.PBR.resources={CONFIG,dbs,records,members,prepare,rowsFor,record,stats,holder,monopoliesOf,regenBonus,aiScore,isStrategic,style,hoverText,ready:load()}}
+if(window.PBR){buildUI();window.PBR.resources={CONFIG,dbs,records,members,prepare,rowsFor,record,stats,holder,monopoliesOf,regenBonus,aiScore,isStrategic,checkMonopolies,style,hoverText,ready:load()}}
 })();
