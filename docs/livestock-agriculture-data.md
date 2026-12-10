@@ -2,24 +2,47 @@
 
 ## Current validated coverage
 
-The first implementation pass establishes strict local dataset schemas and category identifiers. It deliberately contains no municipality observations yet. Empty municipality arrays mean NOT YET VALIDATED, not zero production or zero animals.
+The application and data contracts support multiple category observations for the same municipality. The current datasets deliberately contain **0/308 validated municipality observations**. Empty arrays mean NOT YET VALIDATED, never zero production or zero animals.
 
 ## Livestock
 
-Preferred reference: INE Agricultural Census 2019 (Recenseamento Agrícola 2019).
+Preferred reference: INE Agricultural Census 2019 (Recenseamento Agrícola 2019), reference year 2019.
 
-The INE historical livestock indicator surfaced through dados.gov.pt (indicator 0010419) is described at agricultural-region/island resolution; a related series is available at NUTS-2013 resolution. Neither is sufficient to create municipality values. Parish-level census tables and official parish-to-municipality identifiers must be verified before aggregation.
+The public INE historical indicator 0010419 exposed through dados.gov.pt is currently described at agricultural-region/island resolution; the related indicator 0010420 is at NUTS-2013 resolution. Neither series alone supports municipal values. RA2019 material confirms that the census can provide regional information and, where needed, information at parish level. Before aggregation, the actual parish tables, identifiers, coverage, units, and a documented parish-to-DICO crosswalk must be obtained and checked.
 
-Sources: https://www.ine.pt/ ; https://ra2019.ine.pt/ ; https://dados.gov.pt/pt/datasets/efetivo-animal-n-o-das-exploracoes-agricolas/
+Map category grouping:
+- `cattle`: bovinos.
+- `sheep`: ovinos.
+- `goats`: caprinos.
+- `pigs`: suínos.
+- `poultry`: aves.
+- `other`: other animal-head categories only (for example equídeos and coelhos). Do not combine colmeias/cortiços with animal heads because they use a different measurement unit; they need a separate future layer if required.
+
+Sources: https://www.ine.pt/ ; https://ra2019.ine.pt/ ; https://dados.gov.pt/pt/datasets/efetivo-animal-n-o-das-exploracoes-agricolas/ ; https://cap.pt/2021/03/31/recenseamento-agricola-2019-dados-finais/
 
 ## Agriculture
 
-Preferred source: PORDATA municipal indicator 972 (production of main agricultural crops), backed by INE. Its interface exposes municipality maps and selectable years. A complete municipality-by-category extract must be obtained and validated before any map or monopoly membership is populated.
+Preferred source: PORDATA municipal indicator 972, backed by INE: https://www.pordata.pt/municipios/producao%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-972-7300
 
-Sources: https://www.pordata.pt/municipios/producao%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-972 ; https://www.pordata.pt/municipios/produtividade%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-973 ; https://www.pordata.pt/en/municipalities/value%2Bof%2Bthe%2Bagricultural%2Bproduction%2Btotal%2Band%2Bby%2Btype-956 ; https://www.ine.pt/
+The municipal interface exposes municipality maps and selectable years. Its source categories include cereals for grain, dried legumes, potatoes, industrial crops, horticultural crops, forage crops, fresh fruit, small berries, subtropical fruit, citrus, nuts, vines, and olives. The page reports a latest update of 2026-08-03. A complete municipality-by-category extract still needs to be obtained and validated before the game can colour municipalities or calculate monopolies.
 
-## Data contract
+The seven map categories intentionally group the source categories, with all source observations required to share the same reference year and tonne unit:
+- `cereals`: cereals for grain.
+- `vegetables`: horticultural crops.
+- `fruit`: fresh fruit, small berries, subtropical fruit, and citrus.
+- `grapes`: vines.
+- `olives`: olives.
+- `nuts`: nuts.
+- `other`: dried legumes, potatoes, industrial crops, and forage crops.
 
-Each future municipality observation must include municipality_id (existing DICO/DTMN string), category_id, value, unit, reference_year, status (measured, estimated, or unavailable), source, and confidence. Optional fields must remain null when absent. Never coerce null to zero.
+Do not fill gaps from national or regional totals. Keep the original PORDATA/INE source category in each observation's provenance so grouped totals remain auditable.
+
+Sources: https://www.pordata.pt/municipios/producao%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-972 ; https://www.pordata.pt/municipios/produtividade%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-973 ; https://www.ine.pt/
+
+## Data contract and monopoly rules
+
+Each future observation must include `municipality_id` (official DICO/DTMN string), `category_id`, `value`, `reference_year`, `status` (`measured`, `estimated`, or `unavailable`), and `source`. Optional original source category and unit fields should be retained. Multiple categories may be present for one municipality; there must be at most one observation per municipality/category/year.
+
+A category monopoly is calculated only over municipalities with valid measured or estimated observations for that category. Unavailable observations do not join the category's monopoly set. Missing data is never coerced to zero.
 
 Only aggregate parish values when official identifiers, coverage, units, and aggregation rules are documented. Do not assign regional totals to municipalities.
