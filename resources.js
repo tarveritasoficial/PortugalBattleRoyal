@@ -42,7 +42,7 @@ function holder(f,catId){
 }
 function monopoliesOf(f,owner){return (dbs.get(f)?.categories||[]).filter(c=>holder(f,c.id)===owner).map(c=>c.id)}
 function regenBonus(owner){return !owner||!P().s.running?0:(bonusCache.get(owner)||0)}
-function aiScore(faction,to,config={}){let score=0;for(const f of ["livestock","agriculture"]){const cats=dbs.get(f)?.categories||[];for(const c of cats){const ids=members.get(f)?.get(c.id)||[];if(!ids.length)continue;const mine=ids.filter(k=>P().s.owners.get(k)===faction).length;const weight=Number(config.geologyBonus)||0;score+=weight*(mine+1)/ids.length;if(mine+1>=ids.length)score+=weight;const current=holder(f,c.id);if(current&&current!==faction)score+=Number(config.geologyDenial)||0}}return score}
+function aiScore(faction,to,config={}){let score=0;for(const f of ["livestock","agriculture"]){const cats=dbs.get(f)?.categories||[];for(const c of cats){const ids=members.get(f)?.get(c.id)||[];if(!ids.length||!ids.includes(String(to)))continue;const mine=ids.filter(k=>P().s.owners.get(k)===faction).length;const weight=Number(config.geologyBonus)||0;score+=weight*(mine+1)/ids.length;if(mine+1>=ids.length)score+=weight;const current=holder(f,c.id);if(current&&current!==faction)score+=Number(config.geologyDenial)||0}}return score}
 function isStrategic(k,owner){for(const f of ["livestock","agriculture"]){for(const c of dbs.get(f)?.categories||[]){const ids=members.get(f)?.get(c.id)||[];if(ids.includes(k)&&P().s.owners.get(k)===owner){const mine=ids.filter(id=>P().s.owners.get(id)===owner).length;if(mine===ids.length||(mine>=2&&mine/ids.length>=0.5))return true}}}return false}
 function stats(f,catId){
  const ids=members.get(f)?.get(catId)||[], s=P().s, byOwner=new Map();
