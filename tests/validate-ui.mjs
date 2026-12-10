@@ -74,7 +74,7 @@ assert.match(dashboard, /function regenerationBreakdown\(k\)/, "The municipality
 assert.match(dashboard, /function factionRegionSummary\(owner\)/, "The military tab must display faction-wide NUTS III completion and progress");
 assert.match(dashboard, /MILITARY REGENERATION BREAKDOWN/, "The breakdown must be visible to the player");
 
-assert.match(game, /saturationBonus,otherBonus:0,total,breakdown:\{base:MILITARY_BASE_REGEN,region:regionBonus,saturation:saturationBonus,other:0,total\}/, "The engine must expose one structured, auditable regeneration breakdown");
+assert.match(game, /saturationBonus,otherBonus,total,breakdown:\{base:MILITARY_BASE_REGEN,region:regionBonus,saturation:saturationBonus,other:otherBonus,total\}/, "The engine must expose one structured, auditable regeneration breakdown");
 assert.match(game, /factionRegionStats,regenerateMilitary/, "The dashboard must receive the engine's regional statistics helper");
 assert.match(game, /wins:total>defence/, "A municipality is conquered only when attacking troops strictly exceed defence");
 assert.doesNotMatch(game, /s\.points|COST=10|awardRegionBonus|REGION_BONUS/, "The global economic points system must be removed");

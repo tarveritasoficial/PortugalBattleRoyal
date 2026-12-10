@@ -141,8 +141,8 @@ function regenerationBreakdown(k) {
     row("Base municipal","+"+fmtRate(b.base)+"/s","Regeneração base antes dos bónus")+
     row("Conclusão NUTS III",b.region?"+"+fmtRate(b.region)+"/s (+"+pct(b.region)+"%)":"inativo",rr.regionComplete?"A região está totalmente controlada; +1/s em cada município desta região":"Só ativa quando a facção controla todos os municípios desta região")+
     row("Saturação da facção","+"+fmtRate(b.saturation)+"/s (+"+Math.round((rr.multiplier-1)*100)+"%)","Aplicada multiplicativamente sobre a base + bónus regional")+
-    row("Outros bónus","+"+fmtRate(b.other)+"/s","Outros modificadores atualmente ativos")+
-    '<div class="md-total">'+row("Total calculado","+"+fmtRate(b.total)+"/s","(base + NUTS III) × "+rr.multiplier.toFixed(2))+
+    row("Monopólio geológico",b.other?"+"+fmtRate(b.other)+"/s":"inativo",b.other?"Bónus por controlares todos os municípios de um grupo de rochas":"Controla todos os municípios de um grupo de rochas")+
+    '<div class="md-total">'+row("Total calculado","+"+fmtRate(b.total)+"/s","(base + NUTS III) × "+rr.multiplier.toFixed(2)+(b.other?" + monopólio":""))+
     row("Ritmo real do jogo","+"+fmtRate(b.total*speed)+"/s",speed!==1?"×"+speed+" velocidade":"velocidade 1×")+'</div>'+
     note("Os componentes são calculados pelo mesmo motor usado para adicionar tropas. A regeneração para no limite individual do município." )+
     '</div>';
@@ -432,8 +432,8 @@ function init() {
   modal.addEventListener("input",handleInput);
   // Keep taps on the panel from reaching the map underneath.
   for (const el of [root, modal]) for (const t of ["pointerdown", "touchstart", "wheel", "dblclick"]) el.addEventListener(t, e => e.stopPropagation(), {passive: true});
-  document.addEventListener("pbr:inspect", e => { if (P().s.mapMode === "diplomatic") { hide(); return; } show(e.detail.id); });
-  document.addEventListener("pbr:map-mode", e => { if (e.detail?.mode === "diplomatic") hide(); });
+  document.addEventListener("pbr:inspect", e => { if (P().s.mapMode !== "standard") { hide(); return; } show(e.detail.id); });
+  document.addEventListener("pbr:map-mode", e => { if (e.detail?.mode !== "standard") hide(); });
   document.addEventListener("pbr:update", () => { if (cur) render(); });
   document.addEventListener("pbr:reset", hide);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && cur) { if (cur.attackOnly) close(); else if (cur.confirm) { cur.confirm = null; render(); } else close(); } });
