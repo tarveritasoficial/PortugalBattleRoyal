@@ -8,7 +8,7 @@
   "description": "Dados municipais validados de efetivos animais. Registos ausentes significam indisponibilidade estatística, nunca zero animais.",
   "metadata": {
     "source_institution": "INE",
-    "preferred_source": "Recenseamento Agrícola 2019",
+    "preferred_source": "INE Recenseamento Agrícola 2019 municipal series; indicators cross-referenced by ForestSTATS",
     "reference_year": 2019,
     "geographic_resolution": "municipality",
     "measurement_unit": "animais",
@@ -16,9 +16,10 @@
     "confidence": "unavailable_until_validated",
     "coverage": "0/308 municipalities validated",
     "limitations": [
-      "The public INE historical series located during the initial audit expose agricultural-region/island and NUTS geography, not municipality-level animal counts.",
+      "INE municipal geography is confirmed for relevant RA2019 animal indicators; obtain and validate the complete municipality exports before publishing observations.",
+      "Do not substitute counts of farms with animals for animal headcounts; these are different indicators.",
       "Do not distribute regional totals across municipalities.",
-      "Parish-level values must be confirmed before municipal aggregation."
+      "Keep species and measurement units separate; colmeias/cortiços are not animal headcounts."
     ],
     "source_category_mapping": {
       "cattle": [
@@ -44,7 +45,8 @@
     "excluded_source_categories": {
       "Colmeias e cortiços povoados": "Different unit; do not aggregate with animal headcounts. Add a dedicated layer if needed."
     },
-    "grouping_rule": "Only sum compatible animal-head categories within the same municipality and census year; retain original species values in provenance where available."
+    "grouping_rule": "Only sum compatible animal-head categories within the same municipality and census year; retain original species values in provenance where available.",
+    "source_reference": "ForestSTATS variable 256 identifies INE RA2019 and confirms NUTS II, NUTS III, district and municipality geography; original INE indicators include 0011018 (bovines), 0010464 (ovines), and 0010439 (caprines)."
   },
   "categories": [
     {

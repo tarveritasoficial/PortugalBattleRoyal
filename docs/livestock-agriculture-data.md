@@ -18,11 +18,11 @@ Map category grouping:
 - `poultry`: aves.
 - `other`: other animal-head categories only (for example equídeos and coelhos). Do not combine colmeias/cortiços with animal heads because they use a different measurement unit; they need a separate future layer if required.
 
-Sources: https://www.ine.pt/ ; https://ra2019.ine.pt/ ; https://dados.gov.pt/pt/datasets/efetivo-animal-n-o-das-exploracoes-agricolas/ ; https://cap.pt/2021/03/31/recenseamento-agricola-2019-dados-finais/
+Sources: https://www.ine.pt/ ; https://ra2019.ine.pt/ ; https://foreststats.pt/variavel/256 (INE source and municipal geography metadata); https://dados.gov.pt/pt/datasets/efetivo-animal-n-o-das-exploracoes-agricolas/ ; https://cap.pt/2021/03/31/recenseamento-agricola-2019-dados-finais/
 
 ## Agriculture
 
-Preferred source: PORDATA municipal indicator 972, backed by INE: https://www.pordata.pt/municipios/producao%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-972-6762
+Preferred production source: PORDATA municipal indicator 972, backed by INE: https://www.pordata.pt/municipios/producao%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-972-6762. Complementary, different metric: IFAP Pedido Único declared crop areas for 2015–2026 are available by NUTS II, district, municipality and parish. These are declared hectares, not harvested production tonnes, and must be represented as a separate layer rather than mixed into production totals: https://www.ifap.pt/portal/pt/pu-areas-declaradas.
 
 The municipal interface exposes municipality maps and selectable years. Its source categories include cereals for grain, dried legumes, potatoes, industrial crops, horticultural crops, forage crops, fresh fruit, small berries, subtropical fruit, citrus, nuts, vines, and olives. The page reports a latest update of 2026-08-03. A complete municipality-by-category extract still needs to be obtained and validated before the game can colour municipalities or calculate monopolies.
 
