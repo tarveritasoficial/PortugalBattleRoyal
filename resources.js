@@ -9,7 +9,8 @@ const CONFIG = {
 };
 const MONOPOLY = Object.freeze({regenBonus: 0.10, stackFamilies: true});
 const P=()=>window.PBR, $=id=>document.getElementById(id);
-const esc=v=>P().esc(v);\nconst validObservation=row=>!!row&&(row.status==="classified"||(row.status!=="unavailable"&&Number.isFinite(Number(row.value))&&Number(row.value)>=0));
+const esc=v=>P().esc(v);
+const validObservation=row=>!!row&&(row.status==="classified"||(row.status!=="unavailable"&&Number.isFinite(Number(row.value))&&Number(row.value)>=0));
 const dbs=new Map(), records=new Map(), members=new Map();
 let activeCategory=null, panelOpen=false, expanded=null, held=null;
 const bonusCache=new Map();
@@ -53,7 +54,7 @@ function stats(f,catId){
   measured:values.length,totalValue,missing:ids.filter(k=>s.owners.get(k)!==s.player)};
 }
 function style(feature,selected){
- const {s,id}=P(),k=id(feature),row=record(k),valid=!!(row&&row.status!=="unavailable"&&Number.isFinite(Number(row.value))),cat=category(valid?row.category_id:null),owner=s.owners.get(k);
+ const {s,id}=P(),k=id(feature),row=record(k),valid=validObservation(row),cat=category(valid?row.category_id:null),owner=s.owners.get(k);
  const out={color:"#344357",weight:.65,opacity:1,fillColor:cat?.color||"#8994a3",fillOpacity:valid?0.88:0.22,dashArray:null};
  if(row?.status==="estimated")Object.assign(out,{dashArray:"3 2",weight:1.2});
  if(activeCategory){
@@ -86,7 +87,7 @@ function info(k){
  const valid=rows.filter(validObservation);
  const observations=(valid.length?valid:rows).map(row=>{
   const cat=category(row.category_id),value=row.status==="classified"?"Especialização dominante":validObservation(row)?Number(row.value).toLocaleString("pt-PT")+" "+unit:"Não disponível";
-  return '<div class="res-observation"><b>'+esc(cat?.name_pt||row.category_id)+'</b><span>'+esc(value)+'</span><small>'+esc(row.reference_year||"—")+" · "+esc(row.status==="classified"?"Classificação territorial":row.status==="estimated"?"Estimativa":row.status==="measured"?"Medido":"Sem dados")+" · "+esc(row.source||"Fonte não indicada")+'</small></div>';
+  return '<div class="res-observation"><b>'+esc(cat?.name_pt||row.category_id)+'</b><span>'+esc(value)+'</span><small>'+esc(row.reference_year||"—")+" · "+esc(row.status==="classified"?"Classificação territorial":row.status==="classified"?"Classificação territorial":row.status==="estimated"?"Estimativa":row.status==="measured"?"Medido":"Sem dados")+" · "+esc(row.source||"Fonte não indicada")+'</small></div>';
  }).join("");
  const heading=activeCategory?(category(activeCategory)?.name_pt||CONFIG[family()].title):CONFIG[family()].title;
  box.dataset.id=k;box.classList.remove("hidden");
