@@ -168,7 +168,6 @@ async function load(){
  // Resource data may finish loading after the campaign map has already been drawn.
  // Force Leaflet to repaint every municipality so the selected resource layer is visible.
  if(P().s.map)P().refreshMap();
- document.dispatchEvent(new CustomEvent("pbr:resources-ready"));
 }
 if(window.PBR){buildUI();window.PBR.resources={CONFIG,dbs,records,members,prepare,rowsFor,record,stats,holder,monopoliesOf,regenBonus,aiScore,isStrategic,checkMonopolies,style,hoverText,ready:load()}}
 })();
