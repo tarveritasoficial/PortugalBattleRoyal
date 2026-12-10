@@ -10,6 +10,7 @@ const CONFIG = {
 const MONOPOLY = Object.freeze({regenBonus: 0.10, stackFamilies: true});
 const P=()=>window.PBR, $=id=>document.getElementById(id);
 const esc=v=>P().esc(v);
+const validObservation=row=>!!row&&(row.status==="classified"||(row.status!=="unavailable"&&row.value!==null&&row.value!==undefined&&Number.isFinite(Number(row.value))&&Number(row.value)>=0));
 const dbs=new Map(), records=new Map(), members=new Map();
 let activeCategory=null, panelOpen=false, expanded=null, held=null;
 const bonusCache=new Map();
@@ -19,7 +20,7 @@ const family=()=>P().s.mapMode==="livestock"?"livestock":"agriculture";
 const db=()=>dbs.get(family());
 const category=id=>db()?.categories.find(c=>c.id===id);
 const rowsFor=k=>[...(records.get(family())?.get(k)?.values()||[])];
-const record=(k,catId=activeCategory)=>{const rows=rowsFor(k);if(catId)return rows.find(row=>row.category_id===catId)||null;return rows.filter(row=>row.status!=="unavailable"&&Number.isFinite(Number(row.value))).sort((a,b)=>Number(b.value)-Number(a.value))[0]||null};
+const record=(k,catId=activeCategory)=>{const rows=rowsFor(k);if(catId)return rows.find(row=>row.category_id===catId)||null;return rows.filter(validObservation).sort((a,b)=>(Number(b.value)||0)-(Number(a.value)||0))[0]||null};
 const ownerName=o=>{const f=P().s.byId.get(o);return f?P().nm(f):"—"};
 function prepare(f, data){
  const byId=new Map(), byCategory=new Map(data.categories.map(c=>[c.id,[]]));
@@ -27,12 +28,12 @@ function prepare(f, data){
   if(!P().s.byId.has(String(row.municipality_id)))continue;
   if(!byCategory.has(row.category_id))continue;
   const k=String(row.municipality_id);
-  if(!byId.has(k))byId.set(k,new Map());byId.get(k).set(row.category_id,row);if(row.status!=="unavailable"&&Number.isFinite(Number(row.value))&&Number(row.value)>=0)byCategory.get(row.category_id).push(k);
+  if(!byId.has(k))byId.set(k,new Map());byId.get(k).set(row.category_id,row);if(validObservation(row))byCategory.get(row.category_id).push(k);
  }
  records.set(f,byId);members.set(f,byCategory);
 }
 function availableRows(f,catId){
- const byId=records.get(f);return (members.get(f)?.get(catId)||[]).map(k=>({id:k,row:byId.get(k)?.get(catId)})).filter(x=>x.row&&x.row.status!=="unavailable"&&Number.isFinite(Number(x.row.value)));
+ const byId=records.get(f);return (members.get(f)?.get(catId)||[]).map(k=>({id:k,row:byId.get(k)?.get(catId)})).filter(x=>validObservation(x.row));
 }
 function holder(f,catId){
  const ids=members.get(f)?.get(catId)||[];
@@ -53,7 +54,7 @@ function stats(f,catId){
   measured:values.length,totalValue,missing:ids.filter(k=>s.owners.get(k)!==s.player)};
 }
 function style(feature,selected){
- const {s,id}=P(),k=id(feature),row=record(k),valid=!!(row&&row.status!=="unavailable"&&Number.isFinite(Number(row.value))),cat=category(valid?row.category_id:null),owner=s.owners.get(k);
+ const {s,id}=P(),k=id(feature),row=record(k),valid=validObservation(row),cat=category(valid?row.category_id:null),owner=s.owners.get(k);
  const out={color:"#344357",weight:.65,opacity:1,fillColor:cat?.color||"#8994a3",fillOpacity:valid?0.88:0.22,dashArray:null};
  if(row?.status==="estimated")Object.assign(out,{dashArray:"3 2",weight:1.2});
  if(activeCategory){
@@ -66,7 +67,7 @@ function style(feature,selected){
 }
 function hoverText(k){
  const f=P().s.byId.get(k),row=record(k),cat=category(row?.category_id);
- const value=row&&row.status!=="unavailable"&&Number.isFinite(Number(row.value))?Number(row.value).toLocaleString("pt-PT")+" "+(db()?.metadata?.measurement_unit||CONFIG[family()].unit):"sem dado municipal validado";
+ const value=row?.status==="classified"?"especialização territorial":row&&validObservation(row)?Number(row.value).toLocaleString("pt-PT")+" "+(db()?.metadata?.measurement_unit||CONFIG[family()].unit):"sem classificação";
  return "<b>"+esc(P().nm(f))+"</b><br>"+esc(cat?.name_pt||"Sem observação") +" · "+esc(value);
 }
 function focus(catId,fit){
@@ -83,16 +84,16 @@ function info(k){
  if(!box||!f)return;
  const owner=s.owners.get(k),unit=db()?.metadata?.measurement_unit||CONFIG[family()].unit;
  const rows=rowsFor(k).filter(row=>!activeCategory||row.category_id===activeCategory).sort((a,b)=>Number(b.value||0)-Number(a.value||0));
- const valid=rows.filter(row=>row.status!=="unavailable"&&Number.isFinite(Number(row.value)));
+ const valid=rows.filter(validObservation);
  const observations=(valid.length?valid:rows).map(row=>{
-  const cat=category(row.category_id),value=row.status!=="unavailable"&&Number.isFinite(Number(row.value))?Number(row.value).toLocaleString("pt-PT")+" "+unit:"Não disponível";
-  return '<div class="res-observation"><b>'+esc(cat?.name_pt||row.category_id)+'</b><span>'+esc(value)+'</span><small>'+esc(row.reference_year||"—")+" · "+esc(row.status==="estimated"?"Estimativa":row.status==="measured"?"Medido":"Sem dados")+" · "+esc(row.source||"Fonte não indicada")+'</small></div>';
+  const cat=category(row.category_id),value=row.status==="classified"?"Especialização dominante":validObservation(row)?Number(row.value).toLocaleString("pt-PT")+" "+unit:"Não disponível";
+  return '<div class="res-observation"><b>'+esc(cat?.name_pt||row.category_id)+'</b><span>'+esc(value)+'</span><small>'+esc(row.reference_year||"—")+" · "+esc(row.status==="classified"?"Classificação territorial":row.status==="estimated"?"Estimativa":row.status==="measured"?"Medido":"Sem dados")+" · "+esc(row.source||"Fonte não indicada")+'</small></div>';
  }).join("");
  const heading=activeCategory?(category(activeCategory)?.name_pt||CONFIG[family()].title):CONFIG[family()].title;
  box.dataset.id=k;box.classList.remove("hidden");
  setMarkup(box,'<div class="res-info-head"><i style="background:'+(category(activeCategory)?.color||"#8994a3")+'"></i><span><small>'+esc(heading)+'</small><strong>'+esc(P().nm(f))+'</strong></span><button type="button" data-res="close-info" aria-label="Fechar">×</button></div>'+
  '<dl><dt>Controlo político</dt><dd>'+esc(owner===s.player?"Tu":ownerName(owner))+'</dd></dl><div class="res-observations">'+(observations||'<p>Não disponível</p>')+'</div>'+
- '<p class="res-caveat">'+(valid.length?"Valores municipais publicados; as categorias são independentes.":"Não interpretar ausência de dados como produção zero.")+'</p>');
+ '<p class="res-caveat">'+(valid.length?(valid.some(row=>row.status==="classified")?"Classificação territorial qualitativa para o jogo; não representa efetivos reais.":"Valores municipais publicados; as categorias são independentes."):"Município sem classificação.")+'</p>');
 }
 function closeInfo(){const el=$("resourceInfo");if(el){el.classList.add("hidden");delete el.dataset.id}}
 function renderLegend(){
@@ -106,7 +107,7 @@ function renderLegend(){
   return '<button type="button" class="res-chip'+(selected?' active':'')+'" data-res="focus" data-category="'+esc(c.id)+'" aria-pressed="'+selected+'"><i style="background:'+c.color+'"></i>'+esc(c.name_pt)+' <b>'+st.total+'</b></button>';
  }).join("");
  const measured=[...data.categories].reduce((n,c)=>n+availableRows(f,c.id).length,0);
- setMarkup(el,'<div class="res-legend-head"><span>'+esc(data.title?.pt||CONFIG[f].title)+' · '+measured+' observações municipais</span><button type="button" class="res-primary" data-res="panel">Monopólios</button></div><div class="res-chips">'+cats+'</div><p class="res-warning">'+(measured?"A cor representa a categoria com maior valor observado no município. Seleciona uma categoria para filtrar o mapa.":"Dados municipais ainda não validados: o mapa permanece neutro e não inventa produção ou efetivos.")+'</p>');
+ setMarkup(el,'<div class="res-legend-head"><span>'+esc(data.title?.pt||CONFIG[f].title)+' · '+measured+' municípios classificados</span><button type="button" class="res-primary" data-res="panel">Monopólios</button></div><div class="res-chips">'+cats+'</div><p class="res-warning">'+(measured?(f==="livestock"?"Cada município tem uma única especialização pecuária atribuída. A classificação é qualitativa, não estatística.":"A cor representa a categoria com maior valor observado no município. Seleciona uma categoria para filtrar o mapa."):"Dados municipais ainda não validados: o mapa permanece neutro.")+'</p>');
 }
 function card(c){
  const f=family(),st=stats(f,c.id),mine=st.holder===P().s.player,has=st.total>0;
@@ -114,7 +115,7 @@ function card(c){
  const source=(db()?.metadata?.preferred_source||"Fonte não indicada");
  const open=expanded===c.id;
  return '<article class="res-card'+(mine?" mine":st.holder?" rival":"")+'"><header><i style="background:'+c.color+'"></i><h3>'+esc(c.name_pt)+'</h3><span>'+status+'</span></header>'+
- '<div class="res-bar"><i style="width:'+(st.total?st.player/st.total*100:0)+'%"></i></div><dl><div><dt>Municípios</dt><dd>'+st.total+'</dd></div><div><dt>Teus</dt><dd>'+st.player+'</dd></div><div><dt>Observações</dt><dd>'+st.measured+'</dd></div><div><dt>Valor observado</dt><dd>'+(st.measured?Math.round(st.totalValue).toLocaleString("pt-PT"):"—")+'</dd></div></dl>'+
+ '<div class="res-bar"><i style="width:'+(st.total?st.player/st.total*100:0)+'%"></i></div><dl><div><dt>Municípios</dt><dd>'+st.total+'</dd></div><div><dt>Teus</dt><dd>'+st.player+'</dd></div><div><dt>Observações</dt><dd>'+st.measured+'</dd></div><div><dt>'+(f==="livestock"?"Especialização":"Valor observado")+'</dt><dd>'+(f==="livestock"?"Uma por concelho":st.measured?Math.round(st.totalValue).toLocaleString("pt-PT"):"—")+'</dd></div></dl>'+
  '<p>Fonte de referência: '+esc(source)+'. '+(has?"O controlo é calculado pelos municípios classificados nesta categoria.":"Ainda não há municípios classificados com dados validados; não existe monopólio calculável.")+'</p>'+
  '<div class="res-actions"><button class="res-primary" type="button" data-res="highlight" data-category="'+esc(c.id)+'">Ver no mapa</button><button type="button" data-res="missing" data-category="'+esc(c.id)+'" '+(!st.missing.length?"disabled":"")+'>'+ (open?"Ocultar":"Municípios em falta")+' ('+st.missing.length+')</button></div>'+
  (open&&st.missing.length?'<div class="res-missing">'+st.missing.slice(0,40).map(k=>'<span>'+esc(P().nm(P().s.byId.get(k)))+' · '+esc(ownerName(P().s.owners.get(k)))+'</span>').join("")+'</div>':'')+'</article>';
