@@ -5,12 +5,14 @@
 "use strict";
 const CONFIG = {
   livestock: {url:"./data/livestock_resources.json", title:"Pecuária", unit:"animais", empty:"Não existem ainda observações municipais validadas para esta categoria."},
-  agriculture: {url:"./data/agricultural_resources.json", title:"Produção agrícola", unit:"toneladas", empty:"Não existem ainda observações municipais validadas para esta cultura."}
+  agriculture: {url:"./data/agricultural_resources.json", title:"Produção agrícola", unit:"toneladas", empty:"Não existem ainda observações municipais validadas para esta cultura."},
 };
+const MONOPOLY = Object.freeze({regenBonus: 0.10, stackFamilies: true});
 const P=()=>window.PBR, $=id=>document.getElementById(id);
 const esc=v=>P().esc(v);
 const dbs=new Map(), records=new Map(), members=new Map();
-let activeCategory=null, panelOpen=false, expanded=null;
+let activeCategory=null, panelOpen=false, expanded=null, held=null;
+const bonusCache=new Map();
 const rendered=new Map();
 const setMarkup=(el,html)=>{if(rendered.get(el)!==html){rendered.set(el,html);el.innerHTML=html}};
 const family=()=>P().s.mapMode==="livestock"?"livestock":"agriculture";
@@ -38,6 +40,10 @@ function holder(f,catId){
  const owners=P().s.owners, first=owners.get(ids[0]);
  return ids.every(k=>owners.get(k)===first)?first:null;
 }
+function monopoliesOf(f,owner){return (dbs.get(f)?.categories||[]).filter(c=>holder(f,c.id)===owner).map(c=>c.id)}
+function regenBonus(owner){return !owner||!P().s.running?0:(bonusCache.get(owner)||0)}
+function aiScore(faction,to,config={}){let score=0;for(const f of ["livestock","agriculture"]){const cats=dbs.get(f)?.categories||[];for(const c of cats){const ids=members.get(f)?.get(c.id)||[];if(!ids.length||!ids.includes(String(to)))continue;const mine=ids.filter(k=>P().s.owners.get(k)===faction).length;const weight=Number(config.geologyBonus)||0;score+=weight*(mine+1)/ids.length;if(mine+1>=ids.length)score+=weight;const current=holder(f,c.id);if(current&&current!==faction)score+=Number(config.geologyDenial)||0}}return score}
+function isStrategic(k,owner){for(const f of ["livestock","agriculture"]){for(const c of dbs.get(f)?.categories||[]){const ids=members.get(f)?.get(c.id)||[];if(ids.includes(k)&&P().s.owners.get(k)===owner){const mine=ids.filter(id=>P().s.owners.get(id)===owner).length;if(mine===ids.length||(mine>=2&&mine/ids.length>=0.5))return true}}}return false}
 function stats(f,catId){
  const ids=members.get(f)?.get(catId)||[], s=P().s, byOwner=new Map();
  for(const k of ids){const o=s.owners.get(k);byOwner.set(o,(byOwner.get(o)||0)+1)}
@@ -116,12 +122,15 @@ function card(c){
 function renderPanel(){
  const panel=$("resourcePanel");if(!panel)return;
  panel.classList.toggle("hidden",!panelOpen);if(!panelOpen)return;
- const data=db(),f=family();
- setMarkup(panel.querySelector(".res-panel-body"),'<p class="res-note">O monopólio só é calculado sobre municípios com classificação e observação válidas. A ausência de dados nunca conta como zero. Os bónus militares não são alterados por este módulo.</p>'+
+ const data=db(),f=family(),active=monopoliesOf(f,P().s.player).length>0,bonus=Math.round(MONOPOLY.regenBonus*100);
+ setMarkup(panel.querySelector(".res-panel-body"),'<p class="res-note">Cada família concede +'+bonus+'% de regeneração militar quando controlas pelo menos um monopólio dessa família. Monopólios da mesma família não acumulam; Pecuária e Agricultura acumulam entre si. A perda de um município retira imediatamente o monopólio.</p>'+
+ '<p class="res-family-bonus">Bónus desta família: <strong>'+(active?"ATIVO · +"+bonus+"%":"INATIVO")+'</strong></p>'+
  (data?.categories||[]).map(card).join(""));
 }
 function openPanel(){panelOpen=true;renderPanel()}
 function closePanel(){panelOpen=false;renderPanel()}
+function notify(message,kind){const stack=$("resourceNotices"),el=document.createElement("div");el.className="res-notice "+kind;el.textContent=message;stack.appendChild(el);while(stack.children.length>3)stack.firstChild.remove();setTimeout(()=>el.remove(),4500)}
+function checkMonopolies(){if(!P().s.running){bonusCache.clear();return}const now=new Map(["livestock","agriculture"].map(f=>[f,new Map((dbs.get(f)?.categories||[]).map(c=>[c.id,holder(f,c.id)]))]));const familyCount=new Map();for(const f of ["livestock","agriculture"]){const owners=new Set([...now.get(f).values()].filter(Boolean));for(const owner of owners)familyCount.set(owner,(familyCount.get(owner)||0)+1)}bonusCache.clear();for(const [owner,count] of familyCount)bonusCache.set(owner,MONOPOLY.regenBonus*(MONOPOLY.stackFamilies?count:Math.min(1,count)));if(!held){held=now;return}for(const f of ["livestock","agriculture"]){for(const c of dbs.get(f)?.categories||[]){const before=held.get(f)?.get(c.id)||null,after=now.get(f)?.get(c.id)||null;if(before===after)continue;if(before===P().s.player)notify("Perdeste o monopólio de "+c.name_pt+".","lost");if(after===P().s.player)notify("Monopólio de "+c.name_pt+"! +"+Math.round(MONOPOLY.regenBonus*100)+"% de regeneração da família.","gained");else if(after)notify(ownerName(after)+" obteve o monopólio de "+c.name_pt+".","rival")}}held=now}
 function handle(e){
  const el=e.target.closest("[data-res]");if(!el)return;
  const action=el.dataset.res,cat=el.dataset.category;
@@ -137,14 +146,15 @@ function buildUI(){
   const el=document.createElement("aside");el.id=id;el.className=cls;wrap.appendChild(el);el.addEventListener("click",handle);
   for(const type of ["pointerdown","touchstart","wheel","dblclick"])el.addEventListener(type,e=>e.stopPropagation(),{passive:true});
  }
+ const notices=document.createElement("div");notices.id="resourceNotices";notices.className="res-notices";notices.setAttribute("role","status");document.body.appendChild(notices);
  const panel=document.createElement("div");panel.id="resourcePanel";panel.className="res-panel hidden";
  panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="resPanelTitle"><header><h2 id="resPanelTitle">Monopólios de recursos</h2><button type="button" data-res="close-panel" aria-label="Fechar">×</button></header><div class="res-panel-body"></div></section>';
  panel.addEventListener("click",e=>e.target===panel?closePanel():handle(e));document.body.appendChild(panel);
  document.addEventListener("pbr:inspect",e=>{if(["livestock","agriculture"].includes(P().s.mapMode))info(e.detail.id)});
- document.addEventListener("pbr:update",()=>{renderLegend();renderPanel();const k=$("resourceInfo")?.dataset.id;if(k)info(k)});
+ document.addEventListener("pbr:update",()=>{checkMonopolies();renderLegend();renderPanel();const k=$("resourceInfo")?.dataset.id;if(k)info(k)});
  let currentFamily=null;
  document.addEventListener("pbr:map-mode",e=>{const nextFamily=["livestock","agriculture"].includes(e.detail.mode)?e.detail.mode:null;if(nextFamily!==currentFamily){activeCategory=null;expanded=null;closeInfo();closePanel();currentFamily=nextFamily}renderLegend()});
- document.addEventListener("pbr:reset",()=>{activeCategory=null;expanded=null;closePanel();closeInfo();renderLegend()});
+ document.addEventListener("pbr:reset",()=>{activeCategory=null;expanded=null;held=null;bonusCache.clear();closePanel();closeInfo();renderLegend();$("resourceNotices").textContent=""});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panelOpen)closePanel()});
 }
 async function load(){
@@ -152,7 +162,8 @@ async function load(){
   try{const response=await fetch(CONFIG[f].url);if(!response.ok)throw Error("HTTP "+response.status);const data=await response.json();if(!Array.isArray(data.categories)||!Array.isArray(data.municipalities))throw Error("Formato de dados inválido");dbs.set(f,data);prepare(f,data)}
   catch(error){console.error("Resource data load failed:",f,error)}
  }
+ if(P().s.running)checkMonopolies();
  renderLegend();
 }
-if(window.PBR){buildUI();window.PBR.resources={CONFIG,dbs,records,members,prepare,rowsFor,record,stats,holder,style,hoverText,ready:load()}}
+if(window.PBR){buildUI();window.PBR.resources={CONFIG,dbs,records,members,prepare,rowsFor,record,stats,holder,monopoliesOf,regenBonus,aiScore,isStrategic,checkMonopolies,style,hoverText,ready:load()}}
 })();

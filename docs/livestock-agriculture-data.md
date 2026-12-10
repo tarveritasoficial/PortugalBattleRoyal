@@ -22,7 +22,7 @@ Sources: https://www.ine.pt/ ; https://ra2019.ine.pt/ ; https://dados.gov.pt/pt/
 
 ## Agriculture
 
-Preferred source: PORDATA municipal indicator 972, backed by INE: https://www.pordata.pt/municipios/producao%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-972-7300
+Preferred source: PORDATA municipal indicator 972, backed by INE: https://www.pordata.pt/municipios/producao%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-972-6762
 
 The municipal interface exposes municipality maps and selectable years. Its source categories include cereals for grain, dried legumes, potatoes, industrial crops, horticultural crops, forage crops, fresh fruit, small berries, subtropical fruit, citrus, nuts, vines, and olives. The page reports a latest update of 2026-08-03. A complete municipality-by-category extract still needs to be obtained and validated before the game can colour municipalities or calculate monopolies.
 
@@ -38,6 +38,12 @@ The seven map categories intentionally group the source categories, with all sou
 Do not fill gaps from national or regional totals. Keep the original PORDATA/INE source category in each observation's provenance so grouped totals remain auditable.
 
 Sources: https://www.pordata.pt/municipios/producao%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-972 ; https://www.pordata.pt/municipios/produtividade%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-973 ; https://www.ine.pt/
+
+## Resource monopoly gameplay
+
+The resource map module grants +10% military regeneration when a faction controls every municipality with a validated observation in at least one category of a family. Multiple monopolies inside the same family do not stack; livestock and agriculture bonuses stack across families. Losing any required municipality removes the corresponding monopoly immediately. The AI receives target-priority and reinforcement-priority signals for these resource groups; this does not change combat formulas or attack eligibility. Bonuses remain inactive while a family has no validated municipal observations.
+
+Additional official source: IFAP publishes annual “Áreas e Animais Declarados” statistics by agricultural region, NUTS and municipality (concelho). These are declared areas/animals from applications, not a census of all farms or actual harvested output. They can support a separate declared-activity layer after extracting the municipality tables, preserving campaign year and declaration definitions. IFAP also publishes animal-statistics files for bovine residents and pig, sheep and goat declarations; geographic fields, definitions and year comparability must be validated before mapping: https://agricultura.gov.pt/portal/pt/estatisticas-candpag-pu-area-e-animais-declarados ; https://www.ifap.pt/portal/estatisticas-animais
 
 ## Data contract and monopoly rules
 

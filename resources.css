@@ -54,3 +54,5 @@
 }
 
 .res-observations{display:grid;gap:6px;margin:9px 0}.res-observation{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:7px 8px;border:1px solid #344a65;border-radius:8px;background:#15253a}.res-observation b{font-size:11px}.res-observation span{font-size:11px;font-weight:800;text-align:right}.res-observation small{grid-column:1/-1;color:#aab8ca;font-size:9px;overflow-wrap:anywhere}
+
+.res-family-bonus{margin:8px 0;padding:9px 10px;border:1px solid #53677e;border-radius:8px;background:#17283b;color:#eaf0f8;font-size:11px}.res-family-bonus strong{float:right;color:#e5b95c}.res-notices{position:fixed;z-index:1300;top:calc(66px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:grid;gap:6px;width:min(360px,calc(100% - 24px));pointer-events:none}.res-notice{padding:10px 13px;border:1px solid #53677e;border-radius:10px;background:#17283b;color:#eaf0f8;font-size:12px;font-weight:700;text-align:center;box-shadow:0 7px 22px #020812aa}.res-notice.gained{background:#e5b95c;color:#1b2431;border-color:#fff}.res-notice.lost{background:#8f2531;border-color:#ff9aa4}.res-notice.rival{border-color:#d7656f}
