@@ -11,7 +11,7 @@
     "preferred_source": "Recenseamento Agrícola 2019",
     "reference_year": 2019,
     "geographic_resolution": "municipality",
-    "measurement_unit": "animals",
+    "measurement_unit": "animais",
     "aggregation_method": "Only aggregate parish observations when official parish identifiers and a documented crosswalk to DICO are available.",
     "confidence": "unavailable_until_validated",
     "coverage": "0/308 municipalities validated",
