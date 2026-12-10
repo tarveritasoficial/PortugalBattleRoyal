@@ -39,6 +39,12 @@ Do not fill gaps from national or regional totals. Keep the original PORDATA/INE
 
 Sources: https://www.pordata.pt/municipios/producao%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-972 ; https://www.pordata.pt/municipios/produtividade%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-973 ; https://www.ine.pt/
 
+## Resource monopoly gameplay
+
+The resource map module grants +10% military regeneration when a faction controls every municipality with a validated observation in at least one category of a family. Multiple monopolies inside the same family do not stack; livestock and agriculture bonuses stack across families. Losing any required municipality removes the corresponding monopoly immediately. The AI receives target-priority and reinforcement-priority signals for these resource groups; this does not change combat formulas or attack eligibility. Bonuses remain inactive while a family has no validated municipal observations.
+
+Additional livestock source for future extraction: IFAP publishes animal-statistics files for bovine residents and declarations of pig, sheep and goat stocks. Geographic fields, definitions and year comparability must be validated before mapping: https://www.ifap.pt/portal/estatisticas-animais
+
 ## Data contract and monopoly rules
 
 Each future observation must include `municipality_id` (official DICO/DTMN string), `category_id`, `value`, `reference_year`, `status` (`measured`, `estimated`, or `unavailable`), and `source`. Optional original source category and unit fields should be retained. Multiple categories may be present for one municipality; there must be at most one observation per municipality/category/year.
