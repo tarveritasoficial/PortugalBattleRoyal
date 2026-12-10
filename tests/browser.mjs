@@ -1285,6 +1285,25 @@ Object.assign(tests, {
     assert.deepEqual(errors, []);
   },
 
+  async "the attack panel says when a treaty is what blocks the attack"() {
+    const { page, errors } = await campaign("1106", undefined, true);
+    await page.evaluate(() => {
+      clearInterval(PBR.s.tickTimer);
+      clearInterval(PBR.s.aiTimer);
+      const target = PBR.targetsForOwner(PBR.s.player, PBR.s.player)[0];
+      PBR.s.military.set(target, 5);
+      PBR.diplomacy.propose(target, "nap");
+      if (!PBR.diplomacy.treaty(PBR.s.player, target)) throw new Error("fixture: pact was refused");
+      PBR.mapClick(target);
+    });
+    const dialog = page.locator("#muniDashModal");
+    assert.match(await dialog.innerText(), /acordo ativo/i);
+    assert.doesNotMatch(await dialog.innerText(), /fronteira terrestre/);
+    assert.equal(await dialog.locator('[data-act="do-attack"]').isDisabled(), true);
+    assert.match(await page.locator("#toast").innerText(), /acordo ativo/);
+    assert.deepEqual(errors, []);
+  },
+
 });
 
 let failed = 0;

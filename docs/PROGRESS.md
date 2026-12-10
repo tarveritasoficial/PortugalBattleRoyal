@@ -9,7 +9,7 @@ When a script or stylesheet changes, bump its `?v=` in `index.html` and `CACHE` 
 - Resource panel "Ver no mapa" left the panel covering the map (and toggled an active filter off).
 - Resource legend covered the "Comando" button on phones.
 - Diplomatic territory card header had a stretched colour swatch.
+- Attack panel and toast blamed borders/troops when an active treaty blocked the attack.
 
 ## Next
-- Attack panel blames borders when a treaty is what blocks the attack.
 - Audit: AI/difficulty simulation, restart, victory/defeat, Android Chrome landscape, live site.

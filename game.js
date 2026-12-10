@@ -125,7 +125,7 @@ function mapClick(k){
  else{s.selected=null;s.inspected=k;buildAttackPlan(k,s.player).sources.forEach(source=>s.attackSources.add(source))}
  refresh();document.dispatchEvent(new CustomEvent("pbr:inspect",{detail:{id:k}}));
  if(owner===s.player)toast(nm(f)+" · estatísticas do teu município.");
- else{const plan=buildAttackPlan(k,s.player);toast(plan.sources.length?"Escolhe Individual ou Combinado no painel de ataque.":"Ataque indisponível: não há tropas elegíveis neste momento.")}
+ else{const plan=buildAttackPlan(k,s.player),treatyBlocks=window.PBR?.diplomacyCanAttack&&!window.PBR.diplomacyCanAttack(s.player,owner);toast(treatyBlocks?"Ataque bloqueado: há um acordo ativo com esta facção.":plan.sources.length?"Escolhe Individual ou Combinado no painel de ataque.":"Ataque indisponível: não há tropas elegíveis neste momento.")}
 }
 function landConnectedForOwner(from,endpoint,owner){
  if(from===endpoint)return true;const seen=new Set([from]),queue=[from];

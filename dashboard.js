@@ -113,6 +113,7 @@ function calculateAttackIntelligence(k, mode=cur?.attackMode||"individual") {
   const comparison=calculateAttackComparison(k,mode,percentage),region=regionStats(k),f=s.byId.get(k),completes=plan.wins&&region.mine===region.total-1&&region.members.includes(k);
   let reason="";
   if(s.paused)reason="O jogo está em pausa. Retoma para atacar.";
+  else if(P().diplomacyCanAttack&&!P().diplomacyCanAttack(s.player,s.owners.get(k)))reason="Há um acordo ativo com esta facção. Quebra-o no painel de Diplomacia ou espera que expire para poderes atacar.";
   else if(!access.length)reason="Nenhum município teu tem fronteira terrestre ou rota marítima com este alvo. Conquista um território vizinho primeiro.";
   else if(!plan.sources.length)reason="Com "+percentage+"%, nenhuma origem envia soldados (as tropas de municípios pequenos arredondam para zero). Aumenta a percentagem; faltam "+plan.needed+" soldados para superar a defesa.";
   else if(!plan.wins)reason="Ataque possível, mas insuficiente: faltam "+plan.needed+" soldados para superar a defesa. Se confirmares, as tropas comprometidas serão perdidas e os defensores permanecem no município.";
