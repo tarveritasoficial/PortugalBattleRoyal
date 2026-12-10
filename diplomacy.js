@@ -418,7 +418,7 @@ const render = () => {
   const neighbourHint=$("dipNeighbourHint");
   if(neighbourHint)neighbourHint.textContent=state.neighboursOnly
     ?"A mostrar facções com pelo menos um município adjacente ao teu território. Inclui ligações terrestres e marítimas."
-    :"A mostrar todas as facções; os municípios adjacentes continuam identificados em cada linha.";
+    :"Filtro VIZINHAS desligado; a lista segue o filtro diplomático selecionado. Os municípios adjacentes continuam identificados em cada linha.";
   for(const key of ["war","peace","nap","alliance"]){$("dipCount-"+key).textContent=counts[key];$("dipCount-"+key+"-tab").textContent=counts[key];}
   root.querySelectorAll("[data-dip-filter]").forEach(button=>{const active=!state.neighboursOnly&&button.dataset.dipFilter===state.filter;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
   const search=$("dipFactionSearch");if(search&&search.value!==state.search)search.value=state.search;
