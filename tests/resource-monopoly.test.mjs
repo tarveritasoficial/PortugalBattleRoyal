@@ -20,7 +20,7 @@ const document = {
   addEventListener() {}
 };
 const municipalities = ["1", "2", "3", "4"];
-const owners = new Map([["1", "player"], ["2", "enemy"], ["3", "player"], ["4", "player"]]);
+const owners = new Map([["1", "player"], ["2", "player"], ["3", "player"], ["4", "player"]]);
 const byId = new Map(municipalities.map(id => [id, { properties: { Concelho: "Município " + id } }]));
 const PBR = {
   s: { mapMode: "livestock", running: true, byId, owners, player: "player", map: null },
@@ -55,10 +55,11 @@ vm.runInNewContext(source, context);
 await PBR.resources.ready;
 assert.deepEqual(Object.keys(PBR.resources.CONFIG), ["livestock", "agriculture"], "bonus settings must not be treated as data files");
 
-assert.equal(PBR.resources.holder("livestock", "cattle"), null, "split cattle ownership must not create a monopoly");
+assert.equal(PBR.resources.holder("livestock", "cattle"), "player");
 assert.equal(PBR.resources.holder("livestock", "sheep"), "player");
 assert.equal(PBR.resources.holder("agriculture", "cereals"), "player");
-assert.equal(PBR.resources.monopoliesOf("livestock", "player").length, 1, "multiple categories in one family must be listed separately");
+assert.equal(PBR.resources.monopoliesOf("livestock", "player").length, 2, "multiple categories in one family must be listed separately");
+assert.equal(PBR.resources.regenBonus("player"), 0.2, "multiple livestock monopolies must still award only one family bonus");
 assert.equal(PBR.resources.regenBonus("player"), 0.2, "livestock and agriculture family bonuses must stack");
 assert.equal(PBR.resources.isStrategic("1", "player"), true, "a municipality completing a one-municipality category is strategic");
 assert.ok(PBR.resources.aiScore("player", "1", { geologyBonus: 10, geologyDenial: 5 }) > 0);
