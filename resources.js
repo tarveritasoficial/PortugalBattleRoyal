@@ -24,7 +24,7 @@ function prepare(f, data){
   if(!P().s.byId.has(String(row.municipality_id)))continue;
   if(!byCategory.has(row.category_id))continue;
   const k=String(row.municipality_id);
-  byId.set(k,row);byCategory.get(row.category_id).push(k);
+  byId.set(k,row);if(row.status!=="unavailable"&&Number.isFinite(Number(row.value))&&Number(row.value)>=0)byCategory.get(row.category_id).push(k);
  }
  records.set(f,byId);members.set(f,byCategory);
 }
