@@ -22,7 +22,7 @@ function regenRate(k,capacityStats){
  const rawTotal=MILITARY_BASE_REGEN+regionBonus,saturationBonus=rawTotal*(multiplier-1);
  const geologyBonus=window.PBR?.geology?.regenBonus(owner)||0,resourceBonus=window.PBR?.resources?.regenBonus(owner)||0;
  const otherBonus=(rawTotal+saturationBonus)*(geologyBonus+resourceBonus),total=rawTotal+saturationBonus+otherBonus;
- return{base:MILITARY_BASE_REGEN,bonus:regionBonus,regionBonus,regionComplete,region,rawTotal,multiplier,owned:stats.owned,atCapacity:stats.atCapacity,percentageAtCapacity:stats.percentageAtCapacity,saturationBonus,geologyBonus,resourceBonus,otherBonus,total,breakdown:{base:MILITARY_BASE_REGEN,region:regionBonus,saturation:saturationBonus,geology:(rawTotal+saturationBonus)*geologyBonus,resources:(rawTotal+saturationBonus)*resourceBonus,other:otherBonus,total}};
+ return{base:MILITARY_BASE_REGEN,bonus:regionBonus,regionBonus,regionComplete,region,rawTotal,multiplier,owned:stats.owned,atCapacity:stats.atCapacity,percentageAtCapacity:stats.percentageAtCapacity,saturationBonus,geologyBonus,resourceBonus,otherBonus,total,breakdown:{base:MILITARY_BASE_REGEN,region:regionBonus,saturation:saturationBonus,other:otherBonus,total,geology:(rawTotal+saturationBonus)*geologyBonus,resources:(rawTotal+saturationBonus)*resourceBonus}};
 }
 function factionRegionStats(owner){
  const completed=[],incomplete=[];
