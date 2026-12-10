@@ -53,13 +53,13 @@
     },
     "grouping_rule": "As categorias agrupam culturas relacionadas para o mapa. Atribuição qualitativa de uma especialização por município; não somar nem interpretar como produção estatística.",
     "classification_counts": {
-      "cereals": 55,
-      "vegetables": 89,
-      "fruit": 97,
+      "cereals": 50,
+      "vegetables": 87,
+      "fruit": 93,
       "grapes": 26,
-      "olives": 25,
-      "nuts": 16,
-      "other": 0
+      "olives": 23,
+      "nuts": 14,
+      "other": 15
     },
     "classification_method": "Atribuição base por NUTS III com exceções municipais para áreas reconhecidas por vinha, olival, cereais, horticultura, fruticultura e frutos secos."
   },
@@ -489,7 +489,7 @@
     {
       "municipality_id": "0310",
       "municipality_name": "TERRAS DE BOURO",
-      "category_id": "fruit",
+      "category_id": "other",
       "value": null,
       "reference_year": "Classificação de jogo",
       "status": "classified",
@@ -597,7 +597,7 @@
     {
       "municipality_id": "0408",
       "municipality_name": "MOGADOURO",
-      "category_id": "nuts",
+      "category_id": "other",
       "value": null,
       "reference_year": "Classificação de jogo",
       "status": "classified",
@@ -633,7 +633,7 @@
     {
       "municipality_id": "0412",
       "municipality_name": "VINHAIS",
-      "category_id": "nuts",
+      "category_id": "other",
       "value": null,
       "reference_year": "Classificação de jogo",
       "status": "classified",
@@ -687,7 +687,7 @@
     {
       "municipality_id": "0506",
       "municipality_name": "OLEIROS",
-      "category_id": "olives",
+      "category_id": "other",
       "value": null,
       "reference_year": "Classificação de jogo",
       "status": "classified",
@@ -705,7 +705,7 @@
     {
       "municipality_id": "0508",
       "municipality_name": "PROENÇA-A-NOVA",
-      "category_id": "olives",
+      "category_id": "other",
       "value": null,
       "reference_year": "Classificação de jogo",
       "status": "classified",
@@ -723,7 +723,7 @@
     {
       "municipality_id": "0510",
       "municipality_name": "VILA DE REI",
-      "category_id": "cereals",
+      "category_id": "other",
       "value": null,
       "reference_year": "Classificação de jogo",
       "status": "classified",
@@ -786,7 +786,7 @@
     {
       "municipality_id": "0606",
       "municipality_name": "GÓIS",
-      "category_id": "vegetables",
+      "category_id": "other",
       "value": null,
       "reference_year": "Classificação de jogo",
       "status": "classified",
@@ -840,7 +840,7 @@
     {
       "municipality_id": "0612",
       "municipality_name": "PAMPILHOSA DA SERRA",
-      "category_id": "vegetables",
+      "category_id": "other",
       "value": null,
       "reference_year": "Classificação de jogo",
       "status": "classified",
@@ -1092,7 +1092,7 @@
     {
       "municipality_id": "0809",
       "municipality_name": "MONCHIQUE",
-      "category_id": "fruit",
+      "category_id": "other",
       "value": null,
       "reference_year": "Classificação de jogo",
       "status": "classified",
@@ -1686,7 +1686,7 @@
     {
       "municipality_id": "1213",
       "municipality_name": "PONTE DE SOR",
-      "category_id": "cereals",
+      "category_id": "other",
       "value": null,
       "reference_year": "Classificação de jogo",
       "status": "classified",
@@ -1983,7 +1983,7 @@
     {
       "municipality_id": "1413",
       "municipality_name": "MAÇÃO",
-      "category_id": "cereals",
+      "category_id": "other",
       "value": null,
       "reference_year": "Classificação de jogo",
       "status": "classified",
@@ -2181,7 +2181,7 @@
     {
       "municipality_id": "1601",
       "municipality_name": "ARCOS DE VALDEVEZ",
-      "category_id": "fruit",
+      "category_id": "other",
       "value": null,
       "reference_year": "Classificação de jogo",
       "status": "classified",
@@ -2226,7 +2226,7 @@
     {
       "municipality_id": "1606",
       "municipality_name": "PONTE DA BARCA",
-      "category_id": "fruit",
+      "category_id": "other",
       "value": null,
       "reference_year": "Classificação de jogo",
       "status": "classified",
@@ -2280,7 +2280,7 @@
     {
       "municipality_id": "1702",
       "municipality_name": "BOTICAS",
-      "category_id": "cereals",
+      "category_id": "other",
       "value": null,
       "reference_year": "Classificação de jogo",
       "status": "classified",
@@ -2316,7 +2316,7 @@
     {
       "municipality_id": "1706",
       "municipality_name": "MONTALEGRE",
-      "category_id": "cereals",
+      "category_id": "other",
       "value": null,
       "reference_year": "Classificação de jogo",
       "status": "classified",
