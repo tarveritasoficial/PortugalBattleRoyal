@@ -1206,6 +1206,7 @@ Object.assign(tests, {
   },
   async "diplomacy opens with neighbouring factions and can reveal the full faction list"() {
     const { page, errors } = await campaign("1106", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, true);
+    await page.evaluate(() => { PBR.s.paused = true; clearInterval(PBR.s.tickTimer); clearInterval(PBR.s.aiTimer); });
     await page.locator("#dockDiplomacy").tap();
     await page.locator("#diplomacyPanel.open").waitFor();
     const expected = await page.evaluate(() => [...PBR.diplomacy.getNeighbouringFactionCounts().keys()].sort());
