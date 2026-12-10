@@ -16,7 +16,7 @@ const clamp = n => Math.max(-100, Math.min(100, n));
 const esc = value => window.PBR?.esc ? window.PBR.esc(String(value ?? "")) : String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TYPES = { nap:"Pacto de não-agressão", alliance:"Aliança militar", peace:"Tratado de paz" };
 const LABELS = { hostile:"Hostil", unfriendly:"Desfavorável", neutral:"Neutro", friendly:"Amigável", allied:"Aliado" };
-const state = { relations:new Map(), treaties:new Map(), proposals:[], wars:new Set(), history:[], cooldowns:new Map(), brokenTreaties:new Map(), lastAiAt:0, aiCursor:0, serial:0, selected:null, filter:"all", search:"", territoryFilter:"all", notice:null, noticeTimer:null, initialized:false };
+const state = { relations:new Map(), treaties:new Map(), proposals:[], wars:new Set(), history:[], cooldowns:new Map(), brokenTreaties:new Map(), lastAiAt:0, aiCursor:0, serial:0, selected:null, filter:"all", neighboursOnly:true, search:"", territoryFilter:"all", notice:null, noticeTimer:null, initialized:false };
 const game = () => window.PBR?.s;
 const factions = () => {
   const s=game(); if(!s) return [];
@@ -305,10 +305,31 @@ const getDiplomaticCounts = () => {
   }
   return counts;
 };
-const filterFactionsByDiplomaticStatus = (status="all",query="") => {
+const neighbouringFactionCounts = () => {
+  const s=game(),members=new Map();
+  if(!s?.player)return new Map();
+  for(const [territory,owner] of s.owners){
+    if(owner!==s.player)continue;
+    for(const neighbour of s.neighbors?.get(territory)||[]){
+      const faction=s.owners.get(neighbour);
+      if(!faction||faction===s.player)continue;
+      if(!members.has(faction))members.set(faction,new Set());
+      members.get(faction).add(neighbour);
+    }
+  }
+  return new Map([...members].map(([faction,territories])=>[faction,territories.size]));
+};
+const getNeighbouringFactions = () => {
+  const counts=neighbouringFactionCounts(),territories=territoryCounts();
+  return [...counts].map(([id,adjacentMunicipalities])=>({id,adjacentMunicipalities,territories:territories.get(id)||0,status:getDiplomaticStatus(game()?.player,id)}))
+    .sort((a,b)=>b.adjacentMunicipalities-a.adjacentMunicipalities||name(a.id).localeCompare(name(b.id),"pt-PT"));
+};
+const filterFactionsByDiplomaticStatus = (status="all",query="",neighboursOnly=false) => {
+  const neighbours=neighboursOnly?neighbouringFactionCounts():null;
   const q=String(query||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-PT");
   return factions().filter(id=>{
     if(id===game()?.player)return false;
+    if(neighbours&&!neighbours.has(id))return false;
     const matchesStatus=status==="all"||getDiplomaticStatus(game()?.player,id)===status;
     const label=name(id).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-PT");
     return matchesStatus&&(!q||label.includes(q));
@@ -329,15 +350,15 @@ const relationshipStatus = (a,b) => {
   return status==="war"?"Em guerra":status==="alliance"?"Aliança militar":status==="nap"?"Pacto de não-agressão":LABELS[category(relation(a,b))];
 };
 const activeProposalsForPlayer = () => state.proposals.filter(p=>p.status==="pending"&&(p.recipient===game()?.player||p.sender===game()?.player));
-const factionRow = (id,counts) => {
-  const player=game()?.player,score=relation(player,id),status=getDiplomaticStatus(player,id),t=treaty(player,id),pending=activeProposalsForPlayer().filter(p=>p.sender===id||p.recipient===id),territories=counts.get(id)||0;
+const factionRow = (id,counts,neighbours) => {
+  const player=game()?.player,score=relation(player,id),status=getDiplomaticStatus(player,id),t=treaty(player,id),pending=activeProposalsForPlayer().filter(p=>p.sender===id||p.recipient===id),territories=counts.get(id)||0,adjacent=neighbours.get(id)||0;
   const remaining=t&&Number(t.expiresAt)>elapsed()?Math.max(0,Math.ceil(t.expiresAt-elapsed())):0;
   const label=status==="war"?"EM GUERRA":status==="alliance"?"ALIANÇA":status==="nap"?"NÃO-AGRESSÃO":"PAZ";
-  return '<button class="dip-faction '+status+(state.selected===id?' selected':'')+'" data-dip="select" data-id="'+esc(id)+'"><span class="dip-faction-dot" style="background:'+esc(window.PBR.col(id))+'"></span><span class="dip-faction-name"><strong>'+esc(name(id))+'</strong><small>'+label+' · '+territories+' territórios'+(pending.length?' · Proposta pendente':'')+'</small></span><span class="dip-faction-meta"><b>'+((score>0?"+":"")+score)+'</b>'+(remaining?'<small>'+remaining+'s</small>':'')+'</span></button>';
+  return '<button class="dip-faction '+status+(state.selected===id?' selected':'')+'" data-dip="select" data-id="'+esc(id)+'"><span class="dip-faction-dot" style="background:'+esc(window.PBR.col(id))+'"></span><span class="dip-faction-name"><strong>'+esc(name(id))+'</strong><small>'+label+' · '+territories+' territórios · '+adjacent+' municípios adjacentes'+(pending.length?' · Proposta pendente':'')+'</small></span><span class="dip-faction-meta"><b>'+((score>0?"+":"")+score)+'</b>'+(remaining?'<small>'+remaining+'s</small>':'')+'</span></button>';
 };
 const detailsHTML = id => {
   const player=game()?.player,t=treaty(player,id),score=relation(player,id),profile=powerProfile(id),mine=profile.territories;
-  const pending=activeProposalsForPlayer().filter(p=>p.sender===id||p.recipient===id);
+  const pending=activeProposalsForPlayer().filter(p=>p.sender===id||p.recipient===id),adjacent=neighbouringFactionCounts().get(id)||0;
   const incoming=pending.filter(p=>p.recipient===player),outgoing=pending.filter(p=>p.sender===player);
   let actions="";
   if(t)actions+='<button class="dip-btn danger" data-dip="break" data-id="'+esc(id)+'">Quebrar acordo</button>';
@@ -350,7 +371,7 @@ const detailsHTML = id => {
   }
   return '<div class="dip-details"><div class="dip-detail-head"><span class="dip-faction-dot large" style="background:'+esc(window.PBR.col(id))+'"></span><div><h3>'+esc(name(id))+'</h3><small>'+esc(relationshipStatus(player,id))+'</small></div></div>'+
     '<div class="dip-score"><strong>'+(score>0?"+":"")+score+'</strong><span>'+esc(LABELS[category(score)])+'</span></div>'+
-    '<div class="dip-stats"><div><small>Territórios</small><b>'+profile.territories+'</b></div><div><small>Força militar</small><b>'+Math.round(profile.military)+'</b></div><div><small>Estado</small><b>'+(atWar(player,id)?"Em guerra":"Sem guerra")+'</b></div></div>'+
+    '<div class="dip-stats"><div><small>Territórios</small><b>'+profile.territories+'</b></div><div><small>Municípios adjacentes</small><b>'+adjacent+'</b></div><div><small>Força militar</small><b>'+Math.round(profile.military)+'</b></div><div><small>Estado</small><b>'+(atWar(player,id)?"Em guerra":"Sem guerra")+'</b></div></div>'+
     (t?'<div class="dip-active"><strong>'+esc(TYPES[t.type])+'</strong><span>Termina em '+Math.max(0,Math.ceil(t.expiresAt-elapsed()))+'s de jogo</span></div>':"")+
     '<div class="dip-actions">'+actions+'</div></div>';
 };
@@ -389,20 +410,26 @@ const renderTerritoryControls = () => {
 };
 const render = () => {
   const s=game(),root=$("diplomacyPanel");if(!root||!s?.running)return;
-  const counts=getDiplomaticCounts(),ids=filterFactionsByDiplomaticStatus(state.filter,state.search);
+  const counts=getDiplomaticCounts(),neighbours=neighbouringFactionCounts(),ids=filterFactionsByDiplomaticStatus(state.filter,state.search,state.neighboursOnly),territories=territoryCounts();
   if(!ids.length)state.selected=null;else if(!state.selected||!ids.includes(state.selected))state.selected=ids[0];
   $("dipCountAll").textContent=counts.all;
+  const neighbourButton=$("dipNeighboursFilter");
+  if(neighbourButton){neighbourButton.classList.toggle("active",state.neighboursOnly);neighbourButton.setAttribute("aria-pressed",String(state.neighboursOnly));neighbourButton.innerHTML='VIZINHAS <b>'+neighbours.size+'</b>';}
+  const neighbourHint=$("dipNeighbourHint");
+  if(neighbourHint)neighbourHint.textContent=state.neighboursOnly
+    ?"A mostrar facções com pelo menos um município adjacente ao teu território. Inclui ligações terrestres e marítimas."
+    :"A mostrar todas as facções; os municípios adjacentes continuam identificados em cada linha.";
   for(const key of ["war","peace","nap","alliance"]){$("dipCount-"+key).textContent=counts[key];$("dipCount-"+key+"-tab").textContent=counts[key];}
-  root.querySelectorAll("[data-dip-filter]").forEach(button=>{const active=button.dataset.dipFilter===state.filter;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
+  root.querySelectorAll("[data-dip-filter]").forEach(button=>{const active=!state.neighboursOnly&&button.dataset.dipFilter===state.filter;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
   const search=$("dipFactionSearch");if(search&&search.value!==state.search)search.value=state.search;
-  setMarkup("dipFactionList",ids.length?ids.map((counts=>id=>factionRow(id,counts))(territoryCounts())).join(""):'<p class="dip-empty">Nenhuma facção corresponde a este filtro.</p>');
+  setMarkup("dipFactionList",ids.length?ids.map(id=>factionRow(id,territories,neighbours)).join(""):'<p class="dip-empty">Nenhuma facção corresponde a este filtro.</p>');
   setMarkup("dipFactionDetails",state.selected?detailsHTML(state.selected):'<p class="dip-muted">Não existem outras facções.</p>');
   $("dipPendingCount").textContent=activeProposalsForPlayer().filter(p=>p.recipient===s.player).length;
   renderTerritoryControls();
   setMarkup("dipHistory",state.history.slice(-8).reverse().map(item=>'<li>'+esc(item.event.replace(/-/g," "))+' · '+Math.floor(item.at)+'s</li>').join("")||'<li>Sem eventos diplomáticos.</li>');
   root.classList.toggle("hidden",!root.classList.contains("open"));
 };
-const open = () => {const root=$("diplomacyPanel");if(!root)return;root.classList.add("open");root.classList.remove("hidden");render();$("dipOpenBtn")?.classList.add("active");};
+const open = () => {const root=$("diplomacyPanel");if(!root)return;state.neighboursOnly=true;state.filter="all";state.search="";root.classList.add("open");root.classList.remove("hidden");render();$("dipOpenBtn")?.classList.add("active");};
 const close = () => {const root=$("diplomacyPanel");root?.classList.remove("open");root?.classList.add("hidden");$("dipOpenBtn")?.classList.remove("active");};
 const handle = event => {
   const button=event.target.closest("[data-dip]");if(!button||button.disabled)return;
@@ -410,7 +437,7 @@ const handle = event => {
   if(action==="select"){state.selected=id;render();}
   if(action==="territory-select"){if(window.PBR?.setDiplomaticFaction?.(id)){close();renderTerritoryControls();}}
   if(action==="territory-filter"){state.territoryFilter=button.dataset.filter||"all";renderTerritoryControls();}
-  if(action==="filter"){state.filter=button.dataset.filter||"all";render();}
+  if(action==="filter"){const filter=button.dataset.filter||"all";state.neighboursOnly=filter==="neighbours";state.filter=state.neighboursOnly?"all":filter;render();}
   if(action==="propose"){propose(id,button.dataset.type);}
   if(action==="accept"||action==="reject")respond(button.dataset.proposal,action==="accept",true);
   if(action==="cancel-proposal")cancelProposal(button.dataset.proposal,player);
@@ -436,8 +463,8 @@ const mount = () => {
     const panel=document.createElement("aside");panel.id="diplomacyPanel";panel.className="diplomacy-panel hidden";
     panel.innerHTML='<header><div><small>DIPLOMACIA · PORTUGAL BR</small><h2>Relações entre facções</h2></div><button type="button" class="dip-close" data-dip-close aria-label="Fechar">×</button></header>'+
       '<div class="dip-summary dip-overview"><div><small>GUERRA</small><b id="dipCount-war">0</b></div><div><small>PAZ</small><b id="dipCount-peace">0</b></div><div><small>NÃO-AGRESSÃO</small><b id="dipCount-nap">0</b></div><div><small>ALIANÇAS</small><b id="dipCount-alliance">0</b></div><div class="dip-pending"><small>PROPOSTAS</small><b id="dipPendingCount">0</b></div></div>'+
-      '<div class="dip-filter-bar"><div class="dip-filter-tabs"><button data-dip="filter" data-filter="all" data-dip-filter="all" aria-pressed="true" class="active">TODAS <b id="dipCountAll">0</b></button><button data-dip="filter" data-filter="war" data-dip-filter="war" aria-pressed="false">GUERRA <b id="dipCount-war-tab">0</b></button><button data-dip="filter" data-filter="peace" data-dip-filter="peace" aria-pressed="false">PAZ <b id="dipCount-peace-tab">0</b></button><button data-dip="filter" data-filter="nap" data-dip-filter="nap" aria-pressed="false">NÃO-AGRESSÃO <b id="dipCount-nap-tab">0</b></button><button data-dip="filter" data-filter="alliance" data-dip-filter="alliance" aria-pressed="false">ALIANÇA <b id="dipCount-alliance-tab">0</b></button></div><input id="dipFactionSearch" type="search" placeholder="Pesquisar facção…" autocomplete="off" aria-label="Pesquisar facção"></div>'+
-      '<div class="dip-layout"><section><h3>Facções</h3><div id="dipFactionList" class="dip-faction-list"></div></section><section><h3>Negociação</h3><div id="dipFactionDetails"></div><h3>Histórico</h3><ul id="dipHistory" class="dip-history"></ul></section></div>';
+      '<div class="dip-filter-bar"><div class="dip-filter-tabs"><button id="dipNeighboursFilter" data-dip="filter" data-filter="neighbours" aria-pressed="true" class="active">VIZINHAS <b>0</b></button><button data-dip="filter" data-filter="all" data-dip-filter="all" aria-pressed="false">TODAS <b id="dipCountAll">0</b></button><button data-dip="filter" data-filter="war" data-dip-filter="war" aria-pressed="false">GUERRA <b id="dipCount-war-tab">0</b></button><button data-dip="filter" data-filter="peace" data-dip-filter="peace" aria-pressed="false">PAZ <b id="dipCount-peace-tab">0</b></button><button data-dip="filter" data-filter="nap" data-dip-filter="nap" aria-pressed="false">NÃO-AGRESSÃO <b id="dipCount-nap-tab">0</b></button><button data-dip="filter" data-filter="alliance" data-dip-filter="alliance" aria-pressed="false">ALIANÇA <b id="dipCount-alliance-tab">0</b></button></div><input id="dipFactionSearch" type="search" placeholder="Pesquisar facção…" autocomplete="off" aria-label="Pesquisar facção"></div>'+
+      '<p id="dipNeighbourHint" class="dip-neighbour-hint">A mostrar facções com municípios adjacentes ao teu território.</p><div class="dip-layout"><section><h3>Facções</h3><div id="dipFactionList" class="dip-faction-list"></div></section><section><h3>Negociação</h3><div id="dipFactionDetails"></div><h3>Histórico</h3><ul id="dipHistory" class="dip-history"></ul></section></div>';
     document.body.appendChild(panel);panel.addEventListener("click",e=>{if(e.target.closest("[data-dip-close]"))close();else handle(e);});panel.addEventListener("input",e=>{if(e.target.id==="dipFactionSearch"){state.search=e.target.value;render();const field=$("dipFactionSearch");field?.focus();field?.setSelectionRange?.(state.search.length,state.search.length);}});
   }
   if(!$("dipTerritoryFactionList")){
@@ -464,7 +491,7 @@ document.addEventListener("pbr:inspect",event=>{if(game()?.running&&game()?.mapM
 document.addEventListener("pbr:diplomacy-change",()=>{territoryRenderKey="";if(game()?.running&&$("diplomacyPanel")?.classList.contains("open"))render();if(game()?.running)renderTerritoryControls();if(game()?.mapMode==="diplomatic"&&game()?.inspected)inspectTerritory(game().inspected);});
 document.addEventListener("pbr:map-mode",event=>{if(event.detail?.mode==="diplomatic"&&game()?.inspected)inspectTerritory(game().inspected);else closeTerritoryInfo();renderTerritoryControls();});
 document.addEventListener("pbr:reset",()=>{close();territoryRenderKey="";state.territoryFilter="all";document.body.classList.remove("diplomacy-active");state.initialized=false;state.relations.clear();state.treaties.clear();state.proposals=[];state.wars.clear();state.history=[];state.cooldowns.clear();state.brokenTreaties.clear();try{localStorage.removeItem("pbr:diplomacy:v1")}catch{};});
-const api={config:CONFIG,factionBorders,initialize,relation,category,treaty,atWar,canAttack,propose,respond,cancelProposal,breakTreaty,noteAttack,expire,aiCycle,getDiplomaticStatus,getDiplomaticCounts,filterFactionsByDiplomaticStatus,getDiplomaticMapColor,inspectTerritory,closeTerritoryInfo,factionTerritoryStats,renderTerritoryControls,exportState:()=>JSON.stringify({relations:[...state.relations],treaties:[...state.treaties],proposals:state.proposals,wars:[...state.wars],history:state.history,cooldowns:[...state.cooldowns],brokenTreaties:[...state.brokenTreaties],lastAiAt:state.lastAiAt,serial:state.serial}),importState:data=>{try{const x=typeof data==="string"?JSON.parse(data):data;if(!x||!Array.isArray(x.relations)||!Array.isArray(x.treaties))return false;state.relations=new Map(x.relations);state.treaties=new Map(x.treaties);state.proposals=Array.isArray(x.proposals)?x.proposals:[];state.wars=new Set(x.wars||[]);state.history=Array.isArray(x.history)?x.history:[];state.cooldowns=new Map(x.cooldowns||[]);state.brokenTreaties=new Map(x.brokenTreaties||[]);state.lastAiAt=Number(x.lastAiAt)||elapsed();state.serial=Number(x.serial)||state.proposals.length;prune();territoryRenderKey="";render();return true}catch{return false}},render,open,close};
+const api={config:CONFIG,factionBorders,initialize,relation,category,treaty,atWar,canAttack,propose,respond,cancelProposal,breakTreaty,noteAttack,expire,aiCycle,getDiplomaticStatus,getDiplomaticCounts,getNeighbouringFactionCounts:neighbouringFactionCounts,getNeighbouringFactions,filterFactionsByDiplomaticStatus,getDiplomaticMapColor,inspectTerritory,closeTerritoryInfo,factionTerritoryStats,renderTerritoryControls,exportState:()=>JSON.stringify({relations:[...state.relations],treaties:[...state.treaties],proposals:state.proposals,wars:[...state.wars],history:state.history,cooldowns:[...state.cooldowns],brokenTreaties:[...state.brokenTreaties],lastAiAt:state.lastAiAt,serial:state.serial}),importState:data=>{try{const x=typeof data==="string"?JSON.parse(data):data;if(!x||!Array.isArray(x.relations)||!Array.isArray(x.treaties))return false;state.relations=new Map(x.relations);state.treaties=new Map(x.treaties);state.proposals=Array.isArray(x.proposals)?x.proposals:[];state.wars=new Set(x.wars||[]);state.history=Array.isArray(x.history)?x.history:[];state.cooldowns=new Map(x.cooldowns||[]);state.brokenTreaties=new Map(x.brokenTreaties||[]);state.lastAiAt=Number(x.lastAiAt)||elapsed();state.serial=Number(x.serial)||state.proposals.length;prune();territoryRenderKey="";render();return true}catch{return false}},render,open,close};
 mount();
 window.PBR.diplomacy=api;
 window.PBR.diplomacyCanAttack=canAttack;
