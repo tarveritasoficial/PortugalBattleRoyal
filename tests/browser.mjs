@@ -1109,6 +1109,36 @@ Object.assign(tests, {
     assert.ok(factions < 300, `the AI never expanded (${factions} factions left)`);
     assert.deepEqual(errors, []);
   }
+
+  async "livestock and agriculture resource maps handle unavailable municipal data on mobile"() {
+    const { page, errors } = await campaign("1106");
+    await page.evaluate(async () => { await PBR.resources.ready; PBR.s.paused = true; });
+    await page.locator('[data-map-mode="livestock"]').tap();
+    await page.locator("#resourceLegend").waitFor();
+    assert.equal(await page.locator("#resourceLegend .res-chip").count(), 6);
+    assert.match(await page.locator("#resourceLegend").textContent(), /Dados municipais ainda não validados/);
+    await page.evaluate(() => PBR.mapClick("1106"));
+    await page.locator("#resourceInfo").waitFor();
+    assert.match(await page.locator("#resourceInfo").textContent(), /Não disponível/);
+    await page.locator('#resourceLegend [data-res="panel"]').tap();
+    assert.equal(await page.locator("#resourcePanel .res-card").count(), 6);
+    assert.match(await page.locator("#resourcePanel").textContent(), /não há municípios classificados com dados validados/);
+    await page.locator('[data-map-mode="agriculture"]').tap();
+    await page.locator("#resourceLegend").waitFor();
+    assert.equal(await page.locator("#resourceLegend .res-chip").count(), 7);
+    assert.equal(await page.locator("#resourcePanel").isHidden(), true);
+    const state = await page.evaluate(() => ({
+      mode: PBR.s.mapMode,
+      livestock: PBR.resources.stats("livestock", "cattle"),
+      agriculture: PBR.resources.stats("agriculture", "cereals")
+    }));
+    assert.equal(state.mode, "agriculture");
+    assert.equal(state.livestock.total, 0);
+    assert.equal(state.agriculture.total, 0);
+    assert.equal(state.livestock.holder, null);
+    assert.deepEqual(errors, []);
+  },
+
 });
 
 let failed = 0;
