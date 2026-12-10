@@ -5,6 +5,9 @@ const geo = JSON.parse(await readFile(new URL("../data/portugal-municipalities.g
 const validIds = new Set(geo.features.map((feature, index) => String(feature.properties?.DICO ?? feature.properties?.DTMN ?? feature.id ?? index)));
 assert.equal(validIds.size, 308, "The canonical municipality dataset must contain 308 unique IDs");
 
+const resourceModule = await readFile(new URL("../resources.js", import.meta.url), "utf8");
+assert.ok(!resourceModule.includes("P().s.byId.has(String(row.municipality_id))"), "Resource preparation must not discard records before the campaign map finishes loading");
+
 const definitions = [
   ["livestock", "../data/livestock_resources.json", ["cattle", "sheep", "goats", "pigs", "poultry", "other"]],
   ["agriculture", "../data/agricultural_resources.json", ["cereals", "vegetables", "fruit", "grapes", "olives", "nuts", "other"]]
