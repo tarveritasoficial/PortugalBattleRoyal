@@ -712,6 +712,9 @@ const tests = {
     await page.locator("#factionStartBtn").click();
     await page.locator('[data-view="nuts"]').click();
     await page.waitForFunction(() => document.querySelector(".leaflet-regions-pane canvas"));
+    await page.locator("#dockDiplomacy").click();
+    await page.locator("#diplomacyPanel.open").waitFor();
+    assert.equal(await page.locator("#dipNeighboursFilter").count(), 1, "The updated diplomacy module must be available from the refreshed offline cache");
     assert.deepEqual(errors, []);
   },
   async "NUTS III view shows each owner and colours a fully conquered region"() {
