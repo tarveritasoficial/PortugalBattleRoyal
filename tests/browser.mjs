@@ -1169,6 +1169,42 @@ Object.assign(tests, {
     assert.deepEqual(errors, []);
   },
 
+  async "campaign survives browser reload and can be explicitly resumed"() {
+    const { page, errors } = await campaign("1106", DESKTOP, true);
+    const savedState = await page.evaluate(() => {
+      clearInterval(PBR.s.tickTimer);
+      clearInterval(PBR.s.aiTimer);
+      const target = PBR.targetsForOwner(PBR.s.player, PBR.s.player)[0];
+      if (!target) throw new Error("Persistence fixture needs an adjacent target");
+      PBR.s.owners.set(target, PBR.s.player);
+      PBR.s.military.set(target, 42);
+      PBR.s.elapsed = 123;
+      PBR.s.paused = true;
+      PBR.refresh();
+      return { player: PBR.s.player, target, elapsed: PBR.s.elapsed };
+    });
+    await page.reload();
+    await page.waitForSelector(".faction-option");
+    await page.waitForFunction(() => !document.getElementById("continueCampaignBtn").classList.contains("hidden"));
+    await page.locator("#continueCampaignBtn").click();
+    await page.waitForSelector("#factionScreen", { state: "hidden" });
+    const restored = await page.evaluate(target => ({
+      player: PBR.s.player,
+      owner: PBR.s.owners.get(target),
+      military: PBR.s.military.get(target),
+      elapsed: PBR.s.elapsed,
+      paused: PBR.s.paused
+    }), savedState.target);
+    assert.deepEqual(restored, {
+      player: savedState.player,
+      owner: savedState.player,
+      military: 42,
+      elapsed: 123,
+      paused: true
+    });
+    assert.deepEqual(errors, []);
+  },
+
 });
 
 let failed = 0;
