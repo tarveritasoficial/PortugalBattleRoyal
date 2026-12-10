@@ -53,6 +53,7 @@ const context = {
 };
 vm.runInNewContext(source, context);
 await PBR.resources.ready;
+assert.deepEqual(Object.keys(PBR.resources.CONFIG), ["livestock", "agriculture"], "bonus settings must not be treated as data files");
 
 assert.equal(PBR.resources.holder("livestock", "cattle"), null, "split cattle ownership must not create a monopoly");
 assert.equal(PBR.resources.holder("livestock", "sheep"), "player");
