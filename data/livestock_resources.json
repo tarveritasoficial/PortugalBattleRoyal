@@ -5,7 +5,7 @@
     "pt": "Pecuária",
     "en": "Livestock"
   },
-  "description": "Classificação estratégica qualitativa: cada município recebe exatamente uma especialização pecuária dominante. Não representa contagens de animais nem estatísticas oficiais.",
+  "description": "Classificação estratégica qualitativa: cada município recebe exatamente uma especialização pecuária dominante. Não representa contagens de animais nem estatísticas oficiais. A categoria anteriormente genérica foi especificada como Equinos (cavalos).",
   "metadata": {
     "source_institution": "Modelo territorial qualitativo",
     "preferred_source": "Classificação estratégica criada para Portugal Battle Royale com base em geografia, paisagem, tradição pecuária e especialização regional portuguesa; não baseada em estatísticas oficiais.",
@@ -27,7 +27,7 @@
       "sheep": 60,
       "pigs": 31,
       "goats": 30,
-      "other": 5
+      "equines": 5
     },
     "classification_method": "Base regional NUTS III com exceções municipais para zonas de especialização reconhecida; uma categoria por município."
   },
@@ -63,9 +63,9 @@
       "color": "#d99b42"
     },
     {
-      "id": "other",
-      "name_pt": "Outros",
-      "name_en": "Other livestock",
+      "id": "equines",
+      "name_pt": "Equinos",
+      "name_en": "Horses",
       "color": "#8d83b7"
     }
   ],
@@ -1468,7 +1468,7 @@
     {
       "municipality_id": "1109",
       "municipality_name": "MAFRA",
-      "category_id": "other",
+      "category_id": "equines",
       "value": null,
       "reference_year": "Modelo territorial",
       "status": "classified",
@@ -1513,7 +1513,7 @@
     {
       "municipality_id": "1114",
       "municipality_name": "VILA FRANCA DE XIRA",
-      "category_id": "other",
+      "category_id": "equines",
       "value": null,
       "reference_year": "Modelo territorial",
       "status": "classified",
@@ -1540,7 +1540,7 @@
     {
       "municipality_id": "1201",
       "municipality_name": "ALTER DO CHÃO",
-      "category_id": "other",
+      "category_id": "equines",
       "value": null,
       "reference_year": "Modelo territorial",
       "status": "classified",
@@ -1936,7 +1936,7 @@
     {
       "municipality_id": "1412",
       "municipality_name": "GOLEGÃ",
-      "category_id": "other",
+      "category_id": "equines",
       "value": null,
       "reference_year": "Modelo territorial",
       "status": "classified",
@@ -2197,7 +2197,7 @@
     {
       "municipality_id": "1607",
       "municipality_name": "PONTE DE LIMA",
-      "category_id": "other",
+      "category_id": "equines",
       "value": null,
       "reference_year": "Modelo territorial",
       "status": "classified",
