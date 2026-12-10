@@ -1,54 +1,44 @@
-# Livestock and agricultural data — provenance and limitations
+# Pecuária e agricultura — modelo de classificação do jogo
 
-## Current validated coverage
+## Pecuária: classificação territorial qualitativa
 
-The application and data contracts support multiple category observations for the same municipality. The current datasets deliberately contain **0/308 validated municipality observations**. Empty arrays mean NOT YET VALIDATED, never zero production or zero animals.
+O mapa de pecuária usa uma classificação estratégica criada para o Portugal Battle Royale, e não estatísticas oficiais nem efetivos animais reais.
 
-## Livestock
+Cada um dos 308 municípios recebe **exatamente uma categoria pecuária dominante**. Não existem escalas, pontuações, toneladas ou números de animais. A categoria representa uma especialização/identidade territorial aproximada para fins de jogo.
 
-Preferred reference: INE Agricultural Census 2019 (Recenseamento Agrícola 2019), reference year 2019.
-
-The public INE historical indicator 0010419 exposed through dados.gov.pt is currently described at agricultural-region/island resolution; the related indicator 0010420 is at NUTS-2013 resolution. Neither series alone supports municipal values. RA2019 material confirms that the census can provide regional information and, where needed, information at parish level. Before aggregation, the actual parish tables, identifiers, coverage, units, and a documented parish-to-DICO crosswalk must be obtained and checked.
-
-Map category grouping:
+Categorias:
 - `cattle`: bovinos.
 - `sheep`: ovinos.
 - `goats`: caprinos.
 - `pigs`: suínos.
 - `poultry`: aves.
-- `other`: other animal-head categories only (for example equídeos and coelhos). Do not combine colmeias/cortiços with animal heads because they use a different measurement unit; they need a separate future layer if required.
+- `other`: outros efetivos, incluindo referências a equídeos.
 
-Sources: https://www.ine.pt/ ; https://ra2019.ine.pt/ ; https://foreststats.pt/variavel/256 (INE source and municipal geography metadata); https://dados.gov.pt/pt/datasets/efetivo-animal-n-o-das-exploracoes-agricolas/ ; https://cap.pt/2021/03/31/recenseamento-agricola-2019-dados-finais/
+A distribuição parte de perfis regionais NUTS III e inclui exceções municipais em zonas com identidade pecuária mais marcada. Os dados usam `status: "classified"` e `value: null`, para impedir que sejam interpretados como quantidades medidas. A cobertura é 308/308, com uma única classificação por município.
 
-## Agriculture
+Distribuição atual:
+- Aves: 98 municípios.
+- Bovinos: 84 municípios.
+- Ovinos: 60 municípios.
+- Suínos: 31 municípios.
+- Caprinos: 30 municípios.
+- Outros: 5 municípios.
 
-Preferred production source: PORDATA municipal indicator 972, backed by INE: https://www.pordata.pt/municipios/producao%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-972-6762. Complementary, different metric: IFAP Pedido Único declared crop areas for 2015–2026 are available by NUTS II, district, municipality and parish. These are declared hectares, not harvested production tonnes, and must be represented as a separate layer rather than mixed into production totals: https://www.ifap.pt/portal/pt/pu-areas-declaradas.
+Os totais representam apenas a distribuição de categorias no modelo do jogo. Não são estimativas de produção ou de efetivos nacionais.
 
-The municipal interface exposes municipality maps and selectable years. Its source categories include cereals for grain, dried legumes, potatoes, industrial crops, horticultural crops, forage crops, fresh fruit, small berries, subtropical fruit, citrus, nuts, vines, and olives. The page reports a latest update of 2026-08-03. A complete municipality-by-category extract still needs to be obtained and validated before the game can colour municipalities or calculate monopolies.
+## Monopólios de pecuária
 
-The seven map categories intentionally group the source categories, with all source observations required to share the same reference year and tonne unit:
-- `cereals`: cereals for grain.
-- `vegetables`: horticultural crops.
-- `fruit`: fresh fruit, small berries, subtropical fruit, and citrus.
-- `grapes`: vines.
-- `olives`: olives.
-- `nuts`: nuts.
-- `other`: dried legumes, potatoes, industrial crops, and forage crops.
+Cada categoria forma um conjunto territorial próprio. Uma facção obtém o monopólio quando controla todos os municípios classificados nessa categoria. A perda de qualquer município desse conjunto retira o monopólio. O bónus existente no motor do jogo mantém-se, sem alterar fórmulas militares ou diplomáticas.
 
-Do not fill gaps from national or regional totals. Keep the original PORDATA/INE source category in each observation's provenance so grouped totals remain auditable.
+## Agricultura
 
-Sources: https://www.pordata.pt/municipios/producao%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-972 ; https://www.pordata.pt/municipios/produtividade%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-973 ; https://www.ine.pt/
+O mapa agrícola mantém o seu contrato de dados anterior. Não foi preenchido nem alterado por esta implementação. A ausência de observações agrícolas continua a ser apresentada como indisponibilidade, nunca como produção zero.
 
-## Resource monopoly gameplay
+## Fontes e limitações
 
-The resource map module grants +10% military regeneration when a faction controls every municipality with a validated observation in at least one category of a family. Multiple monopolies inside the same family do not stack; livestock and agriculture bonuses stack across families. Losing any required municipality removes the corresponding monopoly immediately. The AI receives target-priority and reinforcement-priority signals for these resource groups; this does not change combat formulas or attack eligibility. Bonuses remain inactive while a family has no validated municipal observations.
+A classificação pecuária foi construída para equilíbrio e legibilidade do jogo, usando conhecimento geográfico geral, paisagem, tradições e identidade produtiva regional. Não é uma publicação do INE, PORDATA ou IFAP e não deve ser apresentada como dado estatístico oficial.
 
-Additional official source: IFAP publishes annual “Áreas e Animais Declarados” statistics by agricultural region, NUTS and municipality (concelho). These are declared areas/animals from applications, not a census of all farms or actual harvested output. They can support a separate declared-activity layer after extracting the municipality tables, preserving campaign year and declaration definitions. IFAP also publishes animal-statistics files for bovine residents and pig, sheep and goat declarations; geographic fields, definitions and year comparability must be validated before mapping: https://agricultura.gov.pt/portal/pt/estatisticas-candpag-pu-area-e-animais-declarados ; https://www.ifap.pt/portal/estatisticas-animais
-
-## Data contract and monopoly rules
-
-Each future observation must include `municipality_id` (official DICO/DTMN string), `category_id`, `value`, `reference_year`, `status` (`measured`, `estimated`, or `unavailable`), and `source`. Optional original source category and unit fields should be retained. Multiple categories may be present for one municipality; there must be at most one observation per municipality/category/year.
-
-A category monopoly is calculated only over municipalities with valid measured or estimated observations for that category. Unavailable observations do not join the category's monopoly set. Missing data is never coerced to zero.
-
-Only aggregate parish values when official identifiers, coverage, units, and aggregation rules are documented. Do not assign regional totals to municipalities.
+Fontes estatísticas oficiais que poderão servir de referência para uma futura revisão:
+- INE: https://www.ine.pt/
+- PORDATA: https://www.pordata.pt/
+- IFAP: https://www.ifap.pt/portal/estatisticas-animais
