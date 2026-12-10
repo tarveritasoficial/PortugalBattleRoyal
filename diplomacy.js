@@ -39,7 +39,14 @@ const notify = message => {
   el.textContent=message;el.classList.add("show");clearTimeout(state.noticeTimer);
   state.noticeTimer=setTimeout(()=>el.classList.remove("show"),3200);
 };
+// One attack touches many relationships: write the save once after the batch, not once per change.
+let persistQueued=false;
 const persist = () => {
+  if(persistQueued)return;
+  persistQueued=true;Promise.resolve().then(flushSave);
+};
+const flushSave = () => {
+  persistQueued=false;
   try {
     localStorage.setItem("pbr:diplomacy:v1",JSON.stringify({
       version:1, player:game()?.player, elapsed:elapsed(),
@@ -94,10 +101,15 @@ const territoryFilterFactions = (filter=state.territoryFilter) => {
     return filter==="all"||(filter==="alliance"&&status==="alliance")||(filter==="peace"&&status==="peace")||(filter==="nap"&&status==="nap")||(filter==="war"&&status==="war");
   }).sort((a,b)=>(counts.get(b)||0)-(counts.get(a)||0)||name(a).localeCompare(name(b),"pt-PT"));
 };
-const territoryFactionRow = id => {
-  const player=game()?.player,stats=factionTerritoryStats(id),selected=game()?.diplomaticFaction===id;
+const mainlandCounts = () => {
+  const s=game(),result=new Map();
+  for(const feature of mainlandFeatures()){const owner=s.owners.get(window.PBR.id(feature));result.set(owner,(result.get(owner)||0)+1);}
+  return result;
+};
+const territoryFactionRow = (id,counts) => {
+  const player=game()?.player,selected=game()?.diplomaticFaction===id;
   const status=id===player?"A TUA FACÇÃO":getDiplomaticStatus(player,id)==="war"?"EM GUERRA":getDiplomaticStatus(player,id)==="alliance"?"ALIADA":getDiplomaticStatus(player,id)==="nap"?"NÃO-AGRESSÃO":"EM PAZ";
-  return '<button type="button" class="dip-territory-faction'+(selected?' selected':'')+'" data-dip="territory-select" data-id="'+esc(id)+'"><i style="background:'+esc(window.PBR.col(id))+'"></i><span><strong>'+esc(name(id))+'</strong><small>'+status+'</small></span><b>'+stats.count+'</b></button>';
+  return '<button type="button" class="dip-territory-faction'+(selected?' selected':'')+'" data-dip="territory-select" data-id="'+esc(id)+'"><i style="background:'+esc(window.PBR.col(id))+'"></i><span><strong>'+esc(name(id))+'</strong><small>'+status+'</small></span><b>'+(counts.get(id)||0)+'</b></button>';
 };
 const territoryCounts = () => {
   const result=new Map();const s=game();
@@ -317,8 +329,8 @@ const relationshipStatus = (a,b) => {
   return status==="war"?"Em guerra":status==="alliance"?"Aliança militar":status==="nap"?"Pacto de não-agressão":LABELS[category(relation(a,b))];
 };
 const activeProposalsForPlayer = () => state.proposals.filter(p=>p.status==="pending"&&(p.recipient===game()?.player||p.sender===game()?.player));
-const factionRow = id => {
-  const player=game()?.player,score=relation(player,id),status=getDiplomaticStatus(player,id),t=treaty(player,id),pending=activeProposalsForPlayer().filter(p=>p.sender===id||p.recipient===id),territories=territoryCounts().get(id)||0;
+const factionRow = (id,counts) => {
+  const player=game()?.player,score=relation(player,id),status=getDiplomaticStatus(player,id),t=treaty(player,id),pending=activeProposalsForPlayer().filter(p=>p.sender===id||p.recipient===id),territories=counts.get(id)||0;
   const remaining=t&&Number(t.expiresAt)>elapsed()?Math.max(0,Math.ceil(t.expiresAt-elapsed())):0;
   const label=status==="war"?"EM GUERRA":status==="alliance"?"ALIANÇA":status==="nap"?"NÃO-AGRESSÃO":"PAZ";
   return '<button class="dip-faction '+status+(state.selected===id?' selected':'')+'" data-dip="select" data-id="'+esc(id)+'"><span class="dip-faction-dot" style="background:'+esc(window.PBR.col(id))+'"></span><span class="dip-faction-name"><strong>'+esc(name(id))+'</strong><small>'+label+' · '+territories+' territórios'+(pending.length?' · Proposta pendente':'')+'</small></span><span class="dip-faction-meta"><b>'+((score>0?"+":"")+score)+'</b>'+(remaining?'<small>'+remaining+'s</small>':'')+'</span></button>';
@@ -348,15 +360,23 @@ const setMarkup = (id,html) => { const el=$(id); if(lastMarkup.get(el)!==html){l
 const renderTerritoryControls = () => {
   const s=game();if(!s?.running)return;
   const ownershipKey=[...s.owners].map(([id,owner])=>id+"="+owner).join(",");
-  const renderKey=[s.mapMode,s.diplomaticFaction||"",state.territoryFilter,state.search,ownershipKey].join("::");
+  // The list lives in the diplomacy panel and the picker on the diplomatic map: build neither while hidden.
+  const panelOpen=!!$("diplomacyPanel")?.classList.contains("open"),diplomatic=s.mapMode==="diplomatic";
+  const renderKey=[s.mapMode,panelOpen,s.diplomaticFaction||"",state.territoryFilter,state.search,ownershipKey].join("::");
   if(renderKey===territoryRenderKey)return;
   territoryRenderKey=renderKey;
+  if(!panelOpen&&!diplomatic){
+    $("dipMapFactionSelect")?.closest(".dip-map-picker")?.classList.add("hidden");
+    $("dipMapTerritorySummary")?.classList.add("hidden");
+    return;
+  }
   const ids=territoryFilterFactions(),query=state.search.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),visibleIds=query?ids.filter(id=>name(id).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().includes(query)):ids,list=$("dipTerritoryFactionList");
   document.querySelectorAll?.(".dip-territory-filters [data-filter]")?.forEach(button=>button.classList.toggle("active",button.dataset.filter===state.territoryFilter));
-  if(list)list.innerHTML=visibleIds.length?visibleIds.map(territoryFactionRow).join(""):'<p class="dip-empty">Nenhuma facção neste filtro ou pesquisa.</p>';
+  const counts=panelOpen?mainlandCounts():null;
+  if(list&&panelOpen)list.innerHTML=visibleIds.length?visibleIds.map(id=>territoryFactionRow(id,counts)).join(""):'<p class="dip-empty">Nenhuma facção neste filtro ou pesquisa.</p>';
   const select=$("dipMapFactionSelect"),selected=s.diplomaticFaction||"";
   select?.closest(".dip-map-picker")?.classList.toggle("hidden",s.mapMode!=="diplomatic");
-  if(select){const options=ids.slice();if(selected&&!options.includes(selected))options.unshift(selected);
+  if(select&&diplomatic&&document.activeElement!==select){const options=ids.slice();if(selected&&!options.includes(selected))options.unshift(selected);
     select.innerHTML='<option value="">Visão diplomática completa</option>'+options.map(id=>'<option value="'+esc(id)+'">'+esc(name(id))+'</option>').join("");
     select.value=selected;
   }
@@ -375,7 +395,7 @@ const render = () => {
   for(const key of ["war","peace","nap","alliance"]){$("dipCount-"+key).textContent=counts[key];$("dipCount-"+key+"-tab").textContent=counts[key];}
   root.querySelectorAll("[data-dip-filter]").forEach(button=>{const active=button.dataset.dipFilter===state.filter;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
   const search=$("dipFactionSearch");if(search&&search.value!==state.search)search.value=state.search;
-  setMarkup("dipFactionList",ids.length?ids.map(factionRow).join(""):'<p class="dip-empty">Nenhuma facção corresponde a este filtro.</p>');
+  setMarkup("dipFactionList",ids.length?ids.map((counts=>id=>factionRow(id,counts))(territoryCounts())).join(""):'<p class="dip-empty">Nenhuma facção corresponde a este filtro.</p>');
   setMarkup("dipFactionDetails",state.selected?detailsHTML(state.selected):'<p class="dip-muted">Não existem outras facções.</p>');
   $("dipPendingCount").textContent=activeProposalsForPlayer().filter(p=>p.recipient===s.player).length;
   renderTerritoryControls();
@@ -431,7 +451,7 @@ const mount = () => {
     const picker=document.createElement("label");picker.className="dip-map-picker";
     picker.innerHTML='<span>FAÇÃO</span><select id="dipMapFactionSelect" aria-label="Selecionar facção no mapa"><option value="">Visão diplomática completa</option></select>';
     toolbar.appendChild(picker);
-    picker.querySelector("select").addEventListener("change",e=>{const value=e.target.value||null;if(window.PBR?.setDiplomaticFaction?.(value))renderTerritoryControls();});
+    picker.querySelector("select").addEventListener("change",e=>{const value=e.target.value||null;e.target.blur?.();if(window.PBR?.setDiplomaticFaction?.(value))renderTerritoryControls();});
   }
   const mapWrap=document.querySelector(".map-wrap");
   if(mapWrap&&!$("dipMapTerritorySummary")){
