@@ -12,6 +12,7 @@ When a script or stylesheet changes, bump its `?v=` in `index.html` and `CACHE` 
 - Attack panel and toast blamed borders/troops when an active treaty blocked the attack.
 - AI turns froze slow phones (~250 ms per cycle at 4x CPU throttle): skip pointless sea-port walks.
 - Side panel and tooltip showed raw fractional troops/rates.
+- Resource filter made other municipalities read as "sem classificação"; side panel showed "Painel de ataque" on resource maps.
 
 ## Next
 - Audit: AI/difficulty simulation, restart, victory/defeat, Android Chrome landscape, live site.

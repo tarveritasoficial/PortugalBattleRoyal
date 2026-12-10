@@ -67,7 +67,7 @@ function style(feature,selected){
  return out;
 }
 function hoverText(k){
- const f=P().s.byId.get(k),row=record(k),cat=category(row?.category_id);
+ const f=P().s.byId.get(k),row=record(k,null),cat=category(row?.category_id);
  const value=row?.status==="classified"?"especialização territorial":row&&validObservation(row)?Number(row.value).toLocaleString("pt-PT")+" "+(db()?.metadata?.measurement_unit||CONFIG[family()].unit):"sem classificação";
  return "<b>"+esc(P().nm(f))+"</b><br>"+esc(cat?.name_pt||"Sem observação") +" · "+esc(value);
 }
@@ -84,15 +84,15 @@ function info(k){
  const box=$("resourceInfo"),s=P().s,f=s.byId.get(k);
  if(!box||!f)return;
  const owner=s.owners.get(k),unit=db()?.metadata?.measurement_unit||CONFIG[family()].unit;
- const rows=rowsFor(k).filter(row=>!activeCategory||row.category_id===activeCategory).sort((a,b)=>Number(b.value||0)-Number(a.value||0));
+ const rows=rowsFor(k).sort((a,b)=>Number(b.value||0)-Number(a.value||0)),shown=category(record(k,null)?.category_id);
  const valid=rows.filter(validObservation);
  const observations=(valid.length?valid:rows).map(row=>{
   const cat=category(row.category_id),value=row.status==="classified"?"Especialização dominante":validObservation(row)?Number(row.value).toLocaleString("pt-PT")+" "+unit:"Não disponível";
   return '<div class="res-observation"><b>'+esc(cat?.name_pt||row.category_id)+'</b><span>'+esc(value)+'</span><small>'+esc(row.reference_year||"—")+" · "+esc(row.status==="classified"?"Classificação territorial":row.status==="estimated"?"Estimativa":row.status==="measured"?"Medido":"Sem dados")+" · "+esc(row.source||"Fonte não indicada")+'</small></div>';
  }).join("");
- const heading=activeCategory?(category(activeCategory)?.name_pt||CONFIG[family()].title):CONFIG[family()].title;
+ const heading=CONFIG[family()].title;
  box.dataset.id=k;box.classList.remove("hidden");
- setMarkup(box,'<div class="res-info-head"><i style="background:'+(category(activeCategory)?.color||"#8994a3")+'"></i><span><small>'+esc(heading)+'</small><strong>'+esc(P().nm(f))+'</strong></span><button type="button" data-res="close-info" aria-label="Fechar">×</button></div>'+
+ setMarkup(box,'<div class="res-info-head"><i style="background:'+(shown?.color||"#8994a3")+'"></i><span><small>'+esc(heading)+'</small><strong>'+esc(P().nm(f))+'</strong></span><button type="button" data-res="close-info" aria-label="Fechar">×</button></div>'+
  '<dl><dt>Controlo político</dt><dd>'+esc(owner===s.player?"Tu":ownerName(owner))+'</dd></dl><div class="res-observations">'+(observations||'<p>Não disponível</p>')+'</div>'+
  '<p class="res-caveat">'+(valid.length?(valid.some(row=>row.status==="classified")?"Classificação territorial qualitativa para o jogo; não representa efetivos reais.":"Valores municipais publicados; as categorias são independentes."):"Município sem classificação.")+'</p>');
 }

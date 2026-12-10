@@ -327,6 +327,9 @@ function updateUI(){
  }else if(s.mapMode==="geology"){
   $("selectedTitle").textContent="Mapa geológico";
   $("selectedHint").textContent="Toca num município para ver a rocha predominante e quem o controla.";
+ }else if(s.mapMode==="livestock"||s.mapMode==="agriculture"){
+  $("selectedTitle").textContent=s.mapMode==="livestock"?"Mapa pecuário":"Mapa agrícola";
+  $("selectedHint").textContent="Toca num município para ver a sua especialização e quem o controla.";
  }else if(s.selected&&s.owners.get(s.selected)===s.player){
   const k=s.selected,f=s.byId.get(k),rate=regenRate(k),capacity=rate.atCapacity+"/"+rate.owned+" no limite ("+Math.round(rate.percentageAtCapacity*100)+"%)";
   $("selectedTitle").textContent=nm(f)+" · O teu município";

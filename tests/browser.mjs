@@ -1318,6 +1318,26 @@ Object.assign(tests, {
     assert.deepEqual(errors, []);
   },
 
+  async "a resource filter never reports another category's municipality as unclassified"() {
+    const { page, errors } = await campaign("1106", DESKTOP, true);
+    await page.evaluate(() => PBR.resources.ready);
+    for (const [mode, title] of [["agriculture", "Mapa agrícola"], ["livestock", "Mapa pecuário"]]) {
+      await page.locator(`[data-map-mode="${mode}"]`).click();
+      await page.locator("#resourceLegend .res-chip").first().click();
+      const other = await page.evaluate(mode => {
+        const [first, second] = PBR.resources.dbs.get(mode).categories;
+        const k = PBR.resources.members.get(mode).get(second.id)[0];
+        PBR.mapClick(k);
+        return { name: second.name_pt, hover: PBR.resources.hoverText(k) };
+      }, mode);
+      const info = await page.locator("#resourceInfo").innerText();
+      assert.ok(info.includes(other.name), `${mode}: ${info}`);
+      assert.doesNotMatch(info + other.hover, /sem classificação|Não disponível/i);
+      assert.equal(await page.locator("#selectedTitle").textContent(), title);
+    }
+    assert.deepEqual(errors, []);
+  },
+
 });
 
 let failed = 0;
