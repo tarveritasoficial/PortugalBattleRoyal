@@ -2,7 +2,7 @@
 const installButton=document.getElementById("installAppBtn");
 let installPrompt=null;
 const standalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.navigator.standalone===true;
-const mobileQuery=window.matchMedia("(max-width: 850px)");
+const mobileQuery=window.matchMedia("(max-width: 850px), (max-height: 500px) and (orientation: landscape) and (pointer: coarse)");
 function syncAppMode(){const mobile=mobileQuery.matches;document.documentElement.dataset.experience=mobile?"mobile":"website";document.documentElement.classList.toggle("is-installed-app",standalone());document.documentElement.classList.toggle("is-mobile-experience",mobile);if(installButton)installButton.hidden=standalone()||!mobile;}
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;syncAppMode();});
 window.addEventListener("appinstalled",()=>{installPrompt=null;syncAppMode();});

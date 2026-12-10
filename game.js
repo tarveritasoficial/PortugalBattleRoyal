@@ -115,7 +115,7 @@ function closeCommandPanel(){$("sidePanel").classList.remove("open");document.qu
 function mapClick(k){
  const f=s.byId.get(k);if(!f){toast("Não foi possível identificar este município. Tenta novamente.");return}
  const owner=s.owners.get(k);
- if(!s.running){selectFaction(k);$("mapInstruction").textContent="Base escolhida: "+nm(f)+" · confirma no Centro de operações";$("startBtn").disabled=false;refresh();if(window.matchMedia("(max-width: 850px)").matches)openCommandPanel();return}
+ if(!s.running){selectFaction(k);$("mapInstruction").textContent="Base escolhida: "+nm(f)+" · confirma no Centro de operações";$("startBtn").disabled=false;refresh();if(window.matchMedia("(max-width: 850px), (max-height: 500px) and (orientation: landscape) and (pointer: coarse)").matches)openCommandPanel();return}
  if(s.mapMode==="diplomatic"){s.attackSources.clear();s.selected=null;s.inspected=k;refresh();document.dispatchEvent(new CustomEvent("pbr:inspect",{detail:{id:k}}));return}
  s.attackSources.clear();
  if(owner===s.player){s.selected=k;s.inspected=k}
@@ -336,8 +336,8 @@ document.dispatchEvent(new CustomEvent("pbr:update"));
 function setView(v){if(v!=="municipality"&&v!=="nuts")return;if(s.view===v){refresh();return}s.view=v;document.querySelectorAll(".view-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===v));$("dockRegions").classList.toggle("active",v==="nuts");if(v==="nuts")buildRegions();refresh();if(s.map)requestAnimationFrame(()=>s.map.invalidateSize({pan:false}))}
 function zoomArea(a){
  // On phones keep the target clear of the top toolbar and the bottom navigation.
- const phone=window.matchMedia("(max-width: 850px)").matches;
- const options={paddingTopLeft:phone?[8,56]:[20,20],paddingBottomRight:phone?[8,88]:[20,20],maxZoom:a==="all"?6:a==="mainland"?8:a==="madeira"?10:8};
+ const phone=window.matchMedia("(max-width: 850px), (max-height: 500px) and (orientation: landscape) and (pointer: coarse)").matches;
+ const options={paddingTopLeft:phone?[8,56]:[20,20],paddingBottomRight:phone?[8,window.innerHeight<=500?60:88]:[20,20],maxZoom:a==="all"?6:a==="mainland"?8:a==="madeira"?10:8};
  const bounds={mainland:[[36.95,-9.55],[42.16,-6.18]],azores:[[36.9,-31.3],[39.75,-25]],madeira:[[32.38,-17.3],[33.13,-16.25]]};
  s.map.fitBounds(bounds[a]||[[32.4,-31.3],[42.16,-6.18]],options)
 }

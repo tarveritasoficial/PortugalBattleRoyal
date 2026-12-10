@@ -17,7 +17,7 @@ const ico = n => '<svg class="md-svg" viewBox="0 0 24 24" aria-hidden="true">' +
 
 let root, modal, cur = null;
 const P = () => window.PBR;
-const phone = () => window.matchMedia("(max-width: 850px)").matches;
+const phone = () => window.matchMedia("(max-width: 850px), (max-height: 500px) and (orientation: landscape) and (pointer: coarse)").matches;
 const fmt = n => Math.floor(n).toLocaleString("pt-PT");
 const fmtRate = n => String(Number(Number(n).toFixed(2)));
 function fmtTime(sec) {

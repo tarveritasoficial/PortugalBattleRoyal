@@ -58,7 +58,22 @@ async function tapPlace(page, [, lat, lng]) {
   await page.touchscreen.tap(point.x, point.y);
 }
 
+const LANDSCAPE = { viewport: { width: 915, height: 412 }, hasTouch: true, isMobile: true };
+
 const tests = {
+  async "a wide phone held sideways gets the touch layout, with the dashboard inside the screen"() {
+    const { page, errors } = await campaign("1106", LANDSCAPE);
+    assert.equal(await page.locator("#mobileBottomDock").isVisible(), true);
+    assert.equal(await page.locator("#sidePanel.open").count(), 0);
+    await page.evaluate(() => PBR.mapClick("1106"));
+    await page.waitForTimeout(400);
+    const dash = await page.locator("#muniDash").boundingBox(), dock = await page.locator("#mobileBottomDock").boundingBox();
+    assert.ok(dash.y >= 40 && dash.y + dash.height <= dock.y, JSON.stringify({ dash, dock }));
+    await page.locator("#muniDash .md-toggle").tap();
+    await page.locator('#muniDash [data-tab="reg"]').tap();
+    assert.equal(await page.locator('#muniDash [data-tab="reg"]').getAttribute("aria-selected"), "true");
+    assert.deepEqual(errors, []);
+  },
   async "loads all 308 factions without errors"() {
     const { page, errors } = await open();
     assert.equal(await page.locator(".faction-option").count(), 308);

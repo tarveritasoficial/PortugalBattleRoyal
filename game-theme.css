@@ -32,7 +32,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b2b40 0%,#0b1220 68%);color:
 .spinner{border-color:#52657a;border-top-color:#f0c66b}
 .toast{background:linear-gradient(135deg,#243951,#101d2e);border-color:#8b9bb0;box-shadow:0 8px 24px #0008}
 .modal-card{background:linear-gradient(145deg,#263c54,#101b2c);border-color:#71859b;box-shadow:0 18px 60px #000a,inset 0 1px #ffffff12}
-@media(max-width:850px){.side-panel{background:linear-gradient(160deg,#14243a,#0b1422 65%);border-left:1px solid #53677d}.mobile-command-btn{background:linear-gradient(135deg,#263e58,#122238);border-color:#879bb0;box-shadow:0 7px 24px #0009,inset 0 1px #ffffff18}}
+@media(max-width:850px),(max-height:500px) and (orientation:landscape) and (pointer:coarse){.side-panel{background:linear-gradient(160deg,#14243a,#0b1422 65%);border-left:1px solid #53677d}.mobile-command-btn{background:linear-gradient(135deg,#263e58,#122238);border-color:#879bb0;box-shadow:0 7px 24px #0009,inset 0 1px #ffffff18}}
 
 /* Historical cartography: relief base, subdued internal borders, bespoke Iberian frontier */
 #map,.leaflet-container{background:#b8ad91!important}
@@ -50,7 +50,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b2b40 0%,#0b1220 68%);color:
 .toast{position:fixed;z-index:990;top:calc(72px + env(safe-area-inset-top,0px));width:max-content;max-width:calc(100vw - 24px);white-space:normal;text-align:center}
 
 /* Once a faction is picked, keep the start button within thumb reach while the long list scrolls. */
-@media(max-width:850px){
+@media(max-width:850px),(max-height:500px) and (orientation:landscape) and (pointer:coarse){
   .faction-screen .faction-start-btn:not(:disabled){position:fixed;z-index:10;left:12px;right:12px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 8px 28px #000c}
   .faction-screen:has(.faction-start-btn:not(:disabled)){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
