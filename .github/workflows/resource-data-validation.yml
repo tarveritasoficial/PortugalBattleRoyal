@@ -1,0 +1,16 @@
+name: Resource data validation
+on:
+  push:
+    branches: [main, feature/livestock-agriculture-resource-maps]
+  pull_request:
+    branches: [main]
+jobs:
+  validate-resource-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate livestock and agricultural datasets
+        run: node tests/validate-resource-data.mjs
