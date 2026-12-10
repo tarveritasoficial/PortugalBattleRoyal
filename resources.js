@@ -123,7 +123,7 @@ function handle(e){
  if(action==="panel")openPanel();
  else if(action==="close-panel")closePanel();
  else if(action==="close-info")closeInfo();
- else if(action==="focus"||action==="highlight"){activeCategory=cat;P().setMapMode(family());renderLegend();renderPanel();P().refreshMap();if(action==="highlight")focus(cat,true)}
+ else if(action==="focus"||action==="highlight"){activeCategory=activeCategory===cat?null:cat;P().setMapMode(family());renderLegend();renderPanel();P().refreshMap();if(action==="highlight"){const ids=members.get(family())?.get(cat)||[],features=ids.map(k=>P().s.byId.get(k)).filter(Boolean);if(features.length)P().s.map.fitBounds(L.geoJSON(features).getBounds(),{paddingTopLeft:[12,110],paddingBottomRight:[12,130],maxZoom:9})}}
  else if(action==="missing"){expanded=expanded===cat?null:cat;renderPanel()}
 }
 function buildUI(){
