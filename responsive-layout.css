@@ -151,3 +151,8 @@ button,select{touch-action:manipulation}
  button,select{min-height:42px}
  .leaflet-control-zoom a{width:42px!important;height:42px!important;line-height:42px!important}
 }
+
+/* Start screen: the footer must never sit on top of the picker or the start button.
+   A z-index on the layout would trap the fixed button underneath the footer. */
+.faction-screen .faction-screen-layout{flex-shrink:0}
+@media(max-width:850px){.faction-screen .faction-screen-layout{z-index:auto}}
