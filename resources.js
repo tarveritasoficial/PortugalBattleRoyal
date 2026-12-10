@@ -25,7 +25,8 @@ const ownerName=o=>{const f=P().s.byId.get(o);return f?P().nm(f):"—"};
 function prepare(f, data){
  const byId=new Map(), byCategory=new Map(data.categories.map(c=>[c.id,[]]));
  for(const row of data.municipalities||[]){
-  if(!P().s.byId.has(String(row.municipality_id)))continue;
+  // Do not depend on campaign GeoJSON readiness: resources.js and game.js load asynchronously.
+  // Keep all validated municipality records; map features request their IDs when painted.
   if(!byCategory.has(row.category_id))continue;
   const k=String(row.municipality_id);
   if(!byId.has(k))byId.set(k,new Map());byId.get(k).set(row.category_id,row);if(validObservation(row))byCategory.get(row.category_id).push(k);
