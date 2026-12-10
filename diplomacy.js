@@ -437,7 +437,7 @@ const handle = event => {
   if(action==="select"){state.selected=id;render();}
   if(action==="territory-select"){if(window.PBR?.setDiplomaticFaction?.(id)){close();renderTerritoryControls();}}
   if(action==="territory-filter"){state.territoryFilter=button.dataset.filter||"all";renderTerritoryControls();}
-  if(action==="filter"){const filter=button.dataset.filter||"all";state.neighboursOnly=filter==="neighbours";state.filter=state.neighboursOnly?"all":filter;render();}
+  if(action==="filter"){const filter=button.dataset.filter||"all";if(filter==="neighbours"){state.neighboursOnly=!state.neighboursOnly;if(state.neighboursOnly)state.filter="all";}else{state.neighboursOnly=false;state.filter=filter;}render();}
   if(action==="propose"){propose(id,button.dataset.type);}
   if(action==="accept"||action==="reject")respond(button.dataset.proposal,action==="accept",true);
   if(action==="cancel-proposal")cancelProposal(button.dataset.proposal,player);
