@@ -90,3 +90,12 @@ python3 tools/build_geology.py --geology geologia.geojson --unit-field CAMPO --l
 python3 tools/build_geology.py --geology geologia.geojson                                   # depois de preencher o mapeamento
 ```
 Cada unidade é atribuída em `data/geology_lithology_mapping.json`, por exemplo `"NOME": {"group": "schist", "reason": "..."}` (`"group": null` se não couber em nenhum dos sete), e `"unit_field": "CAMPO"`.
+
+
+## Especialização agrícola
+
+O mapa **Agricultura** está preenchido para os 308 municípios com uma especialização agrícola dominante de jogo, agrupada em Cereais, Hortícolas, Fruticultura, Vinha/Uvas, Azeitona, Frutos secos e Outras culturas. A atribuição usa a região NUTS III como base e exceções locais para áreas com especialização reconhecida.
+
+**Importante:** esta camada é qualitativa e serve para exploração territorial e monopólios. Não apresenta toneladas nem pretende ser uma estatística oficial por município. Os valores quantitativos permanecem nulos para evitar fabricar produção. O indicador PORDATA 972 (INE/PORDATA) foi consultado para definir os grupos de culturas; a tabela municipal dinâmica não foi extraída nesta implementação: https://www.pordata.pt/municipios/producao%2Bdas%2Bprincipais%2Bculturas%2Bagricolas-972-6762
+
+Cada município tem uma única especialização dominante. Controlar todos os municípios dessa categoria ativa o monopólio agrícola e o bónus de regeneração já existente no motor. A classificação pode ser substituída por observações INE/PORDATA quando a tabela municipal completa estiver disponível para importação.
