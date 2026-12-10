@@ -34,7 +34,7 @@ for (const [family, data, expected] of definitions) {
     const key = id + ":" + row.category_id;
     assert.ok(!seen.has(key), family + " has duplicate municipality/category: " + key);
     seen.add(key);
-    assert.ok(["measured", "estimated", "unavailable", ...(family === "livestock" ? ["classified"] : [])].includes(row.status), "Observation status must be explicit");
+    assert.ok(["measured", "estimated", "unavailable", "classified"].includes(row.status), "Observation status must be explicit");
     if (row.status === "unavailable" || row.status === "classified") assert.equal(row.value, null);
     else {
       assert.ok(Number.isFinite(row.value) && row.value >= 0);
@@ -45,7 +45,11 @@ for (const [family, data, expected] of definitions) {
   assert.ok(data.metadata?.source_institution);
   assert.equal(data.metadata?.geographic_resolution, "municipality");
   assert.ok(data.metadata?.coverage);
-  if (family === "livestock") { assert.equal(data.municipalities.length, 308); assert.equal(new Set(data.municipalities.map(row => row.municipality_id)).size, 308); assert.ok(data.municipalities.every(row => row.status === "classified")); }
+  if (family === "livestock" || family === "agriculture") {
+    assert.equal(data.municipalities.length, 308, family + " must classify all municipalities");
+    assert.equal(new Set(data.municipalities.map(row => row.municipality_id)).size, 308, family + " municipality IDs must be unique");
+    assert.ok(data.municipalities.every(row => row.status === "classified"));
+  }
   console.log(family + ": " + data.categories.length + " categories, " + seen.size + " validated observations");
 }
 const [html, game, module] = await Promise.all([

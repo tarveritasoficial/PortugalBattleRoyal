@@ -13,6 +13,6 @@ jobs:
         with:
           node-version: 22
       - name: Validate livestock and agricultural datasets
-        run: node tests/validate-resource-data.mjs
+        run: node tests/validate-resource-data.mjs && node tests/validate-agriculture.mjs
       - name: Test resource monopoly rules
         run: node tests/resource-monopoly.test.mjs && node tests/validate-resources.mjs

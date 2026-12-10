@@ -5,22 +5,23 @@
     "pt": "Agricultura",
     "en": "Agriculture"
   },
-  "description": "Produção agrícola municipal por cultura. Registos ausentes significam indisponibilidade estatística, nunca produção zero.",
+  "description": "Especialização agrícola dominante por município para o mapa estratégico. Classificação qualitativa de jogo; não são apresentados valores de produção em toneladas.",
   "metadata": {
-    "source_institution": "INE / PORDATA",
-    "preferred_source": "PORDATA municipal indicator 972; INE underlying statistics",
+    "source_institution": "Classificação territorial qualitativa (não estatística oficial)",
+    "preferred_source": "Modelo de especialização agrícola territorial para o jogo. O indicador municipal PORDATA 972 foi consultado para definir os grupos de culturas, mas os valores municipais não foram extraídos nem são simulados.",
     "reference_year": null,
     "geographic_resolution": "municipality",
-    "measurement_unit": "toneladas",
-    "aggregation_method": "Use municipality observations from the same reference year and category definition; do not infer municipal values from regional totals.",
-    "confidence": "unavailable_until_validated",
-    "coverage": "0/308 municipalities validated",
+    "measurement_unit": "especialização agrícola (qualitativa)",
+    "aggregation_method": "Uma única especialização dominante por município, atribuída por região NUTS III com exceções locais. Nenhum valor quantitativo é inferido.",
+    "confidence": "gameplay_classification_not_official_statistics",
+    "coverage": "308/308 municípios classificados",
     "limitations": [
-      "PORDATA indicator 972 exposes municipal maps and time-series selectors, but the initial audit has not yet extracted a complete, reproducible municipality-by-category table.",
-      "National and regional totals are not municipal observations.",
-      "Categories must preserve the original crop definitions; combined categories must be documented."
+      "As categorias representam especializações dominantes aproximadas para fins de jogo, não produção agrícola real nem exclusividade de cultivo.",
+      "Não existem valores em toneladas nesta classificação; value permanece null para impedir que estimativas qualitativas sejam confundidas com produção medida.",
+      "A atribuição é territorial e regional, com exceções locais; deve ser afinada se forem integrados dados oficiais municipais.",
+      "PORDATA indicador 972 apresenta produção das principais culturas, mas a tabela municipal dinâmica não foi extraída nesta implementação."
     ],
-    "last_source_update": "2026-08-03",
+    "last_source_update": "2026-12-10",
     "source_category_mapping": {
       "cereals": [
         "Cereais para grão"
@@ -50,7 +51,17 @@
         "Principais culturas forrageiras"
       ]
     },
-    "grouping_rule": "Sum source categories only when municipality, reference year, measurement unit, and definitions match. Preserve each original source category in observation provenance."
+    "grouping_rule": "As categorias agrupam culturas relacionadas para o mapa. Atribuição qualitativa de uma especialização por município; não somar nem interpretar como produção estatística.",
+    "classification_counts": {
+      "cereals": 50,
+      "vegetables": 87,
+      "fruit": 93,
+      "grapes": 26,
+      "olives": 23,
+      "nuts": 14,
+      "other": 15
+    },
+    "classification_method": "Atribuição base por NUTS III com exceções municipais para áreas reconhecidas por vinha, olival, cereais, horticultura, fruticultura e frutos secos."
   },
   "categories": [
     {
@@ -96,5 +107,2778 @@
       "color": "#6e9fae"
     }
   ],
-  "municipalities": []
+  "municipalities": [
+    {
+      "municipality_id": "0101",
+      "municipality_name": "ÁGUEDA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0102",
+      "municipality_name": "ALBERGARIA-A-VELHA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0103",
+      "municipality_name": "ANADIA",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0104",
+      "municipality_name": "AROUCA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0105",
+      "municipality_name": "AVEIRO",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0106",
+      "municipality_name": "CASTELO DE PAIVA",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0107",
+      "municipality_name": "ESPINHO",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0108",
+      "municipality_name": "ESTARREJA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0109",
+      "municipality_name": "SANTA MARIA DA FEIRA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0110",
+      "municipality_name": "ÍLHAVO",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0111",
+      "municipality_name": "MEALHADA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0112",
+      "municipality_name": "MURTOSA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0113",
+      "municipality_name": "OLIVEIRA DE AZEMÉIS",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0114",
+      "municipality_name": "OLIVEIRA DO BAIRRO",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0115",
+      "municipality_name": "OVAR",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0116",
+      "municipality_name": "SÃO JOÃO DA MADEIRA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0117",
+      "municipality_name": "SEVER DO VOUGA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0118",
+      "municipality_name": "VAGOS",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0119",
+      "municipality_name": "VALE DE CAMBRA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0201",
+      "municipality_name": "ALJUSTREL",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0202",
+      "municipality_name": "ALMODÔVAR",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0203",
+      "municipality_name": "ALVITO",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0204",
+      "municipality_name": "BARRANCOS",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0205",
+      "municipality_name": "BEJA",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0206",
+      "municipality_name": "CASTRO VERDE",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0207",
+      "municipality_name": "CUBA",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0208",
+      "municipality_name": "FERREIRA DO ALENTEJO",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0209",
+      "municipality_name": "MÉRTOLA",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0210",
+      "municipality_name": "MOURA",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0211",
+      "municipality_name": "ODEMIRA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0212",
+      "municipality_name": "OURIQUE",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0213",
+      "municipality_name": "SERPA",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0214",
+      "municipality_name": "VIDIGUEIRA",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0301",
+      "municipality_name": "AMARES",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0302",
+      "municipality_name": "BARCELOS",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0303",
+      "municipality_name": "BRAGA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0304",
+      "municipality_name": "CABECEIRAS DE BASTO",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0305",
+      "municipality_name": "CELORICO DE BASTO",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0306",
+      "municipality_name": "ESPOSENDE",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0307",
+      "municipality_name": "FAFE",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0308",
+      "municipality_name": "GUIMARÃES",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0309",
+      "municipality_name": "PÓVOA DE LANHOSO",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0310",
+      "municipality_name": "TERRAS DE BOURO",
+      "category_id": "other",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0311",
+      "municipality_name": "VIEIRA DO MINHO",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0312",
+      "municipality_name": "VILA NOVA DE FAMALICÃO",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0313",
+      "municipality_name": "VILA VERDE",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0314",
+      "municipality_name": "VIZELA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0401",
+      "municipality_name": "ALFÂNDEGA DA FÉ",
+      "category_id": "nuts",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0402",
+      "municipality_name": "BRAGANÇA",
+      "category_id": "nuts",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0403",
+      "municipality_name": "CARRAZEDA DE ANSIÃES",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0404",
+      "municipality_name": "FREIXO DE ESPADA À CINTA",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0405",
+      "municipality_name": "MACEDO DE CAVALEIROS",
+      "category_id": "nuts",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0406",
+      "municipality_name": "MIRANDA DO DOURO",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0407",
+      "municipality_name": "MIRANDELA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0408",
+      "municipality_name": "MOGADOURO",
+      "category_id": "other",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0409",
+      "municipality_name": "TORRE DE MONCORVO",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0410",
+      "municipality_name": "VILA FLOR",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0411",
+      "municipality_name": "VIMIOSO",
+      "category_id": "nuts",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0412",
+      "municipality_name": "VINHAIS",
+      "category_id": "other",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0501",
+      "municipality_name": "BELMONTE",
+      "category_id": "nuts",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0502",
+      "municipality_name": "CASTELO BRANCO",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0503",
+      "municipality_name": "COVILHÃ",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0504",
+      "municipality_name": "FUNDÃO",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0505",
+      "municipality_name": "IDANHA-A-NOVA",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0506",
+      "municipality_name": "OLEIROS",
+      "category_id": "other",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0507",
+      "municipality_name": "PENAMACOR",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0508",
+      "municipality_name": "PROENÇA-A-NOVA",
+      "category_id": "other",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0509",
+      "municipality_name": "SERTÃ",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0510",
+      "municipality_name": "VILA DE REI",
+      "category_id": "other",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0511",
+      "municipality_name": "VILA VELHA DE RÓDÃO",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0601",
+      "municipality_name": "ARGANIL",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0602",
+      "municipality_name": "CANTANHEDE",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0603",
+      "municipality_name": "COIMBRA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0604",
+      "municipality_name": "CONDEIXA-A-NOVA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0605",
+      "municipality_name": "FIGUEIRA DA FOZ",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0606",
+      "municipality_name": "GÓIS",
+      "category_id": "other",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0607",
+      "municipality_name": "LOUSÃ",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0608",
+      "municipality_name": "MIRA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0609",
+      "municipality_name": "MIRANDA DO CORVO",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0610",
+      "municipality_name": "MONTEMOR-O-VELHO",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0611",
+      "municipality_name": "OLIVEIRA DO HOSPITAL",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0612",
+      "municipality_name": "PAMPILHOSA DA SERRA",
+      "category_id": "other",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0613",
+      "municipality_name": "PENACOVA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0614",
+      "municipality_name": "PENELA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0615",
+      "municipality_name": "SOURE",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0616",
+      "municipality_name": "TÁBUA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0617",
+      "municipality_name": "VILA NOVA DE POIARES",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0701",
+      "municipality_name": "ALANDROAL",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0702",
+      "municipality_name": "ARRAIOLOS",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0703",
+      "municipality_name": "BORBA",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0704",
+      "municipality_name": "ESTREMOZ",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0705",
+      "municipality_name": "ÉVORA",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0706",
+      "municipality_name": "MONTEMOR-O-NOVO",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0707",
+      "municipality_name": "MORA",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0708",
+      "municipality_name": "MOURÃO",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0709",
+      "municipality_name": "PORTEL",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0710",
+      "municipality_name": "REDONDO",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0711",
+      "municipality_name": "REGUENGOS DE MONSARAZ",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0712",
+      "municipality_name": "VENDAS NOVAS",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0713",
+      "municipality_name": "VIANA DO ALENTEJO",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0714",
+      "municipality_name": "VILA VIÇOSA",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0801",
+      "municipality_name": "ALBUFEIRA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0802",
+      "municipality_name": "ALCOUTIM",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0803",
+      "municipality_name": "ALJEZUR",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0804",
+      "municipality_name": "CASTRO MARIM",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0805",
+      "municipality_name": "FARO",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0806",
+      "municipality_name": "LAGOA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0807",
+      "municipality_name": "LAGOS",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0808",
+      "municipality_name": "LOULÉ",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0809",
+      "municipality_name": "MONCHIQUE",
+      "category_id": "other",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0810",
+      "municipality_name": "OLHÃO",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0811",
+      "municipality_name": "PORTIMÃO",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0812",
+      "municipality_name": "SÃO BRÁS DE ALPORTEL",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0813",
+      "municipality_name": "SILVES",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0814",
+      "municipality_name": "TAVIRA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0815",
+      "municipality_name": "VILA DO BISPO",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0816",
+      "municipality_name": "VILA REAL DE SANTO ANTÓNIO",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0901",
+      "municipality_name": "AGUIAR DA BEIRA",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0902",
+      "municipality_name": "ALMEIDA",
+      "category_id": "nuts",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0903",
+      "municipality_name": "CELORICO DA BEIRA",
+      "category_id": "nuts",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0904",
+      "municipality_name": "FIGUEIRA DE CASTELO RODRIGO",
+      "category_id": "nuts",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0905",
+      "municipality_name": "FORNOS DE ALGODRES",
+      "category_id": "nuts",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0906",
+      "municipality_name": "GOUVEIA",
+      "category_id": "nuts",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0907",
+      "municipality_name": "GUARDA",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0908",
+      "municipality_name": "MANTEIGAS",
+      "category_id": "nuts",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0909",
+      "municipality_name": "MÊDA",
+      "category_id": "nuts",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0910",
+      "municipality_name": "PINHEL",
+      "category_id": "nuts",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0911",
+      "municipality_name": "SABUGAL",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0912",
+      "municipality_name": "SEIA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0913",
+      "municipality_name": "TRANCOSO",
+      "category_id": "nuts",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "0914",
+      "municipality_name": "VILA NOVA DE FOZ CÔA",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1001",
+      "municipality_name": "ALCOBAÇA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1002",
+      "municipality_name": "ALVAIÁZERE",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1003",
+      "municipality_name": "ANSIÃO",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1004",
+      "municipality_name": "BATALHA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1005",
+      "municipality_name": "BOMBARRAL",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1006",
+      "municipality_name": "CALDAS DA RAINHA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1007",
+      "municipality_name": "CASTANHEIRA DE PÊRA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1008",
+      "municipality_name": "FIGUEIRÓ DOS VINHOS",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1009",
+      "municipality_name": "LEIRIA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1010",
+      "municipality_name": "MARINHA GRANDE",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1011",
+      "municipality_name": "NAZARÉ",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1012",
+      "municipality_name": "ÓBIDOS",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1013",
+      "municipality_name": "PEDRÓGÃO GRANDE",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1014",
+      "municipality_name": "PENICHE",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1015",
+      "municipality_name": "POMBAL",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1016",
+      "municipality_name": "PORTO DE MÓS",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1101",
+      "municipality_name": "ALENQUER",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1102",
+      "municipality_name": "ARRUDA DOS VINHOS",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1103",
+      "municipality_name": "AZAMBUJA",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1104",
+      "municipality_name": "CADAVAL",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1105",
+      "municipality_name": "CASCAIS",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1106",
+      "municipality_name": "LISBOA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1107",
+      "municipality_name": "LOURES",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1108",
+      "municipality_name": "LOURINHÃ",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1109",
+      "municipality_name": "MAFRA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1110",
+      "municipality_name": "OEIRAS",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1111",
+      "municipality_name": "SINTRA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1112",
+      "municipality_name": "SOBRAL DE MONTE AGRAÇO",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1113",
+      "municipality_name": "TORRES VEDRAS",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1114",
+      "municipality_name": "VILA FRANCA DE XIRA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1115",
+      "municipality_name": "AMADORA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1116",
+      "municipality_name": "ODIVELAS",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1201",
+      "municipality_name": "ALTER DO CHÃO",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1202",
+      "municipality_name": "ARRONCHES",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1203",
+      "municipality_name": "AVIS",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1204",
+      "municipality_name": "CAMPO MAIOR",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1205",
+      "municipality_name": "CASTELO DE VIDE",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1206",
+      "municipality_name": "CRATO",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1207",
+      "municipality_name": "ELVAS",
+      "category_id": "olives",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1208",
+      "municipality_name": "FRONTEIRA",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1209",
+      "municipality_name": "GAVIÃO",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1210",
+      "municipality_name": "MARVÃO",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1211",
+      "municipality_name": "MONFORTE",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1212",
+      "municipality_name": "NISA",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1213",
+      "municipality_name": "PONTE DE SOR",
+      "category_id": "other",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1214",
+      "municipality_name": "PORTALEGRE",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1215",
+      "municipality_name": "SOUSEL",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1301",
+      "municipality_name": "AMARANTE",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1302",
+      "municipality_name": "BAIÃO",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1303",
+      "municipality_name": "FELGUEIRAS",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1304",
+      "municipality_name": "GONDOMAR",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1305",
+      "municipality_name": "LOUSADA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1306",
+      "municipality_name": "MAIA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1307",
+      "municipality_name": "MARCO DE CANAVESES",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1308",
+      "municipality_name": "MATOSINHOS",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1309",
+      "municipality_name": "PAÇOS DE FERREIRA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1310",
+      "municipality_name": "PAREDES",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1311",
+      "municipality_name": "PENAFIEL",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1312",
+      "municipality_name": "PORTO",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1313",
+      "municipality_name": "PÓVOA DE VARZIM",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1314",
+      "municipality_name": "SANTO TIRSO",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1315",
+      "municipality_name": "VALONGO",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1316",
+      "municipality_name": "VILA DO CONDE",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1317",
+      "municipality_name": "VILA NOVA DE GAIA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1318",
+      "municipality_name": "TROFA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1401",
+      "municipality_name": "ABRANTES",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1402",
+      "municipality_name": "ALCANENA",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1403",
+      "municipality_name": "ALMEIRIM",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1404",
+      "municipality_name": "ALPIARÇA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1405",
+      "municipality_name": "BENAVENTE",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1406",
+      "municipality_name": "CARTAXO",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1407",
+      "municipality_name": "CHAMUSCA",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1408",
+      "municipality_name": "CONSTÂNCIA",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1409",
+      "municipality_name": "CORUCHE",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1410",
+      "municipality_name": "ENTRONCAMENTO",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1411",
+      "municipality_name": "FERREIRA DO ZÊZERE",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1412",
+      "municipality_name": "GOLEGÃ",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1413",
+      "municipality_name": "MAÇÃO",
+      "category_id": "other",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1414",
+      "municipality_name": "RIO MAIOR",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1415",
+      "municipality_name": "SALVATERRA DE MAGOS",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1416",
+      "municipality_name": "SANTARÉM",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1417",
+      "municipality_name": "SARDOAL",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1418",
+      "municipality_name": "TOMAR",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1419",
+      "municipality_name": "TORRES NOVAS",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1420",
+      "municipality_name": "VILA NOVA DA BARQUINHA",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1421",
+      "municipality_name": "OURÉM",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1501",
+      "municipality_name": "ALCÁCER DO SAL",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1502",
+      "municipality_name": "ALCOCHETE",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1503",
+      "municipality_name": "ALMADA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1504",
+      "municipality_name": "BARREIRO",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1505",
+      "municipality_name": "GRÂNDOLA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1506",
+      "municipality_name": "MOITA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1507",
+      "municipality_name": "MONTIJO",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1508",
+      "municipality_name": "PALMELA",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1509",
+      "municipality_name": "SANTIAGO DO CACÉM",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1510",
+      "municipality_name": "SEIXAL",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1511",
+      "municipality_name": "SESIMBRA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1512",
+      "municipality_name": "SETÚBAL",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1513",
+      "municipality_name": "SINES",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1601",
+      "municipality_name": "ARCOS DE VALDEVEZ",
+      "category_id": "other",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1602",
+      "municipality_name": "CAMINHA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1603",
+      "municipality_name": "MELGAÇO",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1604",
+      "municipality_name": "MONÇÃO",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1605",
+      "municipality_name": "PAREDES DE COURA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1606",
+      "municipality_name": "PONTE DA BARCA",
+      "category_id": "other",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1607",
+      "municipality_name": "PONTE DE LIMA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1608",
+      "municipality_name": "VALENÇA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1609",
+      "municipality_name": "VIANA DO CASTELO",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1610",
+      "municipality_name": "VILA NOVA DE CERVEIRA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1701",
+      "municipality_name": "ALIJÓ",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1702",
+      "municipality_name": "BOTICAS",
+      "category_id": "other",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1703",
+      "municipality_name": "CHAVES",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1704",
+      "municipality_name": "MESÃO FRIO",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1705",
+      "municipality_name": "MONDIM DE BASTO",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1706",
+      "municipality_name": "MONTALEGRE",
+      "category_id": "other",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1707",
+      "municipality_name": "MURÇA",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1708",
+      "municipality_name": "PESO DA RÉGUA",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1709",
+      "municipality_name": "RIBEIRA DE PENA",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1710",
+      "municipality_name": "SABROSA",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1711",
+      "municipality_name": "SANTA MARTA DE PENAGUIÃO",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1712",
+      "municipality_name": "VALPAÇOS",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1713",
+      "municipality_name": "VILA POUCA DE AGUIAR",
+      "category_id": "cereals",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1714",
+      "municipality_name": "VILA REAL",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1801",
+      "municipality_name": "ARMAMAR",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1802",
+      "municipality_name": "CARREGAL DO SAL",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1803",
+      "municipality_name": "CASTRO DAIRE",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1804",
+      "municipality_name": "CINFÃES",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1805",
+      "municipality_name": "LAMEGO",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1806",
+      "municipality_name": "MANGUALDE",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1807",
+      "municipality_name": "MOIMENTA DA BEIRA",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1808",
+      "municipality_name": "MORTÁGUA",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1809",
+      "municipality_name": "NELAS",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1810",
+      "municipality_name": "OLIVEIRA DE FRADES",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1811",
+      "municipality_name": "PENALVA DO CASTELO",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1812",
+      "municipality_name": "PENEDONO",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1813",
+      "municipality_name": "RESENDE",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1814",
+      "municipality_name": "SANTA COMBA DÃO",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1815",
+      "municipality_name": "SÃO JOÃO DA PESQUEIRA",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1816",
+      "municipality_name": "SÃO PEDRO DO SUL",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1817",
+      "municipality_name": "SÁTÃO",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1818",
+      "municipality_name": "SERNANCELHE",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1819",
+      "municipality_name": "TABUAÇO",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1820",
+      "municipality_name": "TAROUCA",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1821",
+      "municipality_name": "TONDELA",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1822",
+      "municipality_name": "VILA NOVA DE PAIVA",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1823",
+      "municipality_name": "VISEU",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "1824",
+      "municipality_name": "VOUZELA",
+      "category_id": "grapes",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "3102",
+      "municipality_name": "Câmara de Lobos",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "3108",
+      "municipality_name": "Santa Cruz",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "3201",
+      "municipality_name": "Porto Santo",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "3106",
+      "municipality_name": "Porto Moniz",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "3110",
+      "municipality_name": "São Vicente",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "3109",
+      "municipality_name": "Santana",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "3105",
+      "municipality_name": "Ponta do Sol",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "3103",
+      "municipality_name": "Funchal",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "3101",
+      "municipality_name": "Calheta",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "3107",
+      "municipality_name": "Ribeira Brava",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "3104",
+      "municipality_name": "Machico",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4801",
+      "municipality_name": "Lajes das Flores",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4802",
+      "municipality_name": "Santa Cruz das Flores",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4901",
+      "municipality_name": "Corvo",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4101",
+      "municipality_name": "Vila do Porto",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4201",
+      "municipality_name": "Lagoa",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4202",
+      "municipality_name": "Nordeste",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4203",
+      "municipality_name": "Ponta Delgada",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4204",
+      "municipality_name": "Povoação",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4205",
+      "municipality_name": "Ribeira Grande",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4206",
+      "municipality_name": "Vila Franca do Campo",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4301",
+      "municipality_name": "Angra do Heroísmo",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4302",
+      "municipality_name": "Praia da Vitória",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4401",
+      "municipality_name": "Santa Cruz da Graciosa",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4501",
+      "municipality_name": "Calheta",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4502",
+      "municipality_name": "Velas",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4601",
+      "municipality_name": "Lajes do Pico",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4602",
+      "municipality_name": "Madalena",
+      "category_id": "fruit",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4603",
+      "municipality_name": "São Roque do Pico",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    },
+    {
+      "municipality_id": "4701",
+      "municipality_name": "Horta",
+      "category_id": "vegetables",
+      "value": null,
+      "reference_year": "Classificação de jogo",
+      "status": "classified",
+      "source": "Classificação territorial qualitativa criada para o Portugal Battle Royal, com base na especialização agrícola regional e na paisagem produtiva conhecida. Não representa toneladas nem estatística municipal oficial."
+    }
+  ]
 }

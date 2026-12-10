@@ -5,7 +5,7 @@
 "use strict";
 const CONFIG = {
   livestock: {url:"./data/livestock_resources.json", title:"Pecuária", unit:"animais", empty:"Não existem ainda observações municipais validadas para esta categoria."},
-  agriculture: {url:"./data/agricultural_resources.json", title:"Produção agrícola", unit:"toneladas", empty:"Não existem ainda observações municipais validadas para esta cultura."},
+  agriculture: {url:"./data/agricultural_resources.json", title:"Especialização agrícola", unit:"especialização", empty:"Não existem municípios classificados para esta cultura."},
 };
 const MONOPOLY = Object.freeze({regenBonus: 0.10, stackFamilies: true});
 const P=()=>window.PBR, $=id=>document.getElementById(id);
@@ -108,7 +108,7 @@ function renderLegend(){
   return '<button type="button" class="res-chip'+(selected?' active':'')+'" data-res="focus" data-category="'+esc(c.id)+'" aria-pressed="'+selected+'"><i style="background:'+c.color+'"></i>'+esc(c.name_pt)+' <b>'+st.total+'</b></button>';
  }).join("");
  const measured=[...data.categories].reduce((n,c)=>n+availableRows(f,c.id).length,0);
- setMarkup(el,'<div class="res-legend-head"><span>'+esc(data.title?.pt||CONFIG[f].title)+' · '+measured+' municípios classificados</span><button type="button" class="res-primary" data-res="panel">Monopólios</button></div><div class="res-chips">'+cats+'</div><p class="res-warning">'+(measured?(f==="livestock"?"Cada município tem uma única especialização pecuária atribuída. A classificação é qualitativa, não estatística.":"A cor representa a categoria com maior valor observado no município. Seleciona uma categoria para filtrar o mapa."):"Dados municipais ainda não validados: o mapa permanece neutro.")+'</p>');
+ setMarkup(el,'<div class="res-legend-head"><span>'+esc(data.title?.pt||CONFIG[f].title)+' · '+measured+' municípios classificados</span><button type="button" class="res-primary" data-res="panel">Monopólios</button></div><div class="res-chips">'+cats+'</div><p class="res-warning">'+(measured?(f==="livestock"?"Cada município tem uma única especialização pecuária atribuída. A classificação é qualitativa, não estatística.":"Classificação qualitativa de jogo: cada município tem uma especialização agrícola dominante. Não representa toneladas nem produção oficial. Seleciona uma categoria para filtrar o mapa."):"Dados municipais ainda não validados: o mapa permanece neutro.")+'</p>');
 }
 function card(c){
  const f=family(),st=stats(f,c.id),mine=st.holder===P().s.player,has=st.total>0;
@@ -116,7 +116,7 @@ function card(c){
  const source=(db()?.metadata?.preferred_source||"Fonte não indicada");
  const open=expanded===c.id;
  return '<article class="res-card'+(mine?" mine":st.holder?" rival":"")+'"><header><i style="background:'+c.color+'"></i><h3>'+esc(c.name_pt)+'</h3><span>'+status+'</span></header>'+
- '<div class="res-bar"><i style="width:'+(st.total?st.player/st.total*100:0)+'%"></i></div><dl><div><dt>Municípios</dt><dd>'+st.total+'</dd></div><div><dt>Teus</dt><dd>'+st.player+'</dd></div><div><dt>Observações</dt><dd>'+st.measured+'</dd></div><div><dt>'+(f==="livestock"?"Especialização":"Valor observado")+'</dt><dd>'+(f==="livestock"?"Uma por concelho":st.measured?Math.round(st.totalValue).toLocaleString("pt-PT"):"—")+'</dd></div></dl>'+
+ '<div class="res-bar"><i style="width:'+(st.total?st.player/st.total*100:0)+'%"></i></div><dl><div><dt>Municípios</dt><dd>'+st.total+'</dd></div><div><dt>Teus</dt><dd>'+st.player+'</dd></div><div><dt>Observações</dt><dd>'+st.measured+'</dd></div><div><dt>'+(f==="livestock"?"Especialização":"Tipo de produção")+'</dt><dd>'+(f==="livestock"?"Uma por concelho":st.measured?"Qualitativa":"—")+'</dd></div></dl>'+
  '<p>Fonte de referência: '+esc(source)+'. '+(has?"O controlo é calculado pelos municípios classificados nesta categoria.":"Ainda não há municípios classificados com dados validados; não existe monopólio calculável.")+'</p>'+
  '<div class="res-actions"><button class="res-primary" type="button" data-res="highlight" data-category="'+esc(c.id)+'">Ver no mapa</button><button type="button" data-res="missing" data-category="'+esc(c.id)+'" '+(!st.missing.length?"disabled":"")+'>'+ (open?"Ocultar":"Municípios em falta")+' ('+st.missing.length+')</button></div>'+
  (open&&st.missing.length?'<div class="res-missing">'+st.missing.slice(0,40).map(k=>'<span>'+esc(P().nm(P().s.byId.get(k)))+' · '+esc(ownerName(P().s.owners.get(k)))+'</span>').join("")+'</div>':'')+'</article>';
