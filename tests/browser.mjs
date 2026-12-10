@@ -1113,34 +1113,41 @@ Object.assign(tests, {
     assert.deepEqual(errors, []);
   },
 
-  async "livestock and agriculture resource maps handle unavailable municipal data on mobile"() {
+  async "livestock and agriculture resource maps render all 308 classifications on mobile"() {
     const { page, errors } = await campaign("1106");
     await page.evaluate(async () => { await PBR.resources.ready; PBR.s.paused = true; });
     await page.locator('[data-map-mode="livestock"]').tap();
     await page.locator("#resourceLegend").waitFor();
     assert.equal(await page.locator("#resourceLegend .res-chip").count(), 6);
-    assert.match(await page.locator("#resourceLegend").textContent(), /Dados municipais ainda não validados/);
+    assert.match(await page.locator("#resourceLegend").textContent(), /308 municípios classificados/);
     await page.evaluate(() => PBR.mapClick("1106"));
     await page.locator("#resourceInfo").waitFor();
-    assert.match(await page.locator("#resourceInfo").textContent(), /Não disponível/);
+    assert.match(await page.locator("#resourceInfo").textContent(), /Especialização dominante/);
     await page.locator('#resourceLegend [data-res="panel"]').tap();
     assert.equal(await page.locator("#resourcePanel .res-card").count(), 6);
-    assert.match(await page.locator("#resourcePanel").textContent(), /Valor observado\s*—/, "missing data must not be rendered as a numeric zero");
-    assert.match(await page.locator("#resourcePanel").textContent(), /não há municípios classificados com dados validados/);
     await page.locator('#resourcePanel [data-res="close-panel"]').tap();
     await page.locator('[data-map-mode="agriculture"]').tap();
     await page.locator("#resourceLegend").waitFor();
     assert.equal(await page.locator("#resourceLegend .res-chip").count(), 7);
+    assert.match(await page.locator("#resourceLegend").textContent(), /308 municípios classificados/);
     assert.equal(await page.locator("#resourcePanel").isHidden(), true);
-    const state = await page.evaluate(() => ({
-      mode: PBR.s.mapMode,
-      livestock: PBR.resources.stats("livestock", "cattle"),
-      agriculture: PBR.resources.stats("agriculture", "cereals")
-    }));
+    const state = await page.evaluate(() => {
+      const sum = family => PBR.resources.dbs.get(family).categories.reduce((n,c) => n + PBR.resources.stats(family,c.id).total, 0);
+      const row = PBR.resources.record("1106");
+      return {
+        mode: PBR.s.mapMode,
+        livestockTotal: sum("livestock"),
+        agricultureTotal: sum("agriculture"),
+        row,
+        fill: PBR.resources.style(PBR.s.byId.get("1106"), false).fillColor,
+        expectedFill: PBR.resources.dbs.get("agriculture").categories.find(c => c.id === row.category_id).color
+      };
+    });
     assert.equal(state.mode, "agriculture");
-    assert.equal(state.livestock.total, 0);
-    assert.equal(state.agriculture.total, 0);
-    assert.equal(state.livestock.holder, null);
+    assert.equal(state.livestockTotal, 308);
+    assert.equal(state.agricultureTotal, 308);
+    assert.equal(state.row.status, "classified");
+    assert.equal(state.fill, state.expectedFill, "classified municipality must be visibly coloured on the agriculture map");
     await page.evaluate(() => {
       const data = PBR.resources.dbs.get("agriculture");
       PBR.resources.prepare("agriculture", { categories: data.categories, municipalities: [
