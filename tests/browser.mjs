@@ -883,7 +883,8 @@ Object.assign(tests, {
     await confirmAttack(page);
     assert.equal(await owner(page,"1107"),"player");
     const after=await page.evaluate(()=>({source:PBR.s.military.get("1106"),spent:PBR.s.spent.get("1106")}));
-    assert.equal(after.source,30);assert.ok(after.spent>=committed);
+    // One regeneration tick (+1) may land between the attack and this reading.
+    assert.ok(after.source===30||after.source===31,`source ${after.source}`);assert.ok(after.spent>=committed);
     assert.deepEqual(errors,[]);
   },
   async "attack-only panel allows weak attempts but blocks missing sources and paused games"() {

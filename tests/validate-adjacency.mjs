@@ -51,8 +51,6 @@ for (const { from, to, path } of routes) {
   graph.get(from).push(to);
   graph.get(to).push(from);
 }
-const ports = routes.flatMap(({ from, to }) => [from, to]);
-assert.deepEqual(ports.filter((code, i) => ports.indexOf(code) !== i), [], "A municipality may have only one sea route");
 assert.ok(routes.some(({ from, to }) => [area(from), area(to)].sort().join().match(/^azores-\d+,madeira$/)), "Madeira and the Azores must be linked");
 const reached = new Set([codes[0]]);
 for (const code of reached) for (const next of graph.get(code)) reached.add(next);

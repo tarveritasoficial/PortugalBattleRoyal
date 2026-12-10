@@ -23,11 +23,11 @@ Tocar (ou clicar) em qualquer município, teu ou inimigo, abre um painel com cin
 - **Mapa.** O município selecionado ganha um contorno dourado; passar o rato mostra tropas, limite e regeneração. Fechar o painel não mexe no mapa.
 
 ## Rotas marítimas
-Definidas em `data/sea-routes.json` e válidas nos dois sentidos, para o jogador e para o computador. Cada município tem, no máximo, uma rota:
-- Continente: Portimão – Funchal e Lisboa – Ponta Delgada.
+Definidas em `data/sea-routes.json` e válidas nos dois sentidos, para o jogador e para o computador. Seguem os trajetos mais curtos de costa a costa, e um município pode ter mais do que uma rota:
+- Continente: Vila do Bispo – Porto Santo e Sintra – Nordeste.
 - Madeira: Machico – Porto Santo.
-- Madeira – Açores: Porto Moniz – Povoação.
-- Açores: Vila Franca do Campo – Vila do Porto, Ribeira Grande – Praia da Vitória, Nordeste – Santa Cruz da Graciosa, Angra do Heroísmo – Calheta, Velas – São Roque do Pico, Madalena – Horta, Lajes do Pico – Lajes das Flores e Santa Cruz das Flores – Corvo.
+- Madeira – Açores: Calheta (Madeira) – Vila do Porto.
+- Açores: Vila do Porto – Povoação, Ponta Delgada – Angra do Heroísmo, Angra do Heroísmo – Calheta (São Jorge), Santa Cruz da Graciosa – Velas, Calheta – Lajes do Pico, Madalena – Horta, Horta – Santa Cruz das Flores e Santa Cruz das Flores – Corvo.
 
 ## Vistas
 - **Municípios:** propriedade de cada município individual.
