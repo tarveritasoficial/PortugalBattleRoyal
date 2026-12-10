@@ -74,8 +74,14 @@ Durante a campanha, abre **Diplomacia** no topo (desktop) ou na barra inferior (
 
 A diplomacia altera elegibilidade de ataques e decisões estratégicas, mas não altera as fórmulas de ataque, defesa, regeneração, capacidade ou conquista.
 
-## Recursos geológicos (em preparação)
-Ainda não afeta o jogo. Revisão em `docs/GEOLOGICAL_RESOURCES_REVIEW.md` e `docs/geological-resources-review.csv`; base em `data/geological_resources.json`.
+## Recursos geológicos
+Cada município tem uma rocha predominante de sete grupos: Granitos, Calcários, Basaltos, Areias, Gabros, Xistos e Sienitos. **A classificação atual é uma estimativa** (`data/geology_estimates.json`), ainda por confirmar com o LNEG.
+
+- **Monopólio:** controlar todos os municípios de um grupo dá +10% de regeneração militar nos municípios da facção. Vários monopólios não acumulam. Vale para o jogador e para a IA e perde-se logo que um município muda de dono. Valores em `CONFIG`, no topo de `geology.js`.
+- **Mapa geológico e painel:** botão **Mapa geológico** no mapa e **Monopólios geológicos** no centro de operações.
+- **IA:** em Normal e Difícil dá prioridade a completar e a quebrar monopólios; as regras de ataque e diplomacia não mudam.
+
+Revisão em `docs/GEOLOGICAL_RESOURCES_REVIEW.md` e `docs/geological-resources-review.csv`; base em `data/geological_resources.json`.
 
 Para classificar, descarrega a geologia do LNEG em GeoJSON e corre:
 ```
