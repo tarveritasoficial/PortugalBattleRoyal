@@ -100,7 +100,7 @@ function renderLegend(){
   return '<button type="button" class="res-chip'+(selected?' active':'')+'" data-res="focus" data-category="'+esc(c.id)+'" aria-pressed="'+selected+'"><i style="background:'+c.color+'"></i>'+esc(c.name_pt)+' <b>'+st.total+'</b></button>';
  }).join("");
  const measured=[...data.categories].reduce((n,c)=>n+availableRows(f,c.id).length,0);
- setMarkup(el,'<div class="res-legend-head"><span>'+esc(data.title?.pt||CONFIG[f].title)+' · '+measured+' observações municipais</span><button type="button" class="res-primary" data-res="panel">Monopólios</button></div><div class="res-chips">'+cats+'</div><p class="res-warning">'+(measured?"Os valores são apresentados apenas onde existem observações.":"Dados municipais ainda não validados: o mapa permanece neutro e não inventa produção ou efetivos.")+'</p>');
+ setMarkup(el,'<div class="res-legend-head"><span>'+esc(data.title?.pt||CONFIG[f].title)+' · '+measured+' observações municipais</span><button type="button" class="res-primary" data-res="panel">Monopólios</button></div><div class="res-chips">'+cats+'</div><p class="res-warning">'+(measured?"A cor representa a categoria com maior valor observado no município. Seleciona uma categoria para filtrar o mapa.":"Dados municipais ainda não validados: o mapa permanece neutro e não inventa produção ou efetivos.")+'</p>');
 }
 function card(c){
  const f=family(),st=stats(f,c.id),mine=st.holder===P().s.player,has=st.total>0;
