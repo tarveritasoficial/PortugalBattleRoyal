@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "family": "agriculture",
+  "title": {
+    "pt": "Agricultura",
+    "en": "Agriculture"
+  },
+  "description": "Produção agrícola municipal por cultura. Registos ausentes significam indisponibilidade estatística, nunca produção zero.",
+  "metadata": {
+    "source_institution": "INE / PORDATA",
+    "preferred_source": "PORDATA municipal indicator 972; INE underlying statistics",
+    "reference_year": null,
+    "geographic_resolution": "municipality",
+    "measurement_unit": "tonnes",
+    "aggregation_method": "Use municipality observations from the same reference year and category definition; do not infer municipal values from regional totals.",
+    "confidence": "unavailable_until_validated",
+    "coverage": "0/308 municipalities validated",
+    "limitations": [
+      "PORDATA indicator 972 exposes municipal maps and time-series selectors, but the initial audit has not yet extracted a complete, reproducible municipality-by-category table.",
+      "National and regional totals are not municipal observations.",
+      "Categories must preserve the original crop definitions; combined categories must be documented."
+    ]
+  },
+  "categories": [
+    {
+      "id": "cereals",
+      "name_pt": "Cereais",
+      "name_en": "Cereals",
+      "color": "#d6b24c"
+    },
+    {
+      "id": "vegetables",
+      "name_pt": "Hortícolas",
+      "name_en": "Vegetables",
+      "color": "#6fae70"
+    },
+    {
+      "id": "fruit",
+      "name_pt": "Fruticultura",
+      "name_en": "Fruit",
+      "color": "#d77b55"
+    },
+    {
+      "id": "grapes",
+      "name_pt": "Vinha / Uvas",
+      "name_en": "Grapes",
+      "color": "#9872b5"
+    },
+    {
+      "id": "olives",
+      "name_pt": "Azeitona",
+      "name_en": "Olives",
+      "color": "#9aa45a"
+    },
+    {
+      "id": "nuts",
+      "name_pt": "Frutos secos",
+      "name_en": "Nuts",
+      "color": "#b68b62"
+    },
+    {
+      "id": "other",
+      "name_pt": "Outras culturas",
+      "name_en": "Other crops",
+      "color": "#6e9fae"
+    }
+  ],
+  "municipalities": []
+}
