@@ -1108,7 +1108,7 @@ Object.assign(tests, {
     assert.deepEqual(problems.slice(0, 5), []);
     assert.ok(factions < 300, `the AI never expanded (${factions} factions left)`);
     assert.deepEqual(errors, []);
-  }
+  },
 
   async "livestock and agriculture resource maps handle unavailable municipal data on mobile"() {
     const { page, errors } = await campaign("1106");
