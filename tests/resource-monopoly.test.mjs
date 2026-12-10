@@ -19,8 +19,8 @@ const document = {
   createElement() { return makeElement(); },
   addEventListener() {}
 };
-const municipalities = ["1", "2", "3"];
-const owners = new Map([["1", "player"], ["2", "enemy"], ["3", "player"]]);
+const municipalities = ["1", "2", "3", "4"];
+const owners = new Map([["1", "player"], ["2", "enemy"], ["3", "player"], ["4", "player"]]);
 const byId = new Map(municipalities.map(id => [id, { properties: { Concelho: "Município " + id } }]));
 const PBR = {
   s: { mapMode: "livestock", running: true, byId, owners, player: "player", map: null },
@@ -62,6 +62,7 @@ assert.equal(PBR.resources.monopoliesOf("livestock", "player").length, 1, "multi
 assert.equal(PBR.resources.regenBonus("player"), 0.2, "livestock and agriculture family bonuses must stack");
 assert.equal(PBR.resources.isStrategic("1", "player"), true, "a municipality completing a one-municipality category is strategic");
 assert.ok(PBR.resources.aiScore("player", "1", { geologyBonus: 10, geologyDenial: 5 }) > 0);
+assert.equal(PBR.resources.aiScore("player", "4", { geologyBonus: 10, geologyDenial: 5 }), 0, "AI must not prioritize unrelated resource groups");
 
 owners.set("1", "enemy");
 PBR.resources.checkMonopolies();
