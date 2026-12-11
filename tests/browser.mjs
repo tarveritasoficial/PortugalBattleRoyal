@@ -1401,6 +1401,37 @@ Object.assign(tests, {
     }
   },
 
+  async "the map section collapses, reopens, keeps working and is remembered"() {
+    for (const options of [devices["iPhone 13"], LANDSCAPE, { viewport: { width: 1366, height: 768 } }]) {
+      const { page, errors } = await campaign("1106", options);
+      const size = () => page.evaluate(() => ({ map: document.getElementById("map").getBoundingClientRect().height, panel: document.getElementById("sidePanel").getBoundingClientRect().width, view: innerWidth, leaflet: window.testMap.getSize().y }));
+      const open = await size();
+      await page.locator("#mapToggle").click();
+      assert.equal(await page.locator("#mapToggle").getAttribute("aria-expanded"), "false");
+      assert.ok(await page.locator("#map").isHidden());
+      assert.ok(await page.locator("#restartBtn").isVisible(), "the command centre takes over the space");
+      assert.ok((await size()).panel > open.view - 2, "the command centre uses the full width");
+      await page.reload();
+      await page.waitForSelector("#continueCampaignBtn:not(.hidden)");
+      await page.locator("#continueCampaignBtn").click();
+      await page.waitForSelector("#factionScreen", { state: "hidden" });
+      assert.ok(await page.locator("#map").isHidden(), "collapsed state is remembered");
+      await page.locator("#mapToggle").click();
+      await page.waitForTimeout(300);
+      const again = await size();
+      assert.ok(again.map > 150 && Math.abs(again.leaflet - again.map) < 2, "Leaflet matches the reopened box");
+      await page.evaluate(() => PBR.mapClick("1106"));
+      await page.locator("#muniDash").waitFor();
+      await page.locator("#mapToggle").click();
+      assert.ok(await page.locator("#muniDash").isHidden(), "collapsing closes the municipality panel");
+      await page.evaluate(() => PBR.mapClick("1106"));
+      await page.locator("#muniDash").waitFor(); // opening a municipality reopens the map
+      assert.equal(await page.locator("#mapToggle").getAttribute("aria-expanded"), "true");
+      assert.deepEqual(errors, []);
+      await page.context().close();
+    }
+  },
+
 });
 
 let failed = 0;
