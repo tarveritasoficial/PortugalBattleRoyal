@@ -107,7 +107,7 @@ const tests = {
   async "geology map colours all 308, shows details and the dashboard highlights a group"() {
     const { page, errors } = await campaign("1106");
     await page.evaluate(() => { PBR.geology.ready; PBR.s.paused = true; });
-    await page.locator('[data-map-mode="geology"]').tap();
+    await page.locator("#mapModeSelect").selectOption("geology");
     const wrong = await page.evaluate(() => {
       let bad = 0;
       PBR.s.layer.eachLayer(l => { const g = PBR.geology.resourceOf(PBR.id(l.feature)); if (!g || l.options.fillColor !== PBR.geology.GROUPS[g].color) bad++; });
@@ -127,7 +127,7 @@ const tests = {
     assert.ok(await page.locator("#geologyPanel").isHidden());
     const faded = await page.evaluate(() => { let n = 0; PBR.s.layer.eachLayer(l => { if (l.options.fillOpacity < 0.2) n++; }); return n; });
     assert.equal(faded, 306, "only the two gabbro municipalities stay highlighted");
-    await page.locator('[data-map-mode="standard"]').tap();
+    await page.locator("#mapModeSelect").selectOption("standard");
     assert.ok(await page.locator("#geologyLegend").isHidden());
     const restored = await page.evaluate(() => { let dashed = 0; PBR.s.layer.eachLayer(l => { if (l.options.dashArray) dashed++; }); return dashed; });
     assert.equal(restored, 0);
@@ -156,7 +156,7 @@ const tests = {
     for (const [width, height] of [[320, 568], [360, 740]]) {
       const { page, errors } = await campaign("1106", { viewport: { width, height }, hasTouch: true, isMobile: true });
       const overlapping = () => page.evaluate(() => {
-        const boxes = [".view-switch", "#areaSelect", ".map-mode-switch", ".dip-map-picker", ".geo-legend", ".diplomatic-map-legend", ".map-legend", "#openPanelFab", "#mobileBottomDock"]
+        const boxes = [".view-switch", "#areaSelect", ".map-mode-select-wrap", ".dip-map-picker", ".geo-legend", ".diplomatic-map-legend", ".map-legend", "#openPanelFab", "#mobileBottomDock"]
           .map(sel => [sel, document.querySelector(sel)?.getBoundingClientRect()]).filter(([, r]) => r?.width && r.height);
         return boxes.flatMap(([a, p], i) => boxes.slice(i + 1).filter(([, q]) => p.left < q.right && q.left < p.right && p.top < q.bottom && q.top < p.bottom).map(([b]) => `${a} × ${b}`));
       });
@@ -165,7 +165,7 @@ const tests = {
       const wide = await page.addStyleTag({ content: "*{font-family:'DejaVu Sans',Verdana,sans-serif!important;letter-spacing:.6px!important}" });
       assert.deepEqual(await overlapping(), [], `${width}px standard map, wide font`);
       await wide.evaluate(node => node.remove());
-      await page.locator('[data-map-mode="diplomatic"]').tap();
+      await page.locator("#mapModeSelect").selectOption("diplomatic");
       assert.deepEqual(await overlapping(), [], `${width}px diplomatic map`);
       assert.deepEqual(errors, []);
     }
@@ -247,7 +247,7 @@ const tests = {
     await page.locator("#dipFactionSearch").fill(plainName);
     assert.equal(await page.locator(".dip-faction").count(), 1, "Search should match names without requiring accents");
     await page.locator("[data-dip-close]").click();
-    await page.locator('[data-map-mode="diplomatic"]').click();
+    await page.locator("#mapModeSelect").selectOption("diplomatic");
     const colors = await page.evaluate(({ war, nap, alliance, peace }) => {
       const fill = id => {
         let color = null;
@@ -287,7 +287,7 @@ const tests = {
     assert.match(await page.locator("#diplomaticTerritoryInfo").textContent(), /Em guerra/);
     assert.equal(await page.evaluate(() => PBR.s.inspected), war);
     assert.equal(await page.locator("#muniDashModal:not(.hidden)").count(), 0, "Diplomatic inspection must not open the municipality dashboard");
-    await page.locator('[data-map-mode="standard"]').click();
+    await page.locator("#mapModeSelect").selectOption("standard");
     assert.equal(await page.locator("#diplomaticTerritoryInfo:not(.hidden)").count(), 0);
     assert.deepEqual(errors, []);
   },
@@ -1167,7 +1167,7 @@ Object.assign(tests, {
   async "livestock and agriculture resource maps render all 308 classifications on mobile"() {
     const { page, errors } = await campaign("1106");
     await page.evaluate(async () => { await PBR.resources.ready; PBR.s.paused = true; });
-    await page.locator('[data-map-mode="livestock"]').tap();
+    await page.locator("#mapModeSelect").selectOption("livestock");
     await page.locator("#resourceLegend").waitFor();
     assert.equal(await page.locator("#resourceLegend .res-chip").count(), 6);
     assert.match(await page.locator("#resourceLegend").textContent(), /308 municípios classificados/);
@@ -1177,7 +1177,7 @@ Object.assign(tests, {
     await page.locator('#resourceLegend [data-res="panel"]').tap();
     assert.equal(await page.locator("#resourcePanel .res-card").count(), 6);
     await page.locator('#resourcePanel [data-res="close-panel"]').tap();
-    await page.locator('[data-map-mode="agriculture"]').tap();
+    await page.locator("#mapModeSelect").selectOption("agriculture");
     await page.locator("#resourceLegend").waitFor();
     assert.equal(await page.locator("#resourceLegend .res-chip").count(), 7);
     assert.match(await page.locator("#resourceLegend").textContent(), /308 municípios classificados/);
@@ -1296,9 +1296,9 @@ Object.assign(tests, {
     await page.waitForSelector("#loading", { state: "hidden" });
     await page.locator("#continueCampaignBtn").tap();
     await page.waitForSelector("#factionScreen", { state: "hidden" });
-    assert.equal(await page.locator("[data-map-mode]:disabled").count(), 0);
+    assert.equal(await page.locator("#mapModeSelect:disabled").count(), 0);
     for (const mode of ["diplomatic", "geology", "livestock", "agriculture", "standard"]) {
-      await page.locator(`[data-map-mode="${mode}"]`).tap();
+      await page.locator("#mapModeSelect").selectOption(mode);
       assert.equal(await page.evaluate(() => PBR.s.mapMode), mode);
     }
     assert.deepEqual(errors, []);
@@ -1308,7 +1308,7 @@ Object.assign(tests, {
     const { page, errors } = await campaign("1106");
     await page.evaluate(() => PBR.resources.ready);
     for (const mode of ["agriculture", "livestock"]) {
-      await page.locator(`[data-map-mode="${mode}"]`).tap();
+      await page.locator("#mapModeSelect").selectOption(mode);
       const chip = page.locator("#resourceLegend .res-chip").first();
       await chip.tap(); // already focused before opening the panel
       await page.locator('#resourceLegend [data-res="panel"]').tap();
@@ -1323,12 +1323,12 @@ Object.assign(tests, {
     const { page, errors } = await campaign("1106");
     await page.evaluate(() => PBR.resources.ready);
     for (const mode of ["agriculture", "livestock"]) {
-      await page.locator(`[data-map-mode="${mode}"]`).tap();
+      await page.locator("#mapModeSelect").selectOption(mode);
       assert.equal(await page.locator("#openPanelFab").isVisible(), false, mode);
     }
-    await page.locator('[data-map-mode="standard"]').tap();
+    await page.locator("#mapModeSelect").selectOption("standard");
     assert.equal(await page.locator("#openPanelFab").isVisible(), true);
-    await page.locator('[data-map-mode="diplomatic"]').tap();
+    await page.locator("#mapModeSelect").selectOption("diplomatic");
     await page.evaluate(() => PBR.diplomacy.inspectTerritory("1106"));
     const swatch = await page.locator(".dip-owner-heading > i").boundingBox();
     const label = await page.locator(".dip-owner-heading > span").boundingBox();
@@ -1373,7 +1373,7 @@ Object.assign(tests, {
     const { page, errors } = await campaign("1106", DESKTOP, true);
     await page.evaluate(() => PBR.resources.ready);
     for (const [mode, title] of [["agriculture", "Mapa agrícola"], ["livestock", "Mapa pecuário"]]) {
-      await page.locator(`[data-map-mode="${mode}"]`).click();
+      await page.locator("#mapModeSelect").selectOption(mode);
       await page.locator("#resourceLegend .res-chip").first().click();
       const other = await page.evaluate(mode => {
         const [first, second] = PBR.resources.dbs.get(mode).categories;
@@ -1395,7 +1395,7 @@ Object.assign(tests, {
       await page.evaluate(() => PBR.mapClick("1106"));
       await page.locator("#muniDash").waitFor();
       await page.waitForTimeout(500); // the panel slides in
-      const [wrap, area, modes, bar, panel] = await Promise.all([".map-wrap", "#areaSelect", ".map-mode-switch", ".map-toolbar", "#muniDash"].map(q => page.locator(q).boundingBox()));
+      const [wrap, area, modes, bar, panel] = await Promise.all([".map-wrap", "#areaSelect", ".map-mode-select-wrap", ".map-toolbar", "#muniDash"].map(q => page.locator(q).boundingBox()));
       for (const box of [area, modes]) assert.ok(box.x + box.width <= wrap.x + wrap.width + 1, `${width}px: toolbar leaves the map`);
       assert.ok(panel.y >= bar.y + bar.height - 1, `${width}px: panel under the toolbar`);
       assert.deepEqual(errors, []);

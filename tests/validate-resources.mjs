@@ -58,7 +58,7 @@ const [html, game, module] = await Promise.all([
   readFile(new URL("../resources.js", import.meta.url), "utf8")
 ]);
 for (const mode of ["livestock", "agriculture"]) {
-  assert.match(html, new RegExp('data-map-mode="' + mode + '"'));
+  assert.match(html, new RegExp('<option value="' + mode + '">', "i"), "The " + mode + " map must remain available in the selector");
   assert.ok(game.includes('"' + mode + '"'), "Game must accept the " + mode + " map mode");
 }
 assert.match(html, /resources\.js\?v=/);

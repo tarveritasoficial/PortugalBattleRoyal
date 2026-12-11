@@ -130,3 +130,9 @@ for (const path of sw.match(/const CORE=\[(.*?)\]/)[1].split(",").map(entry => e
   if (path !== "./") await readFile(new URL(`../${path}`, import.meta.url));
 }
 console.log("Offline asset list validation passed.");
+
+assert.ok(uniqueIds.has("mapModeSelect"), "The five map modes must be available through one compact selector");
+assert.match(html, /id="mapModeSelect"[\s\S]*?<option value="standard">Mapa Padrão<\/option>[\s\S]*?<option value="diplomatic">Mapa Diplomático<\/option>[\s\S]*?<option value="geology">Mapa Geológico<\/option>[\s\S]*?<option value="livestock">Pecuária<\/option>[\s\S]*?<option value="agriculture">Agricultura<\/option>/, "The selector must retain all five existing map modes");
+assert.doesNotMatch(html, /data-map-mode=/, "The old horizontal map-mode tabs must be removed");
+assert.match(game, /const selector=\$\("mapModeSelect"\);if\(selector\)\{selector\.value=mode;selector\.disabled=!s\.running\}/, "Map selection must stay synchronized with the existing map-mode state");
+assert.match(game, /\$\("mapModeSelect"\)\.addEventListener\("change",e=>setMapMode\(e\.target\.value\)\)/, "Changing the dropdown must immediately use the existing map-mode handler");
