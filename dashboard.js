@@ -182,8 +182,8 @@ function headHTML(k, m) {
     '<div class="md-live"><div class="md-live-top"><span class="md-live-l">' + label + '</span><b>' + fmt(e.mil) + '</b><span>/ ' + fmt(e.cap) + '</span><em class="' + (e.full ? "full" : "") + '">' + (e.full ? "NO LIMITE" : mine ? "+" + fmtRate(e.perSec) + "/s" : "AUTOMÁTICA") + '</em></div>' +
     bar(e.pct, e.full ? "full" : "") +
     '<div class="md-live-sub"><span>' + e.pct.toFixed(0) + '% da capacidade</span><span>' + (e.full ? "Capacidade máxima" : e.paused ? "Em pausa" : "Cheio em " + fmtTime(e.eta)) + '</span></div></div>' +
-    (mine ? '<div class="md-faction-regen">Faction at capacity: ' + rsat(e.rr) + ' · regeneration ×' + e.rr.multiplier.toFixed(2) + '</div>' : '') +
-    (mine ? '<div class="md-upgrade-cta"><div><strong>Increase Military Capacity</strong><small>Cost: 80 local soldiers · Effect: +1 maximum capacity · ' + fmt(e.cap) + ' → ' + fmt(e.cap + 1) + '</small></div><button type="button" class="md-btn" data-act="upgrade"' + (e.mil >= P().MILITARY_UPGRADE_COST ? "" : " disabled") + '>Upgrade · 80 soldiers</button></div>' : "");
+    (mine ? '<div class="md-faction-regen">Facção no limite: ' + rsat(e.rr) + ' · regeneração ×' + e.rr.multiplier.toFixed(2) + '</div>' : '') +
+    (mine ? '<div class="md-upgrade-cta"><div><strong>Aumentar capacidade militar</strong><small>Custo: 80 soldados locais · Efeito: +1 de capacidade máxima · ' + fmt(e.cap) + ' → ' + fmt(e.cap + 1) + '</small></div><button type="button" class="md-btn" data-act="upgrade"' + (e.mil >= P().MILITARY_UPGRADE_COST ? "" : " disabled") + '>Melhorar · 80 soldados</button></div>' : "");
 }
 
 function attackModeSelector(plan) {

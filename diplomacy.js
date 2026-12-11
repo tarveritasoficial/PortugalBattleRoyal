@@ -479,7 +479,7 @@ const mount = () => {
   if(!$("dipTerritoryFactionList")){
     const panel=$("diplomacyPanel");
     const section=document.createElement("section");section.className="dip-territory-section";
-    section.innerHTML='<h3>FACTION TERRITORIES</h3><div class="dip-territory-filters"><button type="button" data-dip="territory-filter" data-filter="all" class="active">TODAS</button><button type="button" data-dip="territory-filter" data-filter="mine">MINHA</button><button type="button" data-dip="territory-filter" data-filter="alliance">ALIADAS</button><button type="button" data-dip="territory-filter" data-filter="peace">PAZ</button><button type="button" data-dip="territory-filter" data-filter="nap">NÃO-AGRESSÃO</button><button type="button" data-dip="territory-filter" data-filter="war">GUERRA</button></div><div id="dipTerritoryFactionList" class="dip-territory-faction-list"></div>';
+    section.innerHTML='<h3>TERRITÓRIOS DAS FACÇÕES</h3><div class="dip-territory-filters"><button type="button" data-dip="territory-filter" data-filter="all" class="active">TODAS</button><button type="button" data-dip="territory-filter" data-filter="mine">MINHA</button><button type="button" data-dip="territory-filter" data-filter="alliance">ALIADAS</button><button type="button" data-dip="territory-filter" data-filter="peace">PAZ</button><button type="button" data-dip="territory-filter" data-filter="nap">NÃO-AGRESSÃO</button><button type="button" data-dip="territory-filter" data-filter="war">GUERRA</button></div><div id="dipTerritoryFactionList" class="dip-territory-faction-list"></div>';
     panel.querySelector(".dip-layout")?.appendChild(section);
   }
   const toolbar=document.querySelector(".map-toolbar");
