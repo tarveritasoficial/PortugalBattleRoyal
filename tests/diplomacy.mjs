@@ -164,6 +164,6 @@ assert.match(source, /filterFactionsByDiplomaticStatus/, "Diplomacy exposes rela
 assert.match(source, /diplomaticTerritoryInfo/, "Diplomatic map provides a territory information panel");
 assert.match(gameSource, /function setMapMode\(mode/, "The map UI exposes the existing shared map-mode state handler");
 assert.match(gameSource, /getDiplomaticMapColor/, "Map styling uses the authoritative diplomatic status API");
-assert.match(html, /<option value="diplomatic">Mapa Diplomático<\\/option>/, "Diplomatic map mode is available in the selector");
+assert.match(html, /<option value="diplomatic">Mapa Diplomático<\/option>/, "Diplomatic map mode is available in the selector");
 
 console.log("Diplomacy validation passed: relationships, NAP, alliance, peace, AI proposals, combat guards and serialization.");
