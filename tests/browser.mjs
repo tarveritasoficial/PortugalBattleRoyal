@@ -781,12 +781,14 @@ const tests = {
     page.on("dialog", dialog => dialog.accept());
     await page.locator("#openPanelFab").click();
     await page.locator("#pauseBtn").click();
+    await page.locator("#speedSelect").selectOption("8");
     await page.evaluate(() => { document.getElementById("turnStat").textContent = "DIA 9"; });
     await page.locator("#restartBtn").click();
     await page.locator('[data-faction="1106"]').click();
     await page.locator("#factionStartBtn").click();
     assert.match(await page.locator("#pauseBtn").textContent(), /Pausar/);
     assert.equal(await page.locator("#turnStat").textContent(), "DIA 1");
+    assert.deepEqual(await page.evaluate(() => [PBR.s.speed, document.getElementById("speedSelect").value]), [1, "1"], "speed does not carry over");
     assert.deepEqual(errors, []);
   },
   async "the game does not advance while the app is in the background"() {
