@@ -1,0 +1,40 @@
+/* Design system — loaded last. Colours, type and component styling shared by every screen.
+   Layout and sizing stay in the other stylesheets. */
+@font-face{font-family:"PBR Display";src:url("vendor/fonts/alegreya-latin-700-normal.woff2") format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"PBR Caps";src:url("vendor/fonts/alegreya-sc-latin-700-normal.woff2") format("woff2");font-weight:600 900;font-display:swap}
+:root{
+ --bg:#0a121e;--panel:#121e2f;--raised:#18273b;--well:#0b1524;--line:#2b3d55;--line-strong:#455a75;
+ --text:#f1ece0;--muted:#9fb0c4;--gold:#dcb264;--gold-hi:#f2d48c;--green:#5fd6a2;--red:#e8767c;
+ --radius-s:8px;--radius:12px;
+ --shadow:0 10px 28px #02070f66;--edge:inset 0 1px #ffffff0d;
+ --font-display:"PBR Display",Georgia,"Noto Serif",serif;--font-caps:"PBR Caps",Georgia,"Noto Serif",serif;
+}
+/* Headings and brand: one cartographic serif everywhere. */
+h1,h2,h3,.panel-heading h1,.picker-heading h2,.faction-intro h1,.modal-card h2,.map-title-chip strong,.faction-selected-row strong,.player-card h2{font-family:var(--font-display);letter-spacing:.2px}
+.brand strong,.faction-brand strong{font-family:var(--font-caps);font-size:15px;letter-spacing:2px;color:var(--text)}
+.brand small,.faction-brand small{color:var(--gold)}
+.faction-intro h1 em{color:var(--gold-hi)}
+
+/* Cards and floating surfaces */
+.setup-card,.player-card,.action-card,.control-card,.ranking-card,.faction-picker,.faction-selected-card,.difficulty-picker{background:linear-gradient(180deg,var(--raised),var(--panel));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow),var(--edge)}
+.setup-card,.faction-selected-card,.player-card{border-top:2px solid var(--gold)}
+.ranking-card{border-top:1px solid var(--line)}
+.eyebrow,.step-tag,.section-title,.faction-kicker{letter-spacing:1.4px;color:var(--gold)}
+.section-title{padding-bottom:8px;border-bottom:1px solid #ffffff0f}
+.side-panel{background:var(--bg)}
+
+/* Buttons, ranked by importance: gold = act, slate = secondary, crimson outline = destructive. */
+.primary-btn,.faction-start-btn:not(:disabled){background:linear-gradient(180deg,var(--gold-hi),#cf9c45);color:#1a1508;border:1px solid #f7dfa4;box-shadow:inset 0 1px #fff8,0 4px 14px #0006}
+.secondary-btn{background:var(--raised);border:1px solid var(--line-strong);color:var(--text)}
+.secondary-btn:hover{border-color:var(--gold)}
+.danger-btn{background:transparent;border:1px solid #8a4650;color:#ffb3b7}
+.danger-btn:hover{background:#4a1f2a}
+.target-btn{background:var(--well);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--radius-s)}
+.target-btn:hover{background:var(--raised);border-color:var(--gold)}
+.icon-button{background:var(--raised);border-color:var(--line-strong);border-radius:10px}
+
+/* Readable numbers */
+.top-stats b,.player-metrics strong,.rank-row b,.faction-facts strong{font-variant-numeric:tabular-nums}
+.player-metrics div,.selection-preview,.empty-state{background:var(--well);border:1px solid var(--line)}
+.rank-row{padding:6px 8px;border-radius:var(--radius-s);background:var(--well)}
+.faction-option:hover{border-color:var(--gold)}
