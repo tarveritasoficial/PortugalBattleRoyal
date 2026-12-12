@@ -74,3 +74,26 @@ h1,h2,h3,.panel-heading h1,.picker-heading h2,.faction-intro h1,.modal-card h2,.
 .brand-mark::before,.faction-brand-mark::before{width:20px;height:20px}
 /* With a full-height sheet open, messages move up to the header so they never hide its figures. */
 body:has(.side-panel.open,.md-modal:not(.hidden),.diplomacy-panel:not(.hidden),.map-collapsed) .notice-dock{top:calc(8px + var(--app-safe-top,0px))}
+
+/* Attack sheet: the two modes read as a clear either/or, the attack button as the decisive action. */
+.md-attack-modes button{position:relative;background:var(--well);border:1px solid var(--line-strong)}
+.md-attack-modes button.active,.md-attack-modes button[aria-pressed="true"]{border:2px solid var(--gold);background:linear-gradient(180deg,#4a3b1d,#2b2415);color:var(--gold-hi)}
+.md-attack-modes button.active::before,.md-attack-modes button[aria-pressed="true"]::before{content:"✓";position:absolute;top:4px;right:8px;font-size:12px;color:var(--gold-hi)}
+.md-modal-actions [data-act="do-attack"]:not(:disabled){flex:1.6;background:linear-gradient(180deg,#d9505a,#97293a);border:1px solid #ff9aa0;color:#fff;letter-spacing:1.6px;box-shadow:0 5px 18px #9d2f3c66,inset 0 1px #fff5}
+.md-modal-actions [data-act="do-attack"]{flex:1.6}
+.md-modal input[type="range"]{height:28px;accent-color:var(--gold)}
+.md-verdict strong{font-size:13px}
+.md-verdict.ok{border-left:4px solid var(--green)}
+.md-verdict.no{border-left:4px solid var(--red)}
+
+/* Diplomacy: one colour per relationship, used on counters and faction rows. */
+.diplomacy-panel .dip-overview>div{border-top:3px solid #8997a7;background:var(--well)}
+.diplomacy-panel .dip-overview>div:nth-child(1){border-top-color:#d94f54}
+.diplomacy-panel .dip-overview>div:nth-child(3){border-top-color:#d6a64f}
+.diplomacy-panel .dip-overview>div:nth-child(4){border-top-color:#43b581}
+.diplomacy-panel .dip-overview>div:nth-child(5){border-top:1px solid var(--line)}
+.dip-faction.war,.dip-faction.alliance,.dip-faction.nap,.dip-faction.peace{border-left-width:4px;border-left-style:solid}
+.dip-faction.war{border-left-color:#d94f54}.dip-faction.alliance{border-left-color:#43b581}.dip-faction.nap{border-left-color:#d6a64f}.dip-faction.peace{border-left-color:#8492a6}
+.dip-btn{min-height:44px;font-size:12px;border-radius:var(--radius-s);text-align:center}
+.dip-btn:hover{border-color:var(--gold-hi)}
+.diplomacy-panel h2{font-family:var(--font-display)}

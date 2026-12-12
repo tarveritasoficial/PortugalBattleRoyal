@@ -72,7 +72,7 @@ assert.doesNotMatch(dashboard, /patch\(root, headHTML\(k, m\) \+ \(mine \? '' : 
 assert.match(dashboard, /cur\.confirm\?\.type === "attack"/, "Changing attack mode must keep the attack dialog open and recalculate its preview");
 assert.match(dashboard, /function regenerationBreakdown\(k\)/, "The municipality dashboard must render the engine's exact regeneration breakdown");
 assert.match(dashboard, /function factionRegionSummary\(owner\)/, "The military tab must display faction-wide NUTS III completion and progress");
-assert.match(dashboard, /MILITARY REGENERATION BREAKDOWN/, "The breakdown must be visible to the player");
+assert.match(dashboard, /DECOMPOSIÇÃO DA REGENERAÇÃO/, "The breakdown must be visible to the player");
 assert.match(dashboard, /Monopólio de recursos/, "The regeneration breakdown must show livestock/agriculture monopoly bonuses separately from geology");
 
 assert.match(game, /saturationBonus,otherBonus,total,breakdown:\{base:MILITARY_BASE_REGEN,region:regionBonus,saturation:saturationBonus,other:otherBonus,total,geology:\(rawTotal\+saturationBonus\)\*geologyBonus,resources:\(rawTotal\+saturationBonus\)\*resourceBonus\}/, "The engine must expose one structured, auditable regeneration breakdown including geology and resource sources");

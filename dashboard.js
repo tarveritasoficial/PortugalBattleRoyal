@@ -103,7 +103,7 @@ function calculateAttackComparison(k, selectedMode, percentage) {
   return ["individual","combined"].map(mode=>{
     const {plan}=stableAttackPlan(k,mode,percentage),exposure=calculateDefensiveExposure(plan),survivors=plan.wins?Math.min(P().maxMilitary(k),plan.total-plan.defence):0,committed=new Map(plan.breakdown.map(r=>[r.id,r.committed]));
     const remainingFriendly=plan.eligibleAll.reduce((sum,id)=>sum+Math.max(0,Math.floor(P().s.military.get(id)||0)-(committed.get(id)||0)),0);
-    return {mode,selected:mode===selectedMode,municipalities:plan.breakdown.length,available:plan.available,committed:plan.total,remaining:remainingFriendly,survivors,result:!plan.sources.length?"INSUFFICIENT TROOPS":plan.wins?"EXPECTED VICTORY":"EXPECTED DEFEAT",exposure};
+    return {mode,selected:mode===selectedMode,municipalities:plan.breakdown.length,available:plan.available,committed:plan.total,remaining:remainingFriendly,survivors,result:!plan.sources.length?"TROPAS INSUFICIENTES":plan.wins?"VITÓRIA PREVISTA":"DERROTA PREVISTA",exposure};
   });
 }
 function calculateAttackIntelligence(k, mode=cur?.attackMode||"individual") {
@@ -197,7 +197,7 @@ function tabResumo(k, m) {
   if (mine) {
     const targets = P().targetsForOwner(k, s.player).length;
     return '<div class="md-tiles">' + tile("Tropas locais", fmt(e.mil), "defesa e ataque") + tile("Capacidade", fmt(e.cap), "máximo atual") + tile("Regeneração", "+" + fmtRate(e.perSec) + "/s", e.rr.bonus ? "com bónus regional" : "sem bónus regional", e.rr.bonus ? "gold" : "") + tile("Região", rs.mine + "/" + rs.total, Math.round(rs.mine / rs.total * 100) + "% controlada") + '</div>' +
-      sec("how", "MILITARY REGENERATION BREAKDOWN", regenerationBreakdown(k) + note("A regeneração para exatamente no limite de " + fmt(e.cap) + ". " + (e.transferTo ? "A sobra está a ser transferida para " + esc(nm(s.byId.get(e.transferTo))) + "." : e.transferIn !== null ? "Transferência automática da sobra em " + e.transferIn + "s." : ""))) +
+      sec("how", "DECOMPOSIÇÃO DA REGENERAÇÃO", regenerationBreakdown(k) + note("A regeneração para exatamente no limite de " + fmt(e.cap) + ". " + (e.transferTo ? "A sobra está a ser transferida para " + esc(nm(s.byId.get(e.transferTo))) + "." : e.transferIn !== null ? "Transferência automática da sobra em " + e.transferIn + "s." : ""))) +
       sec("own", "Propriedade", row("Dono", "O teu território") + row("Facção", esc(nm(s.byId.get(owner)))) + row("Municípios teus", counts().get(s.player) || 0, "de 308") + row("Alvos alcançáveis", targets, targets ? "vê-los no separador Militar" : "sem inimigos adjacentes")) +
       '<div class="md-actions"><button type="button" class="md-btn" data-act="tab" data-tab="mil">Gerir tropas →</button><button type="button" class="md-btn ghost" data-act="tab" data-tab="eco">Ver economia →</button></div>';
   }
@@ -213,7 +213,7 @@ function tabResumo(k, m) {
 function tabEco(k, m) {
   const {s} = P(), e = m.e, b = bonusLines(k), mine = s.owners.get(k) === s.player;
   const speedNote = s.speed !== 1 ? row("Velocidade do jogo", "×" + s.speed, "multiplica a regeneração por segundo real") : "";
-  return (mine ? sec("gen", "MILITARY REGENERATION BREAKDOWN", regenerationBreakdown(k)) : sec("gen", "Regeneração", note("A força deste município regenera automaticamente até à sua capacidade individual."))) +
+  return (mine ? sec("gen", "DECOMPOSIÇÃO DA REGENERAÇÃO", regenerationBreakdown(k)) : sec("gen", "Regeneração", note("A força deste município regenera automaticamente até à sua capacidade individual."))) +
     sec("cap", "Capacidade", row(mine ? "Pontos atuais" : "Defesa atual", fmt(e.mil) + " / " + fmt(e.cap)) + bar(e.pct, e.full ? "full" : "") + row("Capacidade restante", fmt(e.remaining)) + row("Tempo até ao limite", e.full ? "já no limite" : e.paused ? "em pausa" : fmtTime(e.eta)) + row("Progresso", e.pct.toFixed(1) + "%") +
       note(e.full ? (e.transferTo ? "Município no limite: a sobra é enviada para um vizinho aliado." : e.transferIn !== null ? "No limite. Se não for usado, transfere a sobra para um vizinho aliado em " + e.transferIn + "s." : "No limite sem vizinho aliado que a possa receber.") : "A regeneração para automaticamente no limite.")) +
     sec("tot", "Acumulado desde o início", row("Gerado por regeneração", fmt(e.generated)) + row("Recebido por transferência", fmt(e.received)) + row("Gasto (ataques e melhorias)", fmt(e.spent)) + note("Os contadores seguem este município durante toda a partida, mesmo que mude de dono."), false);
@@ -225,7 +225,7 @@ function tabMil(k, m) {
     const targets=targetsForOwner(k,s.player);
     const list=targets.length?targets.map(t=>{const p=P().buildAttackPlan(t,s.player),d=Math.floor(s.military.get(t)||0),sea=s.seaLinks.has(k+">"+t)||s.seaLinks.has(t+">"+k);return '<button type="button" class="md-target" data-act="goto" data-id="'+esc(t)+'"><span><strong>'+esc(nm(s.byId.get(t)))+'</strong><small>Defesa '+fmt(d)+' · '+(sea?"por mar":"por terra")+'</small></span><b class="'+(p.wins?"ok":"no")+'">'+(p.wins?"VITÓRIA PREVISTA":"FORÇA INSUF.")+'</b></button>'}).join(""):'<p class="md-note">Sem territórios inimigos acessíveis a partir daqui.</p>';
     return sec("troops","Tropas",row("Tropas locais",fmt(e.mil))+row("Defesa",fmt(e.mil),"as tropas locais defendem o município")+row("Força de ataque",fmt(e.mil),"as mesmas tropas contam nos ataques") + note("A percentagem mobilizada sai deste município; o restante fica na reserva local."))+
-      sec("regen","MILITARY REGENERATION BREAKDOWN",regenerationBreakdown(k))+
+      sec("regen","DECOMPOSIÇÃO DA REGENERAÇÃO",regenerationBreakdown(k))+
        factionRegionSummary(s.player)+
       sec("targets","Alvos a partir daqui ("+targets.length+")",'<div class="md-targets">'+list+'</div>');
   }
@@ -286,7 +286,7 @@ function comparisonHTML(comparison, selectedMode) {
 }
 function attackForecastHTML(m) {
   const a=m.a,p=a.plan,rows=p.breakdown.map(r=>'<div class="md-src"><span>'+esc(P().nm(P().s.byId.get(r.id)))+' <small>'+fmt(r.available)+' disponíveis</small></span><b>'+fmt(r.committed)+' enviados · '+fmt(r.remaining)+' ficam</b></div>').join("");
-  const result=!p.sources.length?'<div class="md-verdict no"><strong>INSUFFICIENT TROOPS</strong><span>'+esc(a.reason||"Não existem tropas elegíveis para este ataque.")+'</span></div>':p.wins?'<div class="md-verdict ok"><strong>EXPECTED VICTORY</strong><span>'+fmt(a.total)+' tropas contra '+fmt(a.defence)+' de defesa. '+fmt(a.survivors)+' sobreviventes previstos no município conquistado.</span></div>':'<div class="md-verdict no"><strong>EXPECTED DEFEAT</strong><span>'+fmt(a.total)+' contra '+fmt(a.defence)+'. Perderás as '+fmt(a.total)+' tropas comprometidas; a defesa inimiga mantém-se.</span></div>';
+  const result=!p.sources.length?'<div class="md-verdict no"><strong>TROPAS INSUFICIENTES</strong><span>'+esc(a.reason||"Não existem tropas elegíveis para este ataque.")+'</span></div>':p.wins?'<div class="md-verdict ok"><strong>VITÓRIA PREVISTA</strong><span>'+fmt(a.total)+' tropas contra '+fmt(a.defence)+' de defesa. '+fmt(a.survivors)+' sobreviventes previstos no município conquistado.</span></div>':'<div class="md-verdict no"><strong>DERROTA PREVISTA</strong><span>'+fmt(a.total)+' contra '+fmt(a.defence)+'. Perderás as '+fmt(a.total)+' tropas comprometidas; a defesa inimiga mantém-se.</span></div>';
   return '<div class="md-intel-metrics">'+tile("Disponíveis",fmt(a.available),p.breakdown.length+" município(s) participantes")+tile("Comprometidas",fmt(a.total),p.commitment+"% por origem")+tile("Restantes",fmt(a.remainingFriendly),"em todos os municípios elegíveis")+tile("Defesa inimiga",fmt(a.defence),"mínimo para vencer: "+fmt(a.defence+1))+'</div>'+result+
     '<section class="md-intel-section"><div class="md-intel-heading">FORÇA DE ATAQUE POR MUNICÍPIO</div><div class="md-srcs">'+(rows||'<p class="md-note">Nenhum município elegível.</p>')+'</div></section>'+
     exposureHTML(a.exposure)+efficiencyHTML(a.efficiency)+comparisonHTML(a.comparison,p.mode);

@@ -823,7 +823,7 @@ Object.assign(tests, {
     });
     const dialog=modalOpen(page);await dialog.waitFor();
     let text=await dialog.textContent();
-    for(const label of ["EXPECTED VICTORY","EXPOSIÇÃO DEFENSIVA","EFICIÊNCIA DO ATAQUE","COMPARAÇÃO DE ATAQUES","INDIVIDUAL","COMBINADO"])assert.ok(text.includes(label),label+" must be visible");
+    for(const label of ["VITÓRIA PREVISTA","EXPOSIÇÃO DEFENSIVA","EFICIÊNCIA DO ATAQUE","COMPARAÇÃO DE ATAQUES","INDIVIDUAL","COMBINADO"])assert.ok(text.includes(label),label+" must be visible");
     const selectedBefore=await dialog.locator(".md-src").first().textContent();
     await page.evaluate(()=>{Math.random=()=>0.99;PBR.refresh()});
     const selectedAfter=await dialog.locator(".md-src").first().textContent();
@@ -925,7 +925,7 @@ Object.assign(tests, {
     });
     await page.locator('.md-tab[data-tab="mil"]').click();
     const militaryText=await page.locator(".md-body").textContent();
-    assert.match(militaryText,/MILITARY REGENERATION BREAKDOWN/);
+    assert.match(militaryText,/DECOMPOSIÇÃO DA REGENERAÇÃO/);
     assert.match(militaryText,/Conquista NUTS III/);
     assert.match(militaryText,new RegExp(state.stats.completedCount+"\/"+state.stats.total));
     assert.match(militaryText,/Regiões completas/);
@@ -941,7 +941,7 @@ Object.assign(tests, {
     await page.evaluate(()=>PBR.mapClick("1107"));
     await page.locator("#muniDashModal:not(.hidden)").waitFor();
     assert.equal(await page.locator("#muniDash:not(.hidden)").count(),0);
-    assert.doesNotMatch(await page.locator("#muniDashModal").textContent(),/MILITARY REGENERATION BREAKDOWN|Base municipal|Saturação da facção/);
+    assert.doesNotMatch(await page.locator("#muniDashModal").textContent(),/DECOMPOSIÇÃO DA REGENERAÇÃO|Base municipal|Saturação da facção/);
     assert.deepEqual(errors,[]);
   },
   async "losing one municipality immediately removes its NUTS III regeneration bonus"() {
@@ -993,7 +993,7 @@ Object.assign(tests, {
     await page.evaluate(()=>PBR.mapClick("0205"));
     dialog=modalOpen(page);await dialog.waitFor();
     assert.ok(await dialog.locator('[data-act="do-attack"]').isDisabled());
-    assert.match(await dialog.textContent(),/INSUFFICIENT TROOPS/);
+    assert.match(await dialog.textContent(),/TROPAS INSUFICIENTES/);
     await dialog.locator('[data-act="cancel"]').click();
     await page.evaluate(()=>PBR.mapClick("1107"));
     await page.locator("#pauseBtn").evaluate(b=>b.click());
