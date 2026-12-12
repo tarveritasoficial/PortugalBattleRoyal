@@ -53,6 +53,13 @@
  .map-toolbar .map-mode-select{padding:0 2px 0 8px}
  .map-toolbar>#areaSelect{padding:0 2px 0 6px}
 }
+/* Phones held upright: the three geographic levels take their own row, the two selects share the next. */
+@media(max-width:600px){
+ .map-toolbar{grid-template-columns:minmax(0,1fr) auto;gap:4px}
+ .map-wrap .map-toolbar .view-switch{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;width:100%;pointer-events:auto}
+ .map-toolbar .view-btn{font-size:11px;padding-inline:2px}
+ .map-toolbar .map-mode-select-wrap{justify-self:stretch;width:100%;max-width:none}
+}
 /* Narrow phones: three controls share one row, so a wide system font (Samsung, Linux CI) needs a bit more room. */
 @media(max-width:380px){
  .map-toolbar{gap:3px}
@@ -67,4 +74,11 @@
 @media(min-width:851px){
  .map-mode-select-wrap{max-width:230px}
  .map-mode-select{min-height:42px}
+}
+
+/* A narrow desktop map column has to fit all three geographic levels and both selects on one row. */
+@media(min-width:851px) and (max-width:1020px){
+ .map-toolbar{grid-template-columns:auto minmax(0,1fr) auto;gap:6px}
+ .map-wrap .map-toolbar .view-btn{padding-left:7px;padding-right:7px;font-size:11px}
+ .map-toolbar .map-mode-select{padding-left:8px;padding-right:4px}
 }
