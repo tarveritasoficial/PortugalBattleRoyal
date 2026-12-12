@@ -18,7 +18,7 @@ function choose(value){try{sessionStorage.setItem(KEY,value?"1":"0")}catch{}appl
 toggle.addEventListener("click",()=>choose(!collapsed()));
 // Anything that needs the map opens it first (capture phase: before the action itself runs).
 document.addEventListener("click",event=>{
- if(collapsed()&&event.target.closest?.('#dockMap,#dockRegions,[data-geo="highlight"],[data-geo="focus"],[data-geo="show"],[data-res="highlight"],[data-res="focus"]'))choose(false);
+ if(collapsed()&&event.target.closest?.('#dockMap,[data-geo="highlight"],[data-geo="focus"],[data-geo="show"],[data-res="highlight"],[data-res="focus"]'))choose(false);
 },true);
 new MutationObserver(()=>{if(collapsed()&&wrap.classList.contains("dash-open"))choose(false)}).observe(wrap,{attributes:true,attributeFilter:["class"]});
 // Restore the choice once a campaign is running; picking a base always needs the map.

@@ -52,6 +52,16 @@ Diplomacy allows factions to negotiate during a campaign:
 - AI factions can propose, accept, reject and strategically break agreements. Breaking an agreement carries diplomatic penalties.
 - Campaign time, including treaty duration, follows the game clock: pausing stops it and game speed affects it.
 
+## Geographic levels
+
+The control at the top of the map switches between three levels:
+
+1. **Municípios:** the 308 municipalities.
+2. **NUTS III:** 25 regions; completing one grants the regional regeneration bonus.
+3. **NUTS II:** 7 regions, grouping the NUTS III ones. They carry no bonus of their own.
+
+In the two regional views a compact picker under the map controls selects a region and shows its ownership and municipalities. Regions follow the NUTS 2013 nomenclature used by the municipal data (not the 2024 revision).
+
 ## Map layers and resources
 
 The map selector provides five views:
@@ -67,7 +77,7 @@ The geological layer currently uses estimates and should not be treated as an of
 ## Data and technology
 
 - Static **HTML, CSS and JavaScript** application.
-- Municipal boundaries and NUTS III geometry are stored locally in GeoJSON files under `data/`.
+- Municipal boundaries and NUTS III / NUTS II geometry are stored locally in GeoJSON files under `data/`.
 - Municipal adjacency is precomputed and stored locally.
 - The game does not need external map tile services or geographic APIs to render its map.
 - Leaflet is bundled locally in `vendor/`.
@@ -91,6 +101,7 @@ Run the available map, adjacency and interface checks:
 
 ```bash
 node tests/validate-map.mjs
+node tests/validate-nuts.mjs
 node tests/validate-adjacency.mjs
 node tests/validate-ui.mjs
 ```

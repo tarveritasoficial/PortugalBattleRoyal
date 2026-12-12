@@ -18,7 +18,7 @@ assert.match(game, /DIFFICULTIES=Object\.freeze/, "All three difficulty configur
 assert.match(game, /function aiPlanForTarget\(faction,to\)/, "AI attack planning must use the shared individual/combined attack rules");
 const missing = referencedIds.filter(id => !uniqueIds.has(id));
 assert.deepEqual(missing, [], `Game code references missing HTML IDs: ${missing.join(", ")}`);
-for (const required of ["map", "sidePanel", "startBtn", "pauseBtn", "restartBtn", "dockMap", "dockCommand", "dockRegions", "difficultyPicker", "difficultyDescription", "difficultyBadge", "difficultyName"]) {
+for (const required of ["map", "sidePanel", "startBtn", "pauseBtn", "restartBtn", "dockMap", "dockCommand", "difficultyPicker", "difficultyDescription", "difficultyBadge", "difficultyName"]) {
   assert.ok(uniqueIds.has(required), `Required UI element #${required} is missing`);
 }
 console.log(`UI validation passed: ${referencedIds.length} referenced IDs exist; ${uniqueIds.size} unique HTML IDs.`);
@@ -131,6 +131,7 @@ for (const path of sw.match(/const CORE=\[(.*?)\]/)[1].split(",").map(entry => e
 }
 console.log("Offline asset list validation passed.");
 
+assert.doesNotMatch(html + game, /dockRegions/, "The duplicated bottom regions button must stay removed");
 assert.ok(uniqueIds.has("mapModeSelect"), "The five map modes must be available through one compact selector");
 assert.match(html, /id="mapModeSelect"[\s\S]*?<option value="standard">Mapa Padrão<\/option>[\s\S]*?<option value="diplomatic">Mapa Diplomático<\/option>[\s\S]*?<option value="geology">Mapa Geológico<\/option>[\s\S]*?<option value="livestock">Pecuária<\/option>[\s\S]*?<option value="agriculture">Agricultura<\/option>/, "The selector must retain all five existing map modes");
 assert.doesNotMatch(html, /data-map-mode=/, "The old horizontal map-mode tabs must be removed");
