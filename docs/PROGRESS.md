@@ -24,6 +24,14 @@ When a script or stylesheet changes, bump its `?v=` in `index.html` and `CACHE` 
 - Layouts checked in emulation (phone portrait/landscape, desktop 860-1920px).
 - Resource, livestock and geology data match all 308 municipality ids and names.
 
-## Next (nothing critical open)
+## Visual redesign (2026-12-12)
+- Shared design layer in `theme.css` (loaded last): tokens, Alegreya headings (local, OFL), cards, ranked buttons, line icons, motion with `prefers-reduced-motion`.
+- Map: dark nautical background, muted AI colours, player always gold, hover highlight, municipality names from zoom 10.
+- `ui.js` (presentation only): troops / regeneration / at-cap strip, selection pulse, gain/loss feedback.
+- Fixed: diplomacy counters unreadable on desktop. Forecast labels now in Portuguese.
+
+## Next
+- The older stylesheets still hold overridden colours; they could be folded into `theme.css`.
+- There are no neutral territories in the game (every municipality starts as its own faction), so only player and AI are told apart.
 - Try the live game on a real Android phone (only emulated so far).
 - Minor: the game speed (e.g. 8x) carries over to a new campaign after restart.
