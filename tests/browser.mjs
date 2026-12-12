@@ -1434,6 +1434,24 @@ Object.assign(tests, {
     }
   },
 
+  async "map toolbar selects show their full text on common Android widths"() {
+    for (const width of [360, 393, 412]) {
+      const { page, errors } = await campaign("1106", { ...devices["Pixel 7"], viewport: { width, height: 800 } });
+      const clipped = await page.evaluate(() => ["mapModeSelect", "areaSelect"].map(id => {
+        const el = document.getElementById(id), style = getComputedStyle(el), ctx = document.createElement("canvas").getContext("2d");
+        ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        // The native arrow takes about 18px of the box; the selected option must fit beside it.
+        const room = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 18;
+        const need = ctx.measureText(el.selectedOptions[0].text).width;
+        return { id, room: Math.round(room), need: Math.round(need), font: style.fontSize };
+      }).filter(x => x.need > x.room));
+      assert.deepEqual(clipped, [], `${width}px: selected text is clipped`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: page scrolls sideways`);
+      assert.deepEqual(errors, []);
+      await page.context().close();
+    }
+  },
+
 });
 
 let failed = 0;

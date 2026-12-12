@@ -41,8 +41,20 @@
 @media(max-width:420px){
  .map-toolbar{gap:4px}
  .map-mode-select-wrap{max-width:145px}
- .map-mode-select{font-size:10px;padding-left:7px;padding-right:22px}
- .map-toolbar>#areaSelect{max-width:25vw;padding-left:6px;padding-right:5px}
+ .map-mode-select{padding-left:7px;padding-right:22px}
+ .map-toolbar>#areaSelect{max-width:none;width:auto;padding-left:6px;padding-right:5px}
+}
+/* responsive-layout.css forces 16px on every select with !important, which left "Continente" and
+   "Mapa Padrão" clipped on phones. Chrome on Android does not zoom on select focus, so these two
+   selects can be compact; iOS Safari does zoom below 16px, so it keeps the larger size. */
+@media(max-width:850px),(max-height:500px) and (orientation:landscape) and (pointer:coarse){
+ .map-toolbar .map-mode-select,.map-toolbar>#areaSelect{font-size:13px!important}
+ /* The native arrow brings its own room, so side padding stays small (beats responsive-layout.css). */
+ .map-toolbar .map-mode-select{padding:0 2px 0 8px}
+ .map-toolbar>#areaSelect{padding:0 2px 0 6px}
+}
+@supports(-webkit-touch-callout:none){
+ .map-toolbar .map-mode-select,.map-toolbar>#areaSelect{font-size:16px!important}
 }
 @media(min-width:851px){
  .map-mode-select-wrap{max-width:230px}
