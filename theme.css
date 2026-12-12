@@ -97,3 +97,23 @@ body:has(.side-panel.open,.md-modal:not(.hidden),.diplomacy-panel:not(.hidden),.
 .dip-btn{min-height:44px;font-size:12px;border-radius:var(--radius-s);text-align:center}
 .dip-btn:hover{border-color:var(--gold-hi)}
 .diplomacy-panel h2{font-family:var(--font-display)}
+
+/* Motion: short, and only transform or opacity so it stays smooth on phones. */
+button{transition:border-color .15s,background-color .15s,transform .1s,filter .15s}
+button:not(:disabled):active{transform:scale(.97)}
+button:not(:disabled):hover{filter:brightness(1.08)}
+.md-modal:not(.hidden)>div,.diplomacy-panel:not(.hidden),.geo-panel:not(.hidden),.res-panel:not(.hidden),.modal:not(.hidden) .modal-card{animation:rise .2s ease-out}
+.geo-legend:not(.hidden),.res-legend:not(.hidden),.diplomatic-map-legend:not(.hidden),.dip-map-picker:not(.hidden){animation:fade .2s ease-out}
+.leaflet-selection-pane.pulse{animation:pulse .5s ease-out 2}
+.gain,.loss{display:inline-block;animation:bump .6s ease-out}
+.resource-strip strong.gain,.resource-strip strong.loss{display:block}
+.gain{color:var(--green)}.loss{color:var(--red)}
+@keyframes rise{from{opacity:0;translate:0 10px}}
+@keyframes fade{from{opacity:0}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes bump{35%{scale:1.25}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+@media(max-width:430px){.topbar .brand strong{font-size:11px;letter-spacing:1px}.faction-screen .faction-brand strong{font-size:13px}}
+@media(max-width:340px){.map-toolbar .view-btn{padding-left:3px;padding-right:3px;letter-spacing:0}.map-toolbar .map-mode-select{font-size:11px!important;padding-left:3px}.map-toolbar>#areaSelect{font-size:11px!important}.topbar .brand small{letter-spacing:1px}}
+@media(max-height:500px) and (orientation:landscape){.notice-dock{top:calc(112px + var(--app-safe-top,0px))}}
