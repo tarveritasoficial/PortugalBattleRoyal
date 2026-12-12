@@ -153,7 +153,7 @@ function buildUI(){
   const el=document.createElement("aside");el.id=id;el.className=cls;wrap.appendChild(el);el.addEventListener("click",handle);
   for(const type of ["pointerdown","touchstart","wheel","dblclick"])el.addEventListener(type,e=>e.stopPropagation(),{passive:true});
  }
- const notices=document.createElement("div");notices.id="resourceNotices";notices.className="res-notices";notices.setAttribute("role","status");document.body.appendChild(notices);
+ const notices=document.createElement("div");notices.id="resourceNotices";notices.className="res-notices";notices.setAttribute("role","status");($("noticeDock")||document.body).appendChild(notices);
  const panel=document.createElement("div");panel.id="resourcePanel";panel.className="res-panel hidden";
  panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="resPanelTitle"><header><h2 id="resPanelTitle">Monopólios de recursos</h2><button type="button" data-res="close-panel" aria-label="Fechar">×</button></header><div class="res-panel-body"></div></section>';
  panel.addEventListener("click",e=>e.target===panel?closePanel():handle(e));document.body.appendChild(panel);

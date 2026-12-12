@@ -35,7 +35,7 @@ const canAttack = (a,b) => !a || !b || a===b || !treaty(a,b);
 const elapsed = () => Number(game()?.elapsed)||0;
 const notify = message => {
   let el=$("diplomacyNotice");
-  if(!el){el=document.createElement("div");el.id="diplomacyNotice";el.className="diplomacy-notice";document.body.appendChild(el)}
+  if(!el){el=document.createElement("div");el.id="diplomacyNotice";el.className="diplomacy-notice";($("noticeDock")||document.body).appendChild(el)}
   el.textContent=message;el.classList.add("show");clearTimeout(state.noticeTimer);
   state.noticeTimer=setTimeout(()=>el.classList.remove("show"),3200);
 };

@@ -57,3 +57,12 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b2b40 0%,#0b1220 68%);color:
 
 /* Keep Leaflet's internal z-indexes inside the map, below menus, overlays and screens. */
 #map{position:relative;z-index:0;isolation:isolate}
+
+/* One shared stack for every transient message: game toasts, treaty notices and monopoly alerts used to
+   sit at the same fixed spot and drew on top of each other. The ID selectors beat each channel's own position. */
+.notice-dock{position:fixed;z-index:1300;top:calc(66px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:min(440px,calc(100vw - 24px));pointer-events:none}
+#noticeDock .toast,#noticeDock .diplomacy-notice{position:static;top:auto;left:auto;transform:none;display:none;width:auto;max-width:100%;opacity:1;white-space:normal;text-align:center;animation:noticeIn .18s ease-out}
+#noticeDock .toast.show,#noticeDock .diplomacy-notice.show{display:block}
+#noticeDock .geo-notices,#noticeDock .res-notices{position:static;top:auto;left:auto;transform:none;width:100%}
+#noticeDock .geo-notices:empty,#noticeDock .res-notices:empty{display:none}
+@keyframes noticeIn{from{opacity:0;transform:translateY(-6px)}}

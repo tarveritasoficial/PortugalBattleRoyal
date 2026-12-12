@@ -1452,6 +1452,34 @@ Object.assign(tests, {
     }
   },
 
+  async "toasts, treaty notices and monopoly alerts share one stack and never overlap"() {
+    for (const options of [devices["Pixel 7"], { viewport: { width: 1366, height: 768 } }]) {
+      const { page, errors } = await campaign("1106", options);
+      const result = await page.evaluate(() => {
+        const add = (id, cls, text) => { const el = document.createElement("div"); el.className = cls; el.textContent = text; document.getElementById(id).appendChild(el); return el; };
+        add("geologyNotices", "geo-notice rival", "ALJEZUR obteve o monopólio de Sienitos.");
+        add("resourceNotices", "res-notice rival", "SINES obteve o monopólio de Ovinos.");
+        const toast = document.getElementById("toast"); toast.textContent = "Ataque repelido! Perdeste 12 soldados."; toast.classList.add("show");
+        PBR.diplomacy.propose("0000", "nap"); // the real treaty notice
+        const dock = document.getElementById("noticeDock");
+        const shown = [...document.querySelectorAll(".geo-notice,.res-notice,#toast,#diplomacyNotice")];
+        const boxes = shown.map(el => { const b = el.getBoundingClientRect(); return { name: el.className || el.id, inDock: Boolean(dock?.contains(el)), x: b.x, y: b.y, r: b.right, b: b.bottom }; });
+        const overlaps = [];
+        for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+          const a = boxes[i], c = boxes[j];
+          if (Math.min(a.r, c.r) - Math.max(a.x, c.x) > 1 && Math.min(a.b, c.b) - Math.max(a.y, c.y) > 1) overlaps.push(`${a.name} x ${c.name}`);
+        }
+        return { count: boxes.length, notInDock: boxes.filter(b => !b.inDock).map(b => b.name), overlaps, offscreen: boxes.filter(b => b.x < 0 || b.r > innerWidth).map(b => b.name) };
+      });
+      assert.equal(result.count, 4, "all four notice channels are on screen");
+      assert.deepEqual(result.notInDock, [], "every channel lives in the shared dock");
+      assert.deepEqual(result.overlaps, [], "notices do not draw on top of each other");
+      assert.deepEqual(result.offscreen, []);
+      assert.deepEqual(errors, []);
+      await page.context().close();
+    }
+  },
+
 });
 
 let failed = 0;

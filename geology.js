@@ -240,7 +240,7 @@ function buildUI() {
   document.body.appendChild(panel);
   const notices = document.createElement("div");
   notices.id = "geologyNotices"; notices.className = "geo-notices"; notices.setAttribute("role", "status");
-  document.body.appendChild(notices);
+  ($("noticeDock") || document.body).appendChild(notices);
   const controls = $("gameControls");
   const open = document.createElement("button");
   open.type = "button"; open.id = "geologyOpenBtn"; open.className = "secondary-btn geo-open-btn"; open.textContent = "⛰ Monopólios geológicos";
