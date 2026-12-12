@@ -1435,8 +1435,11 @@ Object.assign(tests, {
   },
 
   async "map toolbar selects show their full text on common Android widths"() {
-    for (const width of [360, 393, 412]) {
+    for (const width of [360, 375, 393, 412]) {
       const { page, errors } = await campaign("1106", { ...devices["Pixel 7"], viewport: { width, height: 800 } });
+      // A wide system font is the worst case (Samsung phones, Linux CI) and keeps local and CI runs identical.
+      await page.addStyleTag({ content: '*{font-family:"DejaVu Sans",sans-serif!important}' });
+      await page.waitForTimeout(300);
       const clipped = await page.evaluate(() => ["mapModeSelect", "areaSelect"].map(id => {
         const el = document.getElementById(id), style = getComputedStyle(el), ctx = document.createElement("canvas").getContext("2d");
         ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;

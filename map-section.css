@@ -53,6 +53,14 @@
  .map-toolbar .map-mode-select{padding:0 2px 0 8px}
  .map-toolbar>#areaSelect{padding:0 2px 0 6px}
 }
+/* Narrow phones: three controls share one row, so a wide system font (Samsung, Linux CI) needs a bit more room. */
+@media(max-width:380px){
+ .map-toolbar{gap:3px}
+ .map-toolbar .view-btn{padding-left:5px;padding-right:5px}
+ .map-toolbar .map-mode-select,.map-toolbar>#areaSelect{font-size:12px!important}
+ .map-toolbar .map-mode-select{padding:0 1px 0 6px}
+ .map-toolbar>#areaSelect{padding:0 1px 0 4px}
+}
 @supports(-webkit-touch-callout:none){
  .map-toolbar .map-mode-select,.map-toolbar>#areaSelect{font-size:16px!important}
 }
