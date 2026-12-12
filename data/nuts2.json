@@ -1,0 +1,9 @@
+{
+ "Norte": ["ALTO MINHO", "CÁVADO", "AVE", "ÁREA METROPOLITANA DO PORTO", "ALTO TÂMEGA", "TÂMEGA E SOUSA", "DOURO", "TERRAS DE TRÁS-OS-MONTES"],
+ "Centro": ["OESTE", "REGIÃO DE AVEIRO", "REGIÃO DE COIMBRA", "REGIÃO DE LEIRIA", "VISEU DÃO LAFÕES", "BEIRA BAIXA", "MÉDIO TEJO", "BEIRAS E SERRA DA ESTRELA"],
+ "Área Metropolitana de Lisboa": ["ÁREA METROPOLITANA DE LISBOA"],
+ "Alentejo": ["ALENTEJO LITORAL", "BAIXO ALENTEJO", "LEZÍRIA DO TEJO", "ALTO ALENTEJO", "ALENTEJO CENTRAL"],
+ "Algarve": ["ALGARVE"],
+ "Região Autónoma dos Açores": ["REGIÃO AUTÓNOMA DOS AÇORES"],
+ "Região Autónoma da Madeira": ["Região Autónoma da Madeira"]
+}

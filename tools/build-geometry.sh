@@ -10,3 +10,9 @@ $MAPSHAPER data/portugal-municipalities.geojson \
 $MAPSHAPER data/portugal-municipalities-render.geojson \
   -dissolve NUTIII_DSG \
   -o precision=0.00001 format=geojson geojson-type=FeatureCollection data/portugal-nuts3.geojson force
+# NUTS II outlines are the NUTS III ones merged by data/nuts2.json (NUTS 2013, matching NUTIII_DSG).
+NUTS2=$(node -e 'const m=require("./data/nuts2.json");console.log(JSON.stringify(Object.fromEntries(Object.entries(m).flatMap(([k,v])=>v.map(n=>[n,k])))))')
+$MAPSHAPER data/portugal-nuts3.geojson \
+  -each "NUTII_DSG=($NUTS2)[NUTIII_DSG]" \
+  -dissolve NUTII_DSG \
+  -o precision=0.00001 format=geojson geojson-type=FeatureCollection data/portugal-nuts2.geojson force
