@@ -38,3 +38,13 @@ h1,h2,h3,.panel-heading h1,.picker-heading h2,.faction-intro h1,.modal-card h2,.
 .player-metrics div,.selection-preview,.empty-state{background:var(--well);border:1px solid var(--line)}
 .rank-row{padding:6px 8px;border-radius:var(--radius-s);background:var(--well)}
 .faction-option:hover{border-color:var(--gold)}
+
+/* Map: a night-time nautical chart around the territory, so land colours stand out. */
+#map,.leaflet-container{background-color:#0d2032!important;background-image:linear-gradient(#8fc2e60d 1px,transparent 1px),linear-gradient(90deg,#8fc2e60d 1px,transparent 1px),radial-gradient(ellipse at 55% 45%,#1b405c 0%,#0d2032 62%,#081523 100%)!important;background-size:64px 64px,64px 64px,100% 100%!important}
+.map-wrap{background:#0d2032}
+@media(hover:hover) and (pointer:fine){.leaflet-municipalities-pane canvas{filter:drop-shadow(0 6px 12px #0008)}}
+.muni-label span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:700 11px var(--font-display);color:#fff8e6;text-shadow:0 0 3px #06101c,0 0 3px #06101c,0 1px 2px #06101c;pointer-events:none}
+.map-wrap:has(.dip-map-picker:not(.hidden)) .map-title-chip{display:none}
+.leaflet-tooltip{background:var(--panel);color:var(--text);border:1px solid var(--gold);border-radius:var(--radius-s);box-shadow:var(--shadow)}
+.leaflet-tooltip-top::before{border-top-color:var(--gold)}
+.player-dot{background:#f2bd45}
