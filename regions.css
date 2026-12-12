@@ -1,0 +1,38 @@
+/* Region picker for the NUTS III and NUTS II views: one compact row under the map controls. */
+.region-card{position:absolute;z-index:430;top:76px;left:18px;display:flex;flex-direction:column;width:min(330px,calc(100% - 36px));max-height:calc(100% - 160px);border:1px solid #53677d;border-radius:10px;background:#111c2cf5;color:#eaf0f7;box-shadow:0 5px 18px #09111e55}
+.region-card[hidden],.region-body[hidden]{display:none}
+.region-head{display:flex;flex:none;align-items:center;gap:8px;padding:4px}
+.region-head select{flex:1;min-width:0;min-height:38px;padding:0 4px 0 6px;border:0;border-radius:7px;background:transparent;color:#f2d69a;font:inherit;font-size:12px;font-weight:800;text-overflow:ellipsis}
+.region-head option{background:#172235;color:#f2f5fa}
+.region-head b{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.region-head button{min-height:38px;min-width:58px;border:1px solid #53677d;border-radius:7px;background:#1b2b42;color:#f2d69a;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.region-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 10px 10px;border-top:1px solid #33465f}
+.region-body dl{margin:8px 0 0;display:grid;gap:4px;font-size:12px}
+.region-body dl>div{display:flex;justify-content:space-between;gap:10px}
+.region-body dt{color:#aab8c8}
+.region-body dd{margin:0;text-align:right;font-weight:750}
+.region-body p{margin:8px 0;color:#aab8c8;font-size:11px;line-height:1.4}
+.region-body h4{margin:10px 0 4px;color:#e5b95c;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+#regionList button{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:0 6px;border:0;border-bottom:1px solid #26384f;background:transparent;color:inherit;font:inherit;font-size:12px;text-align:left;cursor:pointer}
+#regionList i{flex:none;width:9px;height:9px;border-radius:50%}
+#regionList span{flex:1;min-width:0}
+#regionList small{color:#aab8c8;font-size:10px;text-align:right}
+.map-wrap:has(>.region-card:not([hidden])) .map-title-chip{display:none}
+/* The municipality dashboard and the command drawer take precedence. */
+.map-wrap.dash-open>.region-card,.map-wrap.panel-open>.region-card{display:none}
+.leaflet-pane.leaflet-regionFocus-pane,.leaflet-pane.leaflet-regionFocus-pane canvas{pointer-events:none!important}
+@media(max-width:850px),(max-height:500px) and (orientation:landscape) and (pointer:coarse){
+ .region-card{left:8px;top:62px;width:min(340px,calc(100% - 16px));max-height:calc(100% - 130px)}
+}
+@media(max-width:600px){
+ .region-card{top:110px;width:calc(100% - 16px);max-height:calc(100% - 180px)}
+ body:has(.region-card:not([hidden])):not(:has(.side-panel.open,.md-modal:not(.hidden),.diplomacy-panel:not(.hidden),.map-collapsed)) .notice-dock{top:calc(260px + var(--app-safe-top,0px))}
+}
+/* Messages never cover what is being read: they move up to the header while the summary is open,
+   and on short landscape screens whenever the picker is showing. */
+.region-card:has(>.region-body:not([hidden])){z-index:630}
+body:has(.region-card:not([hidden])>.region-body:not([hidden])) .notice-dock{top:calc(8px + var(--app-safe-top,0px))!important}
+@media(max-height:500px) and (orientation:landscape){
+ body:has(.region-card:not([hidden])) .notice-dock{top:calc(8px + var(--app-safe-top,0px))!important}
+}
+@media(max-width:380px){.region-head select{font-size:11px}.region-head{gap:5px}.region-head button{min-width:50px}}

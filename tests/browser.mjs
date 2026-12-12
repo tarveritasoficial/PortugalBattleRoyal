@@ -172,11 +172,48 @@ const tests = {
     assert.deepEqual(errors, []);
   },
 
+  async "the three geographic levels switch the map, and regions can be selected and inspected"() {
+    const { page, errors } = await campaign("1106", devices["Pixel 5"], true);
+    await page.evaluate(() => { PBR.s.paused = true; });
+    assert.deepEqual(await page.locator(".view-btn").evaluateAll(list => list.map(b => [b.dataset.view, b.textContent])), [["municipality", "Municípios"], ["nuts", "NUTS III"], ["nuts2", "NUTS II"]]);
+    assert.doesNotMatch(await page.locator("body").innerText(), /NUTS I(?!I)/);
+    assert.ok(await page.locator("#regionCard").isHidden(), "the municipality view has no region picker");
+    const borders = prop => page.evaluate(prop => { const found = new Set(); PBR.s.map.eachLayer(l => { if (l.options.pane === "regions" && l.feature?.properties[prop]) found.add(l.feature.properties[prop]); }); return found.size; }, prop);
+    for (const [view, prop, size, region] of [["nuts", "NUTIII_DSG", 25, "DOURO"], ["nuts2", "NUTII_DSG", 7, "Centro"]]) {
+      await page.locator(`[data-view="${view}"]`).tap();
+      await page.waitForFunction(prop => { let shown = false; PBR.s.map.eachLayer(l => { shown ||= l.options.pane === "regions" && Boolean(l.feature?.properties[prop]); }); return shown; }, prop);
+      assert.equal(await borders(prop), size);
+      assert.equal(await borders(prop === "NUTII_DSG" ? "NUTIII_DSG" : "NUTII_DSG"), 0, "only one level of borders at a time");
+      assert.equal(await page.locator("#regionSelect option").count(), size);
+      await page.locator("#regionSelect").selectOption(region);
+      const members = await page.evaluate(([view, region]) => PBR.s[view === "nuts" ? "regionMembers" : "nuts2Members"].get(region).length, [view, region]);
+      assert.equal(await page.locator("#regionCount").textContent(), `0/${members}`);
+      await page.locator("#regionToggle").tap();
+      assert.equal(await page.locator("#regionList [data-municipality]").count(), members);
+      await page.locator("#regionToggle").tap();
+    }
+    await page.evaluate(() => PBR.saveGame());
+    assert.ok(await page.evaluate(() => PBR.continueSavedGame() && PBR.s.view === "nuts2"), "the chosen level survives save and load");
+    await page.locator("#regionToggle").tap();
+    await page.locator("#regionSelect").selectOption("Norte");
+    await page.locator('#regionList [data-region="DOURO"]').tap();
+    assert.equal(await page.evaluate(() => PBR.s.view), "nuts");
+    assert.equal(await page.locator("#regionSelect").inputValue(), "DOURO");
+    await page.locator("#regionList [data-municipality]").first().tap();
+    await page.locator("#muniDashModal:not(.hidden)").waitFor(); // same attack panel as a tap on the map
+    await page.locator('#muniDashModal [data-act="cancel"]').tap();
+    await page.locator('[data-view="municipality"]').tap();
+    assert.ok(await page.locator("#regionCard").isHidden());
+    assert.equal(await borders("NUTIII_DSG") + await borders("NUTII_DSG"), 0);
+    assert.deepEqual(errors, []);
+    await page.context().close();
+  },
+
   async "map controls never overlap each other on small phones"() {
     for (const [width, height] of [[320, 568], [360, 740]]) {
       const { page, errors } = await campaign("1106", { viewport: { width, height }, hasTouch: true, isMobile: true });
       const overlapping = () => page.evaluate(() => {
-        const boxes = [".view-switch", "#areaSelect", ".map-mode-select-wrap", ".dip-map-picker", ".geo-legend", ".diplomatic-map-legend", ".map-legend", "#openPanelFab", "#mobileBottomDock"]
+        const boxes = [".view-switch", "#regionCard", "#areaSelect", ".map-mode-select-wrap", ".dip-map-picker", ".geo-legend", ".diplomatic-map-legend", ".map-legend", "#openPanelFab", "#mobileBottomDock"]
           .map(sel => [sel, document.querySelector(sel)?.getBoundingClientRect()]).filter(([, r]) => r?.width && r.height);
         return boxes.flatMap(([a, p], i) => boxes.slice(i + 1).filter(([, q]) => p.left < q.right && q.left < p.right && p.top < q.bottom && q.top < p.bottom).map(([b]) => `${a} × ${b}`));
       });
@@ -187,6 +224,10 @@ const tests = {
       await wide.evaluate(node => node.remove());
       await page.locator("#mapModeSelect").selectOption("diplomatic");
       assert.deepEqual(await overlapping(), [], `${width}px diplomatic map`);
+      await page.locator("#mapModeSelect").selectOption("standard");
+      await page.locator('[data-view="nuts2"]').click();
+      await page.locator("#regionCard").waitFor();
+      assert.deepEqual(await overlapping(), [], `${width}px NUTS II view`);
       assert.deepEqual(errors, []);
     }
   },
