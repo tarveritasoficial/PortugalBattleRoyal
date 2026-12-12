@@ -48,3 +48,29 @@ h1,h2,h3,.panel-heading h1,.picker-heading h2,.faction-intro h1,.modal-card h2,.
 .leaflet-tooltip{background:var(--panel);color:var(--text);border:1px solid var(--gold);border-radius:var(--radius-s);box-shadow:var(--shadow)}
 .leaflet-tooltip-top::before{border-top-color:var(--gold)}
 .player-dot{background:#f2bd45}
+
+/* Icons: one line-icon set instead of platform glyphs, painted in the current text colour. */
+:root{--i-map:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z'/%3E%3Cpath d='M9 4v13.5M15 6.5V20'/%3E%3C/svg%3E");--i-swords:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h3.5L18 14.5M20 4h-3.5L6 14.5'/%3E%3Cpath d='M14.5 18.5l4-4M5.5 14.5l4 4M16.5 16.5 20 20M7.5 16.500 4 20'/%3E%3C/svg%3E");--i-regions:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 3 8l9 5 9-5z'/%3E%3Cpath d='M3 12.500 12 17.500l9-5M3 17l9 5 9-5'/%3E%3C/svg%3E");--i-scales:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M7 20h10M5 7h14'/%3E%3Cpath d='M5 7 2.5 13a2.8 2.8 0 0 0 5 0zM19 7l-2.5 6a2.8 2.8 0 0 0 5 0z'/%3E%3C/svg%3E");}
+#dockMap>span,#dockCommand>span,#dockRegions>span,#dockDiplomacy>span,.mobile-command-btn .dock-icon,.brand-mark,.faction-brand-mark{font-size:0!important}
+#dockMap>span,#dockCommand>span,#dockRegions>span,#dockDiplomacy>span,.mobile-command-btn .dock-icon{width:21px;height:21px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+#dockMap>span{--i:var(--i-map)}#dockCommand>span,.mobile-command-btn .dock-icon{--i:var(--i-swords)}#dockRegions>span{--i:var(--i-regions)}#dockDiplomacy>span{--i:var(--i-scales)}
+.brand-mark::before,.faction-brand-mark::before{content:"";width:58%;height:58%;background:var(--gold);-webkit-mask:var(--i-swords) center/contain no-repeat;mask:var(--i-swords) center/contain no-repeat}
+.map-toggle>span::before{content:"";display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-3px;background:var(--gold);-webkit-mask:var(--i-map) center/contain no-repeat;mask:var(--i-map) center/contain no-repeat}
+.map-toggle{background:var(--panel);border-bottom-color:var(--line)}
+.dock-item{position:relative}
+.dock-item.active::after{content:"";position:absolute;top:2px;width:22px;height:2px;border-radius:2px;background:var(--gold)}
+.dock-item small{font-size:10px}
+
+/* Headline resources */
+.resource-strip{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;flex-shrink:0}
+.resource-strip>div{min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--well)}
+.resource-strip small{display:block;color:var(--muted);font-size:10px;letter-spacing:.3px}
+.resource-strip strong{display:block;margin-top:2px;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.resource-strip [data-stat="regen"] strong{color:var(--green)}
+
+/* Messages drop in below the map controls instead of covering them. */
+.notice-dock{top:calc(172px + var(--app-safe-top,0px))}
+.brand-mark,.faction-brand-mark{display:grid;place-items:center}
+.brand-mark::before,.faction-brand-mark::before{width:20px;height:20px}
+/* With a full-height sheet open, messages move up to the header so they never hide its figures. */
+body:has(.side-panel.open,.md-modal:not(.hidden),.diplomacy-panel:not(.hidden),.map-collapsed) .notice-dock{top:calc(8px + var(--app-safe-top,0px))}
