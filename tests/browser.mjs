@@ -61,6 +61,26 @@ async function tapPlace(page, [, lat, lng]) {
 const LANDSCAPE = { viewport: { width: 915, height: 412 }, hasTouch: true, isMobile: true };
 
 const tests = {
+  async "play again works with a panel open, and nothing is left open or links out of the game"() {
+    const { page, errors } = await campaign("1106");
+    assert.equal(await page.locator(".leaflet-control-attribution a").count(), 0, "a stray tap on the map credit must not leave the game");
+    const finish = () => page.evaluate(() => { for (const k of PBR.s.owners.keys()) PBR.s.owners.set(k, PBR.s.player); PBR.s.paused = false; PBR.refresh(); });
+    await page.locator("#dockDiplomacy").tap();
+    await finish();
+    await page.locator("#resultModal").waitFor();
+    await page.locator("#playAgainBtn").tap({ timeout: 3000 });
+    assert.ok(await page.locator("#factionScreen").isVisible());
+    assert.ok(await page.locator("#diplomacyPanel").isHidden());
+    await page.locator('[data-faction="1106"]').tap();
+    await page.locator("#factionStartBtn").tap();
+    await page.locator("#dockCommand").tap();
+    await finish();
+    await page.locator("#playAgainBtn").tap({ timeout: 3000 });
+    assert.equal(await page.locator("#sidePanel.open").count(), 0, "the command drawer is closed for the next campaign");
+    assert.deepEqual(errors, []);
+    await page.context().close();
+  },
+
   async "geology monopolies activate, stack once, apply +10% and are lost"() {
     const { page, errors } = await campaign("0205");
     await page.evaluate(() => PBR.geology.ready);

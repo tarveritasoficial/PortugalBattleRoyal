@@ -117,3 +117,6 @@ button:not(:disabled):hover{filter:brightness(1.08)}
 @media(max-width:430px){.topbar .brand strong{font-size:11px;letter-spacing:1px}.faction-screen .faction-brand strong{font-size:13px}}
 @media(max-width:340px){.map-toolbar .view-btn{padding-left:3px;padding-right:3px;letter-spacing:0}.map-toolbar .map-mode-select{font-size:11px!important;padding-left:3px}.map-toolbar>#areaSelect{font-size:11px!important}.topbar .brand small{letter-spacing:1px}}
 @media(max-height:500px) and (orientation:landscape){.notice-dock{top:calc(112px + var(--app-safe-top,0px))}}
+
+/* The game-over dialog sits above every sheet (diplomacy, geology and resource panels included). */
+#resultModal{z-index:1400}

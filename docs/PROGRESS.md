@@ -34,4 +34,8 @@ When a script or stylesheet changes, bump its `?v=` in `index.html` and `CACHE` 
 - The older stylesheets still hold overridden colours; they could be folded into `theme.css`.
 - There are no neutral territories in the game (every municipality starts as its own faction), so only player and AI are told apart.
 - Try the live game on a real Android phone (only emulated so far).
-- Minor: the game speed (e.g. 8x) carries over to a new campaign after restart.
+- At 8x a slow phone (4x CPU throttle) keeps the main thread ~75% busy; the AI planner (`aiPlanForTarget`, which rescans all 308 municipalities per plan) is the cost.
+
+## Debug pass (2026-12-12)
+- Fixed: with diplomacy, geology or resource panels open at game end, "Jogar novamente" could be covered.
+- Fixed: tapping the Leaflet credit on the map left the game. The command drawer now closes on restart.
