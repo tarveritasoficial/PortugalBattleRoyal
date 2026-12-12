@@ -156,3 +156,13 @@ button,select{touch-action:manipulation}
    A z-index on the layout would trap the fixed button underneath the footer. */
 .faction-screen .faction-screen-layout{flex-shrink:0}
 @media(max-width:850px),(max-height:500px) and (orientation:landscape) and (pointer:coarse){.faction-screen .faction-screen-layout{z-index:auto}}
+
+/* Phones: the faction card is one compact row (name left, territory count right) instead of a tall stack. */
+@media(max-width:850px),(max-height:500px) and (orientation:landscape) and (pointer:coarse){
+ .player-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"top top" "name stat";align-items:center;gap:6px 12px;padding:12px 14px}
+ .player-card-top{grid-area:top}
+ .player-card h2{grid-area:name;margin:0;font-size:18px;line-height:1.15;overflow-wrap:anywhere}
+ .player-metrics{grid-area:stat;display:block}
+ .player-metrics div{padding:6px 12px;text-align:center}
+ .player-metrics strong{margin-top:1px;font-size:18px}
+}

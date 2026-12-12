@@ -1480,6 +1480,27 @@ Object.assign(tests, {
     }
   },
 
+  async "the faction card stays one compact row on phones, even with a long name"() {
+    for (const width of [360, 412]) {
+      const { page, errors } = await campaign("1106", { ...devices["Pixel 7"], viewport: { width, height: 800 } });
+      await page.locator("#openPanelFab").click();
+      await page.locator("#panelOwned").waitFor();
+      const measure = () => page.evaluate(() => {
+        const card = document.querySelector(".player-card").getBoundingClientRect(), name = document.getElementById("playerName").getBoundingClientRect(), count = document.getElementById("panelOwned").getBoundingClientRect();
+        return { height: Math.round(card.height), sameRow: count.top < name.bottom && name.top < count.bottom, inside: count.right <= card.right && name.left >= card.left, sideways: document.documentElement.scrollWidth > innerWidth };
+      });
+      for (const name of [null, "VILA NOVA DE SANTO ANDRÉ"]) {
+        if (name) await page.evaluate(text => { document.getElementById("playerName").textContent = text; }, name);
+        const box = await measure();
+        assert.ok(box.height <= 100, `${width}px ${name ?? "Lisboa"}: card is ${box.height}px tall`);
+        assert.ok(box.sameRow && box.inside && !box.sideways, `${width}px ${name ?? "Lisboa"}: name and count share a row inside the card`);
+      }
+      assert.equal(await page.locator("#panelOwned").textContent(), "1");
+      assert.deepEqual(errors, []);
+      await page.context().close();
+    }
+  },
+
 });
 
 let failed = 0;
